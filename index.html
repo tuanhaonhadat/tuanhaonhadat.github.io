@@ -126,6 +126,7 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 .qh .phu{font-size:13px;line-height:1.4;color:#5b6367;display:block}
 .qh .vn{display:flex;gap:8px;margin:8px 0}
 .qh button,.qh a{flex:1;min-height:44px;border:0;border-radius:99px;background:#f0f2f3;color:#111;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:grid;place-items:center;text-decoration:none;text-align:center;padding:4px 10px}
+.qh a + .phu{display:block;margin:8px 0}
 .leaflet-tooltip{font:600 13px/1.35 Quicksand,system-ui,sans-serif;color:#111}
 #the{scrollbar-width:thin}
 #the dd a{color:#0b57d0}
@@ -371,7 +372,7 @@ function moThe(n) {
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap), lo gioi ----
 const TT = {kt:'đang chạy', xd:'đang xây', qh:'quy hoạch'}, NET = {kt:null, xd:'12 6', qh:'5 6'};
-const TRANG_QH = 'https://thongtinquyhoach.hochiminhcity.gov.vn/';
+const TRANG_QH = 'https://gisxaydung.tphcm.gov.vn/tracuuttqh';
 let QH = null, tuyenChon = null;
 const LOP = {metro:'Tuyến metro', sat:'Đường sắt'}, lopQH = {}, lopGa = {};
 for (const k in LOP) { lopQH[k] = L.layerGroup(); lopGa[k] = L.layerGroup(); }
@@ -509,11 +510,17 @@ function khungQH(n) {
     const kc = x => map.distance([n.la, n.ln], x.p), gan = QH.tod.filter(x => kc(x) <= 1000).sort((a, b) => (b.k != null) - (a.k != null) || kc(a) - kc(b))[0];
     k.append(el('p', !gan ? 'TOD: không nằm trong vòng 1.000 m của ga nào trên bản đồ (chưa có vị trí ga Tuyến 3 và 7)' : `TOD: cách ga ${gan.n} khoảng ${xa(kc(gan))}. ` + (gan.k != null ? `Ga này thuộc ${QH.khu[gan.k].n} (đã duyệt ranh), cần tra xem nhà có nằm trong ranh không.` : 'Ga này chưa công bố ranh TOD.')));
   }
-  const [x, y] = vn2000(n.la, n.ln).map(v => v.toFixed(2)), h = el('div', null, 'vn'), a = el('a', 'Mở trang quy hoạch');
-  [['X', x], ['Y', y]].forEach(([c, v]) => { const b = el('button', `Chép ${c}: ${v}`); b.type = 'button'; b.onclick = () => chep(v); h.append(b); });
-  a.href = TRANG_QH; a.target = '_blank'; a.rel = 'noopener';
-  k.append(el('p', n.lo_gioi ? 'Tra lại lộ giới trên trang của Thành phố:' : 'Chưa ghi lộ giới. Tra trên trang của Thành phố:'), h, a,
-    el('span', 'Trên trang đó bấm kính lúp, thẻ Tọa độ, dán X và Y. Khoảng cách tính theo đường chim bay, chỉ để tham khảo; chưa tính các tuyến chưa có hình như Tuyến 5 và đoạn Tham Lương – Tây Bắc.', 'phu'));
+  const [x, y] = vn2000(n.la, n.ln).map(v => v.toFixed(2)), h = el('div', null, 'vn'), a = el('a', 'Kiểm tra quy hoạch'), cai = el('a', 'Cài tiện ích để tự điền'), xy = x + ',' + y;
+  const b = el('button', 'Chép ' + xy); b.type = 'button'; b.setAttribute('aria-label', 'Chép tọa độ ' + xy); b.onclick = () => chep(xy); h.append(b);
+  const du = n.so_to && n.so_thua && n.phuong, tuDong = document.documentElement.dataset.tienIch; // tienIch: tien ich Chrome da cai
+  cai.href = 'tien-ich.html'; cai.target = '_blank';
+  a.href = TRANG_QH + '#nha=' + encodeURIComponent(JSON.stringify({to:n.so_to, thua:n.so_thua, phuong:n.phuong, x, y})); a.target = '_blank'; a.rel = 'noopener';
+  k.append(el('p', n.lo_gioi ? 'Tra lại quy hoạch, lộ giới trên trang của Sở:' : 'Chưa ghi lộ giới. Tra trên trang của Sở:'), h, a);
+  if (!tuDong) {
+    k.append(el('span', du ? `Trên trang đó bấm Tra cứu TTQH thửa đất, chọn ${/,/.test(n.phuong) ? 'Phường/Xã Cũ' : 'Phường/Xã Mới'}, phường ${n.phuong}, tờ ${n.so_to}, thửa ${n.so_thua}.` : 'Căn này chưa đủ số tờ, số thửa, phường nên chưa tra theo thửa được.', 'phu'));
+    if (matchMedia('(hover:hover)').matches) k.append(cai);
+  }
+  k.append(el('span', 'Khoảng cách tính theo đường chim bay, chỉ để tham khảo; chưa tính các tuyến chưa có hình như Tuyến 5 và đoạn Tham Lương – Tây Bắc.', 'phu'));
   return k;
 }
 // ---- Trang thai: don gia thap hon trung binh cac can khac (chua ban) trong 3 km thi la Hot ----
@@ -826,6 +833,7 @@ function tachTin(t) {
   if (m = T.match(/(?:^|[^\p{L}])tờ\s*(?:bản đồ\s*)?(?:số\s*)?:?\s*(\d{1,4})(?!\d)/iu)) o.so_to = m[1];
   if (m = T.match(/(?:^|[^\p{L}])thửa\s*(?:đất\s*)?(?:số\s*)?:?\s*(\d{1,5})(?!\d)/iu)) o.so_thua = m[1];
   if (m = T.match(/(?:^|[^\p{L}])(?:[Pp]hường|PHƯỜNG|P\.)\s*(\d{1,2}(?!\d)|(?!Ngủ|Khách)\p{Lu}\p{L}*(?: \p{Lu}\p{L}*){0,3})/u)) o.phuong = m[1].replace(/ (?:Quận|Q|Huyện|TP|Tp|Thành [Pp]hố)(?!\p{L}).*$/u, '');
+  if (o.phuong && (m = T.match(/(?:^|[^\p{L}])((?:[Qq]uận|[Hh]uyện) (?:\d{1,2}(?!\d)|\p{Lu}\p{Ll}*(?: \p{Lu}\p{Ll}*){0,2}))/u))) o.phuong += ', ' + m[1][0].toUpperCase() + m[1].slice(1); // phuong cu ghi kem quan
   const dg = duongTin(T); if (dg) o.duong = dg;
   const td = toaDo(T); if (td) o.toado = td.join(', ');
   if (dong.some(d => /^đã bán(?!\p{L})/iu.test(d))) o.trang_thai = 'Đã bán';
