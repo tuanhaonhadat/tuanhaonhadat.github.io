@@ -29,7 +29,13 @@
   const muc = await doi(() => chu('Tra cứu TTQH thửa đất'), 40);
   if (!muc) return;
   bao('Đang tự điền ' + (lo || 'tọa độ') + '…');
-  await cho(800); bam(muc);
+  // Man hinh hep: menu phai nam ngoai mep. Mo no truoc khi thao tac, xong thi thu lai va keo trang het lech ngang
+  const menu = mo => {
+    if (innerWidth >= 768) return;
+    const t = document.querySelector('.toggle-btn.right'); if (t && t.classList.contains('open') !== mo) (t.querySelector('.toggle div') || t).click();
+    if (!mo) document.querySelectorAll('.app-layout, .app-layout *').forEach(e => { if (e.scrollLeft && !e.matches('input')) e.scrollLeft = 0; });
+  };
+  await cho(800); menu(true); await cho(innerWidth < 768 ? 700 : 0); bam(muc);
   if (!await doi(() => o('Nhập số tờ'))) return bao('Trang của Sở đã đổi giao diện, bạn tự điền giúp: ' + lo);
 
   if (n.to && n.thua && n.phuong) {
@@ -53,6 +59,7 @@
         await cho(500);
         const dong = [...document.querySelectorAll('span')].find(e => hien(e) && /^Tờ .* - Thửa /.test(e.textContent.trim()));
         if (so === 1 && dong) bam(dong);
+        if (so === 1) { await cho(600); menu(false); setTimeout(() => menu(false), 1500); }
         return bao(so === 1 ? `Đã tìm thấy ${lo}. Đối chiếu diện tích trước khi dùng.` : `Có ${so} thửa cùng số ${lo}. Bấm chọn thửa đúng phường cũ, đúng diện tích.`);
       }
     }
@@ -65,6 +72,7 @@
   if (!await doi(() => hang().length >= 8, 8)) return bao(`Bạn tự điền tọa độ giúp: ${n.x},${n.y}`);
   const x = +n.x, y = +n.y, d = 0.5;
   [[x - d, y - d], [x - d, y + d], [x + d, y + d], [x + d, y - d]].flat().forEach((v, i) => go(hang()[i], v.toFixed(2)));
+  await cho(300); menu(false);
   // Khong bam Tim kiem: tim theo toa do phia So hay treo; ban do da tu bay toi diem nay
   bao('Đã đưa tới vị trí ghim của căn nhà' + (lo ? ` (chưa tra được ${lo})` : '') + '. Bấm vào thửa đất trên bản đồ để hiện đúng thông tin thửa.');
 })();
