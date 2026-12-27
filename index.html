@@ -109,7 +109,13 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 #bangqh a{color:#1557b0}
 @media(max-width:699px){#bangqh.mot{max-height:38vh}}
 .tenga{background:none;border:0;box-shadow:none;padding:0;font-size:12px;font-weight:700;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
-.tenga:before{display:none}
+.tenga:before,.tentod:before{display:none}
+.leaflet-tooltip.tentod{background:none;border:0;box-shadow:none;padding:0;font-size:13px;font-weight:700;color:#123f9c;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
+.leaflet-popup-content{font:500 14px/1.45 Quicksand,system-ui,sans-serif;margin:12px 16px}
+.leaflet-popup-content b{display:block;font-size:15px}
+#bangqh .cg{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:center;margin:0 0 4px;font-size:14px;font-weight:500}
+#bangqh .cg i{width:20px;height:20px;border-radius:50%;border:2px solid #1f5fe0;background:#1f5fe040;box-sizing:border-box}
+#bangqh .cg i.d{background:none;border:1.5px solid #6b8fdc}
 #bangqh p{margin:6px 0 0;font-size:13px;line-height:1.4;font-weight:500;color:#5b6367}
 .qh{margin:0 0 16px;font-size:15px;font-weight:500}
 .qh h2{margin:0 0 6px;font-size:16px}
@@ -362,16 +368,33 @@ const TRANG_QH = 'https://thongtinquyhoach.hochiminhcity.gov.vn/';
 let QH = null, tuyenChon = null;
 const LOP = {metro:'Tuyến metro', sat:'Đường sắt'}, lopQH = {}, lopGa = {};
 for (const k in LOP) { lopQH[k] = L.layerGroup(); lopGa[k] = L.layerGroup(); }
+map.createPane('tod').style.zIndex = 350; const veTOD = L.svg({pane:'tod', padding:.3}), lopTOD = L.layerGroup();
+const VONG = [1000, 600, 300];
 map.createPane('tenga').style.cssText = 'z-index:590;pointer-events:none';
 const nhoLop = (() => { try { return JSON.parse(localStorage.getItem('lop_qh')) || {}; } catch (e) { return {}; } })();
 const bat = k => nhoLop[k] !== false;
-const taiQH = fetch('metro.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+const taiQH = fetch('metro.json?v=2').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   QH = d; veQH(); if (!$('bangqh').hidden) veBangQH();
   if (dangChon) { const y = $('the').scrollTop; moThe(dangChon); $('the').scrollTop = y; }
 }).catch(() => bao('Chưa tải được lớp quy hoạch, tải lại trang để thử lại'));
 function veQH() {
   if (!QH) return;
-  const z = map.getZoom(), sau = [];
+  const z = map.getZoom();
+  lopTOD.clearLayers().remove();
+  if (bat('tod') && z >= 11) {
+    lopTOD.addTo(map);
+    const cua = tuyenChon && tuyenChon.g.flat();
+    [...QH.tod || []].sort((a, b) => (a.k != null) - (b.k != null)).forEach(x => {
+      if (cua && !tuyenChon.ga.some(i => map.distance(QH.ga[i].p, x.p) < 450) && !cua.some(q => map.distance(q, x.p) < 60)) return;
+      const khu = x.k != null && QH.khu[x.k];
+      (z < 13 ? VONG.slice(0, 1) : VONG).forEach((R, i) => {
+        const c = L.circle(x.p, {radius:R, renderer:veTOD, color:khu ? '#1f5fe0' : '#6b8fdc', weight:khu ? 2 : 1, opacity:khu ? .9 : .75, fillColor:'#1f5fe0', fillOpacity:khu ? .1 : i ? 0 : .03}).addTo(lopTOD);
+        const d = el('div'); d.append(el('b', khu ? khu.n : `Quanh ga ${x.n}`), khu ? `Đã duyệt ranh, ${khu.ha}. Vòng quanh ga ${x.n}.` : 'Chưa công bố ranh TOD. Vòng này chỉ là phạm vi tối đa có thể xét.', el('br'), 'Ba vòng: 300 m, 600 m, 1.000 m.');
+        c.bindPopup(d, {maxWidth:250});
+        if (khu && !i && z >= 13) c.bindTooltip(el('span', khu.n.split(':')[0]), {permanent:true, direction:'bottom', offset:[0, 12], className:'tentod', pane:'tenga'});
+      });
+    });
+  }
   for (const k in LOP) { lopQH[k].clearLayers().remove(); lopGa[k].clearLayers().remove(); if (bat(k)) { lopQH[k].addTo(map); lopGa[k].addTo(map); } }
   [...QH.tuyen].sort((a, b) => (a === tuyenChon) - (b === tuyenChon) || (b.l === 'sat') - (a.l === 'sat')).forEach(t => {
     if (!bat(t.l)) return;
@@ -417,6 +440,11 @@ function veBangQH() {
     i.onchange = () => { nhoLop[k] = i.checked; try { localStorage.setItem('lop_qh', JSON.stringify(nhoLop)); } catch (e) {} veQH(); };
     l.append(i, LOP[k]); o.push(l);
   }
+  { const l = el('label'), i = el('input'); i.type = 'checkbox'; i.checked = bat('tod'); i.id = 'loptod';
+    i.onchange = () => { nhoLop.tod = i.checked; try { localStorage.setItem('lop_qh', JSON.stringify(nhoLop)); } catch (e) {} veQH(); };
+    l.append(i, 'Khu TOD quanh ga');
+    const cg = el('div', null, 'cg'); cg.append(el('i'), el('span', 'Đã duyệt ranh TOD'), el('i', null, 'd'), el('span', 'Ga chưa công bố ranh'));
+    o.push(l, cg, el('p', 'Vòng 300, 600 và 1.000 m tính từ ga. Ranh TOD thật không phải hình tròn, chỉ tối đa 1.000 m.')); }
   const hop = (t) => { const x = nut(null, 't', () => { chonTuyen(t); xemTuyen(t); }); x.innerHTML = net(t); x.append(el('span', t.n)); const p = [dai(t), soGa(t)].filter(Boolean).join(', '); if (p) x.append(el('small', p)); return x; };
   [['kt', 'Đang chạy'], ['xd', 'Đang xây'], ['qh', 'Quy hoạch']].forEach(([k, ten]) => o.push(el('h3', ten), ...QH.tuyen.filter(t => t.t === k).sort((a, b) => (a.l > b.l) - (a.l < b.l) || a.n.localeCompare(b.n, 'vi')).map(hop)));
   const p = el('p', 'Còn thiếu Tuyến 5, 8, 9, 10, đoạn Tham Lương – Củ Chi… Xem các tuyến này trên '), a = el('a', 'Housezy');
@@ -465,6 +493,10 @@ function khungQH(n) {
     k.append(p);
   });
   else k.append(el('p', 'Đang tải tuyến metro, đường sắt…'));
+  if (QH && QH.tod) {
+    const kc = x => map.distance([n.la, n.ln], x.p), gan = QH.tod.filter(x => kc(x) <= 1000).sort((a, b) => (b.k != null) - (a.k != null) || kc(a) - kc(b))[0];
+    k.append(el('p', !gan ? 'TOD: không nằm trong vòng 1.000 m của ga nào trên bản đồ (chưa có vị trí ga Tuyến 3 và 7)' : `TOD: cách ga ${gan.n} khoảng ${xa(kc(gan))}. ` + (gan.k != null ? `Ga này thuộc ${QH.khu[gan.k].n} (đã duyệt ranh), cần tra xem nhà có nằm trong ranh không.` : 'Ga này chưa công bố ranh TOD.')));
+  }
   const [x, y] = vn2000(n.la, n.ln).map(v => v.toFixed(2)), h = el('div', null, 'vn'), a = el('a', 'Mở trang quy hoạch');
   [['X', x], ['Y', y]].forEach(([c, v]) => { const b = el('button', `Chép ${c}: ${v}`); b.type = 'button'; b.onclick = () => chep(v); h.append(b); });
   a.href = TRANG_QH; a.target = '_blank'; a.rel = 'noopener';
