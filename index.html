@@ -891,7 +891,7 @@ async function chonAnh(loai, files) {
     try { const b = await nenAnh(f); if (luot !== luotForm) break; anhMoi[loai].push(b); } catch (e) { hong++; }
   }
   dangNen--; veAnhForm();
-  if (loai === 'so' && luot === luotForm) docHinhSo(luot);
+  if (loai === 'so' && luot === luotForm && anhMoi.so.length) docHinhSo(luot);
   bao(hong ? `${hong} file không đọc được, hãy chọn ảnh JPG hoặc PNG` : `Đã chọn ${files.length} ảnh cho ${LOAI.find(l => l[0] === loai)[1]}`, hong ? 8000 : 3000);
 }
 veAnhForm();
