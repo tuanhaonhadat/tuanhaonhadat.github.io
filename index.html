@@ -519,7 +519,7 @@ function khungQH(n) {
   a.href = TRANG_QH + '#nha=' + encodeURIComponent(JSON.stringify({to:n.so_to, thua:n.so_thua, phuong:n.phuong, x, y})); a.target = '_blank'; a.rel = 'noopener';
   k.append(el('p', n.lo_gioi ? 'Tra lại quy hoạch, lộ giới trên trang của Sở:' : 'Chưa ghi lộ giới. Tra trên trang của Sở:'), hw);
   if (cham) k.append(el('span', 'Dán mã WGS84 vào ứng dụng QH TPHCM để xem quy hoạch.', 'phu'));
-  k.append(el('span', 'Mã VN2000:', 'phu'), h, a);
+  k.append(el('span', n.theoSo ? 'Mã VN2000 theo sổ:' : 'Mã VN2000:', 'phu'), h, a);
   if (!tuDong) {
     k.append(el('span', du ? `Trên trang đó bấm Tra cứu TTQH thửa đất, chọn ${/,/.test(n.phuong) ? 'Phường/Xã Cũ' : 'Phường/Xã Mới'}, phường ${n.phuong}, tờ ${n.so_to}, thửa ${n.so_thua}.` : 'Căn này chưa đủ số tờ, số thửa, phường nên chưa tra theo thửa được.', 'phu'));
     if (!cham) k.append(cai);
@@ -570,7 +570,8 @@ const goi = (ten, ...a) => new Promise((ok, loi) => {
   if (ten === 'layDuLieu') fetch('mau.json').then(r => r.json()).then(ok, loi);
   else if (ten === 'themNha') { const n = a[0], ma = n.ma_can || 'THU' + nha.length; setTimeout(() => ok({ma, ds:[...nha, {...n, ma_can:ma, nguoi_nhap:'Thử'}]}), 300); }
   else if (ten === 'luuAnh') { const id = 'thu' + khoAnh.size + Math.random(); khoAnh.set(id, Promise.resolve('data:image/jpeg;base64,' + a[2])); setTimeout(() => ok({loai:a[1], id}), 200); }
-  else if (ten === 'docSo') setTimeout(() => ok(a[0].length % 2 ? {so_to:'57'} : {so_to:'57', so_thua:'8', phuong:'Bình Hưng Hòa A'}), 800);
+  else if (ten === 'docSo') setTimeout(() => ok(a[0].length % 2 ? {so_to:'57'} : {so_to:'168', so_thua:'7', phuong:'An Lạc', xs:[1188030.17,1188031.59,1188026.94,1188026.68,1188025.55,1188024.41,1188025.47,1188030.17], ys:[594706.13,594702.61,594700.88,594700.77,594700.30,594703.76,594704.20,594706.13]}), 800);
+  else if (ten === 'ghiVn2000') setTimeout(() => ok(true), 100);
   else loi(new Error('chỉ chạy trên link thật'));
 });
 function khoaTrang(t) {
@@ -598,8 +599,26 @@ function khungAnh(n, [loai, ten]) {
   f.onchange = () => themAnh(n, loai, [...f.files]); nh.append(f); l.append(nh);
   k.append(el('h2', ten + (ds.length ? ` (${ds.length})` : '')), l); return k;
 }
-async function nenAnh(file) { // thu ve toi da 1600px de nhe ma van doc duoc chu tren so
-  const b = await createImageBitmap(file, {imageOrientation:'from-image'}), t = Math.min(1, 1600 / Math.max(b.width, b.height)), c = el('canvas');
+// VN-2000 -> WGS84: do dan nguoc ham vn2000, hoi tu sau vai vong
+function tuVn2000(x, y) {
+  let la = x / 110600, ln = 105.75 + (y - 5e5) / 109300;
+  for (let i = 0; i < 12; i++) { const [a, b] = vn2000(la, ln); la += (x - a) / 110600; ln += (y - b) / 109300; }
+  return [la, ln];
+}
+// Tam thua dat tu bang goc ranh tren so. chac: dien tich tinh tu cac goc khop dien tich nha
+function tamSo(kq, dt) {
+  if (!kq || !kq.xs || !kq.ys) return null;
+  const xs = [...kq.xs], ys = [...kq.ys], giua = a => [...a].sort((p, q) => p - q), g = a => { const s = giua([...new Set(a)]); return (s[0] + s[s.length - 1]) / 2; };
+  if (xs.length === ys.length && xs.length >= 3) {
+    const n = xs.length, x0 = xs[0], y0 = ys[0]; let s = 0, cx = 0, cy = 0;
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = xs[i] - x0, b = ys[i] - y0, c = xs[j] - x0, d = ys[j] - y0, k = a * d - c * b; s += k; cx += (a + c) * k; cy += (b + d) * k; }
+    if (dt > 0 && Math.abs(Math.abs(s / 2) - dt) <= Math.max(.8, dt * .04)) return {x:x0 + cx / (3 * s), y:y0 + cy / (3 * s), chac:true};
+  }
+  return {x:g(xs), y:g(ys), chac:false};
+}
+const docVn = t => { const m = String(t || '').match(/^\s*(1[12]\d{5}(?:\.\d+)?)\s*,\s*([56]\d{5}(?:\.\d+)?)\s*$/); return m && [+m[1], +m[2]]; };
+async function nenAnh(file, to = 1600) { // thu ve toi da 1600px de nhe ma van doc duoc chu tren so
+  const b = await createImageBitmap(file, {imageOrientation:'from-image'}), t = Math.min(1, to / Math.max(b.width, b.height)), c = el('canvas');
   c.width = Math.round(b.width * t); c.height = Math.round(b.height * t);
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', .8).split(',')[1];
@@ -627,9 +646,11 @@ function guiAnh(n, ds) { // ds: [loai, File hoac base64]; cac luot gui xep hang 
     }
     dangGui--;
     const c = nha.find(x => x.ma_can === n.ma_can);
-    for (const [loai, f] of ds) if (loai === 'so' && c && (!c.so_to || !c.so_thua || !c.phuong)) try {
-      bao('Đang đọc số tờ, số thửa, phường trên hình sổ…', 60000);
-      const kq = await goi('docSo', typeof f === 'string' ? f : await nenAnh(f), c.ma_can);
+    for (const [loai, f] of ds) if (loai === 'so' && c && !docXong.has(f) && (!c.so_to || !c.so_thua || !c.phuong || !c.vn2000)) try {
+      bao('Đang đọc số tờ, số thửa, phường, tọa độ trên hình sổ…', 60000);
+      const kq = await goi('docSo', typeof f === 'string' ? f : await nenAnh(f, 3000), c.ma_can);
+      const v = tamSo(kq, so(c.dien_tich_m2)), t = v && v.chac && !c.vn2000 && tuVn2000(v.x, v.y);
+      if (t && map.distance(t, [c.la, c.ln]) < 300) { await goi('ghiVn2000', c.ma_can, v.x, v.y); c.vn2000 = v.x.toFixed(2) + ',' + v.y.toFixed(2); Object.assign(c, theoSo(c)); ve(); }
       for (const k of ['so_to', 'so_thua', 'phuong']) if (kq[k] && !c[k]) c[k] = kq[k];
       if (dangChon === c) { const y = $('the').scrollTop; moThe(c); $('the').scrollTop = y; }
     } catch (e) {}
@@ -667,9 +688,13 @@ function kichThuoc(n) { // chua co cot ngang/dai thi tach tu "4x12.5"
   const ngang = n.ngang || m[1] || '', dai = n.dai || m[2] || '';
   return {ngang, dai, kich_thuoc:n.kich_thuoc || (ngang && dai ? `${ngang}x${dai}` : '')};
 }
+function theoSo(n) { // co toa do tren so thi ghim theo so, tru khi lech qua xa (doc sai hoac khac he toa do)
+  const v = docVn(n.vn2000), t = v && tuVn2000(...v);
+  return t && map.distance(t, [n.la, n.ln]) < 300 ? {...n, la:t[0], ln:t[1], theoSo:true} : n;
+}
 function nhan(ds) {
   const tong = ds.length;
-  nha = ds.map(n => ({...n, la:so(n.lat), ln:so(n.lng), ...kichThuoc(n)})).filter(n => Math.abs(n.la) <= 90 && Math.abs(n.ln) <= 180);
+  nha = ds.map(n => theoSo({...n, la:so(n.lat), ln:so(n.lng), ...kichThuoc(n)})).filter(n => Math.abs(n.la) <= 90 && Math.abs(n.ln) <= 180);
   danhGia(nha); nha.forEach(n => n.mo_ta_day_du = moTa(n));
   dong(); veLoc(); ve(); xemHet();
   bao(nha.length < tong ? `${tong - nha.length} căn bị sai tọa độ, chưa hiện được` : `Đã tải ${nha.length} căn`);
@@ -877,16 +902,26 @@ function veAnhForm() {
 }
 // Up hinh so trong form: may chu doc chu tren hinh roi dien vao o. O nao ban da tu go thi giu nguyen.
 const O_SO = {so_to:'số tờ', so_thua:'số thửa', phuong:'phường'}, daDocSo = new Set();
-let dangDocSo = 0, coTuSo = {};
+let dangDocSo = 0, coTuSo = {}, vnSo = null, docXong = new Set(); // vnSo: toa do lay tu so, kem gia tri da dien vao o
+const anhDoc = new Map(); // ban net hon cua hinh so, chi de may doc chu
+function dienToaDo(kq) {
+  const v = tamSo(kq, so(O.dien_tich_m2.value)); if (!v || (vnSo && (vnSo.chac || !v.chac))) return;
+  const t = tuVn2000(v.x, v.y), cu = toaDo(O.toado.value), o = O.toado.value;
+  if (cu && map.distance(t, cu) > 300) { vnSo = vnSo || {xa:Math.round(map.distance(t, cu)), v:''}; return; }
+  if (!v.chac && o.trim() && o !== tuDien.toado && !(vnSo && o === vnSo.gt)) { vnSo = {giu:true, v:''}; return; } // so doc chua chac thi giu cho ban da chon
+  O.toado.value = t[0].toFixed(7) + ', ' + t[1].toFixed(7); delete tuDien.toado;
+  vnSo = {gt:O.toado.value, v:v.x.toFixed(2) + ',' + v.y.toFixed(2), chac:v.chac};
+}
 function baoSo(t) { let p = $('docso'); if (!p) { p = el('p'); p.id = 'docso'; p.setAttribute('role', 'status'); $('anhform').after(p); } p.textContent = t; p.hidden = !t; }
 async function docHinhSo(luot) {
   if (dangDocSo) return; dangDocSo = 1; let loi = '';
   baoSo('Đang đọc hình sổ, khoảng vài giây mỗi hình…');
-  for (let b; luot === luotForm && Object.keys(O_SO).some(k => !coTuSo[k]) && (b = anhMoi.so.find(x => !daDocSo.has(x)));) {
+  for (let b; luot === luotForm && (Object.keys(O_SO).some(k => !coTuSo[k]) || !vnSo) && (b = anhMoi.so.find(x => !daDocSo.has(x)));) {
     daDocSo.add(b);
     try {
-      const kq = await goi('docSo', b);
+      const kq = await goi('docSo', anhDoc.get(b) || b);
       if (luot !== luotForm) break;
+      docXong.add(b); dienToaDo(kq);
       for (const k in O_SO) if (kq[k] && !coTuSo[k]) { coTuSo[k] = 1; if (!O[k].value.trim() || O[k].value === tuDien[k]) { O[k].value = kq[k]; delete tuDien[k]; } }
     } catch (e) { loi = e.message; }
   }
@@ -894,13 +929,14 @@ async function docHinhSo(luot) {
   if (luot !== luotForm) { if (anhMoi.so.length) docHinhSo(luotForm); return; }
   const co = Object.keys(O_SO).filter(k => coTuSo[k]), thieu = Object.keys(O_SO).filter(k => !coTuSo[k]);
   baoSo((co.length ? `Đã đọc từ hình sổ: ${co.map(k => `${O_SO[k]} ${O[k].value}`).join(', ')}. ` : '') + (thieu.length ? `Chưa đọc được ${thieu.map(k => O_SO[k]).join(', ')}${loi ? ` (${loi})` : ''}, bạn thử hình rõ hơn hoặc tự gõ. ` : '')
+    + (!vnSo ? '' : vnSo.xa ? `Tọa độ trên sổ cách tọa độ đang có ${vnSo.xa} m nên chưa dùng, bạn kiểm tra lại. ` : vnSo.giu ? 'Sổ có tọa độ, nhưng máy giữ vị trí bạn đã chọn. ' : vnSo.chac ? 'Tọa độ lấy theo bảng VN2000 trên sổ, diện tích khớp. ' : 'Tọa độ lấy theo bảng VN2000 trên sổ, có thể lệch vài mét, bạn xem lại vị trí trên bản đồ. ')
     + (O.duong.value.trim() ? `Đường đang ghi ${O.duong.value} theo mô tả, bạn so lại với sơ đồ trên sổ.` : 'Ô Đường: bạn xem số mét trên sơ đồ sổ rồi gõ vào.'));
 }
 async function chonAnh(loai, files) {
   const luot = luotForm; let hong = 0; dangNen++;
   for (const f of files) {
     bao('Đang chuẩn bị ảnh…', 60000);
-    try { const b = await nenAnh(f); if (luot !== luotForm) break; anhMoi[loai].push(b); } catch (e) { hong++; }
+    try { const b = await nenAnh(f); if (loai === 'so') anhDoc.set(b, await nenAnh(f, 3000)); if (luot !== luotForm) break; anhMoi[loai].push(b); } catch (e) { hong++; }
   }
   dangNen--; veAnhForm();
   if (loai === 'so' && luot === luotForm && anhMoi.so.length) docHinhSo(luot);
@@ -933,7 +969,7 @@ P.onsubmit = e => {
   if (n.gia_ty >= 1000) return loiO('gia_ty', 'Giá tính bằng tỷ, ví dụ 3.99.');
   const t = toaDo(O.toado.value);
   if (!t) return loiO('toado', O.toado.value.trim() ? 'Không đọc được tọa độ. Dán dạng 10.7769000, 106.7009000 hoặc chọn trên bản đồ.' : 'Bạn chưa có tọa độ. Dán vào hoặc chọn trên bản đồ.');
-  [n.lat, n.lng] = t;
+  [n.lat, n.lng] = t; n.vn2000 = vnSo && vnSo.gt === O.toado.value ? vnSo.v : '';
   const dau = t => thuong(t).split(',')[0].trim(), cu = nha.find(x => dau(x.dia_chi) === dau(n.dia_chi));
   if (cu && trung !== n.dia_chi) { trung = n.dia_chi; return loiO('dia_chi', `Địa chỉ này đã có (${cu.ma_can}). Vẫn muốn thêm thì bấm Lưu lần nữa.`); }
   if (dangNen) return loiO(null, 'Ảnh đang được chuẩn bị, chờ vài giây rồi bấm Lưu lại.');
@@ -941,7 +977,7 @@ P.onsubmit = e => {
   nutLuu.disabled = true; nutLuu.textContent = 'Đang lưu…';
   const duoc = kq => {
     const anh = LOAI.flatMap(([l]) => anhMoi[l].map(b => [l, b]));
-    xong(); trung = ''; tuDien = {}; P.reset(); $('dan').oninput(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); coTuSo = {}; baoSo(''); veAnhForm(); moPhieu(false);
+    xong(); trung = ''; tuDien = {}; P.reset(); $('dan').oninput(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); anhDoc.clear(); coTuSo = {}; vnSo = null; baoSo(''); veAnhForm(); moPhieu(false);
     khoang = 0; trangThai = ''; $('tim').value = ''; $('cacloc').querySelectorAll('input').forEach(i => i.value = '');
     nhan(kq.ds);
     const m = nha.find(x => x.ma_can === kq.ma);
