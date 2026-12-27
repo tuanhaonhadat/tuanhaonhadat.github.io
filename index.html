@@ -126,6 +126,10 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 .qh .phu{font-size:13px;line-height:1.4;color:#5b6367;display:block}
 .qh .vn{display:flex;gap:8px;margin:8px 0}
 .qh button,.qh a{flex:1;min-height:44px;border:0;border-radius:99px;background:#f0f2f3;color:#111;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:grid;place-items:center;text-decoration:none;text-align:center;padding:4px 10px}
+.qh .chinh{width:100%;background:#111;color:#fff;margin:8px 0}
+.cachmo{margin:10px 0;padding:12px;border-radius:16px;background:#f0f2f3}
+.cachmo ol{margin:0 0 10px;padding-left:20px;line-height:1.5}
+.qh .cachmo button{width:100%;background:#fff}
 .qh a + .phu{display:block;margin:8px 0}
 .leaflet-tooltip{font:600 13px/1.35 Quicksand,system-ui,sans-serif;color:#111}
 #the{scrollbar-width:thin}
@@ -492,6 +496,22 @@ function chep(t) {
   const duoc = () => bao('Đã chép ' + t), hong = () => bao('Chưa chép được, bạn ghi tay số này: ' + t, 9000);
   navigator.clipboard ? navigator.clipboard.writeText(t).then(duoc, hong) : hong();
 }
+// iPhone: chep WGS84 roi goi phim tat "quyhoach" cua iOS de mo ung dung QH TP.HCM (ung dung khong co dia chi goi thang)
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent), PHIM_TAT = 'shortcuts://run-shortcut?name=quyhoach';
+function nutUngDung(wgs, trangSo) {
+  const k = el('div'), b = el('button', 'Kiểm tra quy hoạch'), cach = el('div', null, 'cachmo'), xong = el('button', 'Tôi đã tạo xong, mở thử'), lai = el('button', 'Cách cài'), hang = el('div', null, 'vn'), ol = el('ol');
+  const daCai = () => { try { return localStorage.getItem('phim_tat') === '1'; } catch (e) { return false; } };
+  const mo = () => { const di = () => location.href = PHIM_TAT; bao('Đã chép ' + wgs + '. Đang mở ứng dụng', 5000); navigator.clipboard ? navigator.clipboard.writeText(wgs).then(di, () => bao('Chưa chép được, bạn bấm nút Chép WGS84 rồi tự mở ứng dụng', 9000)) : di(); };
+  [b, xong, lai].forEach(x => x.type = 'button'); b.className = 'chinh';
+  ['Mở ứng dụng Phím tắt có sẵn trên iPhone, bấm dấu +.', 'Tìm tác vụ Mở ứng dụng, bấm chọn.', 'Bấm chữ Ứng dụng màu xanh, chọn QH TP.HCM.', 'Bấm tên phím tắt ở trên cùng, đổi tên thành quyhoach (viết liền, không dấu), bấm Xong.'].forEach(t => ol.append(el('li', t)));
+  cach.append(el('p', 'Cài một lần để nút này tự mở ứng dụng QH TP.HCM:'), ol, xong); cach.hidden = true;
+  b.onclick = () => { if (daCai()) return mo(); cach.hidden = false; cach.scrollIntoView({block:'nearest'}); };
+  xong.onclick = () => { try { localStorage.setItem('phim_tat', '1'); } catch (e) {} cach.hidden = true; mo(); };
+  lai.onclick = () => { cach.hidden = !cach.hidden; if (!cach.hidden) cach.scrollIntoView({block:'nearest'}); };
+  hang.append(lai, trangSo); trangSo.textContent = 'Trang của Sở';
+  k.append(b, el('span', 'Bấm là chép sẵn mã WGS84 và mở ứng dụng QH TP.HCM, bạn chỉ cần dán vào.', 'phu'), cach, hang);
+  return k;
+}
 function khungQH(n) {
   const k = el('section', null, 'qh'); k.append(el('h2', 'Thửa đất, đường, quy hoạch'));
   const dl = el('dl'), tin = duongTin(n.mo_ta_day_du || n.mo_ta), dg = n.duong || tin;
@@ -517,10 +537,12 @@ function khungQH(n) {
   const du = n.so_to && n.so_thua && n.phuong, tuDong = document.documentElement.dataset.tienIch; // tienIch: tien ich Chrome da cai
   cai.href = 'tien-ich.html'; cai.target = '_blank';
   a.href = TRANG_QH + '#nha=' + encodeURIComponent(JSON.stringify({to:n.so_to, thua:n.so_thua, phuong:n.phuong, x, y})); a.target = '_blank'; a.rel = 'noopener';
-  k.append(el('p', n.lo_gioi ? 'Tra lại quy hoạch, lộ giới trên trang của Sở:' : 'Chưa ghi lộ giới. Tra trên trang của Sở:'), hw);
-  if (cham) k.append(el('span', 'Dán mã WGS84 vào ứng dụng QH TPHCM để xem quy hoạch.', 'phu'));
-  k.append(el('span', n.theoSo ? 'Mã VN2000 theo sổ:' : 'Mã VN2000:', 'phu'), h, a);
-  if (!tuDong) {
+  if (IOS) k.append(el('p', n.lo_gioi ? 'Tra lại quy hoạch, lộ giới:' : 'Chưa ghi lộ giới. Tra quy hoạch:'), nutUngDung(wgs, a), hw);
+  else k.append(el('p', n.lo_gioi ? 'Tra lại quy hoạch, lộ giới trên trang của Sở:' : 'Chưa ghi lộ giới. Tra trên trang của Sở:'), hw);
+  if (cham && !IOS) k.append(el('span', 'Dán mã WGS84 vào ứng dụng QH TPHCM để xem quy hoạch.', 'phu'));
+  k.append(el('span', n.theoSo ? 'Mã VN2000 theo sổ:' : 'Mã VN2000:', 'phu'), h);
+  if (!IOS) k.append(a);
+  if (!tuDong && !IOS) {
     k.append(el('span', du ? `Trên trang đó bấm Tra cứu TTQH thửa đất, chọn ${/,/.test(n.phuong) ? 'Phường/Xã Cũ' : 'Phường/Xã Mới'}, phường ${n.phuong}, tờ ${n.so_to}, thửa ${n.so_thua}.` : 'Căn này chưa đủ số tờ, số thửa, phường nên chưa tra theo thửa được.', 'phu'));
     if (!cham) k.append(cai);
   }
