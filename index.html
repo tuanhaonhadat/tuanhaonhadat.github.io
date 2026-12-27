@@ -89,6 +89,7 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 #cong p{margin:14px 0 0;font-size:14px;font-weight:500;color:#5b6367}#cong #loima{margin-top:8px;color:#b51a16}
 #thoat{display:block;width:100%;height:44px;margin-top:8px;border:0;background:none;color:#5b6367;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 [hidden]{display:none!important}
+#docso{flex-basis:100%;grid-column:1/-1;margin:0;font-size:14px;line-height:1.4;font-weight:600;color:#1557b0}
 #nut button[aria-expanded=true]{background:#111;color:#fff}
 #bangqh{position:fixed;z-index:950;left:12px;bottom:92px;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 220px);overflow:auto;background:#fff;border-radius:22px;padding:16px 20px;box-shadow:0 8px 40px #0005}
 #bangqh h2{margin:0 0 4px;font-size:18px}
@@ -120,6 +121,8 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 .qh{margin:0 0 16px;font-size:15px;font-weight:500}
 .qh h2{margin:0 0 6px;font-size:16px}
 .qh p{margin:0 0 6px}
+.qh dl{margin:0 0 12px}
+.qh .trong{color:#5b6367;font-weight:500}
 .qh .phu{font-size:13px;line-height:1.4;color:#5b6367;display:block}
 .qh .vn{display:flex;gap:8px;margin:8px 0}
 .qh button,.qh a{flex:1;min-height:44px;border:0;border-radius:99px;background:#f0f2f3;color:#111;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:grid;place-items:center;text-decoration:none;text-align:center;padding:4px 10px}
@@ -200,6 +203,10 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
     <label class="r3">Số phòng ngủ<input name="so_phong_ngu" inputmode="numeric" autocomplete="off"></label>
     <label>Kết cấu<input name="ket_cau" autocomplete="off"></label>
     <label>Pháp lý<input name="phap_ly" autocomplete="off"></label>
+    <label class="r3">Số tờ<input name="so_to" autocomplete="off"></label>
+    <label class="r3">Số thửa<input name="so_thua" autocomplete="off"></label>
+    <label class="r3">Phường<input name="phuong" autocomplete="off"></label>
+    <label class="r3">Đường trước nhà<input name="duong" autocomplete="off" placeholder="Ví dụ: 2.5m, xe máy"></label>
     <label class="r3">Lộ giới<input name="lo_gioi" autocomplete="off" placeholder="Ví dụ: 12 m"></label>
     <label>Quy hoạch<input name="quy_hoach" autocomplete="off"></label>
     <label>Mô tả<textarea name="mo_ta" rows="3"></textarea></label>
@@ -485,7 +492,12 @@ function chep(t) {
   navigator.clipboard ? navigator.clipboard.writeText(t).then(duoc, hong) : hong();
 }
 function khungQH(n) {
-  const k = el('section', null, 'qh'); k.append(el('h2', 'Metro, đường sắt, lộ giới'));
+  const k = el('section', null, 'qh'); k.append(el('h2', 'Thửa đất, đường, quy hoạch'));
+  const dl = el('dl'), tin = duongTin(n.mo_ta_day_du || n.mo_ta), dg = n.duong || tin;
+  [['Số tờ', n.so_to], ['Số thửa', n.so_thua], ['Phường', n.phuong], ['Đường', dg]].forEach(([t, v]) => {
+    const d = el('dd', v || 'chưa có', v ? '' : 'trong'); if (t === 'Đường' && !n.duong && v) d.append(el('span', 'theo mô tả', 'phu')); dl.append(el('dt', t), d);
+  });
+  k.append(dl);
   if (QH) [['metro', 'Metro'], ['sat', 'Đường sắt']].forEach(([l, ten]) => {
     const {tuyen:t, ga:g} = ganNhat(n, l), p = el('p');
     if (t.m > 5000) p.textContent = `${ten}: chưa thấy tuyến nào trong 5 km`;
@@ -547,6 +559,7 @@ const goi = (ten, ...a) => new Promise((ok, loi) => {
   if (ten === 'layDuLieu') fetch('mau.json').then(r => r.json()).then(ok, loi);
   else if (ten === 'themNha') { const n = a[0], ma = n.ma_can || 'THU' + nha.length; setTimeout(() => ok({ma, ds:[...nha, {...n, ma_can:ma, nguoi_nhap:'Thử'}]}), 300); }
   else if (ten === 'luuAnh') { const id = 'thu' + khoAnh.size + Math.random(); khoAnh.set(id, Promise.resolve('data:image/jpeg;base64,' + a[2])); setTimeout(() => ok({loai:a[1], id}), 200); }
+  else if (ten === 'docSo') setTimeout(() => ok(a[0].length % 2 ? {so_to:'57'} : {so_to:'57', so_thua:'8', phuong:'Bình Hưng Hòa A'}), 800);
   else loi(new Error('chỉ chạy trên link thật'));
 });
 function khoaTrang(t) {
@@ -602,6 +615,13 @@ function guiAnh(n, ds) { // ds: [loai, File hoac base64]; cac luot gui xep hang 
       } catch (e) { hong.push(ten); loiCuoi = e.message || 'không đọc được file ảnh'; }
     }
     dangGui--;
+    const c = nha.find(x => x.ma_can === n.ma_can);
+    for (const [loai, f] of ds) if (loai === 'so' && c && (!c.so_to || !c.so_thua || !c.phuong)) try {
+      bao('Đang đọc số tờ, số thửa, phường trên hình sổ…', 60000);
+      const kq = await goi('docSo', typeof f === 'string' ? f : await nenAnh(f), c.ma_can);
+      for (const k of ['so_to', 'so_thua', 'phuong']) if (kq[k] && !c[k]) c[k] = kq[k];
+      if (dangChon === c) { const y = $('the').scrollTop; moThe(c); $('the').scrollTop = y; }
+    } catch (e) {}
     const muc = [...new Set(ds.map(d => LOAI.find(l => l[0] === d[0])[1]))].join(', ');
     bao(hong.length ? `Đã lưu ${xong}/${ds.length} ảnh của ${n.ma_can}. Cần thêm lại ${hong.length} ảnh ở ${[...new Set(hong)].join(', ')}. Lỗi: ${loiCuoi}` : `Đã lưu ${xong} ảnh vào ${muc} của ${n.ma_can}`, hong.length ? 20000 : 5000);
   });
@@ -724,6 +744,16 @@ function quanTin(t) {
   });
 }
 const goc = x => x.replace(/^\d+[a-z]?(?:[./]\d+[a-z]?)+/i, y => y.replace(/\./g, '/'));
+// Duong truoc nha theo tin: "hẻm 2.5m" -> 2.5m; "đường xe máy" -> xe máy. Bo qua "lộ giới 12m", "cách 50m ra mặt tiền"
+function duongTin(t) {
+  t = String(t || '').normalize('NFKC'); let m;
+  const loai = '(?:trước nhà|hiện hữu|nhựa|bê tông|btxm|bt|xi măng|xe hơi|xe tải|ô tô|oto|xe máy|xe ba gác|ba gác|thông|cụt|rộng|khoảng|tầm|gần)';
+  for (m of t.matchAll(new RegExp(`(?:^|[^\\p{L}])(?:đường|hẻm|hẽm|ngõ|hxh|hxm)(?:[\\s,:]+${loai})*[\\s,:]*(\\d{1,2}(?:[.,]\\d+)?)\\s*m(\\d{1,2})?(?![\\p{L}\\d²])`, 'giu')))
+    if (m[2] !== '2' || parseFloat(m[1]) < 10) return m[1].replace(',', '.') + (m[2] ? '.' + m[2] : '') + 'm'; // "40m2" la dien tich
+  m = t.match(/(?:đường|hẻm|hẽm|ngõ)[^\n.;\d]{0,20}?(xe máy|xe hơi|xe tải|ô tô|ba gác)/iu);
+  if (m) return m[1].toLowerCase().replace('ô tô', 'xe hơi').replace(/^ba gác/, 'xe ba gác');
+  return /(?:^|[^\p{L}])hxm(?!\p{L})/iu.test(t) ? 'xe máy' : /(?:^|[^\p{L}])hxh(?!\p{L})/iu.test(t) ? 'xe hơi' : '';
+}
 function tachTin(t) {
   // NFKC: doi chu kieu (in dam Unicode) va m² ve chu thuong
   t = t.normalize('NFKC').replace(/\r/g, ''); const o = {}, S = '(\\d+(?:[.,]\\d+)?)', bo = new Set(); // bo: dong da dung het, khong dua vao mo ta
@@ -793,6 +823,10 @@ function tachTin(t) {
   const pl = lay(/^(?:pháp lý|giấy tờ)\s*:\s*(.+)$/i, /(?:^|[^\p{L}])(?:shr|sổ (?:hồng|đỏ|riêng|chung)|vi bằng|giấy tay|hoàn công|pháp lý)(?!\p{L})/iu); if (pl) o.phap_ly = pl;
   const qh = lay(/^(?:quy hoạch|qh)\s*:\s*(.+)$/i, /quy hoạch|lộ giới|(?:^|[^\p{L}])qh(?!\p{L})/iu); if (qh) o.quy_hoach = qh;
   if (m = T.match(/lộ giới[^\d\n]{0,20}(\d+(?:[.,]\d+)?)\s*m(?!\p{L}|2|²)/iu)) o.lo_gioi = m[1].replace('.', ',') + ' m';
+  if (m = T.match(/(?:^|[^\p{L}])tờ\s*(?:bản đồ\s*)?(?:số\s*)?:?\s*(\d{1,4})(?!\d)/iu)) o.so_to = m[1];
+  if (m = T.match(/(?:^|[^\p{L}])thửa\s*(?:đất\s*)?(?:số\s*)?:?\s*(\d{1,5})(?!\d)/iu)) o.so_thua = m[1];
+  if (m = T.match(/(?:^|[^\p{L}])(?:[Pp]hường|PHƯỜNG|P\.)\s*(\d{1,2}(?!\d)|(?!Ngủ|Khách)\p{Lu}\p{L}*(?: \p{Lu}\p{L}*){0,3})/u)) o.phuong = m[1].replace(/ (?:Quận|Q|Huyện|TP|Tp|Thành [Pp]hố)(?!\p{L}).*$/u, '');
+  const dg = duongTin(T); if (dg) o.duong = dg;
   const td = toaDo(T); if (td) o.toado = td.join(', ');
   if (dong.some(d => /^đã bán(?!\p{L})/iu.test(d))) o.trang_thai = 'Đã bán';
   const mt = dong.filter((d, j) => !bo.has(j) && !/^(?:kết cấu|hướng(?: nhà| cửa)?|số tầng|tọa độ|toạ độ|diện tích|dt|kích thước|giá(?: bán)?|ngang|dài|(?:số )?phòng ngủ|pn|mã(?: căn| nhà| hàng)?)\s*:/iu.test(d) && !/^(?:wgs\s*84|đã bán)\W*$/iu.test(d)
@@ -800,7 +834,7 @@ function tachTin(t) {
   if (mt.length) o.mo_ta = mt.map(d => d.replace(/[\s.,;:]+$/, '')).join('. ') + '.';
   return o;
 }
-const TEN_O = {dia_chi:'địa chỉ', gia_ty:'giá', trang_thai:'tình trạng', ma_can:'mã căn', huong:'hướng', ten_dau_chu:'tên đầu chủ', sdt_dau_chu:'SĐT đầu chủ', toado:'tọa độ', dien_tich_m2:'diện tích', ngang:'ngang', dai:'dài', so_tang:'số tầng', so_phong_ngu:'phòng ngủ', ket_cau:'kết cấu', phap_ly:'pháp lý', lo_gioi:'lộ giới', quy_hoach:'quy hoạch', mo_ta:'mô tả'};
+const TEN_O = {dia_chi:'địa chỉ', gia_ty:'giá', trang_thai:'tình trạng', ma_can:'mã căn', huong:'hướng', ten_dau_chu:'tên đầu chủ', sdt_dau_chu:'SĐT đầu chủ', toado:'tọa độ', dien_tich_m2:'diện tích', ngang:'ngang', dai:'dài', so_tang:'số tầng', so_phong_ngu:'phòng ngủ', ket_cau:'kết cấu', phap_ly:'pháp lý', so_to:'số tờ', so_thua:'số thửa', phuong:'phường', duong:'đường', lo_gioi:'lộ giới', quy_hoach:'quy hoạch', mo_ta:'mô tả'};
 const GOI_Y = $('ketqua').textContent;
 let tuDien = {}; // gia tri may da dien; o nao ban da tu sua thi khong ghi de
 $('dan').oninput = () => {
@@ -829,6 +863,27 @@ function veAnhForm() {
     k.append(el('h3', ({so:'Sổ', nha:'Nhà', quy_hoach:'Quy hoạch'})[loai] + (anhMoi[loai].length ? ` (${anhMoi[loai].length})` : '')), l); return k;
   }));
 }
+// Up hinh so trong form: may chu doc chu tren hinh roi dien vao o. O nao ban da tu go thi giu nguyen.
+const O_SO = {so_to:'số tờ', so_thua:'số thửa', phuong:'phường'}, daDocSo = new Set();
+let dangDocSo = 0, coTuSo = {};
+function baoSo(t) { let p = $('docso'); if (!p) { p = el('p'); p.id = 'docso'; p.setAttribute('role', 'status'); $('anhform').after(p); } p.textContent = t; p.hidden = !t; }
+async function docHinhSo(luot) {
+  if (dangDocSo) return; dangDocSo = 1; let loi = '';
+  baoSo('Đang đọc hình sổ, khoảng vài giây mỗi hình…');
+  for (let b; luot === luotForm && Object.keys(O_SO).some(k => !coTuSo[k]) && (b = anhMoi.so.find(x => !daDocSo.has(x)));) {
+    daDocSo.add(b);
+    try {
+      const kq = await goi('docSo', b);
+      if (luot !== luotForm) break;
+      for (const k in O_SO) if (kq[k] && !coTuSo[k]) { coTuSo[k] = 1; if (!O[k].value.trim() || O[k].value === tuDien[k]) { O[k].value = kq[k]; delete tuDien[k]; } }
+    } catch (e) { loi = e.message; }
+  }
+  dangDocSo = 0;
+  if (luot !== luotForm) { if (anhMoi.so.length) docHinhSo(luotForm); return; }
+  const co = Object.keys(O_SO).filter(k => coTuSo[k]), thieu = Object.keys(O_SO).filter(k => !coTuSo[k]);
+  baoSo((co.length ? `Đã đọc từ hình sổ: ${co.map(k => `${O_SO[k]} ${O[k].value}`).join(', ')}. ` : '') + (thieu.length ? `Chưa đọc được ${thieu.map(k => O_SO[k]).join(', ')}${loi ? ` (${loi})` : ''}, bạn thử hình rõ hơn hoặc tự gõ. ` : '')
+    + (O.duong.value.trim() ? `Đường đang ghi ${O.duong.value} theo mô tả, bạn so lại với sơ đồ trên sổ.` : 'Ô Đường: bạn xem số mét trên sơ đồ sổ rồi gõ vào.'));
+}
 async function chonAnh(loai, files) {
   const luot = luotForm; let hong = 0; dangNen++;
   for (const f of files) {
@@ -836,6 +891,7 @@ async function chonAnh(loai, files) {
     try { const b = await nenAnh(f); if (luot !== luotForm) break; anhMoi[loai].push(b); } catch (e) { hong++; }
   }
   dangNen--; veAnhForm();
+  if (loai === 'so' && luot === luotForm) docHinhSo(luot);
   bao(hong ? `${hong} file không đọc được, hãy chọn ảnh JPG hoặc PNG` : `Đã chọn ${files.length} ảnh cho ${LOAI.find(l => l[0] === loai)[1]}`, hong ? 8000 : 3000);
 }
 veAnhForm();
@@ -853,7 +909,7 @@ $('datday').onclick = () => { const c = map.getCenter(); O.toado.value = c.lat.t
 P.onsubmit = e => {
   e.preventDefault(); loiO();
   const n = {};
-  for (const k of ['dia_chi', 'trang_thai', 'ket_cau', 'phap_ly', 'lo_gioi', 'quy_hoach', 'mo_ta', 'ma_can', 'huong', 'ten_dau_chu', 'sdt_dau_chu']) n[k] = O[k].value.trim();
+  for (const k of ['dia_chi', 'trang_thai', 'ket_cau', 'phap_ly', 'so_to', 'so_thua', 'phuong', 'duong', 'lo_gioi', 'quy_hoach', 'mo_ta', 'ma_can', 'huong', 'ten_dau_chu', 'sdt_dau_chu']) n[k] = O[k].value.trim();
   if (!n.ket_cau) n.ket_cau = ketCau(n.mo_ta) || '';
   if (!n.dia_chi) return loiO('dia_chi', 'Bạn chưa nhập địa chỉ.');
   for (const k of SO) {
@@ -873,7 +929,7 @@ P.onsubmit = e => {
   nutLuu.disabled = true; nutLuu.textContent = 'Đang lưu…';
   const duoc = kq => {
     const anh = LOAI.flatMap(([l]) => anhMoi[l].map(b => [l, b]));
-    xong(); trung = ''; tuDien = {}; P.reset(); $('dan').oninput(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; veAnhForm(); moPhieu(false);
+    xong(); trung = ''; tuDien = {}; P.reset(); $('dan').oninput(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); coTuSo = {}; baoSo(''); veAnhForm(); moPhieu(false);
     khoang = 0; trangThai = ''; $('tim').value = ''; $('cacloc').querySelectorAll('input').forEach(i => i.value = '');
     nhan(kq.ds);
     const m = nha.find(x => x.ma_can === kq.ma);
