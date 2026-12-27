@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Tự điền tra quy hoạch",
+  "version": "1.0",
+  "description": "Bấm Kiểm tra quy hoạch trên bản đồ nhà bán, tiện ích tự điền phường, tờ, thửa vào trang tra cứu của Sở Quy hoạch - Kiến trúc.",
+  "content_scripts": [
+    {"matches": ["https://gisxaydung.tphcm.gov.vn/tracuuttqh*"], "js": ["dien.js"], "run_at": "document_start"},
+    {"matches": ["https://tuanhaonhadat.github.io/*"], "js": ["bao.js"], "run_at": "document_start"}
+  ]
+}
