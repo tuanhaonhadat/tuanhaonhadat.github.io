@@ -65,6 +65,6 @@
   if (!await doi(() => hang().length >= 8, 8)) return bao(`Bạn tự điền tọa độ giúp: ${n.x},${n.y}`);
   const x = +n.x, y = +n.y, d = 0.5;
   [[x - d, y - d], [x - d, y + d], [x + d, y + d], [x + d, y - d]].flat().forEach((v, i) => go(hang()[i], v.toFixed(2)));
-  await cho(500); await timKiem();
-  bao('Đang xem theo tọa độ căn nhà' + (lo ? ` (chưa tra được ${lo})` : '') + '. Bấm vào thửa đất trên bản đồ để hiện đúng thông tin thửa.');
+  // Khong bam Tim kiem: tim theo toa do phia So hay treo; ban do da tu bay toi diem nay
+  bao('Đã đưa tới vị trí ghim của căn nhà' + (lo ? ` (chưa tra được ${lo})` : '') + '. Bấm vào thửa đất trên bản đồ để hiện đúng thông tin thửa.');
 })();
