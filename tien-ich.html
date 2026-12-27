@@ -8,7 +8,8 @@
 body{margin:0;font:17px/1.6 system-ui,sans-serif;background:#f4f5f7;color:#1f2937}
 main{max-width:620px;margin:0 auto;padding:32px 20px 60px}
 h1{font-size:26px;line-height:1.3;margin:0 0 12px}
-ol{padding-left:24px}li{margin:0 0 12px}
+ol{padding-left:24px}li{margin:0 0 12px}h2{font-size:21px;margin:32px 0 8px}
+button{padding:12px 20px;border:0;border-radius:12px;background:#c62828;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}
 a.tai{display:inline-block;margin:6px 0;padding:12px 20px;border-radius:12px;background:#c62828;color:#fff;font-weight:700;text-decoration:none}
 code{background:#e5e7eb;border-radius:6px;padding:2px 7px;font-size:15px;user-select:all}
 #co{padding:12px 16px;border-radius:12px;background:#dcfce7;color:#14532d;font-weight:600}
@@ -16,8 +17,24 @@ code{background:#e5e7eb;border-radius:6px;padding:2px 7px;font-size:15px;user-se
 </head>
 <body><main>
 <h1>Tự điền khi kiểm tra quy hoạch</h1>
+<p><a href="#dt">iPhone, điện thoại</a> · <a href="#mt">Máy tính</a></p>
 <p id="co" hidden>Máy này đã cài tiện ích. Bạn chỉ cần bấm Kiểm tra quy hoạch trong thẻ nhà.</p>
-<p>Cài một lần trên Chrome máy tính. Sau đó bấm Kiểm tra quy hoạch trong thẻ nhà, trang của Sở sẽ tự điền phường, số tờ, số thửa và tìm luôn. Điện thoại không cài được.</p>
+<h2 id="dt">iPhone (Chrome hoặc Safari)</h2>
+<p>Điện thoại dùng một dấu trang chứa lệnh tự điền. Làm một lần:</p>
+<ol>
+<li><button type="button" id="chep">Chép lệnh tự điền</button> <span id="xong" role="status"></span></li>
+<li>Lưu trang này làm dấu trang. Chrome: bấm nút ba chấm, chọn Thêm vào dấu trang. Safari: bấm nút Chia sẻ, chọn Thêm dấu trang.</li>
+<li>Mở danh sách dấu trang, nhấn giữ dấu trang vừa lưu, chọn Chỉnh sửa.</li>
+<li>Đổi tên thành <b>quyhoach</b>. Ở ô địa chỉ (URL), xóa hết rồi dán lệnh vừa chép. Bấm Xong.</li>
+</ol>
+<p><b>Mỗi lần kiểm tra:</b></p>
+<ol>
+<li>Trong thẻ nhà, bấm Kiểm tra quy hoạch, chờ trang của Sở hiện bản đồ.</li>
+<li>Bấm vào thanh địa chỉ của trình duyệt, gõ <b>quyhoach</b>, rồi bấm dòng có tên quyhoach và hình ngôi sao. Đừng bấm nút Tìm trên bàn phím.</li>
+<li>Chờ khoảng 20 đến 30 giây để trang tự điền và hiện thửa đất.</li>
+</ol>
+<h2 id="mt">Máy tính (Chrome)</h2>
+<p>Cài một lần. Sau đó bấm Kiểm tra quy hoạch trong thẻ nhà, trang của Sở sẽ tự điền phường, số tờ, số thửa và tìm luôn.</p>
 <ol>
 <li><a class="tai" href="tien-ich-quy-hoach.zip" download>Tải tiện ích</a></li>
 <li>Bấm chuột phải vào file vừa tải, chọn Extract All (Giải nén tất cả). Để thư mục đó ở chỗ cố định, ví dụ trong Documents. Xóa thư mục thì tiện ích ngừng chạy.</li>
@@ -28,6 +45,13 @@ code{background:#e5e7eb;border-radius:6px;padding:2px 7px;font-size:15px;user-se
 </ol>
 <p>Tiện ích chỉ chạy trên hai trang: bản đồ nhà bán và trang tra cứu quy hoạch của Sở. Nó không đọc trang nào khác.</p>
 </main>
-<script>addEventListener('load', () => { document.getElementById('co').hidden = !document.documentElement.dataset.tienIch; });</script>
+<script>
+const LENH = "javascript:(()=>{if(!location.hash.startsWith('#nha=')){alert('Hay mo tu nut Kiem tra quy hoach trong the nha');return}fetch('https://tuanhaonhadat.github.io/tien-ich/dien.js?'+Date.now()).then(r=>r.text()).then(t=>{const%20s=document.createElement('script');s.textContent=t;document.head.append(s)}).catch(()=>alert('Khong tai duoc, kiem tra mang'))})()";
+document.getElementById('chep').onclick = async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(LENH); } catch (e) { const t = document.createElement('textarea'); t.value = LENH; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
+  document.getElementById('xong').textContent = ok ? 'Đã chép' : 'Chưa chép được, bấm lại';
+};
+addEventListener('load', () => { document.getElementById('co').hidden = !document.documentElement.dataset.tienIch; });</script>
 </body>
 </html>
