@@ -511,14 +511,18 @@ function khungQH(n) {
     k.append(el('p', !gan ? 'TOD: không nằm trong vòng 1.000 m của ga nào trên bản đồ (chưa có vị trí ga Tuyến 3 và 7)' : `TOD: cách ga ${gan.n} khoảng ${xa(kc(gan))}. ` + (gan.k != null ? `Ga này thuộc ${QH.khu[gan.k].n} (đã duyệt ranh), cần tra xem nhà có nằm trong ranh không.` : 'Ga này chưa công bố ranh TOD.')));
   }
   const [x, y] = vn2000(n.la, n.ln).map(v => v.toFixed(2)), h = el('div', null, 'vn'), a = el('a', 'Kiểm tra quy hoạch'), cai = el('a', 'Cách để trang tự điền'), xy = x + ',' + y;
-  const b = el('button', 'Chép ' + xy); b.type = 'button'; b.setAttribute('aria-label', 'Chép tọa độ ' + xy); b.onclick = () => chep(xy); h.append(b);
+  const b = el('button', 'Chép VN2000 ' + xy); b.type = 'button'; b.setAttribute('aria-label', 'Chép tọa độ ' + xy); b.onclick = () => chep(xy);
+  const wgs = n.la.toFixed(7) + ',' + n.ln.toFixed(7), hw = el('div', null, 'vn'), bw = el('button', 'Chép WGS84 ' + wgs), cham = !matchMedia('(hover:hover)').matches; // cham: dien thoai
+  bw.type = 'button'; bw.onclick = () => chep(wgs); hw.append(bw); h.append(b);
   const du = n.so_to && n.so_thua && n.phuong, tuDong = document.documentElement.dataset.tienIch; // tienIch: tien ich Chrome da cai
   cai.href = 'tien-ich.html'; cai.target = '_blank';
   a.href = TRANG_QH + '#nha=' + encodeURIComponent(JSON.stringify({to:n.so_to, thua:n.so_thua, phuong:n.phuong, x, y})); a.target = '_blank'; a.rel = 'noopener';
-  k.append(el('p', n.lo_gioi ? 'Tra lại quy hoạch, lộ giới trên trang của Sở:' : 'Chưa ghi lộ giới. Tra trên trang của Sở:'), h, a);
+  k.append(el('p', n.lo_gioi ? 'Tra lại quy hoạch, lộ giới trên trang của Sở:' : 'Chưa ghi lộ giới. Tra trên trang của Sở:'), hw);
+  if (cham) k.append(el('span', 'Dán mã WGS84 vào ứng dụng QH TPHCM để xem quy hoạch.', 'phu'));
+  k.append(h, a);
   if (!tuDong) {
     k.append(el('span', du ? `Trên trang đó bấm Tra cứu TTQH thửa đất, chọn ${/,/.test(n.phuong) ? 'Phường/Xã Cũ' : 'Phường/Xã Mới'}, phường ${n.phuong}, tờ ${n.so_to}, thửa ${n.so_thua}.` : 'Căn này chưa đủ số tờ, số thửa, phường nên chưa tra theo thửa được.', 'phu'));
-    k.append(cai);
+    if (!cham) k.append(cai);
   }
   k.append(el('span', 'Khoảng cách tính theo đường chim bay, chỉ để tham khảo; chưa tính các tuyến chưa có hình như Tuyến 5 và đoạn Tham Lương – Tây Bắc.', 'phu'));
   return k;
