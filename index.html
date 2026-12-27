@@ -191,7 +191,7 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
     <label>Địa chỉ<input name="dia_chi" autocomplete="off"></label>
     <label class="r3">Giá (tỷ)<input name="gia_ty" inputmode="decimal" autocomplete="off"></label>
     <label class="r3">Tình trạng<select name="trang_thai"><option>Đang bán</option><option>Đã bán</option></select></label>
-    <label class="r3">Mã căn<input name="ma_can" autocomplete="off" placeholder="Tự đánh số"></label>
+    <label class="r3">Mã căn<input name="ma_can" autocomplete="off" placeholder="Số seri sổ"></label>
     <label class="r3">Hướng<input name="huong" autocomplete="off"></label>
     <label class="r3">Tên đầu chủ<input name="ten_dau_chu" autocomplete="off"></label>
     <label class="r3">SĐT đầu chủ<input name="sdt_dau_chu" inputmode="tel" autocomplete="off"></label>
@@ -570,7 +570,7 @@ const goi = (ten, ...a) => new Promise((ok, loi) => {
   if (ten === 'layDuLieu') fetch('mau.json').then(r => r.json()).then(ok, loi);
   else if (ten === 'themNha') { const n = a[0], ma = n.ma_can || 'THU' + nha.length; setTimeout(() => ok({ma, ds:[...nha, {...n, ma_can:ma, nguoi_nhap:'Thử'}]}), 300); }
   else if (ten === 'luuAnh') { const id = 'thu' + khoAnh.size + Math.random(); khoAnh.set(id, Promise.resolve('data:image/jpeg;base64,' + a[2])); setTimeout(() => ok({loai:a[1], id}), 200); }
-  else if (ten === 'docSo') setTimeout(() => ok(a[0].length % 2 ? {so_to:'57'} : {so_to:'168', so_thua:'7', phuong:'An Lạc', xs:[1188030.17,1188031.59,1188026.94,1188026.68,1188025.55,1188024.41,1188025.47,1188030.17], ys:[594706.13,594702.61,594700.88,594700.77,594700.30,594703.76,594704.20,594706.13]}), 800);
+  else if (ten === 'docSo') setTimeout(() => ok(a[0].length % 2 ? {so_to:'57'} : {seri:'AA08568264', so_to:'168', so_thua:'7', phuong:'An Lạc', xs:[1188030.17,1188031.59,1188026.94,1188026.68,1188025.55,1188024.41,1188025.47,1188030.17], ys:[594706.13,594702.61,594700.88,594700.77,594700.30,594703.76,594704.20,594706.13]}), 800);
   else if (ten === 'ghiVn2000') setTimeout(() => ok(true), 100);
   else loi(new Error('chỉ chạy trên link thật'));
 });
@@ -608,7 +608,7 @@ function tuVn2000(x, y) {
 // Tam thua dat tu bang goc ranh tren so. chac: dien tich tinh tu cac goc khop dien tich nha
 function tamSo(kq, dt) {
   if (!kq || !kq.xs || !kq.ys) return null;
-  const xs = [...kq.xs], ys = [...kq.ys], giua = a => [...a].sort((p, q) => p - q), g = a => { const s = giua([...new Set(a)]); return (s[0] + s[s.length - 1]) / 2; };
+  const xs = [...kq.xs], ys = [...kq.ys], giua = a => [...a].sort((p, q) => p - q), g = a => { const s = giua([...new Set(a)]); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2; }; // so giua, it bi keo lech khi doc sai mot goc
   if (xs.length === ys.length && xs.length >= 3) {
     const n = xs.length, x0 = xs[0], y0 = ys[0]; let s = 0, cx = 0, cy = 0;
     for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = xs[i] - x0, b = ys[i] - y0, c = xs[j] - x0, d = ys[j] - y0, k = a * d - c * b; s += k; cx += (a + c) * k; cy += (b + d) * k; }
@@ -745,6 +745,11 @@ function moPhieu(mo) {
   P.hidden = !mo; $('nhap').hidden = mo;
   (mo ? $('dan') : $('nhap')).focus();
 }
+function seriTin(t) { // so seri so trong mo ta: 2 chu + 6 hoac 8 so; viet roi thi phai in hoa
+  const S = '(\\d{8}|\\d{6})(?!\\d|[ .]\\d)', d = '(?:^|[^\\p{L}\\d])';
+  const m = t.match(new RegExp(d + '([a-z]{2})' + S, 'iu')) || [...t.matchAll(new RegExp(d + '([A-Z]{2})[ .]{1,2}' + S, 'gu'))].find(k => !/^(LH|DT|TK|TP)$/.test(k[1]));
+  return m ? (m[1] + m[2]).toUpperCase() : '';
+}
 function toaDo(t) { // "lat, lng" hoac link Google Maps day du
   t = String(t); let m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || t.match(/(-?\d{1,3}\.\d{3,})\s*[,;\s]\s*(-?\d{1,3}\.\d{3,})/);
   if (!m) return null;
@@ -836,7 +841,8 @@ function tachTin(t) {
     else if (/cấp\s*4/i.test(nhaCo)) o.so_tang = '1';
   }
   if (m = T.match(/(\d+)\s*(?:pn|phòng\s+ngủ|p\.?\s*ngủ|ngủ)(?!\p{L})/iu) || T.match(/(?:pn|phòng ngủ)\s*:\s*(\d+)/i)) o.so_phong_ngu = m[1];
-  if (m = T.match(/(?:^|[^\p{L}\d])(BR\d{5,})/iu) || T.match(/mã\s*(?:căn|nhà|hàng|số|tin)?\s*:\s*([a-z]{1,4}\d{2,})/i)) o.ma_can = m[1].toUpperCase();
+  if (seriTin(T)) o.ma_can = seriTin(T);
+  else if (m = T.match(/mã\s*(?:căn|nhà|hàng|số|tin)?\s*:\s*([a-z]{1,4}\d{2,})/i)) o.ma_can = m[1].toUpperCase();
   dong.forEach((d, j) => {
     if (o.sdt_dau_chu || !(m = d.match(/(?:^|[^\d.,])((?:\+?84|0)(?:[ .-]?\d){9})(?!\d)/))) return;
     o.sdt_dau_chu = m[1].replace(/\D/g, '').replace(/^84/, '0');
@@ -902,7 +908,7 @@ function veAnhForm() {
 }
 // Up hinh so trong form: may chu doc chu tren hinh roi dien vao o. O nao ban da tu go thi giu nguyen.
 const O_SO = {so_to:'số tờ', so_thua:'số thửa', phuong:'phường'}, daDocSo = new Set();
-let dangDocSo = 0, coTuSo = {}, vnSo = null, docXong = new Set(); // vnSo: toa do lay tu so, kem gia tri da dien vao o
+let dangDocSo = 0, coTuSo = {}, vnSo = null, seriSo = '', choDoc = 0, docXong = new Set(); // vnSo: toa do lay tu so, kem gia tri da dien vao o
 const anhDoc = new Map(); // ban net hon cua hinh so, chi de may doc chu
 function dienToaDo(kq) {
   const v = tamSo(kq, so(O.dien_tich_m2.value)); if (!v || (vnSo && (vnSo.chac || !v.chac))) return;
@@ -916,12 +922,13 @@ function baoSo(t) { let p = $('docso'); if (!p) { p = el('p'); p.id = 'docso'; p
 async function docHinhSo(luot) {
   if (dangDocSo) return; dangDocSo = 1; let loi = '';
   baoSo('Đang đọc hình sổ, khoảng vài giây mỗi hình…');
-  for (let b; luot === luotForm && (Object.keys(O_SO).some(k => !coTuSo[k]) || !vnSo) && (b = anhMoi.so.find(x => !daDocSo.has(x)));) {
+  for (let b; luot === luotForm && (Object.keys(O_SO).some(k => !coTuSo[k]) || !vnSo || !seriSo) && (b = anhMoi.so.find(x => !daDocSo.has(x)));) {
     daDocSo.add(b);
     try {
       const kq = await goi('docSo', anhDoc.get(b) || b);
       if (luot !== luotForm) break;
       docXong.add(b); dienToaDo(kq);
+      if (kq.seri && !seriSo) { seriSo = kq.seri; if (!O.ma_can.value.trim()) O.ma_can.value = seriSo; }
       for (const k in O_SO) if (kq[k] && !coTuSo[k]) { coTuSo[k] = 1; if (!O[k].value.trim() || O[k].value === tuDien[k]) { O[k].value = kq[k]; delete tuDien[k]; } }
     } catch (e) { loi = e.message; }
   }
@@ -929,6 +936,7 @@ async function docHinhSo(luot) {
   if (luot !== luotForm) { if (anhMoi.so.length) docHinhSo(luotForm); return; }
   const co = Object.keys(O_SO).filter(k => coTuSo[k]), thieu = Object.keys(O_SO).filter(k => !coTuSo[k]);
   baoSo((co.length ? `Đã đọc từ hình sổ: ${co.map(k => `${O_SO[k]} ${O[k].value}`).join(', ')}. ` : '') + (thieu.length ? `Chưa đọc được ${thieu.map(k => O_SO[k]).join(', ')}${loi ? ` (${loi})` : ''}, bạn thử hình rõ hơn hoặc tự gõ. ` : '')
+    + (!seriSo ? (O.ma_can.value.trim() ? '' : 'Chưa đọc được số seri sổ để làm mã căn, bạn gõ giúp. ') : O.ma_can.value.trim().toUpperCase() === seriSo ? `Mã căn theo số seri sổ: ${seriSo}. ` : `Trên hình sổ máy đọc số seri là ${seriSo}, khác ô Mã căn, bạn so lại. `)
     + (!vnSo ? '' : vnSo.xa ? `Tọa độ trên sổ cách tọa độ đang có ${vnSo.xa} m nên chưa dùng, bạn kiểm tra lại. ` : vnSo.giu ? 'Sổ có tọa độ, nhưng máy giữ vị trí bạn đã chọn. ' : vnSo.chac ? 'Tọa độ lấy theo bảng VN2000 trên sổ, diện tích khớp. ' : 'Tọa độ lấy theo bảng VN2000 trên sổ, có thể lệch vài mét, bạn xem lại vị trí trên bản đồ. ')
     + (O.duong.value.trim() ? `Đường đang ghi ${O.duong.value} theo mô tả, bạn so lại với sơ đồ trên sổ.` : 'Ô Đường: bạn xem số mét trên sơ đồ sổ rồi gõ vào.'));
 }
@@ -973,11 +981,12 @@ P.onsubmit = e => {
   const dau = t => thuong(t).split(',')[0].trim(), cu = nha.find(x => dau(x.dia_chi) === dau(n.dia_chi));
   if (cu && trung !== n.dia_chi) { trung = n.dia_chi; return loiO('dia_chi', `Địa chỉ này đã có (${cu.ma_can}). Vẫn muốn thêm thì bấm Lưu lần nữa.`); }
   if (dangNen) return loiO(null, 'Ảnh đang được chuẩn bị, chờ vài giây rồi bấm Lưu lại.');
+  if (dangDocSo && !n.ma_can && !choDoc) { choDoc = 1; return loiO(null, 'Máy đang đọc hình sổ để lấy mã căn. Chờ dòng chữ xanh báo xong rồi bấm Lưu, hoặc bấm Lưu lần nữa để máy tự đánh số.'); }
   const nutLuu = $('luu'), xong = () => { nutLuu.disabled = false; nutLuu.textContent = 'Lưu vào Sheet'; };
   nutLuu.disabled = true; nutLuu.textContent = 'Đang lưu…';
   const duoc = kq => {
     const anh = LOAI.flatMap(([l]) => anhMoi[l].map(b => [l, b]));
-    xong(); trung = ''; tuDien = {}; P.reset(); $('dan').oninput(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); anhDoc.clear(); coTuSo = {}; vnSo = null; baoSo(''); veAnhForm(); moPhieu(false);
+    xong(); trung = ''; tuDien = {}; P.reset(); $('dan').oninput(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); anhDoc.clear(); coTuSo = {}; vnSo = null; seriSo = ''; choDoc = 0; baoSo(''); veAnhForm(); moPhieu(false);
     khoang = 0; trangThai = ''; $('tim').value = ''; $('cacloc').querySelectorAll('input').forEach(i => i.value = '');
     nhan(kq.ds);
     const m = nha.find(x => x.ma_can === kq.ma);
