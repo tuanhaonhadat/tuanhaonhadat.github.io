@@ -432,9 +432,9 @@ function dong() { dangChon = null; $('the').hidden = true; $('nut').hidden = $('
 function moThe(n) {
   const x = el('button', '×', 'dong'); x.setAttribute('aria-label', 'Đóng'); x.onclick = () => { dong(); ve(); };
   const dl = el('dl');
-  Object.keys(NHAN).filter(k => n[k] && k !== 'mo_ta_day_du').forEach(k => {
+  Object.keys(NHAN).filter(k => n[k] && k !== 'mo_ta_day_du' && !(k === 'ten_dau_chu' && n.sdt_dau_chu)).forEach(k => {
     const d = el('dd', k === 'sdt_dau_chu' ? null : n[k] + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
-    if (k === 'sdt_dau_chu') { const g = el('a', n[k]); g.href = 'tel:' + n[k].replace(/[^\d+]/g, ''); d.append(g); }
+    if (k === 'sdt_dau_chu') { const g = el('a', n[k]); g.href = 'tel:' + n[k].replace(/[^\d+]/g, ''); d.append(g, n.ten_dau_chu ? ' - ' + n.ten_dau_chu : ''); }
     if (k === 'tt' && n.so_sanh) d.append(el('span', n.so_sanh, 'phu'));
     dl.append(el('dt', NHAN[k]), d);
   });
@@ -1148,12 +1148,13 @@ function tachTin(t) {
   if (seriTin(T)) o.ma_can = seriTin(T);
   else if (m = T.match(/mã\s*(?:căn|nhà|hàng|số|tin)?\s*:\s*([a-z]{1,4}\d{2,})/i)) o.ma_can = m[1].toUpperCase();
   dong.forEach((d, j) => {
-    if (o.sdt_dau_chu || !(m = d.match(/(?:^|[^\d.,])((?:\+?84|0)(?:[ .-]?\d){9})(?!\d)/))) return;
+    if (o.sdt_dau_chu || !(m = d.match(/(?:^|[^\d.,])((?:\+?84|0)(?:[ .-]{0,2}\d){9})(?!\d)/))) return;
     o.sdt_dau_chu = m[1].replace(/\D/g, '').replace(/^84/, '0');
     const c = d.replace(m[1], ' ').replace(/(?:đầu chủ|chủ nhà|liên hệ|điện thoại|số|zalo|call|sđt|đt|lh|đc)(?!\p{L})/giu, ' ').replace(/[^\p{L}\s]/gu, ' ').trim().replace(/\s+/g, ' ');
     if (c && c.length <= 30 && c.split(' ').length <= 4) o.ten_dau_chu = c;
     if (!c || o.ten_dau_chu) bo.add(j);
   });
+  if (!o.ten_dau_chu && (m = T.match(/(?:facebook|fb)\s*:\s*(\p{Lu}\p{L}*(?: \p{Lu}\p{L}*){1,4})/iu))) o.ten_dau_chu = m[1].split(' ').slice(-2).join(' '); // "Facebook: Nguyễn Văn A" -> "Văn A"
   if (!o.ten_dau_chu) dong.forEach((d, j) => { if (!o.ten_dau_chu && (m = d.match(/^(?:tên\s+)?đầu chủ\s*:?\s*(\p{L}[\p{L} ]{1,29})(?=[,.;\-–\d]|$)/iu))) { o.ten_dau_chu = m[1].trim(); if (m[0].length === d.length) bo.add(j); } });
   if (m = T.match(/hướng\s*(?:nhà|cửa|chính)?\s*:?\s*((?:đông|tây)[ \t-]*(?:nam|bắc)|đông|tây|nam|bắc|đn|đb|tn|tb)(?!\p{L})/iu)) {
     const v = m[1].toLowerCase(), g = {'đn':'Đông Nam', 'đb':'Đông Bắc', tn:'Tây Nam', tb:'Tây Bắc'};
