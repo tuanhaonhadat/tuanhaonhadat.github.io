@@ -284,7 +284,7 @@ body.sua .dy{display:none!important}
     <label class="r3 th nh">Lề trước nhà (m)<input name="le_truoc" inputmode="decimal" autocomplete="off"></label>
     <label class="ct us r3 nh">Đường trước nhà<select name="u_xe"><option value="">Chọn</option><option>Xe hơi</option><option>Xe máy</option></select></label>
     <label class="ct us r3 nh">Đường thông hay cụt<select name="u_thong"><option value="">Chọn</option><option>Thông</option><option>Cụt</option></select></label>
-    <p class="phu us kdk" style="grid-column:span 6">Thông tin và hình sổ được gửi cho người quản lý trang. Sau khi duyệt, các môi giới của trang xem được để hỗ trợ bạn.</p>
+    <p class="phu us kdk" style="grid-column:span 6">Tên, số điện thoại và hình sổ chỉ người quản lý trang xem được. Sau khi duyệt, các môi giới của trang xem được thông tin căn nhà để hỗ trợ bạn.</p>
     <datalist id="dshuong"></datalist><datalist id="dsquan"></datalist>
     <label class="kh nh">Kết cấu<input name="ket_cau" autocomplete="off"></label>
     <label class="kh nh">Pháp lý<input name="phap_ly" autocomplete="off"></label>
@@ -903,7 +903,7 @@ function khungAnh(n, [loai, ten]) {
     const b = el('button', 'Đang tải…'); b.type = 'button'; b.dataset.id = a.id; b.setAttribute('aria-label', `${ten} ${i + 1}`);
     b.onclick = () => xemAnh(ds, i); l.append(b); canhAnh.observe(b);
   });
-  if (quyen !== 'admin') { if (!ds.length) l.append(el('span', 'Chưa có')); k.append(el('h2', ten + (ds.length ? ` (${ds.length})` : '')), l); return k; }
+  if (quyen !== 'admin') { if (!ds.length) l.append(el('span', loai === 'so' && !n.cua_toi ? 'Chỉ admin và người nhập căn này xem được' : 'Chưa có')); k.append(el('h2', ten + (ds.length ? ` (${ds.length})` : '')), l); return k; }
   const nh = el('label', '+ Thêm ảnh'), f = el('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.setAttribute('aria-label', 'Thêm ' + ten.toLowerCase());
   f.onchange = () => themAnh(n, loai, [...f.files]); nh.append(f); l.append(nh);
   k.append(el('h2', ten + (ds.length ? ` (${ds.length})` : '')), l); return k;
