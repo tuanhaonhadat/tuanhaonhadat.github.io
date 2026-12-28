@@ -16,6 +16,8 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 .gia{position:absolute;transform:translate(-50%,-50%);padding:9px 16px;border-radius:99px;background:#fff;color:#111;font-weight:700;font-size:18px;line-height:1.2;white-space:nowrap;box-shadow:0 3px 12px #0004;cursor:pointer}
 .gia.hot{background:#e5322d;color:#fff}
 .gia.ban{background:#8b9297;color:#fff}
+.gia.thue{background:#1557b0;color:#fff}
+.gia.thue.ban{background:#8b9297}
 .chon .gia{outline:3px solid #111}
 .leaflet-marker-icon:focus-visible{outline:0}
 .leaflet-marker-icon:focus-visible .gia{outline:3px solid #1a73e8}
@@ -91,6 +93,13 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 [hidden],#nhap[hidden]+#cho{display:none!important}
 body[data-trang=user] :is(#dau,#tatca,#tailai,.kh){display:none!important}
 body:not([data-trang=user]) .us,body:not(.duyet) .dy,body.duyet .kd{display:none!important}
+body:not(.thue) .th,body.thue .bn,body.hoi .nh,body:not(.hoi) .hh,body.hoi.duyet #luu,body.dk :is(.bn,.kdk),body:not(.dk) :is(.dkk,#capma){display:none!important}
+#loc select{flex:none;height:44px;border:2px solid #111;border-radius:99px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#111;box-shadow:0 2px 8px #0003;cursor:pointer}
+#cactang{grid-column:span 6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#cactang p{grid-column:span 3;margin:0 0 -6px;font-size:14px}#phieu #cactang label{grid-column:span 1}
+#dauu{position:fixed;z-index:1000;top:12px;right:12px;display:flex;gap:8px}
+#dauu>*{height:48px;display:grid;place-items:center;padding:0 16px;border:0;border-radius:99px;background:#fff;color:#111;font:inherit;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 10px #0003;cursor:pointer}
+#dauu a{background:#111;color:#fff}
+#capma{min-height:52px;border:0;border-radius:99px;background:#e5322d;color:#fff;font:inherit;font-size:16px;cursor:pointer}
 #cho{position:fixed;z-index:900;right:10px;bottom:174px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#111;color:#fff;font:inherit;box-shadow:0 3px 14px #0005;cursor:pointer}
 #bangcho{position:fixed;z-index:1140;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));background:#fff;border-radius:22px;box-shadow:0 8px 40px #0006;padding:12px 20px 20px;overflow:auto}
 #bangcho header{display:flex;align-items:center;justify-content:space-between;margin-right:-8px}
@@ -201,6 +210,7 @@ body[data-trang=user] #cho{bottom:190px}
     <button id="phai" class="mui" aria-label="Xem khoảng giá sau" hidden>›</button>
   </div>
 </div>
+<div id="dauu" class="us"><button type="button" id="dangky">Đăng ký làm agent</button><a href="agent">Vào trang agent</a></div>
 <div id="nut">
   <button id="vitri" aria-label="Vị trí của tôi" title="Vị trí của tôi"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg></button>
   <button id="tatca" aria-label="Xem tất cả nhà" title="Xem tất cả nhà"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -208,7 +218,7 @@ body[data-trang=user] #cho{bottom:190px}
   <button id="moqh" aria-label="Quy hoạch metro, đường sắt" title="Quy hoạch metro, đường sắt" aria-expanded="false" aria-controls="bangqh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button>
 </div>
 <div id="bangqh" role="group" aria-label="Metro, đường sắt" hidden></div>
-<button id="nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="kh">Nhập hàng</span><span class="us">Ký gửi bán nhà hoặc kiểm tra quy hoạch metro/đường sắt</span></button>
+<button id="nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="kh">Nhập hàng</span><span class="us">Ký gửi bán, cho thuê, thẩm định giá, kiểm tra quy hoạch</span></button>
 <button id="cho" hidden></button>
 <section id="bangcho" aria-label="Tin chờ duyệt" hidden></section>
 <form id="phieu" role="dialog" aria-labelledby="tieude" novalidate hidden>
@@ -216,44 +226,54 @@ body[data-trang=user] #cho{bottom:190px}
   <div class="than">
     <label class="kh kd">Dán tin nhà để tự điền<textarea id="dan" rows="4" placeholder="Dán cả tin vào đây, ví dụ:&#10;12.5 Lê Lợi 60 3 4 15 5.2 tỷ&#10;Kết cấu, pháp lý, SĐT, tọa độ…"></textarea></label>
     <p class="phu kh kd" id="ketqua" role="status" style="grid-column:span 6">Dòng đầu nên theo thứ tự: địa chỉ, diện tích, số tầng, ngang, dài, giá.</p>
-    <label class="us">Bạn muốn<select name="u_yeucau"><option>Ký gửi bán</option><option value="Kiểm tra quy hoạch">Kiểm tra quy hoạch metro/đường sắt</option></select></label>
-    <div id="anhform" role="group" aria-label="Hình ảnh"></div>
-    <label><span class="kh">Địa chỉ</span><span class="us">Địa chỉ nhà (số nhà, hẻm)</span><input name="dia_chi" autocomplete="off"></label>
-    <label class="us">Tên đường<input name="u_duong" autocomplete="off"></label>
-    <label class="us r3">Phường<input name="u_phuong" autocomplete="off"></label>
-    <label class="us r3">Tên phường này là<select name="u_loai"><option value="cu">Phường cũ</option><option value="moi">Phường mới</option></select></label>
-    <label class="us">Quận<input name="u_quan" list="dsquan" autocomplete="off"></label>
-    <label class="r3">Giá (tỷ)<input name="gia_ty" inputmode="decimal" autocomplete="off"></label>
-    <label class="r3 kh">Tình trạng<select name="trang_thai"><option>Đang bán</option><option>Đã bán</option></select></label>
-    <label class="r3 kh">Mã căn<input name="ma_can" autocomplete="off" placeholder="Số seri sổ"></label>
-    <label class="r3">Hướng<input name="huong" list="dshuong" autocomplete="off"></label>
-    <label class="r3"><span class="kh">Tên đầu chủ</span><span class="us">Tên chủ nhà</span><input name="ten_dau_chu" autocomplete="off"></label>
+    <label class="us">Bạn muốn<select name="u_yeucau"><option value="Ký gửi bán">Ký gửi bán nhà</option><option value="Ký gửi cho thuê">Ký gửi cho thuê nhà</option><option>Thẩm định giá</option><option value="Kiểm tra quy hoạch">Kiểm tra quy hoạch metro/đường sắt</option><option>Tìm mua nhà</option><option>Tìm thuê nhà</option><option>Hỗ trợ vay ngân hàng</option><option value="Hỗ trợ giấy tờ nhà đất">Hỗ trợ giấy tờ: sang tên, hoàn công, tách thửa</option><option>Đăng ký làm agent</option></select></label>
+    <p class="phu us" id="ghidv" style="grid-column:span 6" hidden></p>
+    <label class="kh nh">Loại hàng<select name="loai_tin"><option value="Bán">Nhà bán</option><option value="Cho thuê">Nhà cho thuê</option></select></label>
+    <div id="anhform" class="nh" role="group" aria-label="Hình ảnh"></div>
+    <label class="kdk"><span class="kh">Địa chỉ</span><span class="us"><span class="nh">Địa chỉ nhà (số nhà, hẻm)</span><span class="hh">Khu vực hoặc địa chỉ</span></span><input name="dia_chi" autocomplete="off"></label>
+    <label class="us nh">Tên đường<input name="u_duong" autocomplete="off"></label>
+    <label class="us r3 nh">Phường<input name="u_phuong" autocomplete="off"></label>
+    <label class="us r3 nh">Tên phường này là<select name="u_loai"><option value="cu">Phường cũ</option><option value="moi">Phường mới</option></select></label>
+    <label class="us nh">Quận<input name="u_quan" list="dsquan" autocomplete="off"></label>
+    <label class="r3 bn"><span id="nhangia">Giá (tỷ)</span><input name="gia_ty" inputmode="decimal" autocomplete="off"></label>
+    <label class="r3 th"><span id="nhanthue">Giá thuê (triệu/tháng)</span><input name="gia_thue" inputmode="decimal" autocomplete="off"></label>
+    <label class="r3 kh nh">Tình trạng<select name="trang_thai"><option>Đang bán</option><option>Đã bán</option></select></label>
+    <label class="r3 kh nh">Mã căn<input name="ma_can" autocomplete="off" placeholder="Số seri sổ"></label>
+    <label class="r3 nh">Hướng<input name="huong" list="dshuong" autocomplete="off"></label>
+    <label class="r3"><span class="kh">Tên đầu chủ</span><span class="us"><span class="nh">Tên chủ nhà</span><span class="hh">Họ tên</span></span><input name="ten_dau_chu" autocomplete="off"></label>
     <label class="r3"><span class="kh">SĐT đầu chủ</span><span class="us">Số điện thoại</span><input name="sdt_dau_chu" inputmode="tel" autocomplete="off"></label>
-    <label class="kh">Tọa độ<input name="toado" autocomplete="off" placeholder="10.7769000, 106.7009000"></label>
-    <button type="button" id="cham" class="kh">Chọn vị trí trên bản đồ</button>
-    <label class="r2">Diện tích (m²)<input name="dien_tich_m2" inputmode="decimal" autocomplete="off"></label>
-    <label class="r2">Ngang (m)<input name="ngang" inputmode="decimal" autocomplete="off"></label>
-    <label class="r2">Dài (m)<input name="dai" inputmode="decimal" autocomplete="off"></label>
-    <label class="r2">Số tầng<input name="so_tang" inputmode="decimal" autocomplete="off"></label>
-    <label class="r2">Phòng ngủ<input name="so_phong_ngu" inputmode="numeric" autocomplete="off"></label>
-    <label class="r2">Toilet<input name="so_wc" inputmode="numeric" autocomplete="off"></label>
-    <label class="us r3">Đường trước nhà<select name="u_xe"><option value="">Chọn</option><option>Xe hơi</option><option>Xe máy</option></select></label>
-    <label class="us r3">Đường thông hay cụt<select name="u_thong"><option value="">Chọn</option><option>Thông</option><option>Cụt</option></select></label>
-    <p class="phu us" style="grid-column:span 6">Thông tin và hình sổ được gửi cho người quản lý trang. Sau khi duyệt, các môi giới của trang xem được để hỗ trợ bạn.</p>
+    <label class="r3 dkk">Năm sinh<input name="nam_sinh" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <label class="r3 dkk">Số căn cước công dân<input name="so_cccd" inputmode="numeric" autocomplete="off"></label>
+    <label class="dkk">Số chứng chỉ môi giới (nếu có)<input name="chung_chi" autocomplete="off"></label>
+    <label class="kh nh">Tọa độ<input name="toado" autocomplete="off" placeholder="10.7769000, 106.7009000"></label>
+    <button type="button" id="cham" class="kh nh">Chọn vị trí trên bản đồ</button>
+    <label class="r2 nh">Diện tích (m²)<input name="dien_tich_m2" inputmode="decimal" autocomplete="off"></label>
+    <label class="r2 nh">Ngang (m)<input name="ngang" inputmode="decimal" autocomplete="off"></label>
+    <label class="r2 nh">Dài (m)<input name="dai" inputmode="decimal" autocomplete="off"></label>
+    <label class="r2 nh">Số tầng<input name="so_tang" inputmode="decimal" autocomplete="off"></label>
+    <label class="r2 nh">Phòng ngủ<input name="so_phong_ngu" inputmode="numeric" autocomplete="off"></label>
+    <label class="r2 nh">Toilet<input name="so_wc" inputmode="numeric" autocomplete="off"></label>
+    <input type="hidden" name="dt_san">
+    <div id="cactang" class="th nh" role="group" aria-label="Diện tích sàn mỗi tầng" hidden></div>
+    <label class="r3 th nh">Toilet nằm ở<select name="vi_tri_wc"><option value="">Chọn</option><option>Trong phòng</option><option>Ngoài phòng</option><option>Cả trong và ngoài phòng</option></select></label>
+    <label class="r3 th nh">Lề trước nhà (m)<input name="le_truoc" inputmode="decimal" autocomplete="off"></label>
+    <label class="us r3 nh">Đường trước nhà<select name="u_xe"><option value="">Chọn</option><option>Xe hơi</option><option>Xe máy</option></select></label>
+    <label class="us r3 nh">Đường thông hay cụt<select name="u_thong"><option value="">Chọn</option><option>Thông</option><option>Cụt</option></select></label>
+    <p class="phu us kdk" style="grid-column:span 6">Thông tin và hình sổ được gửi cho người quản lý trang. Sau khi duyệt, các môi giới của trang xem được để hỗ trợ bạn.</p>
     <datalist id="dshuong"></datalist><datalist id="dsquan"></datalist>
-    <label class="kh">Kết cấu<input name="ket_cau" autocomplete="off"></label>
-    <label class="kh">Pháp lý<input name="phap_ly" autocomplete="off"></label>
-    <label class="r3 kh">Số tờ<input name="so_to" autocomplete="off"></label>
-    <label class="r3 kh">Số thửa<input name="so_thua" autocomplete="off"></label>
-    <label class="r3 kh">Phường<input name="phuong" autocomplete="off"></label>
-    <label class="r3 kh">Đường trước nhà<input name="duong" autocomplete="off" placeholder="Ví dụ: 2.5m, xe máy"></label>
-    <label class="r3 kh">Lộ giới<input name="lo_gioi" autocomplete="off" placeholder="Ví dụ: 12 m"></label>
-    <label class="kh">Quy hoạch<input name="quy_hoach" autocomplete="off"></label>
-    <label class="kh">Mô tả<textarea name="mo_ta" rows="3"></textarea></label>
+    <label class="kh nh">Kết cấu<input name="ket_cau" autocomplete="off"></label>
+    <label class="kh nh">Pháp lý<input name="phap_ly" autocomplete="off"></label>
+    <label class="r3 kh nh">Số tờ<input name="so_to" autocomplete="off"></label>
+    <label class="r3 kh nh">Số thửa<input name="so_thua" autocomplete="off"></label>
+    <label class="r3 kh nh">Phường<input name="phuong" autocomplete="off"></label>
+    <label class="r3 kh nh">Đường trước nhà<input name="duong" autocomplete="off" placeholder="Ví dụ: 2.5m, xe máy"></label>
+    <label class="r3 kh nh">Lộ giới<input name="lo_gioi" autocomplete="off" placeholder="Ví dụ: 12 m"></label>
+    <label class="kh nh">Quy hoạch<input name="quy_hoach" autocomplete="off"></label>
+    <label class="kdk"><span class="kh">Mô tả</span><span class="us">Ghi chú thêm</span><textarea name="mo_ta" rows="3"></textarea></label>
   </div>
   <footer><p id="loi" role="alert" hidden></p>
     <label class="dy">Lời nhắn hoặc lý do từ chối (người gửi xem được)<input name="ly_do" autocomplete="off"></label>
-    <div class="dy"><button type="button" class="nho" id="traloi">Trả kết quả quy hoạch, không lên bản đồ</button><button type="button" class="nho" id="tuchoi">Từ chối</button></div>
+    <div class="dy"><button type="button" id="capma">Cấp mã agent</button><button type="button" class="nho" id="traloi">Trả kết quả quy hoạch, không lên bản đồ</button><button type="button" class="nho" id="tuchoi">Từ chối</button></div>
     <button id="luu">Lưu vào Sheet</button></footer>
 </form>
 <svg id="tam" viewBox="0 0 24 24" hidden><path d="M12 24C7 17 4 13.500 4 9a8 8 0 0 1 16 0c0 4.500-3 8-8 15z" fill="#e5322d"/><circle cx="12" cy="9" r="3" fill="#fff"/></svg>
@@ -263,7 +283,7 @@ body[data-trang=user] #cho{bottom:190px}
   <label>Mã của bạn<input id="ma" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="loima"></label>
   <p id="loima" role="alert" hidden></p>
   <button id="vao">Vào</button>
-  <p>Trang này dành cho agent và admin. Chưa có mã thì hỏi admin. <a href="./">Về trang chính</a></p></div>
+  <p>Trang này dành cho agent và admin. Chưa có mã thì <a href="./?dangky">đăng ký làm agent</a>. <a href="./">Về trang chính</a></p></div>
 </form>
 <section id="the" hidden aria-live="polite"></section>
 <div id="xemanh" role="dialog" aria-label="Xem ảnh" hidden></div>
@@ -282,7 +302,11 @@ const thuong = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 // Tung khoang 1 ty, tu 1 den 15 ty. Gia dung moc (vd 4 ty) tinh vao khoang tren (4-5 ty).
 const KHOANG = [['Tất cả', 0, 1e9], ...Array.from({length:14}, (_, i) => [`${i + 1}–${i + 2} tỷ`, i + 1, i + 2])];
 // Dong hien trong the, dung thu tu nay; mo ta va anh nam duoi cung
-const NHAN = {ma_can:'Mã căn', tt:'Trạng thái', don_gia:'Đơn giá', dien_tich_m2:'Diện tích', kich_thuoc:'Kích thước', so_tang:'Số tầng', so_phong_ngu:'Số phòng ngủ', so_wc:'Số toilet', ket_cau:'Kết cấu', phap_ly:'Pháp lý', lo_gioi:'Lộ giới', quy_hoach:'Quy hoạch', ten_dau_chu:'Đầu chủ', sdt_dau_chu:'SĐT đầu chủ', cap_nhat:'Cập nhật', nguoi_nhap:'Người nhập', mo_ta_day_du:'Mô tả'};
+const NHAN = {ma_can:'Mã căn', loai_tin:'Loại', tt:'Trạng thái', don_gia:'Đơn giá', dien_tich_m2:'Diện tích', kich_thuoc:'Kích thước', so_tang:'Số tầng', so_phong_ngu:'Số phòng ngủ', so_wc:'Số toilet', vi_tri_wc:'Toilet nằm ở', dt_san:'Diện tích sàn', le_truoc:'Lề trước nhà', ket_cau:'Kết cấu', phap_ly:'Pháp lý', lo_gioi:'Lộ giới', quy_hoach:'Quy hoạch', ten_dau_chu:'Đầu chủ', sdt_dau_chu:'SĐT đầu chủ', cap_nhat:'Cập nhật', nguoi_nhap:'Người nhập', mo_ta_day_du:'Mô tả'};
+// Loc gia cho thue, tinh bang trieu moi thang
+const KHOANG_THUE = [['Tất cả', 0, 1e9], ['Dưới 5 triệu', 0, 5], ['5–10 triệu', 5, 10], ['10–15 triệu', 10, 15], ['15–20 triệu', 15, 20], ['20–30 triệu', 20, 30], ['30–50 triệu', 30, 50], ['50–100 triệu', 50, 100], ['Từ 100 triệu', 100, 1e9]];
+const laThue = n => String(n.loai_tin || '').normalize('NFC').trim() === 'Cho thuê';
+let loaiXem = ''; const dsKhoang = () => loaiXem === 'Cho thuê' ? KHOANG_THUE : KHOANG;
 const LOAI = [['so', 'Hình sổ'], ['nha', 'Hình nhà'], ['quy_hoach', 'Hình quy hoạch']];
 const BAN_KINH = 3000; // met
 // Loc tu - den: [cot trong Sheet, nhan]
@@ -296,20 +320,22 @@ const lop = L.layerGroup().addTo(map);
 
 function bao(t, lau = 4000) { $('bao').textContent = t; $('bao').hidden = false; clearTimeout(hen); hen = setTimeout(() => $('bao').hidden = true, lau); }
 function el(ten, chu, cls) { const e = document.createElement(ten); if (chu != null) e.textContent = chu; if (cls) e.className = cls; return e; }
-const giaChu = n => n.gia_hien_thi || String(n.gia_ty).replace('.', ',') + ' tỷ';
+const giaChu = n => n.gia_hien_thi || (laThue(n) ? String(n.gia_thue).replace('.', ',') + ' triệu/tháng' : String(n.gia_ty).replace('.', ',') + ' tỷ');
 
 function veLoc() {
-  $('loc').replaceChildren(...KHOANG.map((k, i) => {
+  const lx = el('select'); lx.setAttribute('aria-label', 'Loại hàng'); [['', 'Bán và cho thuê'], ['Bán', 'Nhà bán'], ['Cho thuê', 'Cho thuê']].forEach(([v, t]) => lx.add(new Option(t, v))); lx.value = loaiXem;
+  lx.onchange = () => { loaiXem = lx.value; khoang = 0; trangThai = ''; if (dangChon) dong(); veLoc(); $('loc').scrollLeft = 0; ve(); xemHet(); };
+  $('loc').replaceChildren(lx, ...dsKhoang().map((k, i) => {
     const b = el('button', k[0]); b.setAttribute('aria-pressed', i === khoang);
     b.onclick = () => {
       khoang = i;
-      [...$('loc').children].forEach((c, j) => c.setAttribute('aria-pressed', j === i));
+      [...$('loc').querySelectorAll('button')].forEach((c, j) => c.setAttribute('aria-pressed', j === i));
       $('loc').scrollLeft = b.offsetLeft - ($('loc').clientWidth - b.offsetWidth) / 2; ve();
     };
     return b;
   }));
   const s = $('tt'); s.replaceChildren(new Option('Mọi trạng thái', ''));
-  [...new Set(nha.map(n => n.tt).filter(Boolean))].forEach(t => s.add(new Option(t, t)));
+  [...new Set(nha.filter(n => !loaiXem || laThue(n) === (loaiXem === 'Cho thuê')).map(n => n.tt).filter(Boolean))].forEach(t => s.add(new Option(t, t)));
   s.value = trangThai; if (s.selectedIndex < 0) s.value = trangThai = '';
   mui();
 }
@@ -325,10 +351,10 @@ function dangLoc() {
   }).filter(Boolean);
 }
 function hien() {
-  const [, a, b] = KHOANG[khoang], loc = dangLoc(), tim = timNha($('tim').value);
+  const [, a, b] = dsKhoang()[khoang], loc = dangLoc(), tim = timNha($('tim').value);
   const ds = tim.ds.filter(n => {
-    const g = so(n.gia_ty);
-    return (!khoang || (g >= a && g < b)) && (!trangThai || n.tt === trangThai);
+    const g = so(loaiXem === 'Cho thuê' ? n.gia_thue : n.gia_ty);
+    return (!loaiXem || laThue(n) === (loaiXem === 'Cho thuê')) && (!khoang || (g >= a && g < b)) && (!trangThai || n.tt === trangThai);
   });
   const kq = ds.filter(n => loc.every(([k, tu, den]) => { const v = so(n[k]); return v >= tu && v <= den; }));
   const thieu = ds.filter(n => loc.some(([k]) => isNaN(so(n[k])))).length;
@@ -394,7 +420,7 @@ function ve(dangGo) {
   const ds = hien();
   if (dangChon && !ds.includes(dangChon)) dong();
   ds.forEach(n => {
-    const tt = thuong(n.tt), p = el('div', giaChu(n), 'gia' + (tt === 'hot' ? ' hot' : tt === 'da ban' ? ' ban' : ''));
+    const tt = thuong(n.tt), p = el('div', giaChu(n).replace('triệu/tháng', 'tr/tháng'), 'gia' + (laThue(n) ? ' thue' : '') + (tt === 'hot' ? ' hot' : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : ''));
     const m = L.marker([n.la, n.ln], {icon:L.divIcon({className:'o' + (n === dangChon ? ' chon' : ''), html:p, iconSize:null}), title:n.dia_chi || '', riseOnHover:true, zIndexOffset:n === dangChon ? 2000 : tt === 'hot' ? 500 : 0});
     m.on('click', () => { moBang(false); dangChon = n; ve(); moThe(n); }).addTo(lop);
   });
@@ -405,7 +431,7 @@ function moThe(n) {
   const x = el('button', '×', 'dong'); x.setAttribute('aria-label', 'Đóng'); x.onclick = () => { dong(); ve(); };
   const dl = el('dl');
   Object.keys(NHAN).filter(k => n[k]).forEach(k => {
-    const d = el('dd', k === 'sdt_dau_chu' ? null : n[k] + (k === 'dien_tich_m2' ? ' m²' : ''));
+    const d = el('dd', k === 'sdt_dau_chu' ? null : n[k] + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
     if (k === 'sdt_dau_chu') { const g = el('a', n[k]); g.href = 'tel:' + n[k].replace(/[^\d+]/g, ''); d.append(g); }
     if (k === 'tt' && n.so_sanh) d.append(el('span', n.so_sanh, 'phu'));
     dl.append(el('dt', NHAN[k]), d);
@@ -597,6 +623,7 @@ const phay = (x, le) => x.toFixed(le).replace(/\.?0+$/, m => le ? '' : m).replac
 function danhGia(ds) {
   const dg = n => so(n.gia_ty) * 1000 / so(n.dien_tich_m2), daBan = n => thuong(n.trang_thai).trim() === 'da ban';
   ds.forEach(n => {
+    if (laThue(n)) { n.tt = thuong(n.trang_thai).trim() === 'da cho thue' ? 'Đã cho thuê' : 'Còn trống'; return; } // khong so voi gia ban
     const g = dg(n); n.don_gia = g > 0 && g < Infinity ? phay(g, 1) + ' triệu/m²' : '';
     if (daBan(n)) { n.tt = 'Đã bán'; return; }
     n.tt = 'Bình thường';
@@ -820,7 +847,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('phieu').hidden) return moPhieu(false); if (e.key === 'Escape') { moCho(false); moBang(false); moQH(false); } if (e.key === 'Escape' && dangChon) { dong(); ve(); } });
 
 // ---- Nhap hang ----
-const P = $('phieu'), O = P.elements, SO = ['gia_ty', 'dien_tich_m2', 'ngang', 'dai', 'so_tang', 'so_phong_ngu', 'so_wc'];
+const P = $('phieu'), O = P.elements, SO = ['gia_ty', 'dien_tich_m2', 'ngang', 'dai', 'so_tang', 'so_phong_ngu', 'so_wc', 'gia_thue', 'le_truoc'];
 let trung = '';
 function moPhieu(mo) {
   if (mo) { moBang(false); moQH(false); moCho(false); if (dangChon) { dong(); ve(); } }
@@ -828,6 +855,31 @@ function moPhieu(mo) {
   P.hidden = !mo; $('nhap').hidden = mo;
   (mo ? KHACH || dangDuyet ? $('dongphieu') : $('dan') : $('nhap')).focus();
 }
+// ---- Loai tin: nha ban, cho thue; trang khach suy ra tu dich vu. HOI: yeu cau khong gan voi mot can nha cu the ----
+const HOI = ['Tìm mua nhà', 'Tìm thuê nhà', 'Hỗ trợ vay ngân hàng', 'Hỗ trợ giấy tờ nhà đất', 'Đăng ký làm agent'];
+let loaiTay = false; // nguoi nhap da tu chon loai thi khong doi theo tin dan
+const yeuCau = () => dangDuyet ? dangDuyet.yeu_cau || '' : KHACH ? O.u_yeucau.value : '';
+function capLoai() {
+  const yc = yeuCau(); if (KHACH) O.loai_tin.value = /thuê/.test(yc) ? 'Cho thuê' : 'Bán';
+  const thue = O.loai_tin.value === 'Cho thuê', t = O.trang_thai, i = Math.max(0, t.selectedIndex), moi = thue ? ['Còn trống', 'Đã cho thuê'] : ['Đang bán', 'Đã bán'];
+  document.body.classList.toggle('thue', thue); document.body.classList.toggle('hoi', HOI.includes(yc)); document.body.classList.toggle('dk', yc === 'Đăng ký làm agent');
+  if (t.options[0].value !== moi[0]) { t.replaceChildren(...moi.map(x => new Option(x))); t.selectedIndex = i; }
+  $('nhangia').textContent = {'Tìm mua nhà':'Ngân sách (tỷ)', 'Thẩm định giá':'Giá mong muốn (tỷ), nếu có', 'Hỗ trợ vay ngân hàng':'Số tiền cần vay (tỷ)', 'Hỗ trợ giấy tờ nhà đất':'Giá nhà (tỷ), nếu có'}[yc] || 'Giá (tỷ)';
+  $('nhanthue').textContent = yc === 'Tìm thuê nhà' ? 'Ngân sách (triệu/tháng)' : 'Giá thuê (triệu/tháng)';
+  const g = {'Thẩm định giá':'Giá tham khảo theo thị trường quanh nhà, không phải chứng thư thẩm định giá.', 'Tìm mua nhà':'Ghi khu vực, ngân sách và nhu cầu, ví dụ số phòng, hẻm xe hơi.', 'Tìm thuê nhà':'Ghi khu vực, ngân sách và nhu cầu, ví dụ để ở hay kinh doanh.', 'Đăng ký làm agent':'Các thông tin này chỉ admin xem, chỉ dùng để xét duyệt agent. Duyệt xong, admin gửi mã vào trang agent qua số điện thoại của bạn.'}[yc] || ''; $('ghidv').textContent = g; $('ghidv').hidden = !g;
+  veTang();
+}
+function veTang() { // moi tang mot o dien tich san, gop lai vao o an dt_san
+  const k = $('cactang'), n = O.loai_tin.value === 'Cho thuê' ? Math.min(20, Math.ceil(so(O.so_tang.value)) || 0) : 0, cu = {};
+  k.hidden = n < 2; if (n < 2) { k.replaceChildren(); return; }
+  for (const m of O.dt_san.value.matchAll(/Tầng (\d+): ([\d.,]+)/g)) cu[m[1]] = m[2];
+  k.replaceChildren(el('p', 'Diện tích sàn mỗi tầng (m²)'), ...Array.from({length:n}, (_, i) => {
+    const l = el('label', i ? 'Tầng ' + (i + 1) : 'Tầng 1 (trệt)'), o = el('input'); o.inputMode = 'decimal'; o.autocomplete = 'off'; o.dataset.tang = i + 1; o.value = cu[i + 1] || '';
+    o.oninput = gopTang; l.append(o); return l;
+  }));
+}
+function gopTang() { O.dt_san.value = [...$('cactang').querySelectorAll('input')].filter(o => o.value.trim()).map(o => `Tầng ${o.dataset.tang}: ${o.value.trim()} m²`).join(', '); }
+O.loai_tin.onchange = () => { loaiTay = true; capLoai(); }; O.u_yeucau.onchange = capLoai; O.so_tang.addEventListener('input', veTang);
 // ---- O cho duyet (admin), Tin cua toi (agent, khach), quan ly nguoi dung (admin) ----
 let mucCho = 'tin', nguoi = null, maMoi = null;
 function veCho() {
@@ -854,23 +906,23 @@ function veBangCho() {
   else cho.slice().reverse().forEach(n => {
     const k = ad ? nutBam('', () => moDuyet(n), 'tin') : el('div', null, 'tin'), dong = (t, c) => t && k.append(el('span', t, c));
     k.append(el('b', n.dia_chi));
-    dong([n.gia_ty && giaChu(n), n.dien_tich_m2 && n.dien_tich_m2 + ' m²', n.kich_thuoc, (n.anh || []).length + ' ảnh'].filter(Boolean).join(', '));
-    if (ad) { dong([n.yeu_cau, 'người gửi: ' + (n.yeu_cau ? [n.ten_dau_chu || 'khách', n.sdt_dau_chu].filter(Boolean).join(' ') : n.nguoi_nhap), n.cap_nhat].filter(Boolean).join(', ')); dong(n.trung_ma && 'Trùng số seri sổ với ' + n.trung_ma, 'tta'); }
-    else { dong([n.yeu_cau, n.ma_can].filter(Boolean).join(', ')); dong(n.kiem_duyet || 'Đã duyệt', 'tta'); if (n.kiem_duyet === 'Đã trả lời') dong('Kết quả quy hoạch: ' + n.quy_hoach, 'ldo'); dong(n.ly_do && 'Lời nhắn: ' + n.ly_do, 'ldo'); }
+    if (!HOI.includes(n.yeu_cau) || n.gia_ty || n.gia_thue) dong([(n.gia_ty || n.gia_thue) && giaChu(n), n.dien_tich_m2 && n.dien_tich_m2 + ' m²', n.kich_thuoc, (n.anh || []).length + ' ảnh'].filter(Boolean).join(', '));
+    if (ad) { dong(n.yeu_cau === 'Đăng ký làm agent' ? ['SĐT ' + n.sdt_dau_chu, 'sinh năm ' + n.nam_sinh, n.chung_chi ? 'chứng chỉ ' + n.chung_chi : 'chưa có chứng chỉ', n.cap_nhat].join(', ') : [n.yeu_cau, 'người gửi: ' + (n.yeu_cau ? [n.ten_dau_chu || 'khách', n.sdt_dau_chu].filter(Boolean).join(' ') : n.nguoi_nhap), n.cap_nhat].filter(Boolean).join(', ')); dong(n.trung_ma && 'Trùng số seri sổ với ' + n.trung_ma, 'tta'); }
+    else { dong([n.yeu_cau, n.ma_can].filter(Boolean).join(', ')); dong(n.kiem_duyet || 'Đã duyệt', 'tta'); if (n.kiem_duyet === 'Đã trả lời') dong(n.quy_hoach && 'Kết quả quy hoạch: ' + n.quy_hoach, 'ldo'); dong(n.ly_do && (n.kiem_duyet === 'Đã trả lời' ? 'Trả lời: ' : 'Lời nhắn: ') + n.ly_do, 'ldo'); }
     o.push(k);
   });
   $('bangcho').replaceChildren(...o);
 }
 const chonQuyen = (v, ds) => { const s = el('select'); ds.forEach(q => s.add(new Option(q, q))); s.value = v; return s; };
 function bangNguoi() {
-  if (!nguoi) { goi('layNguoi').then(d => { nguoi = d; if (!$('bangcho').hidden) veBangCho(); }, e => bao('Chưa tải được danh sách: ' + e.message)); return [el('p', 'Đang tải…')]; }
+  if (!nguoi) { goi('layNguoi').then(d => { nguoi = d; if (!$('bangcho').hidden) veBangCho(); }, e => bao('Chưa tải được danh sách: ' + e.message)); if (!maMoi) return [el('p', 'Đang tải…')]; }
   const f = el('form'), ten = el('input'), q = chonQuyen('agent', ['agent', 'admin']), them = el('button', 'Thêm người và tạo mã');
   ten.placeholder = 'Tên người mới'; ten.setAttribute('aria-label', 'Tên người mới'); q.setAttribute('aria-label', 'Quyền'); f.append(ten, q, them);
   f.onsubmit = e => { e.preventDefault(); if (!ten.value.trim()) return ten.focus(); them.disabled = true; them.textContent = 'Đang tạo…';
     goi('themNguoi', ten.value, q.value).then(k => { nguoi = k.ds; maMoi = {ten:ten.value.trim(), ma:k.ma, quyen:q.value}; veBangCho(); }, e => { them.disabled = false; them.textContent = 'Thêm người và tạo mã'; bao('Chưa thêm được: ' + e.message, 8000); }); };
   const o = [el('p', 'User dùng trang chính, không cần mã. Agent và admin cần mã riêng.'), f];
-  if (maMoi) { const m = el('div', null, 'maoi'), link = new URL(maMoi.quyen, location.href).href; m.append(`Mã của ${maMoi.ten}`, el('b', maMoi.ma), nutBam('Chép link và mã', () => { const t = `${link}\nMã: ${maMoi.ma}`; navigator.clipboard ? navigator.clipboard.writeText(t).then(() => bao('Đã chép link và mã'), () => bao('Chưa chép được, bạn ghi tay')) : bao('Chưa chép được, bạn ghi tay'); })); o.push(m); }
-  nguoi.forEach(p => {
+  if (maMoi) { const m = el('div', null, 'maoi'), link = new URL(maMoi.quyen, location.href).href; m.append(`Mã của ${maMoi.ten}${maMoi.sdt ? `, gửi tới số ${maMoi.sdt}` : ''}`, el('b', maMoi.ma), nutBam('Chép link và mã', () => { const t = `${link}\nMã: ${maMoi.ma}`; navigator.clipboard ? navigator.clipboard.writeText(t).then(() => bao('Đã chép link và mã'), () => bao('Chưa chép được, bạn ghi tay')) : bao('Chưa chép được, bạn ghi tay'); })); o.push(m); }
+  (nguoi || []).forEach(p => {
     const d = el('div', null, 'ng'), s = chonQuyen(p.quyen, ['user', 'agent', 'admin']);
     const doi = (qm, dung) => { d.querySelectorAll('button,select').forEach(x => x.disabled = true); goi('suaNguoi', p.khoa, qm, dung).then(k => { nguoi = k; veBangCho(); bao(`Đã cập nhật ${p.ten}`); }, e => { veBangCho(); bao('Chưa đổi được: ' + e.message, 8000); }); };
     s.setAttribute('aria-label', 'Quyền của ' + p.ten); s.onchange = () => doi(s.value, p.dung);
@@ -885,27 +937,32 @@ const oForm = () => [...O].filter(e => e.name);
 function moDuyet(n) {
   if (dangNen || dangDocSo) return bao('Đang xử lý ảnh trong form nhập, chờ vài giây rồi mở lại');
   nhapDo = oForm().map(e => [e, e.value]); dangDuyet = n; document.body.classList.add('duyet');
-  for (const k in TEN_O) O[k].value = n[k] || (k === 'trang_thai' ? 'Đang bán' : '');
+  O.loai_tin.value = laThue(n) ? 'Cho thuê' : 'Bán'; O.dt_san.value = ''; O.so_tang.value = ''; capLoai();
+  for (const k in TEN_O) O[k].value = n[k] || (k === 'trang_thai' ? O.trang_thai.options[0].value : '');
+  for (const k of ['nam_sinh', 'so_cccd', 'chung_chi']) O[k].value = n[k] || '';
+  if (O.trang_thai.selectedIndex < 0) O.trang_thai.selectedIndex = 0; veTang();
   O.ly_do.value = ''; O.toado.value = n.la > 0 ? n.la.toFixed(7) + ', ' + n.ln.toFixed(7) : '';
-  $('tieude').textContent = 'Duyệt ' + n.ma_can; $('luu').textContent = 'Duyệt, đưa lên bản đồ'; $('traloi').hidden = n.yeu_cau !== 'Kiểm tra quy hoạch';
+  $('tieude').textContent = 'Duyệt ' + n.ma_can; $('luu').textContent = 'Duyệt, đưa lên bản đồ'; $('traloi').hidden = !n.yeu_cau || /^(?:Ký gửi|Đăng ký)/.test(n.yeu_cau); $('traloi').textContent = n.yeu_cau === 'Kiểm tra quy hoạch' ? 'Trả kết quả quy hoạch, không lên bản đồ' : 'Trả lời người gửi, không lên bản đồ';
   loiO(); trung = ''; baoSo(''); veAnhForm(); moPhieu(true); P.querySelector('.than').scrollTop = 0;
 }
 function ketDuyet() {
-  dangDuyet = null; document.body.classList.remove('duyet'); nhapDo?.forEach(([e, v]) => e.value = v); nhapDo = null;
+  dangDuyet = null; document.body.classList.remove('duyet'); if (nhapDo) { O.loai_tin.value = nhapDo.find(x => x[0] === O.loai_tin)[1]; capLoai(); nhapDo.forEach(([e, v]) => e.value = v); } nhapDo = null; capLoai();
   $('tieude').textContent = 'Nhập hàng'; $('luu').textContent = CHU_LUU; loiO(); trung = ''; veAnhForm();
 }
 function xuLy(viec) {
   const d = dangDuyet; let n = {ly_do:O.ly_do.value.trim()};
   if (viec === 'tu_choi') { if (!n.ly_do) return loiO('ly_do', 'Ghi lý do để người gửi biết cần sửa gì.'); }
-  else { n = layForm(viec === 'duyet', viec === 'duyet'); if (!n) return; n.ly_do = O.ly_do.value.trim(); if (viec === 'tra_loi' && !n.quy_hoach) return loiO('quy_hoach', 'Ghi kết quả vào ô Quy hoạch trước.'); }
-  const nut = [$('luu'), $('traloi'), $('tuchoi')], mo = k => nut.forEach(b => b.disabled = k); mo(true); bao('Đang lưu…', 30000);
+  else if (viec !== 'cap_ma') { n = layForm(viec === 'duyet', viec === 'duyet'); if (!n) return; n.ly_do = O.ly_do.value.trim(); if (viec === 'tra_loi') { if (d.yeu_cau === 'Kiểm tra quy hoạch' ? !n.quy_hoach : !n.ly_do) return d.yeu_cau === 'Kiểm tra quy hoạch' ? loiO('quy_hoach', 'Ghi kết quả vào ô Quy hoạch trước.') : loiO('ly_do', 'Ghi câu trả lời vào ô Lời nhắn trước.'); } }
+  const nut = [$('luu'), $('traloi'), $('tuchoi'), $('capma')], mo = k => nut.forEach(b => b.disabled = k); mo(true); bao('Đang lưu…', 30000);
   goi('duyetNha', d.ma_can, viec, n).then(g => {
-    mo(false); moPhieu(false); nhanGoi(g); moCho(true);
+    mo(false); moPhieu(false); nhanGoi(g);
+    if (g.maCap) { mucCho = 'nguoi'; nguoi = null; maMoi = {ten:d.ten_dau_chu, ma:g.maCap, quyen:'agent', sdt:d.sdt_dau_chu}; }
+    moCho(true);
     if (viec === 'duyet') { const m = nha.find(x => x.ma_can === g.ma); if (m) map.setView([m.la, m.ln], 17, {animate:false}); }
-    bao({duyet:`Đã duyệt ${g.ma}, đã lên bản đồ`, tra_loi:'Đã trả kết quả cho người gửi', tu_choi:'Đã từ chối tin này'}[viec], 5000);
+    bao({duyet:`Đã duyệt ${g.ma}, đã lên bản đồ`, tra_loi:'Đã trả lời người gửi', tu_choi:'Đã từ chối tin này', cap_ma:'Đã tạo mã, bạn gửi link và mã cho người đăng ký'}[viec], 5000);
   }, e => { mo(false); $('bao').hidden = true; loiO(null, 'Chưa lưu được: ' + e.message); });
 }
-$('traloi').onclick = () => xuLy('tra_loi'); $('tuchoi').onclick = () => xuLy('tu_choi');
+$('traloi').onclick = () => xuLy('tra_loi'); $('tuchoi').onclick = () => xuLy('tu_choi'); $('capma').onclick = () => xuLy('cap_ma');
 function seriTin(t) { // so seri so trong mo ta: 2 chu + 6 hoac 8 so; viet roi thi phai in hoa
   const S = '(\\d{8}|\\d{6})(?!\\d|[ .]\\d)', d = '(?:^|[^\\p{L}\\d])';
   const m = t.match(new RegExp(d + '([a-z]{2})' + S, 'iu')) || [...t.matchAll(new RegExp(d + '([A-Z]{2})[ .]{1,2}' + S, 'gu'))].find(k => !/^(LH|DT|TK|TP)$/.test(k[1]));
@@ -968,7 +1025,7 @@ function tachTin(t) {
     o.dia_chi = goc(m[1].replace(/^(?:địa chỉ|đ\/?c)\s*:?\s*/i, '')); [o.dien_tich_m2, o.so_tang, o.ngang, o.dai] = m.slice(2, 6); o.gia_ty = giaTin(m[6]); bo.add(i);
   } else {
     i = dong.findIndex(d => m = d.match(/^(?:địa chỉ|đ\/?c|vị trí)\s*:\s*(.+)$/i));
-    if (i < 0) i = dong.findIndex(d => m = d.match(/^(?:bán\s+)?(?:gấp\s+)?(?:nhà\s+)?((?:số (?:nhà )?)?\d+[a-z]?(?:[./]\d+[a-z]?)*\s+(?!tỷ|tỉ|ty|tr|m|x|pn|phòng|tầng|lầu|trệt|ngủ|wc|toilet|mặt|căn|sẹc)\p{L}[^\n]*)$/iu));
+    if (i < 0) i = dong.findIndex(d => m = d.match(/^(?:bán\s+|cho thuê\s+)?(?:gấp\s+)?(?:nhà\s+)?(?:nguyên căn\s+)?((?:số (?:nhà )?)?\d+[a-z]?(?:[./]\d+[a-z]?)*\s+(?!(?:tỷ|tỉ|ty|tr|triệu|m|x|pn|phòng|tầng|lầu|trệt|ngủ|wc|toilet|mặt|căn|sẹc)(?!\p{L}))\p{L}[^\n]*)$/iu));
     if (i >= 0) {
       const d = goc(m[1].replace(/^số (?:nhà )?/i, '')).split(/\s+[-–|]\s+|\s*(?:,|\s)\s*(?=(?:giá|dt|diện tích|ngang|kích thước|\d+(?:[.,]\d+)?\s*(?:m|x|tỷ|tỉ|ty)(?!\p{L})))/iu)[0].replace(/[\s,.;-]+$/, '');
       if (d) { o.dia_chi = d; if (goc(dong[i]).replace(/^[^:]*:\s*/, '').length <= d.length + 2) bo.add(i); }
@@ -977,6 +1034,15 @@ function tachTin(t) {
   const T = dong.join('\n');
   if (o.dia_chi && !quanTin(o.dia_chi)) { const q = quanTin(dong.filter((_, j) => j !== i).join('\n')); if (q) o.dia_chi += ', ' + q; }
   if (!o.gia_ty) { const g = giaTin(T); if (g) o.gia_ty = g; }
+  // Tin cho thue: khong co gia ty, va co "cho thue" o dau tin hoac gia theo thang ("15tr/tháng", "15tr5/th")
+  const thang = T.match(/(\d+(?:[.,]\d+)?)\s*(?:triệu|tr|củ)\s*(\d)?\s*(?:\/|một|mỗi|hàng|1)?\s*(?:tháng|th)(?!\p{L})/iu);
+  if (!/\d\s*(?:tỷ|tỉ|ty)(?!\p{L})/iu.test(T) && (thang || /cho thuê/i.test(dong.slice(0, 2).join(' ')))) {
+    o.loai_tin = 'Cho thuê'; delete o.gia_ty;
+    const g = thang || T.match(/(?:giá|thuê)[^\d\n]{0,15}(\d+(?:[.,]\d+)?)\s*(?:triệu|tr|củ)(\d)?(?!\p{L})/iu); if (g) o.gia_thue = String(so(g[1]) + (g[2] ? +g[2] / 10 : 0));
+    if (m = T.match(/(?:^|[^\p{L}])(?:lề|vỉa hè)[^\d\n]{0,20}(\d+(?:[.,]\d+)?)\s*m(?!\p{L}|2)/iu)) o.le_truoc = m[1].replace(',', '.');
+    const w = [...T.matchAll(/(?:wc|toilet|vệ sinh)\s*(?:riêng\s*|nằm\s*|ở\s*|bên\s*)*(trong|ngoài)/giu)].map(x => x[1].toLowerCase()), wt = w.includes('trong'), wn = w.includes('ngoài');
+    if (wt || wn) o.vi_tri_wc = wt && wn ? 'Cả trong và ngoài phòng' : wt ? 'Trong phòng' : 'Ngoài phòng';
+  }
   // "4x12,5m", "4m2 x 12m" (4,2 m), "ngang 4m dài 12.5m"
   const met = (a, b) => b ? `${a}.${b}` : a.replace(',', '.');
   if (!o.ngang) {
@@ -1034,22 +1100,25 @@ function tachTin(t) {
   const dg = duongTin(T); if (dg) o.duong = dg;
   const td = toaDo(T); if (td) o.toado = td.join(', ');
   if (dong.some(d => /^đã bán(?!\p{L})/iu.test(d))) o.trang_thai = 'Đã bán';
+  if (o.loai_tin && dong.some(d => /^đã cho thuê(?!\p{L})/iu.test(d))) o.trang_thai = 'Đã cho thuê';
   const mt = dong.filter((d, j) => !bo.has(j) && !/^(?:kết cấu|hướng(?: nhà| cửa)?|số tầng|tọa độ|toạ độ|diện tích|dt|kích thước|giá(?: bán)?|ngang|dài|(?:số )?phòng ngủ|pn|mã(?: căn| nhà| hàng)?)\s*:/iu.test(d) && !/^(?:wgs\s*84|đã bán)\W*$/iu.test(d)
     && !/^(?:mã\s*(?:căn|nhà)?\s*:?\s*)?[a-z]{2}\d{3,}$/i.test(d) && !/^(?:tọa độ|toạ độ|vị trí)?\W*(?:https?:\S+|\d+\.\d{3,}\s*[,;\s]\s*\d+\.\d{3,})\W*$/iu.test(d));
   if (mt.length) o.mo_ta = mt.map(d => d.replace(/[\s.,;:]+$/, '')).join('. ') + '.';
   return o;
 }
-const TEN_O = {dia_chi:'địa chỉ', gia_ty:'giá', trang_thai:'tình trạng', ma_can:'mã căn', huong:'hướng', ten_dau_chu:'tên đầu chủ', sdt_dau_chu:'SĐT đầu chủ', toado:'tọa độ', dien_tich_m2:'diện tích', ngang:'ngang', dai:'dài', so_tang:'số tầng', so_phong_ngu:'phòng ngủ', so_wc:'toilet', ket_cau:'kết cấu', phap_ly:'pháp lý', so_to:'số tờ', so_thua:'số thửa', phuong:'phường', duong:'đường', lo_gioi:'lộ giới', quy_hoach:'quy hoạch', mo_ta:'mô tả'};
+const TEN_O = {dia_chi:'địa chỉ', gia_ty:'giá', trang_thai:'tình trạng', ma_can:'mã căn', huong:'hướng', ten_dau_chu:'tên đầu chủ', sdt_dau_chu:'SĐT đầu chủ', toado:'tọa độ', dien_tich_m2:'diện tích', ngang:'ngang', dai:'dài', so_tang:'số tầng', so_phong_ngu:'phòng ngủ', so_wc:'toilet', gia_thue:'giá thuê', dt_san:'diện tích sàn', vi_tri_wc:'vị trí toilet', le_truoc:'lề trước nhà', ket_cau:'kết cấu', phap_ly:'pháp lý', so_to:'số tờ', so_thua:'số thửa', phuong:'phường', duong:'đường', lo_gioi:'lộ giới', quy_hoach:'quy hoạch', mo_ta:'mô tả'};
 const GOI_Y = $('ketqua').textContent;
 let tuDien = {}; // gia tri may da dien; o nao ban da tu sua thi khong ghi de
 $('dan').oninput = () => {
   const t = $('dan').value, o = t.trim() ? tachTin(t) : {};
+  if (!loaiTay && t.trim()) { O.loai_tin.value = o.loai_tin || 'Bán'; capLoai(); }
+  const an = O.loai_tin.value === 'Cho thuê' ? ['gia_ty', ...(so(O.so_tang.value || o.so_tang) >= 2 ? [] : ['dt_san'])] : ['gia_thue', 'dt_san', 'vi_tri_wc', 'le_truoc'];
   for (const k in TEN_O) {
-    const mac = k === 'trang_thai' ? 'Đang bán' : '', cu = O[k].value;
+    const mac = k === 'trang_thai' ? O.trang_thai.options[0].value : '', cu = O[k].value;
     if (cu.trim() && cu !== mac && cu !== tuDien[k]) continue;
     O[k].value = o[k] || mac; if (o[k]) tuDien[k] = O[k].value; else delete tuDien[k];
   }
-  const co = Object.keys(TEN_O).filter(k => O[k].value.trim() && k !== 'trang_thai'), thieu = Object.keys(TEN_O).filter(k => !O[k].value.trim());
+  const co = Object.keys(TEN_O).filter(k => O[k].value.trim() && k !== 'trang_thai'), thieu = Object.keys(TEN_O).filter(k => !O[k].value.trim() && !an.includes(k)); veTang();
   $('ketqua').textContent = !t.trim() ? GOI_Y : co.length ? `Đã điền ${co.length} ô. ` + (thieu.length ? `Tin chưa có: ${thieu.map(k => TEN_O[k]).join(', ')}. ` : '') + 'Xem lại trước khi lưu.' : 'Chưa đọc được thông tin nào trong tin này.';
 };
 // ---- Anh chon san trong form, gui sau khi luu ----
@@ -1129,32 +1198,47 @@ $('datday').onclick = () => { const c = map.getCenter(); O.toado.value = c.lat.t
 function layForm(batGia, batToaDo) { // kiem form; thieu thi bao loi va tra ve undefined
   loiO();
   const n = {};
-  for (const k of ['dia_chi', 'trang_thai', 'ket_cau', 'phap_ly', 'so_to', 'so_thua', 'phuong', 'duong', 'lo_gioi', 'quy_hoach', 'mo_ta', 'ma_can', 'huong', 'ten_dau_chu', 'sdt_dau_chu']) n[k] = O[k].value.trim();
+  for (const k of ['dia_chi', 'trang_thai', 'ket_cau', 'phap_ly', 'so_to', 'so_thua', 'phuong', 'duong', 'lo_gioi', 'quy_hoach', 'mo_ta', 'ma_can', 'huong', 'ten_dau_chu', 'sdt_dau_chu', 'loai_tin', 'dt_san', 'vi_tri_wc']) n[k] = O[k].value.trim();
+  const thue = n.loai_tin === 'Cho thuê', hoi = HOI.includes(yeuCau());
+  if (KHACH && hoi && !n.dia_chi && !/^Tìm/.test(yeuCau())) n.dia_chi = 'Chưa ghi khu vực';
+  if (KHACH && yeuCau() === 'Đăng ký làm agent') { n.dia_chi = 'Đăng ký làm agent: ' + n.ten_dau_chu; n.mo_ta = ''; for (const k of ['nam_sinh', 'so_cccd', 'chung_chi']) n[k] = O[k].value.trim(); n.so_cccd = n.so_cccd.replace(/[\s.-]/g, ''); }
   if (!n.ket_cau) n.ket_cau = ketCau(n.mo_ta) || '';
-  if (!n.dia_chi) return loiO('dia_chi', 'Bạn chưa nhập địa chỉ.');
+  if (!n.dia_chi) return loiO('dia_chi', hoi ? 'Bạn chưa nhập khu vực.' : 'Bạn chưa nhập địa chỉ.');
   if (KHACH) {
     const v = k => O[k].value.trim(), phuong = v('u_phuong').replace(/^(?:phường|p\.)\s*/i, ''), quan = v('u_quan').replace(/^q\.?\s*(?=\d)/i, 'Quận ');
-    n.yeu_cau = v('u_yeucau'); batGia = n.yeu_cau !== 'Kiểm tra quy hoạch';
+    n.yeu_cau = v('u_yeucau'); batGia = /^Ký gửi/.test(n.yeu_cau);
+    if (!hoi) {
     if (!v('u_duong')) return loiO('u_duong', 'Bạn chưa nhập tên đường.');
     if (!phuong) return loiO('u_phuong', 'Bạn chưa nhập phường.');
     if (v('u_loai') === 'cu' && !quan) return loiO('u_quan', 'Phường cũ cần ghi thêm quận.');
+    }
+    if (n.yeu_cau === 'Đăng ký làm agent' && !n.ten_dau_chu) return loiO('ten_dau_chu', 'Bạn chưa nhập họ tên.');
     if (n.sdt_dau_chu.replace(/\D/g, '').length < 9) return loiO('sdt_dau_chu', 'Bạn nhập số điện thoại để chúng tôi liên hệ.');
+    if (n.yeu_cau === 'Đăng ký làm agent') {
+      if (!/^\d{4}$/.test(n.nam_sinh) || +n.nam_sinh < 1920 || +n.nam_sinh > new Date().getFullYear() - 18) return loiO('nam_sinh', 'Năm sinh ghi đủ 4 số, từ 18 tuổi trở lên.');
+      if (!/^\d{12}$/.test(n.so_cccd)) return loiO('so_cccd', 'Số căn cước công dân phải đủ 12 số.');
+    }
+    if (!hoi) {
     n.dia_chi = [n.dia_chi + ' ' + v('u_duong').replace(/^đường\s+(?!số|\d)/i, ''), 'Phường ' + phuong, quan].filter(Boolean).join(', ');
     n.phuong = v('u_loai') === 'cu' ? phuong + ', ' + quan : phuong; // phuong cu ghi kem quan, giong cach doc hinh so
     n.duong = [v('u_xe'), v('u_thong') && 'đường ' + v('u_thong').toLowerCase()].filter(Boolean).join(', ');
+    }
   }
   for (const k of SO) {
+    if (k === (thue ? 'gia_ty' : 'gia_thue') || (k === 'le_truoc' && !thue)) { n[k] = ''; continue; }
     const v = O[k].value.trim().replace(',', '.');
-    if (v && !(/^\d+(\.\d+)?$/.test(v) && +v > 0)) return loiO(k, 'Ô này chỉ ghi số, ví dụ 3.99.');
+    if (v && !(/^\d+(\.\d+)?$/.test(v) && (+v > 0 || k === 'le_truoc'))) return loiO(k, 'Ô này chỉ ghi số, ví dụ 3.99.');
     n[k] = v && +v;
   }
-  if (batGia && !n.gia_ty) return loiO('gia_ty', 'Bạn chưa nhập giá.');
+  if (thue) { const x = [...$('cactang').querySelectorAll('input')].find(o => o.value.trim() && !(so(o.value) > 0 && /^\d+(?:[.,]\d+)?$/.test(o.value.trim()))); if (x) { loiO(null, 'Diện tích sàn chỉ ghi số, ví dụ 60.'); x.focus(); return; } if (parseFloat(O.so_tang.value) < 2 || !O.so_tang.value.trim()) n.dt_san = ''; }
+  if (batGia && thue && !n.gia_thue) return loiO('gia_thue', 'Bạn chưa nhập giá thuê.');
+  if (batGia && !thue && !n.gia_ty) return loiO('gia_ty', 'Bạn chưa nhập giá.');
   if (n.gia_ty >= 1000) return loiO('gia_ty', 'Giá tính bằng tỷ, ví dụ 3.99.');
   const t = toaDo(O.toado.value);
   if (!t && (batToaDo || O.toado.value.trim())) return loiO('toado', O.toado.value.trim() ? 'Không đọc được tọa độ. Dán dạng 10.7769000, 106.7009000 hoặc chọn trên bản đồ.' : 'Bạn chưa có tọa độ. Dán vào hoặc chọn trên bản đồ.');
   [n.lat, n.lng] = t || ['', ''];
   n.vn2000 = dangDuyet ? (t && dangDuyet.la > 0 && map.distance(t, [dangDuyet.la, dangDuyet.ln]) < 1 ? dangDuyet.vn2000 : '') : vnSo && vnSo.gt === O.toado.value ? vnSo.v : '';
-  const dau = t => thuong(t).split(',')[0].trim(), cu = nha.find(x => dau(x.dia_chi) === dau(n.dia_chi));
+  const dau = t => thuong(t).split(',')[0].trim(), cu = nha.find(x => laThue(x) === thue && dau(x.dia_chi) === dau(n.dia_chi));
   if (cu && trung !== n.dia_chi) { trung = n.dia_chi; return loiO('dia_chi', `Địa chỉ này đã có (${cu.ma_can}). Vẫn muốn thêm thì bấm lần nữa.`); }
   if (dangDuyet) return n;
   if (dangNen) return loiO(null, 'Ảnh đang được chuẩn bị, chờ vài giây rồi bấm Lưu lại.');
@@ -1163,14 +1247,14 @@ function layForm(batGia, batToaDo) { // kiem form; thieu thi bao loi va tra ve u
 }
 P.onsubmit = e => {
   e.preventDefault();
-  if (dangDuyet) return xuLy('duyet');
+  if (dangDuyet) return xuLy(yeuCau() === 'Đăng ký làm agent' ? 'cap_ma' : HOI.includes(yeuCau()) ? 'tra_loi' : 'duyet');
   const n = layForm(true, !KHACH); if (!n) return;
   const nutLuu = $('luu'), xong = () => { nutLuu.disabled = false; nutLuu.textContent = CHU_LUU; };
   nutLuu.disabled = true; nutLuu.textContent = 'Đang gửi…';
   const duoc = kq => {
     const anh = LOAI.flatMap(([l]) => anhMoi[l].map(b => [l, b]));
-    xong(); trung = ''; tuDien = {}; P.reset(); $('dan').oninput(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); anhDoc.clear(); coTuSo = {}; vnSo = null; seriSo = ''; choDoc = 0; baoSo(''); veAnhForm(); moPhieu(false);
-    khoang = 0; trangThai = ''; $('tim').value = ''; $('cacloc').querySelectorAll('input').forEach(i => i.value = '');
+    xong(); trung = ''; tuDien = {}; P.reset(); O.dt_san.value = ''; loaiTay = false; $('dan').oninput(); capLoai(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); anhDoc.clear(); coTuSo = {}; vnSo = null; seriSo = ''; choDoc = 0; baoSo(''); veAnhForm(); moPhieu(false);
+    khoang = 0; loaiXem = ''; trangThai = ''; $('tim').value = ''; $('cacloc').querySelectorAll('input').forEach(i => i.value = '');
     if (!nhanGoi(kq)) return;
     const m = nha.find(x => x.ma_can === kq.ma);
     if (m) { map.setView([m.la, m.ln], 17, {animate:false}); dangChon = m; ve(); moThe(m); }
@@ -1183,7 +1267,10 @@ P.onsubmit = e => {
 const CHU_LUU = {user:'Gửi thông tin', agent:'Gửi', admin:'Lưu vào Sheet'}[TRANG]; $('luu').textContent = CHU_LUU;
 ['Đông', 'Tây', 'Nam', 'Bắc', 'Đông Nam', 'Đông Bắc', 'Tây Nam', 'Tây Bắc'].forEach(h => $('dshuong').append(new Option(h)));
 [...Array.from({length:12}, (_, i) => 'Quận ' + (i + 1)), ...QUAN.map(q => (/Bình Chánh|Hóc Môn|Nhà Bè|Củ Chi|Cần Giờ/.test(q) ? 'Huyện ' : 'Quận ') + q)].forEach(q => $('dsquan').append(new Option(q)));
-if (KHACH) { $('tieude').textContent = 'Ký gửi, kiểm tra quy hoạch'; $('cong').hidden = true; if (innerWidth >= 700) moQH(true); if (maVao) tai(); }
+capLoai();
+if (KHACH) { $('tieude').textContent = 'Gửi yêu cầu'; $('cong').hidden = true; if (innerWidth >= 700) moQH(true); if (maVao) tai();
+  $('dangky').onclick = () => { O.u_yeucau.value = 'Đăng ký làm agent'; capLoai(); moPhieu(true); };
+  if (/[?&]dangky/.test(location.search)) $('dangky').click(); }
 else { veLoc(); if (maVao) tai(); else khoaTrang(''); }
 }
 </script>
