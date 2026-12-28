@@ -15,9 +15,9 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 .leaflet-marker-icon.o{width:auto!important;height:auto!important}
 .gia{position:absolute;transform:translate(-50%,-50%);padding:9px 16px;border-radius:99px;background:#fff;color:#111;font-weight:700;font-size:18px;line-height:1.2;white-space:nowrap;box-shadow:0 3px 12px #0004;cursor:pointer}
 .gia.hot{background:#e5322d;color:#fff}
-.gia.ban{background:#8b9297;color:#fff}
+.gia.ban{background:#4a5157;color:#fff}.chon .gia.ban{outline-offset:2px}
 .gia.thue{background:#1557b0;color:#fff}
-.gia.thue.ban{background:#8b9297}
+.gia.thue.ban{background:#4a5157}
 .chon .gia{outline:3px solid #111}
 .leaflet-marker-icon:focus-visible{outline:0}
 .leaflet-marker-icon:focus-visible .gia{outline:3px solid #1a73e8}
@@ -200,6 +200,7 @@ body[data-trang=user] #cho{bottom:190px}
 #xemanh .x{top:12px;right:12px}#xemanh .t{left:12px;top:calc(50% - 24px)}#xemanh .p{right:12px;top:calc(50% - 24px)}
 #the h1{margin:0;font-size:30px;line-height:1.1;padding-right:44px}
 #the .dc{margin:6px 0 0}
+#the .nutban{position:absolute;right:64px;top:12px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#4a5157;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}#the .nutban.lai{background:#f0f2f3;color:#111}#the .nutban.chac{background:#c5221f;color:#fff}#the .nutban:disabled{opacity:.6;cursor:default}#the .nutban~h1{padding-right:180px}
 #the .dong{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f0f2f3;font:inherit;font-size:22px;cursor:pointer}
 #the dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:16px 0;font-size:15px;font-weight:500}
 #the .mota h2{font-size:18px;margin:0 0 8px}#the .mota p{margin:0 0 10px;font-size:15px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}#the .formmt{white-space:pre-line}#the .luumt{color:#8a3b00}#the .mota summary{cursor:pointer;min-height:44px;line-height:44px;font-size:15px;color:#0b57d0}
@@ -448,6 +449,20 @@ function ve(dangGo) {
   if (dangGo !== true && nha.length && !ds.length) bao('Không có căn nào khớp bộ lọc');
 }
 function dong() { dangChon = null; $('the').hidden = true; $('nut').hidden = $('nhap').hidden = false; }
+// Bam 2 lan moi lam, tranh bam nham
+function nutHaiNhip(ten, hoi, lam, lop) {
+  let chac = 0; const b = nutBam(ten, () => {
+    if (Date.now() - chac < 5000) { chac = 0; return lam(b); }
+    chac = Date.now(); b.textContent = hoi; b.classList.add('chac'); setTimeout(() => { b.textContent = ten; b.classList.remove('chac'); }, 5000);
+  }, lop); return b;
+}
+function nutDaBan(n) {
+  const ban = daBan(n);
+  return nutHaiNhip(ban ? 'Mở bán lại' : 'Đã bán', 'Bấm lần nữa', b => {
+    b.disabled = true; b.textContent = 'Đang lưu…'; bao('Đang lưu…', 30000);
+    goi('lienHe', n.ma_can, {trang_thai:ban ? 'Đang bán' : 'Đã bán'}).then(g => { nhanGoi(g); const m = nha.find(x => x.ma_can === n.ma_can); if (m) { dangChon = m; ve(); if (dangChon) moThe(m); } bao(ban ? `Đã mở bán lại ${tenGon(n)}` : `Đã ghi ${tenGon(n)} đã bán, vẫn giữ trên bản đồ để tham khảo`, 6000); }, e => { b.disabled = false; bao('Chưa lưu được: ' + e.message, 8000); });
+  }, 'nutban' + (ban ? ' lai' : ''));
+}
 function moThe(n) {
   const x = el('button', '×', 'dong'); x.setAttribute('aria-label', 'Đóng'); x.onclick = () => { dong(); ve(); };
   const dl = el('dl');
@@ -461,7 +476,7 @@ function moThe(n) {
   them('Chỉ đường', `https://www.google.com/maps/dir/?api=1&destination=${n.la},${n.ln}`);
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
-  $('the').replaceChildren(x, el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), dl, khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
+  $('the').replaceChildren(x, ...(quyen === 'admin' && !laThue(n) ? [nutDaBan(n)] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), dl, khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap), lo gioi ----
@@ -729,7 +744,7 @@ function thanSoSanh(k) {
     f.querySelectorAll('button').forEach(b => b.disabled = true); bao('Đang lưu…', 30000);
     goi('lienHe', n.ma_can, {ghi_chu:nhanTin.value.trim(), gia_ty:v, da_ban:ban, so_sanh:k.reHon.map(g => g.x.ma_can + ':' + g.x.gia_ty).join(';')}).then(g => { nhanGoi(g); bao(ban ? `Đã ghi ${tenGon(n)} đã bán` : `Đã lưu. Sẽ nhắc lại sau ${HAN_NHAC} ngày, hoặc sớm hơn nếu có căn mới rẻ hơn`, 6000); }, e => { f.querySelectorAll('button').forEach(b => b.disabled = false); bao('Chưa lưu được: ' + e.message, 8000); });
   };
-  f.append(nutBam('Đã liên hệ chủ, lưu lại', () => gui(false), 'chinh')); if (quyen === 'admin') { let chac = 0; const b = nutBam('Nhà đã bán', () => { if (Date.now() - chac < 5000) return gui(true); chac = Date.now(); b.textContent = 'Bấm lần nữa để xác nhận'; setTimeout(() => b.textContent = 'Nhà đã bán', 5000); }); f.append(b); }
+  f.append(nutBam('Đã liên hệ chủ, lưu lại', () => gui(false), 'chinh')); if (quyen === 'admin') f.append(nutHaiNhip('Nhà đã bán', 'Bấm lần nữa để xác nhận', () => gui(true)));
   d.append(f); return d;
 }
 function khungSoSanh(n) {
