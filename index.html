@@ -185,6 +185,7 @@ body[data-trang=user] #cho{bottom:190px}
 #the .dc{margin:6px 0 0}
 #the .dong{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f0f2f3;font:inherit;font-size:22px;cursor:pointer}
 #the dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:16px 0;font-size:15px;font-weight:500}
+#the .mota h2{font-size:18px;margin:0 0 8px}#the .mota p{margin:0 0 10px;font-size:15px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}#the .formmt{white-space:pre-line}#the .luumt{color:#8a3b00}#the .mota summary{cursor:pointer;min-height:44px;line-height:44px;font-size:15px;color:#0b57d0}
 #the dt{color:#5b6367}#the dd{margin:0;overflow-wrap:anywhere}
 .nutt{display:flex;gap:8px;flex-wrap:wrap}
 .nutt a{flex:1;min-width:130px;text-align:center;padding:12px;border-radius:99px;text-decoration:none;background:#f0f2f3;color:#111}
@@ -431,7 +432,7 @@ function dong() { dangChon = null; $('the').hidden = true; $('nut').hidden = $('
 function moThe(n) {
   const x = el('button', '×', 'dong'); x.setAttribute('aria-label', 'Đóng'); x.onclick = () => { dong(); ve(); };
   const dl = el('dl');
-  Object.keys(NHAN).filter(k => n[k]).forEach(k => {
+  Object.keys(NHAN).filter(k => n[k] && k !== 'mo_ta_day_du').forEach(k => {
     const d = el('dd', k === 'sdt_dau_chu' ? null : n[k] + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
     if (k === 'sdt_dau_chu') { const g = el('a', n[k]); g.href = 'tel:' + n[k].replace(/[^\d+]/g, ''); d.append(g); }
     if (k === 'tt' && n.so_sanh) d.append(el('span', n.so_sanh, 'phu'));
@@ -441,7 +442,7 @@ function moThe(n) {
   them('Chỉ đường', `https://www.google.com/maps/dir/?api=1&destination=${n.la},${n.ln}`);
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
-  $('the').replaceChildren(x, el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), dl, khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
+  $('the').replaceChildren(x, el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), dl, khungMoTa(n), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap), lo gioi ----
@@ -635,6 +636,73 @@ function danhGia(ds) {
     if (g < tb) n.tt = 'Hot';
     n.so_sanh = (lech ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${lech}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${gan.length} căn trong 3 km`;
   });
+}
+// ---- Soan mo ta theo form dang tin: dong tom tat, tieu de in dam, Dac diem, Uu diem, Loi ich. Chi dung chu va so co trong tin, tin goc giu nguyen ----
+const dam = t => t.normalize('NFD').replace(/[A-Za-z0-9]/g, c => { const k = c.charCodeAt(0); return String.fromCodePoint(k < 58 ? 0x1D7CE + k - 48 : k < 91 ? 0x1D468 + k - 65 : 0x1D482 + k - 97); });
+const hoaDau = t => t && t[0].toUpperCase() + t.slice(1), hoaTen = t => t.toLowerCase().replace(/(^|[\s(-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+function chuThuong(c) { // cau viet hoa het -> chu thuong, giu hoa cho ten rieng dung sau khu, duong, cong vien...
+  const chu = c.match(/\p{L}/gu) || []; if (chu.length < 4 || chu.filter(x => x !== x.toLowerCase()).length < chu.length * .7) return c;
+  return c.toLowerCase().replace(/(^|[^\p{L}])(khu(?! vực| dân| phố| đông| vip| an)|đường(?! thông| nhựa| cụt| xe| rộng| trước)|công viên|chợ|phường|quận|trường|bến xe|gần|ngay)\s+(\p{L}[\p{L} ]*)/gu, (_, a, b, d) => a + b + ' ' + d.split(/( (?:công viên|chợ|đường|phường|quận|trường|bến xe) )/).map((x, i) => i % 2 ? x : /^(?:gần|ngay)$/.test(b) && i === 0 ? x : hoaTen(x)).join(''));
+}
+function tachY(goc, n) { // {uu:[], loi:[], luu:[]}
+  const k = {uu:[], loi:[], luu:[]}, SO = '\\d+(?:[.,]\\d+)?', ten = thuong(String(n.dia_chi || '').replace(/^[\d\s./a-z-]*\s/i, '').split(',')[0]).slice(0, 12).trim();
+  const MA = `(?:(?:gồm|có|hiện trạng|kết cấu|nhà|tổng)\\s*:?\\s*)*(?:(?:${SO}|một|hai)?\\s*(?:trệt|lầu|lửng|tầng|tấm|pn|phòng ngủ|wc|toilet|nhà vệ sinh)|(?:dt|diện tích|ngang|dài|kích thước)?\\s*:?\\s*${SO}\\s*m?\\s*[x×*]\\s*${SO}\\s*m?|(?:dt|dtcn|diện tích|ngang|dài)\\s*:?\\s*${SO}\\s*m?[2²]?|${SO}\\s*m[2²])(?!\\p{L})`;
+  const thongSo = new RegExp(`^(?:${MA}[\\s,+&–-]*)+$`, 'iu'), dauSo = new RegExp(`^(?:${MA}[\\s,+&–-]*)+(?=\\p{L})`, 'iu');
+  const gia = /(?:(?:giá|chỉ|còn|mới|bán|nhỉnh|hơn|tầm|khoảng|nhanh|chào|chốt)\s*:?\s*)*\d+(?:[.,]\d+)?\s*(?:t\.?ỷ|t\.?ỉ|ty)(?!\p{L})\s*\d*/giu, giaThue = /(?:giá|thuê|chỉ)?\s*:?\s*\d+(?:[.,]\d+)?\s*(?:triệu|tr)\d?\s*\/?\s*(?:tháng|th)(?!\p{L})/giu;
+  const XAU = /đâm|(?:^|[^\p{L}])cụt|hạn chế|báo trước|vướng|tranh chấp|dính (?:quy hoạch|lộ giới)|nát|xuống cấp|ngập|giấy tay|vi bằng|sổ chung|tóp hậu|chưa hoàn công|(?:^|[^\p{L}])(?:không|chưa)(?!\p{L})|cần sửa|cũ(?!\p{L})|(?:^|\s)cọc\s/iu;
+  const LOI = /gần|cách|kết nối|(?:hẻm|đường|hxh)[^,]*(?:thông|xe hơi|rộng)|xe hơi|ô tô|tiện|phù hợp|thích hợp|cho thuê|đầu tư|thu nhập|dòng tiền|đối diện|giáp|(?:^|\s)khu\s|ngay|chợ|trường|siêu thị|kinh doanh (?:đa|mọi|tốt)|ở ngay/iu;
+  const them = (loai, c) => {
+    c = c.replace(/^[\s,:.–-]+|[\s,:.–-]+$/g, '').replace(/\s+/g, ' '); if (!/\p{L}{2}/u.test(c)) return;
+    if (/^(?:Hẻm|Đường|Nhà|Vị|Có|Sân|Phù|Xung|Kết|Chủ|Gần|Xem|Mua|Sổ|Pháp|Hiện|Thích|Khu|Phòng|Không|Tiện|Thuận|Ngay|Cách|Đối|Giáp|Lô|Mặt|Kinh|Xe|Nở|Giảm|Cho|Thang|Ban|Full|Tặng|Cụt|Chưa|Cần|Bao|Dân)(?!\p{L})|^\p{Lu}\p{Ll}+ \p{Ll}/u.test(c)) c = c[0].toLowerCase() + c.slice(1);
+    const s = thuong(c), het = [...k.uu, ...k.loi, ...k.luu]; if (het.some(x => thuong(x).includes(s))) return;
+    for (const l of ['uu', 'loi', 'luu']) { const i = k[l].findIndex(x => s.startsWith(thuong(x))); if (i >= 0 && s.length - k[l][i].length <= 8) return; if (i >= 0) { k[l][i] = c; return; } }
+    k[loai].push(c);
+  };
+  let ep = '';
+  String(goc || '').normalize('NFKC').replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '\n').replace(/\.?\s*(?=(?:đặc điểm|ưu điểm|lợi ích)\s*:)/giu, '\n').split(/\n/).forEach(doan => {
+    const nh = doan.match(/^\s*(đặc điểm|ưu điểm|lợi ích)\s*:\s*/i); ep = nh ? {'ư':'uu', 'l':'loi', 'đ':'bo'}[nh[1][0].toLowerCase()] : ''; if (nh) doan = doan.slice(nh[0].length); if (ep === 'bo') return;
+    doan.split(/\.\s+|\.{2,}|[;!]|\.$/).forEach(cau => {
+      cau = cau.trim(); if (!cau || /facebook|zalo|(?:^|[^\p{L}])(?:lh|sđt|đt|liên hệ|call|hotline)(?!\p{L})|(?:\d[ .]?){9,}|https?:|^\d+$/iu.test(cau)) return;
+      if ((cau.match(/(?:^|\s)\d+(?:[.,/]\d+)?(?=\s)/g) || []).length >= 3 && ten && thuong(cau).includes(ten)) return; // dong tom tat
+      if (/^(?:cần |chính chủ )?(?:bán|cho thuê)(?: gấp| nhanh)? (?:nhà|mặt bằng|căn hộ|phòng|nguyên căn)/i.test(cau) && (/t\.?ỷ|m[2²]|tháng/i.test(cau) || (ten && thuong(cau).includes(ten)) || /^\D+\d+[a-z]?(?:[./]\d+[a-z]?)*\s+\p{Lu}/u.test(cau))) return; // tieu de
+      const hoa = chuThuong(cau) !== cau, y = [];
+      cau = cau.replace(gia, ' ').replace(giaThue, ' ');
+      (hoa ? cau.split(/\s*,(?!\d)\s*|\s+[–-]\s*|\s*[–-]\s+/) : cau.split(/\s*,(?!\d)\s*/)).forEach(p => {
+        if (!hoa && y.length && (/như\s*:?/i.test(y[y.length - 1]) || (/^(?:[\p{Lu}\d][\p{L}\d.]*\s*)+$/u.test(p) && /gần|ngay|khu|chợ|giáp|đối diện|cách/i.test(y[y.length - 1])))) y[y.length - 1] += ', ' + p; else y.push(p);
+      });
+      const cut = y.some(p => /^(?:hẻm |đường )?cụt$/i.test(p.trim()));
+      if (cut) return them('luu', y.join(', ').replace(/^cụt, hẻm/i, 'hẻm cụt'));
+      y.forEach(p => {
+        p = chuThuong(p.trim()).replace(/^(?:hiện trạng|vị trí|tiện ích|pháp lý)\s*:\s*/i, '').replace(/\s+:/g, ':').trim();
+        if (thongSo.test(p) || (laThue(n) && /^(?:(?:toilet|wc|nhà vệ sinh)[^,]*(?:trong|ngoài)|(?:lề|vỉa hè)(?!\p{L}))/iu.test(p))) return; if (!/(?:pn|phòng ngủ|wc|toilet)\s*(?:ở |nằm )?(?:dưới|trệt|tầng|trong|ngoài|riêng|rộng|lớn)/iu.test(p)) p = p.replace(dauSo, m => /^(?:nhà|có)\s*$/i.test(m) ? m : '').trim();
+        if (/^(?:thương lượng|tl|(?:quận|huyện|phường|q\.|p\.)\s*[\p{L}\d]+(?: \p{L}+){0,3}|giá|chỉ|bán|còn|nhà|hẻm|đường|hướng [\p{L} ]+|(?:hẻm|đường)(?: trước nhà| rộng)?\s*[\d.,]+\s*m)?$/iu.test(p)) return;
+        them(XAU.test(p.replace(/(?:không|chưa)(?: bị| hề)? (?:ngập|vướng|dính|tranh chấp|quy hoạch|lỗi)[^,]*/giu, '')) ? 'luu' : ep || (LOI.test(p) ? 'loi' : 'uu'), p);
+      });
+    });
+  });
+  return k;
+}
+function soanMoTa(n) {
+  const g = String(n.mo_ta || ''); if (/📍/u.test(g) && /đặc điểm/i.test(g.normalize('NFKC'))) return {form:g.trim(), luu:[], goc:''}; // da viet san theo form
+  const y = tachY(g, n), t = thuong(g.normalize('NFKC')), v = x => String(x ?? '').trim().replace(',', '.').replace(/^(\d+)\.0+$/, '$1'), thue = laThue(n);
+  const [p0, q0] = String(n.phuong || '').split(/,\s*/), phuong = (p0 || (String(n.dia_chi).match(/phường\s+([^,]+)/iu) || [])[1] || '').replace(/^phường\s+/i, '').trim(), quan = (q0 || quanTin(String(n.dia_chi || '')) || '').trim(), quanTen = /\d/.test(quan) ? quan : quan.replace(/^(?:quận|huyện)\s+/i, '');
+  const dc = String(n.dia_chi || '').split(',')[0].replace(/(?:\s+\d+(?:[.,/]\d+)?){3,}$/, '').trim(), dt = v(n.dien_tich_m2), tang = v(n.so_tang), ng = v(n.ngang), da = v(n.dai), pn = v(n.so_phong_ngu), wc = v(n.so_wc) || (t.match(/(\d+)\s*(?:wc|toilet|nha ve sinh)\b/) || [])[1] || '';
+  const gia = thue ? v(n.gia_thue) + ' triệu/tháng' : v(n.gia_ty) + ' tỷ';
+  const xau = thuong(y.luu.join(' ')), thong = /(?:hem|duong|hxh|xe hoi|oto)[^.;,]{0,25}\bthong\b(?! (?:thoang|tin|so|gio))/.test(t), cut = /\bcut\b/.test(t), xe = /xe hoi|o to\b|oto|\bhxh\b/.test(t) && !/(?:khong|chua)[^.,;]{0,12}(?:xe hoi|o to|oto)|(?:xe hoi|o to|oto)[^.,;]{0,6}(?:khong|chua)/.test(t);
+  const du = dt && tang && ng && da, d1 = [dc.replace(/^\d+[a-z]?(?:\/\d+[a-z]?)+/i, x => x.replace(/\//g, '.')), ...(du ? [dt, tang, ng, da] : [dt && dt + 'm2', tang && tang + ' tầng', ng && da ? `${ng}x${da}` : ng && 'ngang ' + ng]), gia, ...(pn && wc ? [pn, wc] : [pn && pn + 'PN', wc && wc + 'WC']), thong ? 'thông' : cut ? 'cụt' : '', xe && 'xe hơi', phuong && 'phường ' + phuong.toLowerCase(), quan && (/^(?:quận|huyện)/i.test(quan) ? quan : 'quận ' + quan).toLowerCase()].filter(Boolean).join(' ');
+  const matTien = /(?:^|[.,;]\s*|nha |ban )(?:(?:hai|\d) )?mat tien/.test(t), noi = matTien ? 'mặt tiền' : /kinh doanh/.test(t) && !/khong kinh doanh/.test(t) ? 'kinh doanh' : /lo goc|can goc|goc 2/.test(t) ? 'lô góc' : xe ? 'hẻm xe hơi' : '';
+  const cuoi = [noi, phuong && (noi ? phuong : 'phường ' + phuong)].filter(Boolean).join(' '), tp = [tang && tang + ' tầng', pn && pn + 'PN'].filter(Boolean).join(' ');
+  const dau = dam(`${thue ? 'Cho thuê' : 'Bán'} ${(g.match(/(?:bán|cho thuê)\s+(mặt bằng|căn hộ|phòng trọ)/i) || [, 'nhà'])[1].toLowerCase()} ${quanTen || dc.replace(/^[\d./]+[a-z]?(?:\/\d+[a-z]?)*\s+/i, '')}`.trim()) + (dt ? ` (${dt}${dam('m')}²)` : '') + (tp ? ' ' + dam(tp) : '') + (cuoi ? ', ' + dam(cuoi) : '') + ' - ' + (thue ? gia : v(n.gia_ty) + ' T.ỷ');
+  if (!/so hong|so do|so rieng/.test(thuong(y.uu.join())) && /so hong rieng|\bshr\b/.test(thuong(n.phap_ly || ''))) y.uu.push('sổ hồng riêng');
+  if (thue && so(n.le_truoc) > 0) y.uu.push(`lề trước nhà ${v(n.le_truoc)}m`); if (thue && n.vi_tri_wc) y.uu.push('toilet ' + (/^cả/i.test(n.vi_tri_wc) ? 'cả trong và ngoài phòng' : n.vi_tri_wc.toLowerCase()));
+  const dd = [ng && da && `${ng} x ${da}`, dt && dt + 'm2', tp, n.huong && 'hướng ' + n.huong].filter(Boolean).join(', '), cau = a => hoaDau(a.join(', ')) + '.';
+  return {form:[d1, '💎 ' + dau, dd && `📍 Đặc điểm: ${dd}.`, y.uu.length && '🌟 Ưu điểm: ' + cau(y.uu), y.loi.length && '💎 Lợi ích: ' + cau(y.loi)].filter(Boolean).join('\n'), luu:y.luu, goc:g.trim()};
+}
+function khungMoTa(n) {
+  const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); k.append(el('h2', 'Mô tả'), el('p', form, 'formmt'));
+  if (luu.length) k.append(el('p', 'Lưu ý khi tư vấn: ' + luu.join(', ') + '.', 'luumt'));
+  if (goc) { const d = el('details'); d.append(el('summary', 'Xem tin gốc'), el('p', goc, 'formmt')); k.append(d); }
+  return k;
 }
 function moTa(n) {
   const v = x => String(x).replace('.', ','), y = [];
@@ -1022,12 +1090,15 @@ function tachTin(t) {
   // NFKC: doi chu kieu (in dam Unicode) va m² ve chu thuong
   t = t.normalize('NFKC').replace(/\r/g, ''); const o = {}, S = '(\\d+(?:[.,]\\d+)?)', bo = new Set(); // bo: dong da dung het, khong dua vao mo ta
   const dong = t.split('\n').map(d => d.replace(/^[^\p{L}\d+(]+/u, '').trim()).filter(Boolean);
-  let m, i;
+  let m, i, duoiTin = [];
   // Dong tom tat: dia chi, dien tich, so tang, ngang, dai, gia
-  const dau = new RegExp(`^(.+?)[\\s,;-]+${S}\\s*(?:m2|m)?\\s+${S}\\s*(?:tầng|t)?\\s+${S}\\s*m?\\s*(?:x\\s*)?\\s${S}\\s*m?\\s+(\\d+(?:[.,]\\d+)?\\s*(?:tỷ|tỉ|ty).*)$`, 'iu');
+  const dau = new RegExp(`^(.+?)[\\s,;-]+${S}(?:\\/\\d+(?:[.,]\\d+)?)?\\s*(?:m2|m)?\\s+${S}\\s*(?:tầng|t)?\\s+${S}\\s*m?\\s*(?:x\\s*)?\\s${S}\\s*m?\\s+(\\d+(?:[.,]\\d+)?\\s*(?:tỷ|tỉ|ty).*)$`, 'iu');
   i = dong.findIndex(d => m = d.match(dau));
   if (i >= 0) {
     o.dia_chi = goc(m[1].replace(/^(?:địa chỉ|đ\/?c)\s*:?\s*/i, '')); [o.dien_tich_m2, o.so_tang, o.ngang, o.dai] = m.slice(2, 6); o.gia_ty = giaTin(m[6]); bo.add(i);
+    const duoi = m[6].replace(/^\d+(?:[.,]\d+)?\s*(?:tỷ|tỉ|ty)/iu, ' '), pw = duoi.match(/^\s+(\d{1,2})\s+(\d{1,2})(?![\d.,/]|\s*(?:m|tr|%))/iu); if (pw) [o.so_phong_ngu, o.so_wc] = [pw[1], pw[2]];
+    const ph = duoi.match(/(?:^|\s)phường\s+(\p{L}[\p{L} ]*?|\d{1,2})(?=\s+(?:quận|q\.?|huyện)(?!\p{L})|\s*[,.;]|\s*$)/iu), qu = duoi.match(/(?:^|\s)(quận|huyện)\s+(\d{1,2}|\p{L}[\p{L} ]*?)(?=\s*[,.;]|\s*$)/iu), hd = x => x.trim().toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+    if (ph) o.phuong = hd(ph[1]) + (qu ? ', ' + hd(qu[0]) : ''); duoiTin = [/(?:^|\s)thông(?!\s*(?:tin|thoáng))/i.test(duoi) && 'đường thông', /(?:^|\s)cụt(?!\p{L})/iu.test(duoi) && 'đường cụt', /xe hơi|ô tô|oto/i.test(duoi) && 'đường xe hơi'].filter(Boolean);
   } else {
     i = dong.findIndex(d => m = d.match(/^(?:địa chỉ|đ\/?c|vị trí)\s*:\s*(.+)$/i));
     if (i < 0) i = dong.findIndex(d => m = d.match(/^(?:bán\s+|cho thuê\s+)?(?:gấp\s+)?(?:nhà\s+)?(?:nguyên căn\s+)?((?:số (?:nhà )?)?\d+[a-z]?(?:[./]\d+[a-z]?)*\s+(?!(?:tỷ|tỉ|ty|tr|triệu|m|x|pn|phòng|tầng|lầu|trệt|ngủ|wc|toilet|mặt|căn|sẹc)(?!\p{L}))\p{L}[^\n]*)$/iu));
@@ -1063,7 +1134,7 @@ function tachTin(t) {
     if (m) o.dien_tich_m2 = m[1].replace(',', '.');
   }
   // 1 tret 1 lung = 2 tang; khong tinh ham, san thuong; bo dong noi ve quy hoach, xay moi
-  const nhaCo = dong.filter(d => !/quy hoạch|được xây|xây được|xây dựng tối đa|cho xây/i.test(d)).join('\n');
+  const nhaCo = dong.filter(d => !/quy hoạch|được xây|xây được|xây dựng tối đa|cho xây/i.test(d)).join('\n').replace(/(?:dưới|ở)\s+(?:tầng\s+)?trệt/giu, ' ');
   const dem = ten => { const x = nhaCo.match(new RegExp(`(?:^|[^\\p{L}\\d])(?:(\\d+)\\s*)?${ten}(?!\\p{L})`, 'iu')); return x ? +(x[1] || 1) : 0; };
   if (!o.so_tang) {
     const tret = dem('trệt'), tren = dem('lầu') + dem('lửng');
@@ -1072,8 +1143,8 @@ function tachTin(t) {
     else if (tren) o.so_tang = String(1 + tren);
     else if (/cấp\s*4/i.test(nhaCo)) o.so_tang = '1';
   }
-  if (m = T.match(/(\d+)\s*(?:pn|phòng\s+ngủ|p\.?\s*ngủ|ngủ)(?!\p{L})/iu) || T.match(/(?:pn|phòng ngủ)\s*:\s*(\d+)/i)) o.so_phong_ngu = m[1];
-  if (m = T.match(/(\d+)\s*(?:wc|toilet|nhà vệ sinh|phòng vệ sinh|vệ sinh|phòng tắm)(?!\p{L})/iu)) o.so_wc = m[1];
+  if (!o.so_phong_ngu && (m = T.match(/(\d+)\s*(?:pn|phòng\s+ngủ|p\.?\s*ngủ|ngủ)(?!\p{L})/iu) || T.match(/(?:pn|phòng ngủ)\s*:\s*(\d+)/i))) o.so_phong_ngu = m[1];
+  if (!o.so_wc && (m = T.match(/(\d+)\s*(?:wc|toilet|nhà vệ sinh|phòng vệ sinh|vệ sinh|phòng tắm)(?!\p{L})/iu))) o.so_wc = m[1];
   if (seriTin(T)) o.ma_can = seriTin(T);
   else if (m = T.match(/mã\s*(?:căn|nhà|hàng|số|tin)?\s*:\s*([a-z]{1,4}\d{2,})/i)) o.ma_can = m[1].toUpperCase();
   dong.forEach((d, j) => {
@@ -1100,14 +1171,15 @@ function tachTin(t) {
   if (m = T.match(/lộ giới[^\d\n]{0,20}(\d+(?:[.,]\d+)?)\s*m(?!\p{L}|2|²)/iu)) o.lo_gioi = m[1].replace('.', ',') + ' m';
   if (m = T.match(/(?:^|[^\p{L}])tờ\s*(?:bản đồ\s*)?(?:số\s*)?:?\s*(\d{1,4})(?!\d)/iu)) o.so_to = m[1];
   if (m = T.match(/(?:^|[^\p{L}])thửa\s*(?:đất\s*)?(?:số\s*)?:?\s*(\d{1,5})(?!\d)/iu)) o.so_thua = m[1];
-  if (m = T.match(/(?:^|[^\p{L}])(?:[Pp]hường|PHƯỜNG|P\.)\s*(\d{1,2}(?!\d)|(?!Ngủ|Khách)\p{Lu}\p{L}*(?: \p{Lu}\p{L}*){0,3})/u)) o.phuong = m[1].replace(/ (?:Quận|Q|Huyện|TP|Tp|Thành [Pp]hố)(?!\p{L}).*$/u, '');
-  if (o.phuong && (m = T.match(/(?:^|[^\p{L}])((?:[Qq]uận|[Hh]uyện) (?:\d{1,2}(?!\d)|\p{Lu}\p{Ll}*(?: \p{Lu}\p{Ll}*){0,2}))/u))) o.phuong += ', ' + m[1][0].toUpperCase() + m[1].slice(1); // phuong cu ghi kem quan
+  if (!o.phuong && (m = T.match(/(?:^|[^\p{L}])(?:[Pp]hường|PHƯỜNG|P\.)\s*(\d{1,2}(?!\d)|(?!Ngủ|Khách)\p{Lu}\p{L}*(?: \p{Lu}\p{L}*){0,3})/u))) o.phuong = m[1].replace(/ (?:Quận|Q|Huyện|TP|Tp|Thành [Pp]hố)(?!\p{L}).*$/u, '');
+  if (o.phuong && !o.phuong.includes(',') && (m = T.match(/(?:^|[^\p{L}])((?:[Qq]uận|[Hh]uyện) (?:\d{1,2}(?!\d)|\p{Lu}\p{Ll}*(?: \p{Lu}\p{Ll}*){0,2}))/u))) o.phuong += ', ' + m[1][0].toUpperCase() + m[1].slice(1); // phuong cu ghi kem quan
   const dg = duongTin(T); if (dg) o.duong = dg;
-  const td = toaDo(T); if (td) o.toado = td.join(', ');
+  const td = toaDo(T); if (td) o.toado = td.map(x => (+x).toFixed(7)).join(', ');
   if (dong.some(d => /^đã bán(?!\p{L})/iu.test(d))) o.trang_thai = 'Đã bán';
   if (o.loai_tin && dong.some(d => /^đã cho thuê(?!\p{L})/iu.test(d))) o.trang_thai = 'Đã cho thuê';
   const mt = dong.filter((d, j) => !bo.has(j) && !/^(?:kết cấu|hướng(?: nhà| cửa)?|số tầng|tọa độ|toạ độ|diện tích|dt|kích thước|giá(?: bán)?|ngang|dài|(?:số )?phòng ngủ|pn|mã(?: căn| nhà| hàng)?)\s*:/iu.test(d) && !/^(?:wgs\s*84|đã bán)\W*$/iu.test(d)
     && !/^(?:mã\s*(?:căn|nhà)?\s*:?\s*)?[a-z]{2}\d{3,}$/i.test(d) && !/^(?:tọa độ|toạ độ|vị trí)?\W*(?:https?:\S+|\d+\.\d{3,}\s*[,;\s]\s*\d+\.\d{3,})\W*$/iu.test(d));
+  const conLai = thuong(mt.join(' ')); duoiTin.filter(x => !conLai.includes(thuong(x).split(' ').slice(1).join(' '))).forEach(x => mt.push(hoaDau(x)));
   if (mt.length) o.mo_ta = mt.map(d => d.replace(/[\s.,;:]+$/, '')).join('. ') + '.';
   return o;
 }
