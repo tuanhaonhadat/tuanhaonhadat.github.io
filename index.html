@@ -91,7 +91,7 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 #cong button:disabled{background:#6b7276}
 #cong p{margin:14px 0 0;font-size:14px;font-weight:500;color:#5b6367}#cong #loima{margin-top:8px;color:#b51a16}
 #thoat{display:block;width:100%;height:44px;margin-top:8px;border:0;background:none;color:#5b6367;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
-[hidden],#nhap[hidden]+#cho{display:none!important}
+[hidden],#nhap[hidden]~:is(#cho,#nhac){display:none!important}
 body[data-trang=user] :is(#dau,#tatca,#tailai,.kh){display:none!important}
 body:not([data-trang=user]) .us,body:not(.duyet) .dy,body.duyet .kd{display:none!important}
 body:not(.thue) .th,body.thue .bn,body.hoi .nh,body:not(.hoi) .hh,body.hoi.duyet #luu,body.qhoach .ct,body[data-trang=user]:not(.qhoach) .khq,body.dk #docso,body.dk :is(.bn,.kdk),body:not(.dk) :is(.dkk,#capma){display:none!important}
@@ -102,13 +102,30 @@ body:not(.thue) .th,body.thue .bn,body.hoi .nh,body:not(.hoi) .hh,body.hoi.duyet
 #dauu a{background:#111;color:#fff}
 #capma{min-height:52px;border:0;border-radius:99px;background:#e5322d;color:#fff;font:inherit;font-size:16px;cursor:pointer}
 #cho{position:fixed;z-index:900;right:10px;bottom:174px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#111;color:#fff;font:inherit;box-shadow:0 3px 14px #0005;cursor:pointer}
+#nhac{position:fixed;z-index:900;right:10px;bottom:232px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:#111;font:inherit;box-shadow:0 3px 14px #0005;cursor:pointer}
+#nhac.co{background:#8a3b00;color:#fff}
+.ss{font-size:15px;font-weight:500}.ss p{margin:8px 0}.ss .phu{font-size:13px;line-height:1.4;color:#5b6367}.ss a{color:#0b57d0}
+.ss ul{margin:6px 0;padding-left:20px;line-height:1.45}
+.ss table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.ss :is(th,td){padding:7px 4px;border-top:1px solid #e3e7e9;text-align:right;vertical-align:top;white-space:nowrap}
+.ss :is(th,td):first-child{text-align:left;white-space:normal;padding-left:0;overflow-wrap:anywhere}
+.ss th{border:0;color:#5b6367;font-weight:600}.ss td small{display:block;font-size:12px;color:#5b6367}
+.ss .minh td{font-weight:700;background:#f5f7f8}.ss .re{color:#b51a16;font-weight:700}
+.ss label{display:grid;gap:4px;font-size:14px;margin:8px 0}
+#bangcho .ss input,.ss input{width:100%;min-height:46px;border:1px solid #aab2b6;border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:#fff;color:#111}
+.ss .hn{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#bangcho .ss .hn>*,.ss .hn>*{flex:1 1 130px;min-height:46px;border:0;border-radius:99px;padding:6px 12px;background:#f0f2f3;color:#111;font:inherit;font-size:14px;cursor:pointer;display:grid;place-items:center;text-align:center;text-decoration:none}
+#bangcho .ss .hn .chinh,.ss .hn .chinh{background:#111;color:#fff}
+#bangcho .can{border-top:1px solid #e3e7e9;padding:12px 0}#bangcho .can h3{margin:0;font-size:17px}
+#bangcho .can .ten,#the .ss .ten{background:none;padding:0;border-radius:0;text-align:left;font-size:17px;text-decoration:underline}
+:is(#bangcho .can,#the .ss) summary{cursor:pointer;min-height:44px;padding:10px 0;color:#0b57d0;font-weight:700}
 #bangcho{position:fixed;z-index:1140;top:12px;right:12px;bottom:12px;width:min(460px,calc(100vw - 24px));background:#fff;border-radius:22px;box-shadow:0 8px 40px #0006;padding:12px 20px 20px;overflow:auto}
 #bangcho header{display:flex;align-items:center;justify-content:space-between;margin-right:-8px}
 #bangcho h2{margin:0;font-size:22px}
 #bangcho button,#bangcho select,#bangcho input{min-height:44px;border:0;border-radius:99px;padding:0 16px;background:#f0f2f3;color:#111;font:inherit;font-size:15px;cursor:pointer}
 #bangcho input{border:1px solid #aab2b6;border-radius:12px;background:#fff;cursor:text;min-width:0;width:100%}
 #bangcho header button{width:44px;padding:0;font-size:22px}
-#bangcho .tab{display:flex;gap:8px;margin:10px 0 4px}#bangcho .tab [aria-pressed=true]{background:#111;color:#fff}
+#bangcho .tab{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}#bangcho .tab button{padding:0 13px;font-size:14px}#bangcho .tab [aria-pressed=true]{background:#111;color:#fff}
 #bangcho p{margin:10px 0;font-weight:500}
 #bangcho .tin{display:block;width:100%;text-align:left;padding:14px 0;border-radius:0;background:none;border-top:1px solid #e3e7e9}
 #bangcho .tin b{display:block;font-size:17px}#bangcho .tin span{display:block;font-weight:500;font-size:15px;color:#5b6367}
@@ -222,6 +239,7 @@ body[data-trang=user] #cho{bottom:190px}
 <div id="bangqh" role="group" aria-label="Metro, đường sắt" hidden></div>
 <button id="nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="kh">Nhập hàng</span><span class="us">Ký gửi bán, cho thuê, thẩm định giá, kiểm tra quy hoạch</span></button>
 <button id="cho" hidden></button>
+<button id="nhac" hidden></button>
 <section id="bangcho" aria-label="Tin chờ duyệt" hidden></section>
 <form id="phieu" role="dialog" aria-labelledby="tieude" novalidate hidden>
   <header><h2 id="tieude">Nhập hàng</h2><button type="button" id="dongphieu" aria-label="Đóng">×</button></header>
@@ -304,7 +322,7 @@ const thuong = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 // Tung khoang 1 ty, tu 1 den 15 ty. Gia dung moc (vd 4 ty) tinh vao khoang tren (4-5 ty).
 const KHOANG = [['Tất cả', 0, 1e9], ...Array.from({length:14}, (_, i) => [`${i + 1}–${i + 2} tỷ`, i + 1, i + 2])];
 // Dong hien trong the, dung thu tu nay; mo ta va anh nam duoi cung
-const NHAN = {ma_can:'Mã căn', loai_tin:'Loại', tt:'Trạng thái', don_gia:'Đơn giá', dien_tich_m2:'Diện tích', kich_thuoc:'Kích thước', so_tang:'Số tầng', so_phong_ngu:'Số phòng ngủ', so_wc:'Số toilet', vi_tri_wc:'Toilet nằm ở', dt_san:'Diện tích sàn', le_truoc:'Lề trước nhà', ket_cau:'Kết cấu', phap_ly:'Pháp lý', lo_gioi:'Lộ giới', quy_hoach:'Quy hoạch', ten_dau_chu:'Đầu chủ', sdt_dau_chu:'SĐT đầu chủ', cap_nhat:'Cập nhật', nguoi_nhap:'Người nhập', mo_ta_day_du:'Mô tả'};
+const NHAN = {ma_can:'Mã căn', loai_tin:'Loại', tt:'Trạng thái', don_gia:'Đơn giá', dien_tich_m2:'Diện tích', kich_thuoc:'Kích thước', so_tang:'Số tầng', so_phong_ngu:'Số phòng ngủ', so_wc:'Số toilet', vi_tri_wc:'Toilet nằm ở', dt_san:'Diện tích sàn', le_truoc:'Lề trước nhà', ket_cau:'Kết cấu', phap_ly:'Pháp lý', lo_gioi:'Lộ giới', quy_hoach:'Quy hoạch', ten_dau_chu:'Đầu chủ', sdt_dau_chu:'SĐT đầu chủ', cap_nhat:'Cập nhật', ngay_dang:'Ngày đăng', cap_nhat_gia:'Cập nhật giá', lien_he:'Liên hệ chủ', nguoi_nhap:'Người nhập', mo_ta_day_du:'Mô tả'};
 // Loc gia cho thue, tinh bang trieu moi thang
 const KHOANG_THUE = [['Tất cả', 0, 1e9], ['Dưới 5 triệu', 0, 5], ['5–10 triệu', 5, 10], ['10–15 triệu', 10, 15], ['15–20 triệu', 15, 20], ['20–30 triệu', 20, 30], ['30–50 triệu', 30, 50], ['50–100 triệu', 50, 100], ['Từ 100 triệu', 100, 1e9]];
 const laThue = n => String(n.loai_tin || '').normalize('NFC').trim() === 'Cho thuê';
@@ -442,7 +460,7 @@ function moThe(n) {
   them('Chỉ đường', `https://www.google.com/maps/dir/?api=1&destination=${n.la},${n.ln}`);
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
-  $('the').replaceChildren(x, el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), dl, khungMoTa(n), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
+  $('the').replaceChildren(x, el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), dl, khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap), lo gioi ----
@@ -623,7 +641,7 @@ function khungQH(n) {
 // ---- Trang thai: don gia thap hon trung binh cac can khac (chua ban) trong 3 km thi la Hot ----
 const phay = (x, le) => x.toFixed(le).replace(/\.?0+$/, m => le ? '' : m).replace('.', ',');
 function danhGia(ds) {
-  const dg = n => so(n.gia_ty) * 1000 / so(n.dien_tich_m2), daBan = n => thuong(n.trang_thai).trim() === 'da ban';
+  const dg = donGia;
   ds.forEach(n => {
     if (laThue(n)) { n.tt = thuong(n.trang_thai).trim() === 'da cho thue' ? 'Đã cho thuê' : 'Còn trống'; return; } // khong so voi gia ban
     const g = dg(n); n.don_gia = g > 0 && g < Infinity ? phay(g, 1) + ' triệu/m²' : '';
@@ -636,6 +654,92 @@ function danhGia(ds) {
     if (g < tb) n.tt = 'Hot';
     n.so_sanh = (lech ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${lech}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${gan.length} căn trong 3 km`;
   });
+}
+// ---- Nhac lien he chu nha de tu van lai gia: 60 ngay chua ban / chua cap nhat gia / chua lien he, hoac co can re hon cung dien tich, cung so tang trong 3 km ----
+const HAN_NHAC = 60, LECH_DT = .1; // ngay; dien tich chenh toi da 10% thi coi la cung dien tich
+const daBan = n => thuong(n.trang_thai).trim() === 'da ban', donGia = n => so(n.gia_ty) * 1000 / so(n.dien_tich_m2);
+const nhacDuoc = n => !laThue(n) && !daBan(n) && (quyen === 'admin' || !!n.cua_toi);
+function docNgay(t) { // dd/MM/yyyy hoac yyyy-MM-dd
+  const s = String(t || ''), a = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/), b = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  return a ? new Date(+a[3], a[2] - 1, +a[1]) : b ? new Date(+b[1], b[2] - 1, +b[3]) : null;
+}
+const quaNgay = d => { const h = new Date(); return Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - d) / 864e5); };
+const tenGon = n => String(n.dia_chi || '').split(',')[0].replace(/(?:\s+\d+(?:[.,/]\d+)?){3,}$/, '').trim() || n.ma_can;
+const giongNhau = (n, x) => so(x.so_tang) === so(n.so_tang) && Math.abs(so(x.dien_tich_m2) - so(n.dien_tich_m2)) <= so(n.dien_tich_m2) * LECH_DT + 1e-9;
+function xetNhac(n) {
+  const gan = nha.filter(x => x !== n && !laThue(x) && so(x.gia_ty) > 0).map(x => ({x, cach:map.distance([n.la, n.ln], [x.la, x.ln]), giong:giongNhau(n, x), ban:daBan(x)})).filter(g => g.cach < BAN_KINH);
+  gan.sort((a, b) => b.giong - a.giong || a.ban - b.ban || (a.giong ? so(a.x.gia_ty) - so(b.x.gia_ty) : a.cach - b.cach));
+  const reHon = gan.filter(g => g.giong && !g.ban && so(g.x.gia_ty) < so(n.gia_ty));
+  const cu = new Map(String(n.da_so_sanh || '').split(';').map(t => { const i = t.lastIndexOf(':'); return [t.slice(0, i), so(t.slice(i + 1))]; }));
+  const moi = reHon.filter(g => !(cu.get(g.x.ma_can) <= so(g.x.gia_ty))); // da tu van voi can nay roi thi thoi, tru khi no ha gia tiep
+  const dang = docNgay(n.ngay_dang) || docNgay(n.cap_nhat), gia = docNgay(n.cap_nhat_gia) || dang, goiCuoi = docNgay(n.lien_he);
+  const moc = [dang, gia, goiCuoi].filter(Boolean).sort((a, b) => b - a)[0], han = moc && new Date(moc.getFullYear(), moc.getMonth(), moc.getDate() + HAN_NHAC), ly = [];
+  if (!moc) ly.push('Chưa có ngày đăng trong Sheet và chưa ghi lần liên hệ nào');
+  else if (quaNgay(moc) >= HAN_NHAC) {
+    if (dang) ly.push(`Đăng ${quaNgay(dang)} ngày chưa bán được`);
+    if (gia) ly.push(`Giá ${quaNgay(gia)} ngày chưa cập nhật`);
+    if (goiCuoi) ly.push(`Lần liên hệ chủ gần nhất cách đây ${quaNgay(goiCuoi)} ngày`);
+  }
+  if (moi.length) ly.push(`Có ${moi.length} căn cùng diện tích, cùng số tầng trong 3 km rẻ hơn, thấp nhất ${giaChu(moi[0].x)}`);
+  const mau = gan.some(g => g.giong && !g.ban && donGia(g.x) > 0) ? gan.filter(g => g.giong) : gan, tinh = mau.filter(g => !g.ban && donGia(g.x) > 0 && donGia(g.x) < Infinity);
+  const tb = tinh.length ? tinh.reduce((t, g) => t + donGia(g.x), 0) / tinh.length : 0;
+  return {n, gan, reHon, ly, han, tb, soTinh:tinh.length, tinhGiong:tinh.some(g => g.giong)};
+}
+const cachChu = m => (m < 100 ? 'dưới 0,1' : phay(m / 1000, 1)) + ' km';
+const canGoi = () => nha.filter(n => nhacDuoc(n) && (TRANG === 'admin' || n.cua_toi)).map(xetNhac);
+function chuTuVan(k) { // tin gui chu nha: khong ghi so nha hay SDT cua can khac
+  const n = k.n, dong = x => [so(x.dien_tich_m2) > 0 && phay(so(x.dien_tich_m2), 1) + ' m²', x.so_tang && x.so_tang + ' tầng', giaChu(x) + (donGia(x) > 0 && donGia(x) < Infinity ? ` (${phay(donGia(x), 1)} triệu/m²)` : '')].filter(Boolean).join(', ');
+  const cao = k.tb && donGia(n) > k.tb ? Math.round((donGia(n) / k.tb - 1) * 100) : 0;
+  return [`Chào anh/chị${n.ten_dau_chu ? ' ' + n.ten_dau_chu : ''}, em gửi giá các căn gần nhà ${tenGon(n)} để mình tham khảo:`, 'Nhà mình: ' + dong(n), ...k.gan.slice(0, 6).map((g, i) => `${i + 1}. Cách ${cachChu(g.cach)}: ${dong(g.x)}${g.ban ? ', đã bán' : ''}`),
+    cao ? `Đơn giá nhà mình đang cao hơn trung bình khoảng ${cao}%. Anh/chị xem mình điều chỉnh giá để dễ bán hơn không ạ?` : 'Anh/chị cho em hỏi giá nhà mình hiện có thay đổi gì không ạ?'].join('\n');
+}
+function thanSoSanh(k) {
+  const n = k.n, d = el('div', null, 'ss');
+  if (k.gan.length) {
+    const b = el('table'), hang = (o, cls, the = 'td') => { const r = el('tr', null, cls); o.forEach(c => { const t = el(the); if (the === 'th') t.scope = 'col'; t.append(...[].concat(c)); r.append(t); }); return r; };
+    const cot = x => [phay(so(x.dien_tich_m2), 1), x.so_tang || '?', donGia(x) > 0 && donGia(x) < Infinity ? phay(donGia(x), 1) : '?'].map(t => /NaN/.test(t) ? '?' : t);
+    b.append(hang(['Căn', 'Giá', 'm²', 'Tầng', 'Triệu/m²'], '', 'th'), hang([['Nhà mình', el('small', tenGon(n))], giaChu(n), ...cot(n)], 'minh'));
+    k.gan.slice(0, 6).forEach(g => b.append(hang([[tenGon(g.x), el('small', `cách ${cachChu(g.cach)}${g.giong ? ', cùng DT và tầng' : ''}${g.ban ? ', đã bán' : ''}`)], el('span', giaChu(g.x), so(g.x.gia_ty) < so(n.gia_ty) ? 're' : ''), ...cot(g.x)])));
+    d.append(b);
+    if (!k.gan.some(g => g.giong)) d.append(el('p', 'Trong 3 km chưa có căn nào cùng diện tích và cùng số tầng, bảng trên là các căn gần nhất.', 'phu'));
+    if (k.tb && so(n.dien_tich_m2) > 0) {
+      const g = k.tb * so(n.dien_tich_m2) / 1000, l = Math.round((so(n.gia_ty) / g - 1) * 100);
+      d.append(el('p', `Đơn giá trung bình ${phay(k.tb, 1)} triệu/m² của ${k.soTinh} căn ${k.tinhGiong ? 'cùng diện tích, cùng tầng' : 'trong 3 km'} đang bán. Tính theo đó nhà mình khoảng ${phay(g, 2)} tỷ, ${l ? `giá đang rao ${l > 0 ? 'cao' : 'thấp'} hơn ${Math.abs(l)}%` : 'xấp xỉ giá đang rao'}.`), el('p', 'Số tính máy móc từ các căn trên bản đồ, chưa xét hẻm, hướng, nhà mới hay cũ.', 'phu'));
+    }
+  } else d.append(el('p', 'Trong 3 km chưa có căn nào khác trên bản đồ để so sánh. Nhập thêm hàng khu này thì bảng tự có.'));
+  if (n.nhat_ky_lh) { const u = el('ul'); n.nhat_ky_lh.split('\n').slice(0, 5).forEach(t => u.append(el('li', t))); d.append(el('p', 'Đã trao đổi với chủ:'), u); }
+  const h = el('div', null, 'hn');
+  if (n.sdt_dau_chu) { const a = el('a', `Gọi ${n.sdt_dau_chu}${n.ten_dau_chu ? ' - ' + n.ten_dau_chu : ''}`, 'chinh'); a.href = 'tel:' + n.sdt_dau_chu.replace(/[^\d+]/g, ''); h.append(a); }
+  else d.append(el('p', 'Chưa có SĐT đầu chủ trong Sheet.', 'phu'));
+  h.append(nutBam('Chép tin gửi chủ nhà', () => { const hong = () => bao('Chưa chép được, thử lại'); navigator.clipboard ? navigator.clipboard.writeText(chuTuVan(k)).then(() => bao('Đã chép, mở Zalo rồi dán cho chủ nhà'), hong) : hong(); })); d.append(h);
+  const o = (t, goiY) => { const l = el('label', t), i = el('input'); i.autocomplete = 'off'; i.placeholder = goiY; l.append(i); d.append(l); return i; };
+  const nhanTin = o('Chủ nhà nói gì', 'Ví dụ: đồng ý bớt 200 triệu'), gia = quyen === 'admin' ? o('Giá mới (tỷ), để trống nếu chưa đổi', String(n.gia_ty).replace('.', ',')) : null;
+  if (gia) gia.inputMode = 'decimal'; else d.append(el('p', 'Chủ đổi giá thì ghi giá mới vào ô trên, admin sẽ sửa giá trên bản đồ.', 'phu'));
+  const f = el('div', null, 'hn'), gui = ban => {
+    const v = gia ? gia.value.trim().replace(/\s*tỷ$/i, '').replace(',', '.') : ''; if (v && !(/^\d+(\.\d+)?$/.test(v) && +v > 0 && +v < 1000)) { gia.focus(); return bao('Giá mới ghi bằng tỷ, ví dụ 8,5'); }
+    f.querySelectorAll('button').forEach(b => b.disabled = true); bao('Đang lưu…', 30000);
+    goi('lienHe', n.ma_can, {ghi_chu:nhanTin.value.trim(), gia_ty:v, da_ban:ban, so_sanh:k.reHon.map(g => g.x.ma_can + ':' + g.x.gia_ty).join(';')}).then(g => { nhanGoi(g); bao(ban ? `Đã ghi ${tenGon(n)} đã bán` : `Đã lưu. Sẽ nhắc lại sau ${HAN_NHAC} ngày, hoặc sớm hơn nếu có căn mới rẻ hơn`, 6000); }, e => { f.querySelectorAll('button').forEach(b => b.disabled = false); bao('Chưa lưu được: ' + e.message, 8000); });
+  };
+  f.append(nutBam('Đã liên hệ chủ, lưu lại', () => gui(false), 'chinh')); if (quyen === 'admin') { let chac = 0; const b = nutBam('Nhà đã bán', () => { if (Date.now() - chac < 5000) return gui(true); chac = Date.now(); b.textContent = 'Bấm lần nữa để xác nhận'; setTimeout(() => b.textContent = 'Nhà đã bán', 5000); }); f.append(b); }
+  d.append(f); return d;
+}
+function khungSoSanh(n) {
+  const k = xetNhac(n), d = el('details', null, 'ss'); d.append(el('summary', 'So sánh giá, tư vấn chủ nhà'));
+  if (k.ly.length) { d.open = true; const u = el('ul'); k.ly.forEach(t => u.append(el('li', t))); d.append(u); }
+  d.append(thanSoSanh(k)); return d;
+}
+function bangNhac() {
+  const ds = canGoi(), den = ds.filter(k => k.ly.length).sort((a, b) => (a.han || 0) - (b.han || 0)), chua = ds.filter(k => !k.ly.length).sort((a, b) => a.han - b.han), o = [];
+  o.push(el('p', den.length ? `${den.length} căn cần gọi lại chủ nhà để tư vấn giá.` : ds.length ? 'Hôm nay chưa có căn nào cần gọi lại chủ nhà.' : 'Bạn chưa có nhà nào đang bán trên bản đồ.'));
+  const muc = (k, mo) => {
+    const d = el('div', null, 'can'), h = el('h3'), t = el('details'), n = k.n;
+    h.append(nutBam(`${tenGon(n)}, ${giaChu(n)}`, () => { moCho(false); if (!hien().includes(n)) { khoang = 0; trangThai = loaiXem = ''; $('tim').value = ''; $('xoa').onclick(); veLoc(); } dangChon = n; map.setView([n.la, n.ln], 17, {animate:false}); ve(); moThe(n); }, 'ten')); d.append(h);
+    if (k.ly.length) { const u = el('ul'); k.ly.forEach(x => u.append(el('li', x))); d.append(u); } else d.append(el('p', `Nhắc vào ngày ${k.han.toLocaleDateString('vi-VN')}`));
+    t.open = mo; t.append(el('summary', 'Bảng so sánh và ghi nhận liên hệ'), thanSoSanh(k)); d.append(t); return d;
+  };
+  o.push(...den.map((k, i) => muc(k, i === 0)));
+  if (chua.length) o.push(el('p', 'Chưa tới hạn:'), ...chua.map(k => muc(k, false)));
+  return o;
 }
 // ---- Soan mo ta theo form dang tin: dong tom tat, tieu de in dam, Dac diem, Uu diem, Loi ich. Chi dung chu va so co trong tin, tin goc giu nguyen ----
 const dam = t => t.normalize('NFD').replace(/[A-Za-z0-9]/g, c => { const k = c.charCodeAt(0); return String.fromCodePoint(k < 58 ? 0x1D7CE + k - 48 : k < 91 ? 0x1D468 + k - 65 : 0x1D482 + k - 97); });
@@ -958,23 +1062,27 @@ const choDuyet = n => !n.kiem_duyet || n.kiem_duyet === 'Chờ duyệt';
 function veCho() {
   const sl = KHACH ? cho.length : cho.filter(choDuyet).length; $('cho').hidden = !quyen || (KHACH && !cho.length);
   $('cho').textContent = (KHACH ? 'Tin của tôi' : 'Chờ duyệt') + (sl ? ` (${sl})` : '');
+  const sn = KHACH || !quyen ? 0 : canGoi().filter(k => k.ly.length).length; $('nhac').hidden = KHACH || !quyen || !nha.length; $('nhac').classList.toggle('co', sn > 0);
+  $('nhac').textContent = 'Nhắc gọi chủ' + (sn ? ` (${sn})` : ''); if (sn && $('bangcho').hidden) bao(`Có ${sn} căn cần gọi lại chủ nhà để tư vấn giá`, 6000);
   if (!$('bangcho').hidden) veBangCho();
 }
 function moCho(mo) {
   $('bangcho').hidden = !mo; if (!mo) { maMoi = null; return; }
   moBang(false); moQH(false); if (dangChon) { dong(); ve(); } veBangCho();
 }
-$('cho').onclick = () => moCho($('bangcho').hidden);
+$('cho').onclick = () => { if (mucCho === 'nhac') mucCho = 'tin'; moCho($('bangcho').hidden); };
+$('nhac').onclick = () => { mucCho = 'nhac'; $('bao').hidden = true; moCho(true); };
 const nutBam = (t, f, cls) => { const b = el('button', t, cls); b.type = 'button'; b.onclick = f; return b; };
 function veBangCho() {
   const h = el('header'), ad = TRANG === 'admin', x = nutBam('×', () => moCho(false)); x.setAttribute('aria-label', 'Đóng');
-  h.append(el('h2', ad ? 'Quản trị' : KHACH ? 'Tin của tôi' : 'Hàng chờ duyệt của tôi'), x); const o = [h];
+  h.append(el('h2', ad ? 'Quản trị' : KHACH ? 'Tin của tôi' : mucCho === 'nhac' ? 'Nhắc gọi chủ nhà' : 'Hàng chờ duyệt của tôi'), x); const o = [h];
   if (ad) {
     const t = el('div', null, 'tab');
-    [['tin', `Chờ duyệt (${cho.length})`], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
+    [['tin', `Chờ duyệt (${cho.length})`], ['nhac', `Gọi chủ (${canGoi().filter(k => k.ly.length).length})`], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
     o.push(t);
   }
-  if (ad && mucCho === 'nguoi') o.push(...bangNguoi());
+  if (mucCho === 'nhac') o.push(...bangNhac());
+  else if (ad && mucCho === 'nguoi') o.push(...bangNguoi());
   else if (!cho.length) o.push(el('p', ad ? 'Không có tin nào chờ duyệt.' : KHACH ? 'Bạn chưa gửi tin nào.' : quyen === 'admin' ? 'Bạn không có hàng nào chờ duyệt. Hàng nhập bằng mã admin lên bản đồ ngay.' : 'Bạn không có hàng nào chờ duyệt.'));
   else cho.slice().reverse().forEach(n => {
     const k = ad ? nutBam('', () => moDuyet(n), 'tin') : el('div', null, 'tin'), dong = (t, c) => t && k.append(el('span', t, c));
