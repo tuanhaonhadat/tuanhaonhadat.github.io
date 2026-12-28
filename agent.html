@@ -276,7 +276,7 @@ body.sua .dy{display:none!important}
     <label class="dkk">Số chứng chỉ môi giới (nếu có)<input name="chung_chi" autocomplete="off"></label>
     <label class="kh nh">Tọa độ<input name="toado" autocomplete="off" placeholder="10.7769000, 106.7009000"></label>
     <button type="button" id="cham" class="kh nh">Chọn vị trí trên bản đồ</button>
-    <label class="ct r2 nh">Diện tích (m²)<input name="dien_tich_m2" inputmode="decimal" autocomplete="off"></label>
+    <label class="ct r2 nh">Diện tích (m²)<input name="dien_tich_m2" autocomplete="off" placeholder="27.1/35"></label>
     <label class="ct r2 nh">Ngang (m)<input name="ngang" inputmode="decimal" autocomplete="off"></label>
     <label class="ct r2 nh">Dài (m)<input name="dai" inputmode="decimal" autocomplete="off"></label>
     <label class="ct r2 nh">Số tầng<input name="so_tang" inputmode="decimal" autocomplete="off"></label>
@@ -495,6 +495,7 @@ function moThe(n) {
       if (n.sdt_nguoi_nhap) { const a = el('a', n.sdt_nguoi_nhap); a.href = 'tel:' + n.sdt_nguoi_nhap; d.append(' - ', a); }
       else if (TRANG === 'admin') d.append(' ', nutBam('Thêm số', () => { dong(); ve(); mucCho = 'nguoi'; moCho(true); }, 'themso'));
     }
+    if (k === 'dien_tich_m2' && n[k].includes('/')) { const [cn, tt] = n[k].split('/'); d.append(el('span', `Sổ công nhận ${cn.replace('.', ',')} m², thực tế sử dụng ${tt.replace('.', ',')} m². Đơn giá tính theo diện tích công nhận.`, 'phu')); }
     if (k === 'tt' && n.so_sanh) d.append(el('span', n.so_sanh, 'phu'));
     dl.append(el('dt', NHAN[k]), d);
   });
@@ -1273,7 +1274,7 @@ function tachTin(t) {
   const dau = new RegExp(`^(.+?)[\\s,;-]+${S}(?:\\/\\d+(?:[.,]\\d+)?)?\\s*(?:m2|m)?\\s+${S}\\s*(?:tầng|t)?\\s+${S}\\s*m?\\s*(?:x\\s*)?\\s${S}\\s*m?\\s+(\\d+(?:[.,]\\d+)?\\s*(?:tỷ|tỉ|ty).*)$`, 'iu');
   i = dong.findIndex(d => m = d.match(dau));
   if (i >= 0) {
-    o.dia_chi = goc(m[1].replace(/^(?:địa chỉ|đ\/?c)\s*:?\s*/i, '')); [o.dien_tich_m2, o.so_tang, o.ngang, o.dai] = m.slice(2, 6); o.gia_ty = giaTin(m[6]); bo.add(i);
+    o.dia_chi = goc(m[1].replace(/^(?:địa chỉ|đ\/?c)\s*:?\s*/i, '')); [o.dien_tich_m2, o.so_tang, o.ngang, o.dai] = m.slice(2, 6); { const tt = m[0].slice(m[1].length).match(/^[\s,;-]+\d+(?:[.,]\d+)?\/(\d+(?:[.,]\d+)?)/); if (tt) o.dien_tich_m2 += '/' + tt[1].replace(',', '.'); } o.gia_ty = giaTin(m[6]); bo.add(i);
     const duoi = m[6].replace(/^\d+(?:[.,]\d+)?\s*(?:tỷ|tỉ|ty)/iu, ' '), pw = duoi.match(/^\s+(\d{1,2})\s+(\d{1,2})(?![\d.,/]|\s*(?:m|tr|%))/iu); if (pw) [o.so_phong_ngu, o.so_wc] = [pw[1], pw[2]];
     const ph = duoi.match(/(?:^|\s)phường\s+(\p{L}[\p{L} ]*?|\d{1,2})(?=\s+(?:quận|q\.?|huyện)(?!\p{L})|\s*[,.;]|\s*$)/iu), qu = duoi.match(/(?:^|\s)(quận|huyện)\s+(\d{1,2}|\p{L}[\p{L} ]*?)(?=\s*[,.;]|\s*$)/iu), hd = x => x.trim().toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
     if (ph) o.phuong = hd(ph[1]) + (qu ? ', ' + hd(qu[0]) : ''); duoiTin = [/(?:^|\s)thông(?!\s*(?:tin|thoáng))/i.test(duoi) && 'đường thông', /(?:^|\s)cụt(?!\p{L})/iu.test(duoi) && 'đường cụt', /xe hơi|ô tô|oto/i.test(duoi) && 'đường xe hơi'].filter(Boolean);
@@ -1505,8 +1506,10 @@ function layForm(batGia, batToaDo) { // kiem form; thieu thi bao loi va tra ve u
   }
   for (const k of SO) {
     if (k === (thue ? 'gia_ty' : 'gia_thue') || (k === 'le_truoc' && !thue)) { n[k] = ''; continue; }
+    const kep = k === 'dien_tich_m2' && O[k].value.trim().replace(/,/g, '.').match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); // cong nhan / thuc te
+    if (kep && +kep[1] > 0 && +kep[2] > 0) { n[k] = +kep[1] + '/' + +kep[2]; continue; }
     const v = O[k].value.trim().replace(',', '.');
-    if (v && !(/^\d+(\.\d+)?$/.test(v) && (+v > 0 || k === 'le_truoc'))) return loiO(k, 'Ô này chỉ ghi số, ví dụ 3.99.');
+    if (v && !(/^\d+(\.\d+)?$/.test(v) && (+v > 0 || k === 'le_truoc'))) return loiO(k, k === 'dien_tich_m2' ? 'Ghi số, ví dụ 35, hoặc công nhận/thực tế như 27.1/35.' : 'Ô này chỉ ghi số, ví dụ 3.99.');
     n[k] = v && +v;
   }
   if (thue) { const x = [...$('cactang').querySelectorAll('input')].find(o => o.value.trim() && !(so(o.value) > 0 && /^\d+(?:[.,]\d+)?$/.test(o.value.trim()))); if (x) { loiO(null, 'Diện tích sàn chỉ ghi số, ví dụ 60.'); x.focus(); return; } if (parseFloat(O.so_tang.value) < 2 || !O.so_tang.value.trim()) n.dt_san = ''; }
