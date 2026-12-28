@@ -802,7 +802,7 @@ function nhan(ds) {
   bao(nha.length < tong ? `${tong - nha.length} căn bị sai tọa độ, chưa hiện được` : `Đã tải ${nha.length} căn`);
 }
 function nhanGoi(g) { // {quyen, ten, ds: nha da duyet, cho: tin cho duyet hoac tin cua minh}
-  quyen = g.quyen; cho = g.cho;
+  quyen = g.quyen; cho = TRANG === 'agent' ? g.cho.filter(n => n.cua_toi) : g.cho; // trang agent: chi hang cua chinh ma dang dung, ke ca ma admin
   if (!KHACH && (quyen === 'user' || (TRANG === 'admin' && quyen !== 'admin'))) return khongQuyen();
   cho = cho.map(n => theoSo({...n, la:so(n.lat), ln:so(n.lng), ...kichThuoc(n)}));
   $('cong').hidden = true; if (!KHACH) nhan(g.ds); veCho(); return true;
@@ -886,27 +886,28 @@ function gopTang() { O.dt_san.value = [...$('cactang').querySelectorAll('input')
 O.loai_tin.onchange = () => { loaiTay = true; capLoai(); }; O.u_yeucau.onchange = capLoai; O.so_tang.addEventListener('input', veTang);
 // ---- O cho duyet (admin), Tin cua toi (agent, khach), quan ly nguoi dung (admin) ----
 let mucCho = 'tin', nguoi = null, maMoi = null;
+const choDuyet = n => !n.kiem_duyet || n.kiem_duyet === 'Chờ duyệt';
 function veCho() {
-  const ad = quyen === 'admin'; $('cho').hidden = !ad && !cho.length;
-  $('cho').textContent = (ad ? 'Chờ duyệt' : 'Tin của tôi') + (cho.length ? ` (${cho.length})` : '');
+  const sl = KHACH ? cho.length : cho.filter(choDuyet).length; $('cho').hidden = !quyen || (KHACH && !cho.length);
+  $('cho').textContent = (KHACH ? 'Tin của tôi' : 'Chờ duyệt') + (sl ? ` (${sl})` : '');
   if (!$('bangcho').hidden) veBangCho();
 }
 function moCho(mo) {
   $('bangcho').hidden = !mo; if (!mo) { maMoi = null; return; }
   moBang(false); moQH(false); if (dangChon) { dong(); ve(); } veBangCho();
 }
-$('cho').onclick = () => { if (quyen === 'admin' && TRANG !== 'admin') location.href = 'admin'; else moCho($('bangcho').hidden); };
+$('cho').onclick = () => moCho($('bangcho').hidden);
 const nutBam = (t, f, cls) => { const b = el('button', t, cls); b.type = 'button'; b.onclick = f; return b; };
 function veBangCho() {
-  const h = el('header'), ad = quyen === 'admin', x = nutBam('×', () => moCho(false)); x.setAttribute('aria-label', 'Đóng');
-  h.append(el('h2', ad ? 'Quản trị' : 'Tin của tôi'), x); const o = [h];
+  const h = el('header'), ad = TRANG === 'admin', x = nutBam('×', () => moCho(false)); x.setAttribute('aria-label', 'Đóng');
+  h.append(el('h2', ad ? 'Quản trị' : KHACH ? 'Tin của tôi' : 'Hàng chờ duyệt của tôi'), x); const o = [h];
   if (ad) {
     const t = el('div', null, 'tab');
     [['tin', `Chờ duyệt (${cho.length})`], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
     o.push(t);
   }
   if (ad && mucCho === 'nguoi') o.push(...bangNguoi());
-  else if (!cho.length) o.push(el('p', ad ? 'Không có tin nào chờ duyệt.' : 'Bạn chưa gửi tin nào.'));
+  else if (!cho.length) o.push(el('p', ad ? 'Không có tin nào chờ duyệt.' : KHACH ? 'Bạn chưa gửi tin nào.' : quyen === 'admin' ? 'Bạn không có hàng nào chờ duyệt. Hàng nhập bằng mã admin lên bản đồ ngay.' : 'Bạn không có hàng nào chờ duyệt.'));
   else cho.slice().reverse().forEach(n => {
     const k = ad ? nutBam('', () => moDuyet(n), 'tin') : el('div', null, 'tin'), dong = (t, c) => t && k.append(el('span', t, c));
     k.append(el('b', n.dia_chi));
