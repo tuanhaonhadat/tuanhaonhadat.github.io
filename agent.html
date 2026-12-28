@@ -990,7 +990,7 @@ const chonVi = (kqs, dt) => { const vs = kqs.map(k => tamSo(k, dt)).filter(Boole
 async function docManh(hinh, kqs, dt, dc) {
   const them = [], thu = hinh.map((f, i) => [f, kqs[i] ? diemSo(kqs[i], dc) : 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2);
   for (const [f] of thu) {
-    await lanLuot(await cacManh(f), async m => { if (chonVi(them, dt)?.chac) return; try { const k = await goi('docSo', m); if (k.xs) them.push(k); } catch (e) {} });
+    await lanLuot(await cacManh(f), async m => { if (chonVi(them, dt)?.chac || (them.length > 2 && tamGan(them, dt))) return; try { const k = await goi('docSo', m); if (k.xs) them.push(k); } catch (e) {} });
     const v = chonVi(them, dt); if (v) return v; if (tamGan(them, dt)) break;
   }
   return tamGan([...kqs.filter(Boolean), ...them], dt) || tamSo(them[0] || kqs.find(k => k?.xs), dt);
@@ -1034,7 +1034,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261229-2';
+const BAN = '20261229-3';
 async function xemBan() {
   if (document.hidden || thuMay) return;
   try {
@@ -1046,7 +1046,7 @@ async function xemBan() {
 document.addEventListener('visibilitychange', xemBan); setTimeout(xemBan, 4000);
 function quetSo() {
   if (daQuet || TRANG !== 'admin' || quyen !== 'admin') return; daQuet = true;
-  const da = new Set(soDaDoc()), ds = nha.filter(c => (/^BT\d+$/i.test(c.ma_can) || !c.vn2000) && (c.anh || []).some(a => a.loai === 'so' && !da.has(a.id)));
+  const da = new Set(soDaDoc()), ds = nha.filter(c => /^BT\d+$/i.test(c.ma_can) && (c.anh || []).some(a => a.loai === 'so' && !da.has(a.id))).sort((a, b) => !!a.vn2000 - !!b.vn2000);
   for (const n of ds) hangGui = hangGui.then(async () => { try { const c = timCan(maDoi.get(n.ma_can) || n.ma_can); if (!c) return; const k = await docSoCan(c, await hinhSoCua(c), true); if (k.moi) bao(`${c.dia_chi}. ${cauSo(k)}`, 15000); } catch (e) {} });
 }
 function docLaiSo(n) { // nut Doc lai hinh so tren the nha: dung hinh da luu
