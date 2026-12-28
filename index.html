@@ -226,7 +226,7 @@ body[data-trang=user] #cho{bottom:190px}
   <div class="than">
     <label class="kh kd">Dán tin nhà để tự điền<textarea id="dan" rows="4" placeholder="Dán cả tin vào đây, ví dụ:&#10;12.5 Lê Lợi 60 3 4 15 5.2 tỷ&#10;Kết cấu, pháp lý, SĐT, tọa độ…"></textarea></label>
     <p class="phu kh kd" id="ketqua" role="status" style="grid-column:span 6">Dòng đầu nên theo thứ tự: địa chỉ, diện tích, số tầng, ngang, dài, giá.</p>
-    <label class="us">Bạn muốn<select name="u_yeucau"><option value="Ký gửi bán">Ký gửi bán nhà</option><option value="Ký gửi cho thuê">Ký gửi cho thuê nhà</option><option>Thẩm định giá</option><option value="Kiểm tra quy hoạch">Kiểm tra quy hoạch metro/đường sắt</option><option>Tìm mua nhà</option><option>Tìm thuê nhà</option><option>Hỗ trợ vay ngân hàng</option><option value="Hỗ trợ giấy tờ nhà đất">Hỗ trợ giấy tờ: sang tên, hoàn công, tách thửa</option><option>Đăng ký làm agent</option></select></label>
+    <label class="us kdk">Bạn muốn<select name="u_yeucau"><option value="Ký gửi bán">Ký gửi bán nhà</option><option value="Ký gửi cho thuê">Ký gửi cho thuê nhà</option><option>Thẩm định giá</option><option value="Kiểm tra quy hoạch">Kiểm tra quy hoạch metro/đường sắt</option><option>Tìm mua nhà</option><option>Tìm thuê nhà</option><option>Hỗ trợ vay ngân hàng</option><option value="Hỗ trợ giấy tờ nhà đất">Hỗ trợ giấy tờ: sang tên, hoàn công, tách thửa</option></select></label>
     <p class="phu us" id="ghidv" style="grid-column:span 6" hidden></p>
     <label class="kh nh">Loại hàng<select name="loai_tin"><option value="Bán">Nhà bán</option><option value="Cho thuê">Nhà cho thuê</option></select></label>
     <div id="anhform" class="nh" role="group" aria-label="Hình ảnh"></div>
@@ -863,6 +863,7 @@ function capLoai() {
   const yc = yeuCau(); if (KHACH) O.loai_tin.value = /thuê/.test(yc) ? 'Cho thuê' : 'Bán';
   const thue = O.loai_tin.value === 'Cho thuê', t = O.trang_thai, i = Math.max(0, t.selectedIndex), moi = thue ? ['Còn trống', 'Đã cho thuê'] : ['Đang bán', 'Đã bán'];
   document.body.classList.toggle('thue', thue); document.body.classList.toggle('hoi', HOI.includes(yc)); document.body.classList.toggle('dk', yc === 'Đăng ký làm agent');
+  if (KHACH) $('tieude').textContent = yc === 'Đăng ký làm agent' ? yc : 'Gửi yêu cầu';
   if (t.options[0].value !== moi[0]) { t.replaceChildren(...moi.map(x => new Option(x))); t.selectedIndex = i; }
   $('nhangia').textContent = {'Tìm mua nhà':'Ngân sách (tỷ)', 'Thẩm định giá':'Giá mong muốn (tỷ), nếu có', 'Hỗ trợ vay ngân hàng':'Số tiền cần vay (tỷ)', 'Hỗ trợ giấy tờ nhà đất':'Giá nhà (tỷ), nếu có'}[yc] || 'Giá (tỷ)';
   $('nhanthue').textContent = yc === 'Tìm thuê nhà' ? 'Ngân sách (triệu/tháng)' : 'Giá thuê (triệu/tháng)';
@@ -1269,7 +1270,10 @@ const CHU_LUU = {user:'Gửi thông tin', agent:'Gửi', admin:'Lưu vào Sheet'
 [...Array.from({length:12}, (_, i) => 'Quận ' + (i + 1)), ...QUAN.map(q => (/Bình Chánh|Hóc Môn|Nhà Bè|Củ Chi|Cần Giờ/.test(q) ? 'Huyện ' : 'Quận ') + q)].forEach(q => $('dsquan').append(new Option(q)));
 capLoai();
 if (KHACH) { $('tieude').textContent = 'Gửi yêu cầu'; $('cong').hidden = true; if (innerWidth >= 700) moQH(true); if (maVao) tai();
-  $('dangky').onclick = () => { O.u_yeucau.value = 'Đăng ký làm agent'; capLoai(); moPhieu(true); };
+  // Dang ky agent la form rieng: muc nay chi co trong o chon khi vao bang nut Dang ky, va o chon bi an di
+  const DK = new Option('Đăng ký làm agent'); let dvCu = O.u_yeucau.value;
+  $('dangky').onclick = () => { if (!DK.isConnected) { dvCu = O.u_yeucau.value; O.u_yeucau.add(DK); } DK.selected = true; capLoai(); loiO(); moPhieu(true); };
+  $('nhap').onclick = () => { if (DK.isConnected) { DK.remove(); O.u_yeucau.value = dvCu; } capLoai(); loiO(); moPhieu(true); };
   if (/[?&]dangky/.test(location.search)) $('dangky').click(); }
 else { veLoc(); if (maVao) tai(); else khoaTrang(''); }
 }
