@@ -440,8 +440,9 @@ function ve(dangGo) {
   const ds = hien();
   if (dangChon && !ds.includes(dangChon)) dong();
   ds.forEach(n => {
-    const tt = thuong(n.tt), p = el('div', giaChu(n).replace('triệu/tháng', 'tr/tháng'), 'gia' + (laThue(n) ? ' thue' : '') + (tt === 'hot' ? ' hot' : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : ''));
-    const m = L.marker([n.la, n.ln], {icon:L.divIcon({className:'o' + (n === dangChon ? ' chon' : ''), html:p, iconSize:null}), title:n.dia_chi || '', riseOnHover:true, zIndexOffset:n === dangChon ? 2000 : tt === 'hot' ? 500 : 0});
+    const tt = thuong(n.tt), p = el('div', giaChu(n).replace('triệu/tháng', 'tr/tháng'), 'gia' + (laThue(n) ? ' thue' : '') + (n.tot ? ' hot' : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : '')), v = vangNhac(n);
+    if (v) n.tot ? p.style.boxShadow = `0 0 0 4px ${v}, 0 3px 12px #0004` : p.style.background = v; // can do sap toi ngay goi: giu nen do, them vien vang
+    const m = L.marker([n.la, n.ln], {icon:L.divIcon({className:'o' + (n === dangChon ? ' chon' : ''), html:p, iconSize:null}), title:n.dia_chi || '', riseOnHover:true, zIndexOffset:n === dangChon ? 2000 : n.tot ? 500 : v ? 300 : 0});
     m.on('click', () => { moBang(false); dangChon = n; ve(); moThe(n); }).addTo(lop);
   });
   if (dangGo !== true && nha.length && !ds.length) bao('Không có căn nào khớp bộ lọc');
@@ -652,6 +653,7 @@ function danhGia(ds) {
     if (!gan.length) { n.so_sanh = 'Chưa có căn nào khác trong 3 km để so sánh'; return; }
     const tb = gan.reduce((t, x) => t + dg(x), 0) / gan.length, lech = Math.round(Math.abs(g / tb - 1) * 100);
     if (g < tb) n.tt = 'Hot';
+    n.tot = gan.every(x => g <= dg(x)); // don gia thap nhat trong 3 km: khung gia mau do
     n.so_sanh = (lech ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${lech}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${gan.length} căn trong 3 km`;
   });
 }
@@ -687,6 +689,13 @@ function xetNhac(n) {
 }
 const cachChu = m => (m < 100 ? 'dưới 0,1' : phay(m / 1000, 1)) + ' km';
 const canGoi = () => nha.filter(n => nhacDuoc(n) && (TRANG === 'admin' || n.cua_toi)).map(xetNhac);
+// Mau vang cua khung gia: bat dau 30 ngay truoc ngay goi chu, cang gan cang dam; toi han thi dam nhat
+const TRUOC_NHAC = 30;
+function vangNhac(n) {
+  if (!nhacDuoc(n) || (TRANG !== 'admin' && !n.cua_toi)) return '';
+  const k = xetNhac(n), con = k.ly.length ? 0 : -quaNgay(k.han); if (con > TRUOC_NHAC) return '';
+  const t = 1 - con / (TRUOC_NHAC + 1); return `hsl(${Math.round(52 - 10 * t)} 100% ${Math.round(88 - 38 * t)}%)`;
+}
 function chuTuVan(k) { // tin gui chu nha: khong ghi so nha hay SDT cua can khac
   const n = k.n, dong = x => [so(x.dien_tich_m2) > 0 && phay(so(x.dien_tich_m2), 1) + ' m²', x.so_tang && x.so_tang + ' tầng', giaChu(x) + (donGia(x) > 0 && donGia(x) < Infinity ? ` (${phay(donGia(x), 1)} triệu/m²)` : '')].filter(Boolean).join(', ');
   const cao = k.tb && donGia(n) > k.tb ? Math.round((donGia(n) / k.tb - 1) * 100) : 0;
@@ -737,6 +746,7 @@ function bangNhac() {
     if (k.ly.length) { const u = el('ul'); k.ly.forEach(x => u.append(el('li', x))); d.append(u); } else d.append(el('p', `Nhắc vào ngày ${k.han.toLocaleDateString('vi-VN')}`));
     t.open = mo; t.append(el('summary', 'Bảng so sánh và ghi nhận liên hệ'), thanSoSanh(k)); d.append(t); return d;
   };
+  if (ds.length) o.push(el('p', `Màu khung giá trên bản đồ: vàng là còn dưới ${TRUOC_NHAC} ngày tới ngày gọi chủ, càng đậm càng gần; đỏ là căn có đơn giá thấp nhất trong 3 km; trắng là bình thường.`));
   o.push(...den.map((k, i) => muc(k, i === 0)));
   if (chua.length) o.push(el('p', 'Chưa tới hạn:'), ...chua.map(k => muc(k, false)));
   return o;
