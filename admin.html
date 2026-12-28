@@ -200,7 +200,9 @@ body[data-trang=user] #cho{bottom:190px}
 #xemanh .x{top:12px;right:12px}#xemanh .t{left:12px;top:calc(50% - 24px)}#xemanh .p{right:12px;top:calc(50% - 24px)}
 #the h1{margin:0;font-size:30px;line-height:1.1;padding-right:44px}
 #the .dc{margin:6px 0 0}
-#the .nutban{position:absolute;right:64px;top:12px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#4a5157;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}#the .nutban.lai{background:#f0f2f3;color:#111}#the .nutban.chac{background:#c5221f;color:#fff}#the .nutban:disabled{opacity:.6;cursor:default}#the .nutban~h1{padding-right:180px}
+#the .nutdau{float:right;display:flex;gap:6px;margin:-8px 44px 0 8px}#the .nutdau+h1{padding-right:0;min-height:38px}#the .nutdau+h1+.dc{clear:both}#the .nutdau button{min-height:44px;padding:0 14px;border:0;border-radius:99px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:#f0f2f3;color:#111}#the .nutdau .nutban{background:#4a5157;color:#fff}#the .nutdau .nutban.lai{background:#f0f2f3;color:#111}#the .nutdau .nutban.chac{background:#c5221f;color:#fff}#the .nutdau button:disabled{opacity:.6;cursor:default}#the .nutdau:has(.chac) .nutsua{display:none}
+#the .chu{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#f0f2f3;font-size:16px;font-weight:700;overflow-wrap:anywhere}#the .chu a{color:#0b57d0}#the .chu small{display:block;font-size:13px;font-weight:500;color:#5b6367}#the .chu button{border:0;background:none;padding:0;min-height:32px;font:inherit;color:#0b57d0;text-decoration:underline;cursor:pointer}
+body.sua .dy{display:none!important}
 #the .dong{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f0f2f3;font:inherit;font-size:22px;cursor:pointer}
 #the dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:16px 0;font-size:15px;font-weight:500}
 #the .mota h2{font-size:18px;margin:0 0 8px}#the .mota p{margin:0 0 10px;font-size:15px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}#the .formmt{white-space:pre-line}#the .luumt{color:#8a3b00}#the .mota summary{cursor:pointer;min-height:44px;line-height:44px;font-size:15px;color:#0b57d0}
@@ -458,17 +460,27 @@ function nutHaiNhip(ten, hoi, lam, lop) {
 }
 function nutDaBan(n) {
   const ban = daBan(n);
-  return nutHaiNhip(ban ? 'Mở bán lại' : 'Đã bán', 'Bấm lần nữa', b => {
+  return nutHaiNhip(ban ? 'Bán lại' : 'Đã bán', 'Bấm lần nữa', b => {
     b.disabled = true; b.textContent = 'Đang lưu…'; bao('Đang lưu…', 30000);
-    goi('lienHe', n.ma_can, {trang_thai:ban ? 'Đang bán' : 'Đã bán'}).then(g => { nhanGoi(g); const m = nha.find(x => x.ma_can === n.ma_can); if (m) { dangChon = m; ve(); if (dangChon) moThe(m); } bao(ban ? `Đã mở bán lại ${tenGon(n)}` : `Đã ghi ${tenGon(n)} đã bán, vẫn giữ trên bản đồ để tham khảo`, 6000); }, e => { b.disabled = false; bao('Chưa lưu được: ' + e.message, 8000); });
+    goi('lienHe', n.ma_can, {trang_thai:ban ? 'Đang bán' : 'Đã bán'}).then(g => { nhanGoi(g); xemCan(n.ma_can); bao(ban ? `Đã mở bán lại ${tenGon(n)}` : `Đã ghi ${tenGon(n)} đã bán, vẫn giữ trên bản đồ để tham khảo`, 6000); }, e => { b.disabled = false; bao('Chưa lưu được: ' + e.message, 8000); });
   }, 'nutban' + (ban ? ' lai' : ''));
+}
+// Ten, SDT chu nha: may chu chi gui cho admin va nguoi nhap can do, agent khac khong co du lieu nay
+function khungChu(n) {
+  if (quyen !== 'admin' && !n.cua_toi) return [];
+  const k = el('div', null, 'chu'); k.append(el('small', 'Chủ nhà'));
+  if (n.sdt_dau_chu) { const a = el('a', n.sdt_dau_chu); a.href = 'tel:' + n.sdt_dau_chu.replace(/[^\d+]/g, ''); k.append(a, n.ten_dau_chu ? ' - ' + n.ten_dau_chu : ''); }
+  else if (n.ten_dau_chu) k.append(n.ten_dau_chu);
+  if (!n.sdt_dau_chu || !n.ten_dau_chu) { const thieu = !n.sdt_dau_chu && !n.ten_dau_chu ? 'tên và số điện thoại' : n.sdt_dau_chu ? 'tên' : 'số điện thoại'; k.append(quyen === 'admin' ? nutBam(`Thêm ${thieu}`, () => moSua(n, n.ten_dau_chu ? 'sdt_dau_chu' : 'ten_dau_chu')) : el('small', `Chưa có ${thieu}, bạn nhờ admin thêm giúp`)); if (n.sdt_dau_chu && quyen === 'admin') k.lastChild.before(el('br')); }
+  k.append(el('small', 'Chỉ admin và người nhập căn này xem được'));
+  return [k];
 }
 function moThe(n) {
   const x = el('button', '×', 'dong'); x.setAttribute('aria-label', 'Đóng'); x.onclick = () => { dong(); ve(); };
-  const dl = el('dl');
-  Object.keys(NHAN).filter(k => n[k] && k !== 'mo_ta_day_du' && !(k === 'ten_dau_chu' && n.sdt_dau_chu)).forEach(k => {
-    const d = el('dd', k === 'sdt_dau_chu' ? null : n[k] + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
-    if (k === 'sdt_dau_chu') { const g = el('a', n[k]); g.href = 'tel:' + n[k].replace(/[^\d+]/g, ''); d.append(g, n.ten_dau_chu ? ' - ' + n.ten_dau_chu : ''); }
+  const nutDau = el('div', null, 'nutdau'), dl = el('dl');
+  if (quyen === 'admin') { nutDau.append(nutBam('Sửa', () => moSua(n), 'nutsua')); if (!laThue(n)) nutDau.append(nutDaBan(n)); }
+  Object.keys(NHAN).filter(k => n[k] && k !== 'mo_ta_day_du' && !/_dau_chu$/.test(k)).forEach(k => {
+    const d = el('dd', n[k] + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
     if (k === 'tt' && n.so_sanh) d.append(el('span', n.so_sanh, 'phu'));
     dl.append(el('dt', NHAN[k]), d);
   });
@@ -476,7 +488,7 @@ function moThe(n) {
   them('Chỉ đường', `https://www.google.com/maps/dir/?api=1&destination=${n.la},${n.ln}`);
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
-  $('the').replaceChildren(x, ...(quyen === 'admin' && !laThue(n) ? [nutDaBan(n)] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), dl, khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
+  $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap), lo gioi ----
@@ -1056,7 +1068,7 @@ function moPhieu(mo) {
 // ---- Loai tin: nha ban, cho thue; trang khach suy ra tu dich vu. HOI: yeu cau khong gan voi mot can nha cu the ----
 const HOI = ['Tìm mua nhà', 'Tìm thuê nhà', 'Hỗ trợ vay ngân hàng', 'Hỗ trợ giấy tờ nhà đất', 'Đăng ký làm agent'];
 let loaiTay = false; // nguoi nhap da tu chon loai thi khong doi theo tin dan
-const yeuCau = () => dangDuyet ? dangDuyet.yeu_cau || '' : KHACH ? O.u_yeucau.value : '';
+const yeuCau = () => dangSua ? '' : dangDuyet ? dangDuyet.yeu_cau || '' : KHACH ? O.u_yeucau.value : '';
 function capLoai() {
   const yc = yeuCau(); if (KHACH) O.loai_tin.value = /thuê/.test(yc) ? 'Cho thuê' : 'Bán';
   const thue = O.loai_tin.value === 'Cho thuê', t = O.trang_thai, i = Math.max(0, t.selectedIndex), moi = thue ? ['Còn trống', 'Đã cho thuê'] : ['Đang bán', 'Đã bán'];
@@ -1138,6 +1150,21 @@ function bangNguoi() {
   });
   return o;
 }
+let dangSua = false; // dang sua can da len ban do, dung chung form voi luc duyet
+function moSua(n, o) {
+  dangSua = true; moDuyet(n); if (dangDuyet !== n) { dangSua = false; return; }
+  document.body.classList.add('sua'); if (daBan(n)) O.trang_thai.value = 'Đã bán';
+  $('tieude').textContent = 'Sửa ' + n.ma_can; $('luu').textContent = 'Lưu thay đổi';
+  if (o) { O[o].scrollIntoView({block:'center'}); O[o].focus(); }
+}
+function luuSua() {
+  const d = dangDuyet, n = layForm(true, true); if (!n) return;
+  const nut = $('luu'); nut.disabled = true; bao('Đang lưu…', 30000);
+  goi('suaNha', d.ma_can, n).then(g => {
+    nut.disabled = false; moPhieu(false); if (!nhanGoi(g)) return; xemCan(g.ma); bao(`Đã lưu thay đổi ${g.ma}`, 5000);
+  }, e => { nut.disabled = false; $('bao').hidden = true; loiO(null, 'Chưa lưu được: ' + e.message); });
+}
+function xemCan(ma) { const m = nha.find(x => x.ma_can === ma); if (!m) return; dangChon = m; ve(); if (dangChon) moThe(m); }
 let nhapDo = null; // form dang go do, tra lai sau khi duyet xong
 const oForm = () => [...O].filter(e => e.name);
 function moDuyet(n) {
@@ -1152,7 +1179,7 @@ function moDuyet(n) {
   loiO(); trung = ''; baoSo(''); veAnhForm(); moPhieu(true); P.querySelector('.than').scrollTop = 0;
 }
 function ketDuyet() {
-  dangDuyet = null; document.body.classList.remove('duyet'); if (nhapDo) { O.loai_tin.value = nhapDo.find(x => x[0] === O.loai_tin)[1]; capLoai(); nhapDo.forEach(([e, v]) => e.value = v); } nhapDo = null; capLoai();
+  dangDuyet = null; dangSua = false; document.body.classList.remove('duyet', 'sua'); if (nhapDo) { O.loai_tin.value = nhapDo.find(x => x[0] === O.loai_tin)[1]; capLoai(); nhapDo.forEach(([e, v]) => e.value = v); } nhapDo = null; capLoai();
   $('tieude').textContent = 'Nhập hàng'; $('luu').textContent = CHU_LUU; loiO(); trung = ''; veAnhForm();
 }
 function xuLy(viec) {
@@ -1423,7 +1450,7 @@ function chonGhim(mo) {
 }
 P.addEventListener('input', () => { if (!$('loi').hidden) { $('loi').hidden = true; [...O].forEach(e => e.removeAttribute('aria-invalid')); } });
 $('nhap').onclick = () => moPhieu(true);
-$('dongphieu').onclick = () => moPhieu(false);
+$('dongphieu').onclick = () => { const m = dangSua && dangDuyet.ma_can; moPhieu(false); if (m) xemCan(m); };
 $('cham').onclick = () => { const t = toaDo(O.toado.value); chonGhim(true); if (t) map.setView(t, 18, {animate:false}); };
 $('thoi').onclick = () => chonGhim(false);
 $('datday').onclick = () => { const c = map.getCenter(); O.toado.value = c.lat.toFixed(7) + ', ' + c.lng.toFixed(7); chonGhim(false); };
@@ -1471,7 +1498,7 @@ function layForm(batGia, batToaDo) { // kiem form; thieu thi bao loi va tra ve u
   if (!t && (batToaDo || O.toado.value.trim())) return loiO('toado', O.toado.value.trim() ? 'Không đọc được tọa độ. Dán dạng 10.7769000, 106.7009000 hoặc chọn trên bản đồ.' : 'Bạn chưa có tọa độ. Dán vào hoặc chọn trên bản đồ.');
   [n.lat, n.lng] = t || ['', ''];
   n.vn2000 = dangDuyet ? (t && dangDuyet.la > 0 && map.distance(t, [dangDuyet.la, dangDuyet.ln]) < 1 ? dangDuyet.vn2000 : '') : vnSo && vnSo.gt === O.toado.value ? vnSo.v : '';
-  const dau = t => thuong(t).split(',')[0].trim(), cu = nha.find(x => laThue(x) === thue && dau(x.dia_chi) === dau(n.dia_chi));
+  const dau = t => thuong(t).split(',')[0].trim(), cu = nha.find(x => x !== dangDuyet && laThue(x) === thue && dau(x.dia_chi) === dau(n.dia_chi));
   if (cu && trung !== n.dia_chi) { trung = n.dia_chi; return loiO('dia_chi', `Địa chỉ này đã có (${cu.ma_can}). Vẫn muốn thêm thì bấm lần nữa.`); }
   if (dangDuyet) return n;
   if (dangNen) return loiO(null, 'Ảnh đang được chuẩn bị, chờ vài giây rồi bấm Lưu lại.');
@@ -1480,6 +1507,7 @@ function layForm(batGia, batToaDo) { // kiem form; thieu thi bao loi va tra ve u
 }
 P.onsubmit = e => {
   e.preventDefault();
+  if (dangSua) return luuSua();
   if (dangDuyet) return xuLy(yeuCau() === 'Đăng ký làm agent' ? 'cap_ma' : HOI.includes(yeuCau()) ? 'tra_loi' : 'duyet');
   const n = layForm(true, !KHACH); if (!n) return;
   if (KHACH && !HOI.includes(yeuCau()) && !dangDocSo && anhMoi.so.some(x => !daDocSo.has(x))) { // khach chua bam doc so: doc truoc khi gui de co so seri, toa do
