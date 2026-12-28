@@ -942,6 +942,16 @@ function tamSo(kq, dt) {
   }
   return {x:g(xs), y:g(ys), chac:false};
 }
+// Bang in nho, doc thieu goc: gop cac lan doc, bo so chi thay mot lan, lay giua khung. Khung phai co cung co voi dien tich nha
+function tamGan(kqs, dt) {
+  const gom = k => {
+    const d = new Map(); kqs.forEach(q => new Set(q[k] || []).forEach(v => d.set(v, (d.get(v) || 0) + 1)));
+    const a = [...d], l = a.filter(x => x[1] > 1); return (l.length > 2 ? l : a).map(x => x[0]).sort((p, q) => p - q);
+  };
+  const x = gom('xs'), y = gom('ys'), S = Math.max(0, ...dt); if (x.length < 3 || y.length < 3 || !S) return null;
+  const w = x[x.length - 1] - x[0], h = y[y.length - 1] - y[0];
+  return w * h >= S * .6 && w * h <= S * 6 ? {x:(x[0] + x[x.length - 1]) / 2, y:(y[0] + y[y.length - 1]) / 2, chac:false, gan:true} : null;
+}
 const docVn = t => { const m = String(t || '').match(/^\s*(1[12]\d{5}(?:\.\d+)?)\s*,\s*([56]\d{5}(?:\.\d+)?)\s*$/); return m && [+m[1], +m[2]]; };
 const dtTin = v => String(v || '').split('/').map(so).filter(x => x > 0), dtSo = ds => ds.map(k => so(k.dien_tich_m2)).filter(x => x > 0);
 const XA_SO = 3000; // dien tich khop thi tin bang toa do tren so, tru khi cach ghim dang co qua 3 km
@@ -960,36 +970,91 @@ function themAnh(n, loai, files) {
 }
 const timCan = ma => nha.find(x => x.ma_can === ma) || cho.find(x => x.ma_can === ma);
 const maDoi = new Map(); // ma tam -> so seri, cho cac luot gui anh con xep hang
-// Doc hinh so cua can da co: may chu ghi so to, so thua, phuong vao o trong; roi doi ma tam thanh so seri va dat ghim theo bang VN2000. Tra ve cau bao ket qua
-async function docSoCan(c, hinh) {
-  const kqs = [], ra = []; let loi = '';
-  for (const [i, f] of hinh.entries()) try {
-    bao(`Đang đọc hình sổ ${i + 1}/${hinh.length}: mã căn, tọa độ, số tờ, số thửa. Đừng đóng trang`, 90000);
-    const kq = await goi('docSo', typeof f === 'string' ? f : await nenAnh(f, 3000), c.ma_can); kqs.push(kq);
-    for (const k of ['so_to', 'so_thua', 'phuong']) if (kq[k] && !c[k]) { c[k] = kq[k]; ra.push({so_to:'số tờ', so_thua:'số thửa', phuong:'phường'}[k] + ' ' + kq[k]); }
+async function lanLuot(ds, viec, cung = 5) { // chay toi da 5 viec cung luc cho nhanh ma khong lam nghen may chu
+  let i = 0; await Promise.all(Array.from({length:Math.min(cung, ds.length)}, async () => { while (i < ds.length) { const k = i++; await viec(ds[k], k); } }));
+}
+async function cacManh(f) { // cat hinh thanh 9 manh chong nhau, phong to: bang toa do in nho moi doc duoc
+  const b = await createImageBitmap(typeof f === 'string' ? await (await fetch('data:image/jpeg;base64,' + f)).blob() : f, {imageOrientation:'from-image'}), ra = [];
+  for (const y of [.25, .5, 0]) for (const x of [.5, .25, 0]) {
+    const w = b.width / 2, h = b.height / 2, t = 2000 / Math.max(w, h), c = el('canvas'); c.width = Math.round(w * t); c.height = Math.round(h * t);
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(b, b.width * x, b.height * y, w, h, 0, 0, c.width, c.height);
+    ra.push(c.toDataURL('image/jpeg', .82).split(',')[1]); c.width = c.height = 0;
+  }
+  b.close(); return ra;
+}
+const soNha = t => (String(t || '').match(/\d[\d\p{L}/.-]*/u) || [''])[0].replace(/\./g, '/').toUpperCase();
+// Diem tin cay cua mot hinh: trang co dung so nha cua can thi hon trang khac (don tu, trang bia, hinh lan)
+const diemSo = (k, dc) => (soNha(dc) && soNha(k.dia_chi) === soNha(dc) ? 4 : 0) + (k.so_thua ? 1 : 0) + (k.so_to ? 1 : 0) + (k.xs ? 1 : 0);
+const chonVi = (kqs, dt) => { const vs = kqs.map(k => tamSo(k, dt)).filter(Boolean); return vs.find(x => x.chac) || vs.find(x => x.kin); };
+// Chua co bang toa do day du thi cat manh, phong to hai hinh dang tin nhat roi doc lai
+async function docManh(hinh, kqs, dt, dc) {
+  const them = [], thu = hinh.map((f, i) => [f, kqs[i] ? diemSo(kqs[i], dc) : 0]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2);
+  for (const [f] of thu) {
+    await lanLuot(await cacManh(f), async m => { if (chonVi(them, dt)?.chac) return; try { const k = await goi('docSo', m); if (k.xs) them.push(k); } catch (e) {} });
+    const v = chonVi(them, dt); if (v) return v; if (tamGan(them, dt)) break;
+  }
+  return tamGan([...kqs.filter(Boolean), ...them], dt) || tamSo(them[0] || kqs.find(k => k?.xs), dt);
+}
+const KHOA_SO = 'so_da_doc', soDaDoc = () => { try { return JSON.parse(localStorage.getItem(KHOA_SO)) || []; } catch (e) { return []; } };
+// Doc hinh so cua can da co: dien so to, so thua, phuong vao o trong, doi ma tam thanh so seri, dat ghim theo bang VN2000. Tra ve {moi, luuY}
+async function docSoCan(c, hinh, im) {
+  const kqs = [], ra = [], noi = t => im || bao(t + '. Đừng đóng trang', 120000), cuMa = c.ma_can, tam = /^BT\d+$/i.test(cuMa); let loi = '', trung = '';
+  noi(`Đang đọc ${hinh.length} hình sổ: mã căn, số tờ, số thửa, phường`);
+  await lanLuot(hinh, async (f, i) => { try { kqs[i] = await goi('docSo', typeof f === 'string' ? f : await nenAnh(f, 3000)); } catch (e) { loi = e.message; } });
+  const co = kqs.filter(Boolean), hang = [...co].sort((a, b) => diemSo(b, c.dia_chi) - diemSo(a, c.dia_chi)), dt = [...dtSo(co), ...dtTin(c.dien_tich_m2)], tim = k => (hang.find(q => q[k]) || {})[k] || '';
+  const seri = tim('seri'), dien = {}; for (const k of ['so_to', 'so_thua', 'phuong']) if (!c[k] && tim(k)) dien[k] = tim(k);
+  const ghi = async n => { // ghi tung phan ngay khi doc xong, lo dong trang giua chung van con
+    const k = await goi('capSo', c.ma_can, n);
+    if (k.ma !== c.ma_can) { maDoi.set(c.ma_can, k.ma); if (dangDuyet === c && O.ma_can.value === c.ma_can) O.ma_can.value = k.ma; c.ma_can = k.ma; ra.unshift('mã căn ' + k.ma); }
+    if (k.trung) trung = `số seri ${seri} đã có ở căn khác nên giữ mã ${c.ma_can}`;
+  };
+  const ve1 = () => { if (cho.includes(c)) veCho(); else { danhGia(nha); ve(); } if (dangChon === c) { const y = $('the').scrollTop; moThe(c); $('the').scrollTop = y; } };
+  if ((tam && seri) || Object.keys(dien).length) try {
+    await ghi({seri:tam ? seri : '', ...dien});
+    for (const k in dien) { c[k] = dien[k]; ra.push({so_to:'số tờ', so_thua:'số thửa', phuong:'phường'}[k] + ' ' + dien[k]); if (dangDuyet === c && !O[k].value.trim()) O[k].value = dien[k]; }
+    ve1();
   } catch (e) { loi = e.message; }
-  const seri = kqs.map(k => k.seri).find(Boolean) || '', dt = [...dtSo(kqs), ...dtTin(c.dien_tich_m2)], tam = /^BT\d+$/i.test(c.ma_can), cu = c.ma_can, laO = O.ma_can.value, tdO = O.toado.value, tdCu = c.la > 0 ? c.la.toFixed(7) + ', ' + c.ln.toFixed(7) : '';
-  const vs = kqs.map(k => tamSo(k, dt)).filter(Boolean), v = vs.find(x => x.chac) || vs.find(x => x.kin) || vs[0], t = v && tuVn2000(v.x, v.y), xa = t && c.la > 0 ? Math.round(map.distance(t, [c.la, c.ln])) : 0;
-  const dung = t && (v.chac ? xa <= XA_SO : v.kin && xa <= 300 && !c.vn2000);
-  if (dung || (seri && tam)) try {
-    const k = await goi('capSo', c.ma_can, {seri:tam ? seri : '', ...(dung ? {x:v.x, y:v.y, lat:t[0], lng:t[1]} : {})});
-    if (k.ma !== cu) { maDoi.set(cu, k.ma); c.ma_can = k.ma; ra.unshift('mã căn ' + k.ma); }
-    else if (k.trung) loi = `số seri ${seri} đã có ở căn khác nên giữ mã ${cu}`;
-    if (dung) { Object.assign(c, {vn2000:v.x.toFixed(2) + ',' + v.y.toFixed(2), la:t[0], ln:t[1], lat:String(t[0]), lng:String(t[1]), theoSo:true}); ra.push('ghim theo VN2000 trên sổ' + (xa > 1 ? `, dời ${xa} m` : '')); }
-    if (dangDuyet === c) { if (laO === cu) O.ma_can.value = c.ma_can; if (dung && tdO === tdCu) O.toado.value = t[0].toFixed(7) + ', ' + t[1].toFixed(7); }
+  let v = chonVi(co, dt); if (!v?.chac && co.length && !KHACH) { noi('Đang phóng to bảng tọa độ trên sổ, khoảng 20 giây'); try { v = await docManh(hinh, kqs, dt, c.dia_chi) || v; } catch (e) {} }
+  const t = v && tuVn2000(v.x, v.y), xa = t && c.la > 0 ? Math.round(map.distance(t, [c.la, c.ln])) : 0;
+  const dung = t && (v.chac ? xa <= XA_SO : !c.vn2000 && ((v.kin && xa <= 300) || (v.gan && xa <= (tam ? 1000 : 50))));
+  if (dung) try {
+    const td = c.la > 0 ? c.la.toFixed(7) + ', ' + c.ln.toFixed(7) : '';
+    await ghi({x:v.x, y:v.y, lat:t[0], lng:t[1]});
+    if (dangDuyet === c && O.toado.value === td) O.toado.value = t[0].toFixed(7) + ', ' + t[1].toFixed(7);
+    Object.assign(c, {vn2000:v.x.toFixed(2) + ',' + v.y.toFixed(2), la:t[0], ln:t[1], lat:String(t[0]), lng:String(t[1]), theoSo:true});
+    ra.push('ghim theo VN2000 trên sổ' + (xa > 1 ? `, dời ${xa} m` : '') + (v.gan ? ' (bảng mờ, có thể lệch vài mét)' : '')); ve1();
   } catch (e) { loi = e.message; }
-  if (cho.includes(c)) veCho(); else { danhGia(nha); ve(); }
-  if (dangChon === c) { const y = $('the').scrollTop; moThe(c); $('the').scrollTop = y; }
-  const luuY = [loi && 'Lưu ý: ' + loi, t && !dung && !c.vn2000 && `Tọa độ trên sổ chưa dùng vì ${xa > 300 ? `cách ghim ${xa >= 1000 ? (xa / 1000).toFixed(1).replace('.', ',') + ' km' : xa + ' m'}` : 'đọc chưa đủ góc'}${v.chac ? '' : ', diện tích không khớp'}, bạn kiểm tra lại`,
-    seri && !tam && !c.ma_can.startsWith(seri) && `Số seri trên sổ là ${seri}, khác mã căn ${c.ma_can}`, !KHACH && tam && !seri && 'Chưa đọc được số seri sổ, bạn thêm hình trang có số seri'].filter(Boolean);
-  return [ra.length && 'Đọc từ sổ: ' + ra.join(', '), ...luuY].filter(Boolean).join('. ');
+  if (!loi && !KHACH) try { localStorage.setItem(KHOA_SO, JSON.stringify([...new Set([...soDaDoc(), ...(c.anh || []).filter(a => a.loai === 'so').map(a => a.id)])].slice(-600))); } catch (e) {}
+  const luuY = [loi && 'Lỗi khi đọc sổ: ' + loi, trung && 'Lưu ý: ' + trung, !KHACH && t && !dung && !c.vn2000 && `Tọa độ trên sổ chưa dùng vì ${xa > 50 ? `cách ghim ${xa >= 1000 ? (xa / 1000).toFixed(1).replace('.', ',') + ' km' : xa + ' m'}` : 'đọc chưa đủ góc'}${v.chac ? '' : ', diện tích chưa khớp'}, bạn kiểm tra lại`,
+    !KHACH && !t && !c.vn2000 && 'Chưa đọc được bảng tọa độ, bạn chụp gần bảng đó rồi thêm vào Hình sổ', seri && !tam && !c.ma_can.startsWith(seri) && `Số seri trên sổ là ${seri}, khác mã căn ${c.ma_can}`, !KHACH && tam && !seri && 'Chưa đọc được số seri sổ, bạn thêm hình trang có số seri'].filter(Boolean);
+  return {moi:ra.length ? 'Đọc từ sổ: ' + ra.join(', ') : '', luuY:luuY.join('. ')};
+}
+const cauSo = k => [k.moi, k.luuY].filter(Boolean).join('. ');
+const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').map(async a => (await taiAnh(a.id)).split(',')[1]));
+// Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
+let daQuet = false;
+// Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
+const BAN = '20261229-2';
+async function xemBan() {
+  if (document.hidden || thuMay) return;
+  try {
+    const b = (await (await fetch('ban.txt?t=' + Date.now(), {cache:'no-store'})).text()).trim();
+    if (!/^\d{8}-\d+$/.test(b) || b === BAN || dangGui || dangDocSo || !$('phieu').hidden || sessionStorage.getItem('ban') === b) return;
+    sessionStorage.setItem('ban', b); location.replace(location.pathname + '?v=' + b);
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', xemBan); setTimeout(xemBan, 4000);
+function quetSo() {
+  if (daQuet || TRANG !== 'admin' || quyen !== 'admin') return; daQuet = true;
+  const da = new Set(soDaDoc()), ds = nha.filter(c => (/^BT\d+$/i.test(c.ma_can) || !c.vn2000) && (c.anh || []).some(a => a.loai === 'so' && !da.has(a.id)));
+  for (const n of ds) hangGui = hangGui.then(async () => { try { const c = timCan(maDoi.get(n.ma_can) || n.ma_can); if (!c) return; const k = await docSoCan(c, await hinhSoCua(c), true); if (k.moi) bao(`${c.dia_chi}. ${cauSo(k)}`, 15000); } catch (e) {} });
 }
 function docLaiSo(n) { // nut Doc lai hinh so tren the nha: dung hinh da luu
   dangGui++;
   return hangGui = hangGui.then(async () => {
     try {
       n.ma_can = maDoi.get(n.ma_can) || n.ma_can; const c = timCan(n.ma_can) || n;
-      bao(await docSoCan(c, await Promise.all(c.anh.filter(a => a.loai === 'so').map(async a => (await taiAnh(a.id)).split(',')[1]))) || 'Đã đọc lại hình sổ, không có gì mới', 20000);
+      bao(cauSo(await docSoCan(c, await hinhSoCua(c))) || 'Đã đọc lại hình sổ, không có gì mới', 20000);
     } catch (e) { bao('Chưa đọc được sổ: ' + e.message, 9000); } finally { dangGui--; }
   });
 }
@@ -1003,14 +1068,14 @@ function guiAnh(n, ds) { // ds: [loai, File hoac base64]; cac luot gui xep hang 
       const ten = LOAI.find(l => l[0] === loai)[1];
       bao(`Đang gửi ảnh ${xong + hong.length + 1}/${ds.length} vào ${ten}. Đừng đóng trang`, 120000);
       try {
-        const b = typeof f === 'string' ? f : await nenAnh(f), a = await goi('luuAnh', n.ma_can, loai, b), c = timCan(n.ma_can) || n;
+        const b = typeof f === 'string' ? f : await nenAnh(f, loai === 'so' ? 2600 : 1600), a = await goi('luuAnh', n.ma_can, loai, b), c = timCan(n.ma_can) || n;
         khoAnh.set(a.id, Promise.resolve('data:image/jpeg;base64,' + b)); (c.anh ||= []).push(a); xong++; if (dangDuyet === c) veAnhForm(); else if (cho.includes(c)) veCho();
         if (dangChon === c) { const y = $('the').scrollTop; moThe(c); $('the').scrollTop = y; }
       } catch (e) { hong.push(ten); loiCuoi = e.message || 'không đọc được file ảnh'; }
     }
     dangGui--;
     const c = timCan(n.ma_can);
-    const hs = ds.filter(([l, f]) => l === 'so' && !docXong.has(f)).map(d => d[1]), tt = c && hs.length ? await docSoCan(c, hs) : '';
+    const hs = ds.filter(([l, f]) => l === 'so' && !docXong.has(f)).map(d => d[1]), tt = c && hs.length ? cauSo(await docSoCan(c, hs)) : '';
     if (c) n.ma_can = c.ma_can;
     const muc = [...new Set(ds.map(d => LOAI.find(l => l[0] === d[0])[1]))].join(', ');
     bao((hong.length ? `Đã lưu ${xong}/${ds.length} ảnh của ${n.ma_can}. Cần thêm lại ${hong.length} ảnh ở ${[...new Set(hong)].join(', ')}. Lỗi: ${loiCuoi}` : `Đã lưu ${xong} ảnh vào ${muc} của ${n.ma_can}`) + (tt && '. ' + tt), hong.length || tt ? 20000 : 5000);
@@ -1066,7 +1131,7 @@ function nhanGoi(g) { // {quyen, ten, ds: nha da duyet, cho: tin cho duyet hoac 
 }
 let daMo = false;
 function tai() {
-  return goi('layDuLieu', 1).then(g => { if (nhanGoi(g) && TRANG === 'admin' && !daMo) { daMo = true; moCho(true); } }, e => {
+  return goi('layDuLieu', 1).then(g => { if (nhanGoi(g) && TRANG === 'admin') { if (!daMo) { daMo = true; moCho(true); } setTimeout(quetSo, 2500); } }, e => {
     if (KHACH) return bao('Chưa tải được tin bạn đã gửi: ' + e.message);
     if (!$('cong').hidden) { if ($('loima').hidden) { $('loima').textContent = 'Chưa vào được: ' + e.message; $('loima').hidden = false; } $('vao').disabled = false; $('vao').textContent = 'Vào'; }
     else bao('Không đọc được Sheet: ' + e.message);
@@ -1432,16 +1497,16 @@ function veAnhForm() {
 }
 // Up hinh so trong form: may chu doc chu tren hinh roi dien vao o. O nao ban da tu go thi giu nguyen.
 const O_SO = {so_to:'số tờ', so_thua:'số thửa', phuong:'phường'}, daDocSo = new Set();
-let kqSo = []; // ket qua doc tung hinh so trong form: dien tich va bang toa do co the nam o hai trang
+const kqTheo = new Map(); let kqSo = []; // ket qua doc tung hinh so trong form: dien tich va bang toa do co the nam o hai trang
 let dangDocSo = 0, coTuSo = {}, vnSo = null, seriSo = '', choDoc = 0, docXong = new Set(); // vnSo: toa do lay tu so, kem gia tri da dien vao o
 const anhDoc = new Map(); // ban net hon cua hinh so, chi de may doc chu
-function dienToaDo(kq) {
-  const v = tamSo(kq, [...dtSo(kqSo), ...dtTin(O.dien_tich_m2.value)]); if (!v || (vnSo && (vnSo.chac || !v.chac))) return;
+function dienToaDo(kq, san) {
+  const v = typeof san === 'object' ? san : tamSo(kq, [...dtSo(kqSo), ...dtTin(O.dien_tich_m2.value)]); if (!v || (vnSo && (vnSo.chac || !(v.chac || (v.gan || v.kin) && !vnSo.tot)))) return;
   const t = tuVn2000(v.x, v.y), cu = toaDo(O.toado.value), o = O.toado.value;
   if (cu && map.distance(t, cu) > (v.chac ? XA_SO : 300)) { vnSo = vnSo || {xa:Math.round(map.distance(t, cu)), v:''}; return; }
   if (!v.chac && o.trim() && o !== tuDien.toado && !(vnSo && o === vnSo.gt)) { vnSo = {giu:true, v:''}; return; } // so doc chua chac thi giu cho ban da chon
   O.toado.value = t[0].toFixed(7) + ', ' + t[1].toFixed(7); delete tuDien.toado;
-  vnSo = {gt:O.toado.value, v:v.x.toFixed(2) + ',' + v.y.toFixed(2), chac:v.chac};
+  vnSo = {gt:O.toado.value, v:v.x.toFixed(2) + ',' + v.y.toFixed(2), chac:v.chac, tot:v.gan || v.kin};
 }
 function baoSo(t) { let p = $('docso'); if (!p) { p = el('p'); p.id = 'docso'; p.setAttribute('role', 'status'); $('anhform').after(p); } p.textContent = t; p.hidden = !t; }
 // Trang khach: dua so lieu tren so vao cac o khach thay, chi dien o dang trong
@@ -1467,11 +1532,16 @@ async function docHinhSo(luot) {
     try {
       const kq = await goi('docSo', anhDoc.get(b) || b);
       if (luot !== luotForm) break;
-      docXong.add(b); kqSo.push(kq); if (KHACH) dienKhach(kq); kqSo.forEach(dienToaDo);
+      docXong.add(b); kqSo.push(kq); kqTheo.set(b, kq); if (KHACH) dienKhach(kq); kqSo.forEach(dienToaDo);
       if (kq.seri && !seriSo) { seriSo = kq.seri; if (!O.ma_can.value.trim()) O.ma_can.value = seriSo; }
       for (const k in O_SO) if (kq[k] && !coTuSo[k]) { coTuSo[k] = 1; if (!O[k].value.trim() || O[k].value === tuDien[k]) { if (k !== 'phuong') daDien.add(O_SO[k]); O[k].value = kq[k]; delete tuDien[k]; } }
     } catch (e) { loi = e.message; }
   }
+  if (!KHACH && luot === luotForm && kqSo.length && !vnSo?.chac && !vnSo?.xa) try {
+    baoSo('Đang phóng to bảng tọa độ trên sổ, khoảng 20 giây…');
+    const v = await docManh(anhMoi.so.map(b => anhDoc.get(b) || b), anhMoi.so.map(b => kqTheo.get(b)), [...dtSo(kqSo), ...dtTin(O.dien_tich_m2.value)], O.dia_chi.value);
+    if (v && luot === luotForm) dienToaDo(null, v);
+  } catch (e) {}
   dangDocSo = 0; if (KHACH) veAnhForm();
   if (luot !== luotForm) { if (anhMoi.so.length && !KHACH) docHinhSo(luotForm); return; }
   const co = Object.keys(O_SO).filter(k => coTuSo[k]), thieu = Object.keys(O_SO).filter(k => !coTuSo[k]);
@@ -1490,7 +1560,7 @@ async function chonAnh(loai, files) {
   const luot = luotForm; let hong = 0; dangNen++;
   for (const f of files) {
     bao('Đang chuẩn bị ảnh…', 60000);
-    try { const b = await nenAnh(f); if (loai === 'so') anhDoc.set(b, await nenAnh(f, 3000)); if (luot !== luotForm) break; anhMoi[loai].push(b); } catch (e) { hong++; }
+    try { const b = await nenAnh(f, loai === 'so' ? 2600 : 1600); if (loai === 'so') anhDoc.set(b, await nenAnh(f, 3000)); if (luot !== luotForm) break; anhMoi[loai].push(b); } catch (e) { hong++; }
   }
   dangNen--; veAnhForm();
   if (loai === 'so' && luot === luotForm && anhMoi.so.length && !KHACH) docHinhSo(luot);
@@ -1574,7 +1644,7 @@ P.onsubmit = e => {
   nutLuu.disabled = true; nutLuu.textContent = 'Đang gửi…';
   const duoc = kq => {
     const anh = LOAI.flatMap(([l]) => anhMoi[l].map(b => [l, b]));
-    xong(); trung = ''; tuDien = {}; P.reset(); O.dt_san.value = ''; loaiTay = false; $('dan').oninput(); capLoai(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); anhDoc.clear(); kqSo = []; coTuSo = {}; vnSo = null; seriSo = ''; choDoc = 0; baoSo(''); veAnhForm(); moPhieu(false);
+    xong(); trung = ''; tuDien = {}; P.reset(); O.dt_san.value = ''; loaiTay = false; $('dan').oninput(); capLoai(); anhMoi = {so:[], nha:[], quy_hoach:[]}; mucForm = ''; luotForm++; daDocSo.clear(); anhDoc.clear(); kqSo = []; kqTheo.clear(); coTuSo = {}; vnSo = null; seriSo = ''; choDoc = 0; baoSo(''); veAnhForm(); moPhieu(false);
     khoang = 0; loaiXem = ''; trangThai = ''; $('tim').value = ''; $('cacloc').querySelectorAll('input').forEach(i => i.value = '');
     if (!nhanGoi(kq)) return;
     const m = nha.find(x => x.ma_can === kq.ma);
