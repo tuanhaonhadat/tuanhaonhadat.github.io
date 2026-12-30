@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif;color:#111}
 #map{position:fixed;inset:0;background:#f3f6f7;font:inherit}
-.leaflet-tile-pane{filter:saturate(.55) brightness(1.09) contrast(.88)}
+.leaflet-tile-pane img{filter:saturate(.55) brightness(1.09) contrast(.88)}
 .leaflet-marker-icon.o{width:auto!important;height:auto!important}
 .gia{position:absolute;transform:translate(-50%,-50%);padding:9px 16px;border-radius:99px;background:#fff;color:#111;font-weight:700;font-size:18px;line-height:1.2;white-space:nowrap;box-shadow:0 3px 12px #0004;cursor:pointer}
 .gia.co{padding:6px 14px 7px;border-radius:16px;text-align:center}
@@ -347,7 +347,32 @@ let nha = [], khoang = 0, trangThai = '', dangChon = null, hen;
 
 const map = L.map('map', {zoomControl:false}).setView([10.8, 106.65], 13);
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, referrerPolicy:'strict-origin-when-cross-origin', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+// DNS mot so nha mang tra sai dia chi tile.openstreetmap.org nen ban do trang: tu chuyen sang nguon khac cung du lieu, nho 1 ngay
+const NGUON = ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'https://tile.openstreetmap.de/{z}/{x}/{y}.png', 'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png'];
+let nguon = 0, lucDoi = 0, choDoi = 3000; try { const [i, luc] = (localStorage.getItem('nguon_bd') || '').split(' '); if (NGUON[i] && Date.now() - luc < 864e5) nguon = +i; } catch (e) {}
+function doiNguon() {
+  if (navigator.onLine === false || Date.now() - lucDoi < choDoi) return;
+  if (lucDoi) choDoi = Math.min(choDoi * 2, 60000); lucDoi = Date.now(); nguon = (nguon + 1) % NGUON.length;
+  try { localStorage.setItem('nguon_bd', nguon + ' ' + lucDoi); } catch (e) {}
+  nen.setUrl(NGUON[nguon]);
+}
+const nen = L.tileLayer(NGUON[nguon], {maxZoom:19, referrerPolicy:'strict-origin-when-cross-origin', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+// O ban do tai hong hay treo thi Leaflet bo trang luon: tu tai lai, gian dan, toi da 6 lan moi o
+function vaBanDo(tuDau) {
+  if (document.hidden) return;
+  const nay = Date.now(); let hu = 0;
+  for (const k in nen._tiles) {
+    const o = nen._tiles[k].el; if (o.classList.contains('leaflet-tile-loaded')) continue;
+    if (tuDau) o.lan = 0;
+    if (!o.luc) o.luc = nay;
+    const hong = o.complete && !o.naturalWidth, lan = o.lan || 0; if (hong || nay - o.luc > 9000) hu++;
+    if (lan < 6 && nay - o.luc > (hong ? 1500 : 12000) * (lan + 1)) { o.lan = lan + 1; o.luc = nay; const u = o.src; o.src = ''; o.src = u; }
+  }
+  if (hu > 1) doiNguon();
+}
+setInterval(vaBanDo, 1000);
+const moLai = () => { if (!document.hidden) { map.invalidateSize({pan:false}); vaBanDo(true); } };
+document.addEventListener('visibilitychange', moLai); addEventListener('pageshow', moLai); addEventListener('online', moLai);
 const lop = L.layerGroup().addTo(map);
 
 function bao(t, lau = 4000) { $('bao').textContent = t; $('bao').hidden = false; clearTimeout(hen); hen = setTimeout(() => $('bao').hidden = true, lau); }
@@ -946,6 +971,29 @@ const canhAnh = new IntersectionObserver(ds => ds.forEach(d => {
   canhAnh.unobserve(d.target);
   taiAnh(d.target.dataset.id).then(u => { const i = el('img'); i.src = u; i.alt = d.target.getAttribute('aria-label'); d.target.replaceChildren(i); }, () => d.target.textContent = 'Lỗi tải, bấm để thử lại');
 }));
+// Tai het hinh nha: dien thoai mo bang chia se (Luu n hinh vao Anh), may tinh luu tung file vao Downloads
+async function taiHet(n, ds, nut) {
+  const ten = String(n.dia_chi || n.ma_can).split(',')[0].replace(/[\\/:*?"<>|]+/g, '-').trim(); let xong = 0, sau = `Tải hết ${ds.length} hình`;
+  nut.disabled = true; dangGui++;
+  try {
+    const lay = a => taiAnh(a.id).catch(() => taiAnh(a.id)).then(u => {
+      nut.textContent = `Đang tải ${++xong}/${ds.length}`;
+      const [d, b] = u.split(','), kieu = (d.match(/image\/[\w+]+/) || ['image/jpeg'])[0];
+      return {b, kieu};
+    }, () => null);
+    const f = (await Promise.all(ds.map(lay))).map((x, i) => x && new File([Uint8Array.from(atob(x.b), c => c.charCodeAt(0))], `${ten} - ${i + 1}.${x.kieu.slice(6).replace('jpeg', 'jpg')}`, {type:x.kieu})).filter(Boolean);
+    const thieu = ds.length - f.length, them = thieu ? `, ${thieu} hình bị lỗi, bạn bấm lại để tải tiếp` : '';
+    if (!f.length) return bao('Không tải được hình, kiểm tra mạng rồi thử lại');
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:f})) {
+      try { await navigator.share({files:f}); if (thieu) bao(`Đã tải ${f.length} hình${them}`, 8000); }
+      catch (e) { if (e.name === 'NotAllowedError') { sau = 'Bấm lần nữa để lưu'; bao(`Đã tải xong ${f.length} hình, bấm lần nữa để lưu vào máy`, 8000); } else if (e.name !== 'AbortError') throw e; } // mang cham: dien thoai doi cham lai moi cho luu
+      return;
+    }
+    for (const x of f) { const a = el('a'); a.href = URL.createObjectURL(x); a.download = x.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); await new Promise(k => setTimeout(k, 250)); }
+    bao(`Đã tải ${f.length} hình vào thư mục Tải xuống${them}`, 8000);
+  } catch (e) { bao('Không lưu được hình: ' + e.message, 8000); }
+  finally { dangGui--; nut.disabled = false; nut.textContent = sau; }
+}
 function khungAnh(n, [loai, ten]) {
   const k = el('section', null, 'anh'), l = el('div', null, 'luoi'), ds = (n.anh || []).filter(a => a.loai === loai);
   k.dataset.loai = loai; k.tabIndex = -1; k.onpointerdown = () => mucDan = {n, loai};
@@ -953,6 +1001,7 @@ function khungAnh(n, [loai, ten]) {
     const b = el('button', 'Đang tải…'); b.type = 'button'; b.dataset.id = a.id; b.setAttribute('aria-label', `${ten} ${i + 1}`);
     b.onclick = () => xemAnh(ds, i); l.append(b); canhAnh.observe(b);
   });
+  if (loai === 'nha' && ds.length) { const t = el('button', `Tải hết ${ds.length} hình`, 'doclai'); t.type = 'button'; t.onclick = () => taiHet(n, ds, t); l.append(t); }
   if (quyen !== 'admin') { if (!ds.length) l.append(el('span', loai === 'so' && !n.cua_toi ? 'Chỉ admin và người nhập căn này xem được' : 'Chưa có')); k.append(el('h2', ten + (ds.length ? ` (${ds.length})` : '')), l); return k; }
   const nh = el('label', '+ Thêm ảnh'), f = el('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.setAttribute('aria-label', 'Thêm ' + ten.toLowerCase());
   f.onchange = () => themAnh(n, loai, [...f.files]); nh.append(f); l.append(nh);
@@ -1069,16 +1118,18 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-1';
+const BAN = '20261230-2';
+map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
   try {
     const b = (await (await fetch('ban.txt?t=' + Date.now(), {cache:'no-store'})).text()).trim();
-    if (!/^\d{8}-\d+$/.test(b) || b === BAN || dangGui || dangDocSo || !$('phieu').hidden || sessionStorage.getItem('ban') === b) return;
-    sessionStorage.setItem('ban', b); location.replace(location.pathname + '?v=' + b);
+    if (!/^\d{8}-\d+$/.test(b) || b === BAN || dangGui || dangDocSo || !$('phieu').hidden ) return;
+    const [cu, luc] = (sessionStorage.getItem('ban') || '').split(' '); if (cu === b && Date.now() - luc < 60000) return; // vua thu ma may chu con dua ban cu: doi 1 phut
+    sessionStorage.setItem('ban', b + ' ' + Date.now()); location.replace(location.pathname + '?v=' + b + '-' + Date.now());
   } catch (e) {}
 }
-document.addEventListener('visibilitychange', xemBan); setTimeout(xemBan, 4000);
+document.addEventListener('visibilitychange', xemBan); addEventListener('pageshow', xemBan); addEventListener('online', xemBan);
 function quetSo() {
   if (daQuet || TRANG !== 'admin' || quyen !== 'admin') return; daQuet = true;
   const da = new Set(soDaDoc()), ds = nha.filter(c => /^BT\d+$/i.test(c.ma_can) && (c.anh || []).some(a => a.loai === 'so' && !da.has(a.id))).sort((a, b) => !!a.vn2000 - !!b.vn2000);
