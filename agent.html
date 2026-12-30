@@ -1077,8 +1077,7 @@ function soanMoTa(n) {
   const dd = [ng && da && `${ng} x ${da}`, dt && dt + 'm2', tp, n.huong && 'hướng ' + n.huong].filter(Boolean).join(', '), cau = a => hoaDau(a.join(', ')) + '.';
   return {form:[d1, '💎 ' + dau, dd && `📍 Đặc điểm: ${dd}.`, y.uu.length && '🌟 Ưu điểm: ' + cau(y.uu), y.loi.length && '💎 Lợi ích: ' + cau(y.loi)].filter(Boolean).join('\n'), luu:y.luu, goc:g.trim()};
 }
-// ---- Ban copy de dang tin: bo huong, bo ngang x dai, dien tich so dep, so nha giau trong chu (chu so va chu cai in nghieng, dau cham in dam) ----
-const damThang = t => t.normalize('NFD').replace(/[A-Za-z0-9]/g, c => { const k = c.charCodeAt(0); return String.fromCodePoint(k < 58 ? 0x1D7CE + k - 48 : k < 91 ? 0x1D400 + k - 65 : 0x1D41A + k - 97); });
+// ---- Ban copy de dang tin: bo huong, bo ngang x dai, dien tich so dep, an phan le cua gia, tieu de dam nghieng het, so nha thanh ma tin (moi so cong 1, 9 thanh 0) ----
 function dtDep(x) { // so dep: tan cung 6, 8, 9 hoac tong cac chu so chia het cho 9; uu tien len, khong qua 3% va 2m2; cau noi ro 'so ghi' thi giu dung so
   x = so(x); if (!(x > 0)) return ''; const dep = k => /[689]$/.test(k) || k % 9 === 0;
   for (let k = Math.ceil(x); k <= Math.min(x * 1.03, x + 2); k++) if (dep(k)) return String(k);
@@ -1086,60 +1085,30 @@ function dtDep(x) { // so dep: tan cung 6, 8, 9 hoac tong cac chu so chia het ch
   return String(Math.round(x));
 }
 const soNhaGiau = n => (String(n.dia_chi || '').trim().match(/^[A-Za-z]{0,2}\d[\dA-Za-z]*(?:[/.-][\dA-Za-z]+)*(?=[\s,]|$)/) || [''])[0];
-// Chu thuong (Facebook, Zalo) khong co so in nghieng: dung kieu so khac 𝟶-𝟿; noi nhan dinh dang (Word, Gmail) thi htmlGiau cho nghieng va dam that
-const kieuGiau = c => /\d/.test(c) ? String.fromCodePoint(0x1D7F6 + +c) : c === '.' ? '．' : c === 'h' ? 'ℎ' : String.fromCodePoint(c < 'a' ? 0x1D434 + c.charCodeAt(0) - 65 : 0x1D44E + c.charCodeAt(0) - 97);
-const htmlGiau = t => [...t].map(c => { const u = c.codePointAt(0), g = u >= 0x1D7F6 && u <= 0x1D7FF ? u - 0x1D7F6 : c === 'ℎ' ? 'h' : u >= 0x1D434 && u < 0x1D44E ? String.fromCharCode(65 + u - 0x1D434) : u >= 0x1D44E && u < 0x1D468 ? String.fromCharCode(97 + u - 0x1D44E) : null;
-  return g !== null ? `<i>${g}</i>` : c === '．' ? '<b>.</b>' : c === '\n' ? '<br>' : c.replace(/[&<>]/, x => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'})[x]); }).join('');
+const maTin = dc => dc.replace(/[/-]/g, '.').toUpperCase().replace(/\d/g, c => (+c + 1) % 10);
+const tieuDeTron = t => t.split('²').map(x => x.normalize('NFKC')).join('²').replace(/D\u0335/g, 'Đ').replace(/d\u0335/g, 'đ').normalize('NFC').replace(/ {2,}/g, ' '); // go kieu chu ve chu thuong
+const damHet = t => dam(tieuDeTron(t).replace(/Đ/g, 'D\u0335').replace(/đ/g, 'd\u0335')); // khong co chu Đ dam nghieng san: dung D dam nghieng them gach ngang
+const htmlMoTa = t => { const an = x => x.replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'})[c]), [a, ...b] = t.split('\n'); return `<b><i>${an(tieuDeTron(a))}</i></b>` + b.map(x => '<br>' + an(x)).join(''); };
 function chepMoTa(t) { // chep ca ban co dinh dang lan ban chu thuong; may khong ho tro thi chi chu thuong
   const thuongThoi = () => navigator.clipboard.writeText(t); if (!navigator.clipboard) return Promise.reject();
   if (!window.ClipboardItem || !navigator.clipboard.write) return thuongThoi();
-  try { return navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t], {type:'text/plain'}), 'text/html':new Blob([htmlGiau(t)], {type:'text/html'})})]).catch(thuongThoi); } catch (e) { return thuongThoi(); }
+  try { return navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t], {type:'text/plain'}), 'text/html':new Blob([htmlMoTa(t)], {type:'text/html'})})]).catch(thuongThoi); } catch (e) { return thuongThoi(); }
 }
 function anGia(t, n) { // an phan le cua gia: 4.8 ty -> 4 TỶ?, 11.8 trieu/thang -> 11 TRIỆU/THÁNG?; muc giam gia va gia cu giu nguyen
   const thue = laThue(n), gt = so(n.gia_thue), chan = x => Math.floor(so(x.normalize('NFKC')) + 1e-9);
   t = t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*t\.?\s*(?:ỷ|ỉ)(?!\p{L})(?:\s*\d+(?![\d.,]*\s*[\p{L}]))?\s*\??/giu, (x, a) => chan(a) > 0 ? chan(a) + ' T.Ỷ?' : 'dưới 1 T.Ỷ');
   return !thue || !(gt > 0) ? t : t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*(?:triệu|tr)(?!\p{L})(\s*(?:\/|mỗi|một|1)?\s*tháng)?/giu, (x, a, b) => Math.abs(so(a.normalize('NFKC')) - gt) < .01 ? chan(a) + ' TRIỆU' + (b ? '/THÁNG?' : '?') : x);
 }
-function giauVao(t, ma) { // danh dau lan luot tung ky tu cua ma theo thu tu xuat hien trong t; tra [chu da danh dau, so ky tu da giau]
-  const a = [...t]; let k = 0;
-  for (let i = 0; i < a.length && k < ma.length; i++) if (a[i].toLowerCase() === ma[k].toLowerCase()) { a[i] = kieuGiau(a[i]); k++; }
-  return [a.join(''), k];
-}
-// Cau viet theo tung so, tung chu cua so nha. Chi la loi chuc, cam nhan; khong neu thong tin moi ve can nha
-const CAU_GIAU = {
-  0:['đón lộc 10 phương', 'nhìn là ưng 10 phần', 'vui vẻ 10 phân vẹn mười', 'niềm vui nhân lên 10 lần'],
-  1:['cả nhà về chung 1 mái ấm', 'xem 1 lần là thích', 'mỗi góc nhà 1 nét riêng', 'thêm 1 khởi đầu mới', 'chọn 1 nơi để yên tâm gắn bó'],
-  2:['trọn vẹn 2 chữ bình an', 'phúc lộc đủ 2 đường', 'sum vầy 2 bên nội ngoại', 'đẹp cả 2 bề ở và làm ăn'],
-  3:['đủ đầy 3 chữ Phúc Lộc Thọ', 'vui cả 3 bữa cơm nhà', 'vững vàng như kiềng 3 chân', 'quây quần 3 thế hệ'],
-  4:['ấm áp cả 4 mùa', 'đón tài lộc 4 phương', 'bình an suốt 4 mùa', 'khách quý 4 phương ghé chơi'],
-  5:['đón 5 phúc vào nhà', 'hài hòa 5 hành', 'mâm 5 quả ngày Tết thêm vui', 'niềm vui đủ 5 đầu ngón tay'],
-  6:['lộc 6 đầy nhà', 'số 6 mang lộc về', 'hợp người chuộng số 6', 'đầu tuần đến thứ 6 đều vui'],
-  7:['ấm cúng trọn 7 ngày trong tuần', 'rộn ràng như 7 sắc cầu vồng', 'cả 7 ngày đều muốn về nhà', 'may mắn với số 7'],
-  8:['đón tài lộc 8 phương', 'phát tài cùng số 8', 'gió lành 8 phương', 'hợp người thích số 8'],
-  9:['bước vào vận 9 hanh thông', 'bền lâu như số 9', 'vẹn tròn 9 phần 10', 'số 9 trường cửu'],
-  a:['an cư lạc nghiệp'], b:['bền lâu theo năm tháng'], c:['con cháu sum vầy'], d:['dễ ở, dễ thương'], e:['em bé vui đùa'], f:['không gian kiểu family'], g:['gia đạo êm ấm'], h:['hạnh phúc đủ đầy'], i:['ai ghé cũng thích'], j:['enjoy cuộc sống'], k:['khởi đầu thuận lợi'], l:['làm ăn phát đạt'], m:['may mắn đầy nhà'], n:['nhà vui cửa ấm'], o:['no ấm quanh năm'], p:['phúc khí đầy nhà'], q:['quây quần bên nhau'], r:['rộn tiếng cười'], s:['sum vầy sớm tối'], t:['tiền vào như nước'], u:['vui vầy sớm tối'], v:['vui nhà vui cửa'], w:['wow ngay từ cái nhìn đầu'], x:['xuân về thêm lộc'], y:['yên vui mỗi ngày'], z:['zui nhà zui cửa']
-};
-function vietTheo(con, hat) { // con: cac ky tu chua giau; moi nhom giua hai dau cham thanh mot cau, het nhom thi cham cau
-  const dung = new Set(), o = []; let ve = [], i = 0; const dong = cham => { if (ve.length) { o.push(ve.join(', ') + cham); ve = []; } else if (cham === '．' && o.length) o[o.length - 1] = o[o.length - 1].replace(/\.$/, '．'); };
-  while (i < con.length) {
-    if (con[i] === '.') { dong('．'); i++; continue; }
-    const ds = CAU_GIAU[con[i].toLowerCase()] || []; let c = ''; for (let j = 0; j < ds.length && !c; j++) { const x = ds[(hat + j) % ds.length]; if (!dung.has(x)) c = x; } c = c || ds[0]; if (!c) { i++; continue; } dung.add(c);
-    const het = con.indexOf('.', i), [t, k] = giauVao(ve.length ? c : hoaDau(c), con.slice(i, het < 0 ? con.length : het)); ve.push(t); i += k;
-  }
-  dong('.'); return o.join(' ');
-}
 function chuCopy(n) {
-  const dep = dtDep(n.dien_tich_m2), dt = so(n.dien_tich_m2), dc = soNhaGiau(n), ma = [...dc.replace(/[/-]/g, '.')], ne = x => x.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  const dep = dtDep(n.dien_tich_m2), dt = so(n.dien_tich_m2), dc = soNhaGiau(n), ne = x => x.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
   let d = soanMoTa(n).form.split('\n').map(x => x.trim()).filter(Boolean); const i0 = d.findIndex(x => /💎/u.test(x)); if (i0 > 0) d = d.slice(i0);
   const doiDt = t => t.replace(/(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)(\s*(?:m[2²]|𝒎²))/gu, (x, a, b, c) => dt && Math.abs(so(a) - dt) < .06 ? dep + '/' + dtDep(b) + c.replace('2', '²') : x).replace(/(?<![\d.,/])(\d+(?:[.,]\d+)?)(\s*)(m[2²]|𝒎²)/gu, (x, a, b, c, i, t0) => (dt && !/sổ|công nhận/i.test(t0.slice(Math.max(0, i - 25), i)) && Math.abs(so(a) - dt) < .06 ? dep : a) + b + c.replace('2', '²'));
   const boSo = t => dc.length > 1 && /\D/.test(dc) ? t.replace(new RegExp(`(^|[^\\d.,/])(?:số nhà |nhà số |số )?${[...dc].map(c => /[/.-]/.test(c) ? '[/.-]' : ne(c)).join('')}(?![\\d/]|[.,]\\d)`, 'giu'), '$1').replace(/[/.-]/.test(dc) ? new RegExp(`(hẻm|hxh|ngõ)\\s+${ne(dc.split(/[/.-]/)[0])}(?![\\p{L}\\d]|\\s*m(?!\\p{L})|[.,/]\\d)`, 'giu') : /(?!)/, '$1') : t;
   const HUONG = '(?:đông|tây|nam|bắc)', gon = t => t.replace(/(^|[,.:]\s*)[^,.:]*(?:hướng\s*:|chếch)[^,.(]*(?:\([^)]*\))?/giu, (x, a) => /(?:đông|tây|nam|bắc)/i.test(x) || /hướng\s*:/i.test(x) ? a : x).replace(new RegExp(`(?:(?:nhà|cửa|ban công|mặt tiền)\\s+)?hướng\\s*:?\\s*(?:chính\\s+)?${HUONG}(?:[\\s–-]*${HUONG})*(?!\\s*\\p{L})(?:\\s*\\([^)]*\\))?`, 'giu'), '')
     .replace(/(?:(?:dt|diện tích|kích thước|kt|đất|nhà)\s*:?\s*)?\d+(?:[.,]\d+)?\s*m?\s*[x×*]\s*\d+(?:[.,]\d+)?\s*m?(?![\p{L}\d²])/giu, '').replace(/(?:(?:chiều|bề|nhà|đất)\s+)?(?:ngang|dài)\s*:?\s*(?:rộng|khoảng|gần|hơn)?\s*\d+(?:[.,]\d+)?\s*(?:m(?![\p{L}\d²]))?/giu, '')
     .replace(/\(\s*\)/g, '').replace(/\s+([,.])/g, '$1').replace(/(?:,\s*){2,}/g, ', ').replace(/(:|\.|^)\s*,\s*/g, '$1 ').replace(/,\s*\./g, '.').replace(/ {2,}/g, ' ').trim();
-  const dau = anGia(doiDt(boSo(d[0] || '')), n).replace(/(?:dưới )?\d+ (?:T\.Ỷ\??|TRIỆU(?:\/THÁNG)?\?)/gu, damThang), than = d.slice(1).map(x => anGia(gon(doiDt(boSo(x.normalize('NFKC').normalize('NFC')))), n).replace(/\?(?=[.,])/g, '').replace(/^(\P{L}*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())).filter(x => /[\p{L}\d]/u.test(x.replace(/(?:đặc điểm|ưu điểm|lợi ích)\s*:/iu, '')));
-  let [t, k] = giauVao(than.join('\n'), ma);
-  if (k < ma.length) t = t.trim() + ' ' + vietTheo(ma.slice(k), ma.reduce((x, c) => x + c.charCodeAt(0), 0)); // mo ta khong du chu: viet them cau theo cac so con lai
-  return [dau, t.trim()].filter(Boolean).join('\n');
+  const dau = anGia(doiDt(boSo(d[0] || '')), n), than = d.slice(1).map(x => anGia(gon(doiDt(boSo(x.normalize('NFKC').normalize('NFC')))), n).replace(/\?(?=[.,])/g, '').replace(/^(\P{L}*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())).filter(x => /[\p{L}\d]/u.test(x.replace(/(?:đặc điểm|ưu điểm|lợi ích)\s*:/iu, '')));
+  return [damHet(dau), ...than, dc && 'Mã tin: ' + maTin(dc)].filter(Boolean).join('\n');
 }
 function khungMoTa(n) {
   const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); const dm = el('div', null, 'daumt'); dm.append(el('h2', 'Mô tả')); if (!KHACH) dm.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt')); k.append(dm); const c = form.indexOf('💎');
@@ -1346,7 +1315,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-23';
+const BAN = '20261230-24';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
