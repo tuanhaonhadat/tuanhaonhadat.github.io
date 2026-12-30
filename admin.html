@@ -561,6 +561,7 @@ function moThe(n) {
   const nut = el('div', null, 'nutt'), them = (t, u) => { const a = el('a', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; nut.append(a); };
   them('Chỉ đường', `https://www.google.com/maps/dir/?api=1&destination=${n.la},${n.ln}`);
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
+  them('Street View', `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.la},${n.ln}`); // Google tu lay anh duong gan ghim nhat
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
   $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
@@ -1118,7 +1119,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-2';
+const BAN = '20261230-3';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
