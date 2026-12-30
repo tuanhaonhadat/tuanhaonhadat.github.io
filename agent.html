@@ -708,6 +708,7 @@ function ganNhat(n, loai) {
   QH.ga.filter(g => g.l === loai).forEach(g => { const m = Math.hypot(...xy(g.p)); if (!ga || m < ga.m) ga = {m, ten:g.n, tt:g.t}; });
   return {tuyen, ga, ds};
 }
+const xaT = t => t.s && t.m < 300 ? 'dưới 300 m' : 'khoảng ' + xa(t.m); // tuyen so do co the lech vai tram met
 const xa = m => m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : phay(m / 1000, 1) + ' km';
 // WGS84 -> VN2000 mui 3 do, kinh tuyen truc 105°45' (TP.HCM): cong quy hoach cua Thanh pho chi nhan he nay
 function vn2000(la, ln) {
@@ -751,7 +752,7 @@ function khungQH(n) {
   if (QH) [['metro', 'Metro'], ['lrt', 'LRT'], ['sat', 'Đường sắt']].forEach(([l, ten]) => {
     const {tuyen:t, ga:g, ds} = ganNhat(n, l), p = el('p'); if (l === 'lrt' && t.m > 2000) return;
     if (t.m > 5000) p.textContent = `${ten}: chưa thấy tuyến nào trong 5 km`;
-    else { p.textContent = `${ten}: cách ${t.ten} khoảng ${xa(t.m)} (${TT[t.tt]}${t.s ? ', theo sơ đồ' : ''})`; const them = l === 'metro' ? ds.slice(1).filter(x => x.m <= 1000) : []; if (them.length) p.append(el('span', `Trong 1 km còn có: ${them.map(x => `${x.ten}, ${xa(x.m)}${x.s ? ' (theo sơ đồ)' : ''}`).join('; ')}`, 'phu')); if (g && g.m <= 5000) p.append(el('span', `Ga gần nhất: ${g.ten}, khoảng ${xa(g.m)} (${TT[g.tt]})`, 'phu')); }
+    else { p.textContent = `${ten}: cách ${t.ten} ${xaT(t)} (${TT[t.tt]}${t.s ? ', theo sơ đồ' : ''})`; const them = l === 'metro' ? ds.slice(1).filter(x => x.m <= 1000) : []; if (them.length) p.append(el('span', `Trong 1 km còn có: ${them.map(x => `${x.ten}, ${xaT(x)}${x.s ? ' (theo sơ đồ)' : ''}`).join('; ')}`, 'phu')); if (g && g.m <= 5000) p.append(el('span', `Ga gần nhất: ${g.ten}, khoảng ${xa(g.m)} (${TT[g.tt]})`, 'phu')); }
     k.append(p);
   });
   else k.append(el('p', 'Đang tải tuyến metro, đường sắt…'));
@@ -1203,7 +1204,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-12';
+const BAN = '20261230-13';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
