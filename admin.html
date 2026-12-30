@@ -1086,8 +1086,8 @@ function dtDep(x) { // so dep: tan cung 6, 8, 9 hoac tong cac chu so chia het ch
 }
 const soNhaGiau = n => (String(n.dia_chi || '').trim().match(/^[A-Za-z]{0,2}\d[\dA-Za-z]*(?:[/.-][\dA-Za-z]+)*(?=[\s,]|$)/) || [''])[0];
 const maTin = dc => dc.replace(/[/-]/g, '.').toUpperCase().replace(/\d/g, c => (+c + 1) % 10);
-const tieuDeTron = t => t.split('²').map(x => x.normalize('NFKC')).join('²').replace(/D\u0335/g, 'Đ').replace(/d\u0335/g, 'đ').normalize('NFC').replace(/ {2,}/g, ' '); // go kieu chu ve chu thuong
-const damHet = t => dam(tieuDeTron(t).replace(/Đ/g, 'D\u0335').replace(/đ/g, 'd\u0335')); // khong co chu Đ dam nghieng san: dung D dam nghieng them gach ngang
+const tieuDeTron = t => t.split('²').map(x => x.normalize('NFKC')).join('²').replace(/D\u0336/g, 'Đ').replace(/d\u0336/g, 'đ').normalize('NFC').replace(/ {2,}/g, ' '); // go kieu chu ve chu thuong
+const damHet = t => dam(tieuDeTron(t).replace(/Đ/g, 'D\u0336').replace(/đ/g, 'd\u0336')); // khong co chu Đ dam nghieng san: dung D dam nghieng them gach ngang
 const htmlMoTa = t => { const an = x => x.replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'})[c]), [a, ...b] = t.split('\n'); return `<b><i>${an(tieuDeTron(a))}</i></b>` + b.map(x => '<br>' + an(x)).join(''); };
 function chepMoTa(t) { // chep ca ban co dinh dang lan ban chu thuong; may khong ho tro thi chi chu thuong
   const thuongThoi = () => navigator.clipboard.writeText(t); if (!navigator.clipboard) return Promise.reject();
@@ -1315,7 +1315,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-24';
+const BAN = '20261230-25';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
