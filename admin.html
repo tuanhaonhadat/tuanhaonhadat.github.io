@@ -1071,7 +1071,7 @@ function soanMoTa(n) {
   const du = dt && tang && ng && da, d1 = [dc.replace(/^\d+[a-z]?(?:\/\d+[a-z]?)+/i, x => x.replace(/\//g, '.')), ...(du ? [dt, tang, ng, da] : [dt && dt + 'm2', tang && tang + ' tầng', ng && da ? `${ng}x${da}` : ng && 'ngang ' + ng]), gia, ...(pn && wc ? [pn, wc] : [pn && pn + 'PN', wc && wc + 'WC']), thong ? 'thông' : cut ? 'cụt' : '', xe && 'xe hơi', phuong && 'phường ' + phuong.toLowerCase(), quan && (/^(?:quận|huyện)/i.test(quan) ? quan : 'quận ' + quan).toLowerCase(), nay && `(${nay})`].filter(Boolean).join(' ');
   const matTien = /(?:^|[.,;]\s*|nha |ban )(?:(?:hai|\d) )?mat tien/.test(t), noi = matTien ? 'mặt tiền' : /kinh doanh/.test(t) && !/khong kinh doanh/.test(t) ? 'kinh doanh' : /lo goc|can goc|goc 2/.test(t) ? 'lô góc' : xe ? 'hẻm xe hơi' : '';
   const cuoi = [noi, phuong && (noi && !/^\d/.test(phuong) ? phuong : 'phường ' + phuong)].filter(Boolean).join(' '), tp = [tang && tang + ' tầng', pn && pn + 'PN'].filter(Boolean).join(' ');
-  const dau = dam(`${thue ? 'Cho thuê' : 'Bán'} ${(g.match(/(?:bán|cho thuê)\s+(mặt bằng|căn hộ|phòng trọ)/i) || [, 'nhà'])[1].toLowerCase()} ${quanTen || dc.replace(/^[\d./]+[a-z]?(?:\/\d+[a-z]?)*\s+/i, '')}`.trim()) + (dt ? ` (${dt}${dam('m')}²)` : '') + (tp ? ' ' + dam(tp) : '') + (cuoi ? ', ' + dam(cuoi) : '') + ' - ' + (thue ? gia : v(n.gia_ty) + ' T.ỷ');
+  const dau = dam(`${thue ? 'Cho thuê' : 'Bán'} ${(g.match(thue ? /cho thuê\s+(mặt bằng|căn hộ|phòng trọ)/i : /bán\s+(mặt bằng|căn hộ|phòng trọ)/i) || [, 'nhà'])[1].toLowerCase()} ${quanTen || dc.replace(/^[\d./]+[a-z]?(?:\/\d+[a-z]?)*\s+/i, '')}`.trim()) + (dt ? ` (${dt}${dam('m')}²)` : '') + (tp ? ' ' + dam(tp) : '') + (cuoi ? ', ' + dam(cuoi) : '') + ' - ' + (thue ? gia : v(n.gia_ty) + ' T.ỷ');
   if (!/so hong|so do|so rieng/.test(thuong(y.uu.join())) && /so hong rieng|\bshr\b/.test(thuong(n.phap_ly || ''))) y.uu.push('sổ hồng riêng');
   if (thue && so(n.le_truoc) > 0) y.uu.push(`lề trước nhà ${v(n.le_truoc)}m`); if (thue && n.vi_tri_wc) y.uu.push('toilet ' + (/^cả/i.test(n.vi_tri_wc) ? 'cả trong và ngoài phòng' : n.vi_tri_wc.toLowerCase()));
   const dd = [ng && da && `${ng} x ${da}`, dt && dt + 'm2', tp, n.huong && 'hướng ' + n.huong].filter(Boolean).join(', '), cau = a => hoaDau(a.join(', ')) + '.';
@@ -1096,7 +1096,7 @@ function chepMoTa(t) { // chep ca ban co dinh dang lan ban chu thuong; may khong
 }
 function anGia(t, n) { // an phan le cua gia: 4.8 ty -> 4 TỶ?, 11.8 trieu/thang -> 11 TRIỆU/THÁNG?; muc giam gia va gia cu giu nguyen
   const thue = laThue(n), gt = so(n.gia_thue), chan = x => Math.floor(so(x.normalize('NFKC')) + 1e-9);
-  t = t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*t\.?\s*(?:ỷ|ỉ)(?!\p{L})(?:\s*\d+(?![\d.,]*\s*[\p{L}]))?\s*\??/giu, (x, a) => chan(a) > 0 ? chan(a) + ' T.Ỷ?' : 'dưới 1 T.Ỷ');
+  t = t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*t\.?\s*(?:ỷ|ỉ)(?!\p{L})(?:\s*\d+(?![\d.,]*\s*[\p{L}]))?\s*\??/giu, (x, a) => chan(a) > 0 ? chan(a) + ' TỶ?' : 'dưới 1 TỶ');
   return !thue || !(gt > 0) ? t : t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*(?:triệu|tr)(?!\p{L})(\s*(?:\/|mỗi|một|1)?\s*tháng)?/giu, (x, a, b) => Math.abs(so(a.normalize('NFKC')) - gt) < .01 ? chan(a) + ' TRIỆU' + (b ? '/THÁNG?' : '?') : x);
 }
 const SO_M = /(\d+(?:[.,]\d+)?)(?=\s*(?:m(?![\p{L}\d²])|(?:-|–|đến)\s*\d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])))/gu, KHONG_TRUOC = /lộ giới|cách|bên hông|hẻm hông|hẻm sau|hẻm chính|hẻm lớn|hẻm phụ|vỉa hè|hẹp|có lề \d|bản vẽ sổ chỉ|sát nhà trên sổ|sẹc|xẹt|ra (?:hẻm|đường|mặt tiền)|sau nhà|sau có hẻm|nở hậu|ban công|lối đi chung|đầu hẻm rộng/iu, CO_M = new RegExp(SO_M.source, 'iu');
@@ -1134,6 +1134,14 @@ function cauDuong(than, n) { // gom moi doan ta duong thanh mot cau, bo nguon "t
   const i = ra.findIndex(x => /lợi ích\s*:/iu.test(x)); if (i >= 0) ra[i] = ra[i].replace(/^([^:]*:\s*)/u, (_, x) => x + cau + ' '); else ra.push('💎 Lợi ích: ' + cau);
   return ra;
 }
+function cauKhuVuc(than, n, dau) { // them ten phuong, quan, TP.HCM va phuong moi vao dong Dac diem: chu khach hay go tren Google
+  const [p0, q0] = String(n.phuong || '').split(/,\s*/), p = (p0 || (String(n.dia_chi).match(/phường\s+([^,]+)/iu) || [])[1] || '').replace(/^phường\s+/i, '').trim(), q = (q0 || quanTin(String(n.dia_chi || '')) || '').replace(/^(?:quận|huyện)\s+/i, '').trim();
+  const x = p && tachPhuong(p0 ? n.phuong : p, n.dia_chi), moi = x?.cu ? phuongNay(x.cu, n.la, n.ln) : [], nay = moi.length === 1 && moi[0] !== p ? ` (nay là phường ${moi[0]})` : '';
+  const quan = !q ? '' : /^\d+$/.test(q) ? 'Quận ' + q : /^(?:Bình Chánh|Hóc Môn|Nhà Bè|Củ Chi|Cần Giờ)$/.test(q) ? 'huyện ' + q : q === 'Thủ Đức' ? 'TP Thủ Đức' : 'quận ' + q, m = dau.match(/(CHO THUÊ|BÁN) (MẶT BẰNG|CĂN HỘ|PHÒNG TRỌ|NHÀ)/) || [, 'BÁN', 'NHÀ'];
+  if (!p && !quan) return than;
+  const c = hoaDau(m[2].toLowerCase()) + ' ' + m[1].toLowerCase() + ' tại ' + [p && 'phường ' + p + nay, quan, 'TP.HCM'].filter(Boolean).join(', '), i = than.findIndex(t => /đặc điểm\s*:/iu.test(t));
+  return i < 0 ? ['📍 Đặc điểm: ' + c + '.', ...than] : than.map((t, j) => j === i ? t.replace(/^([^:]*:\s*)/u, (_, a) => a + c + '. ') : t);
+}
 function chuCopy(n) {
   const dep = dtDep(n.dien_tich_m2), dt = so(n.dien_tich_m2), dc = soNhaGiau(n), ne = x => x.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
   let d = soanMoTa(n).form.split('\n').map(x => x.trim()).filter(Boolean); const i0 = d.findIndex(x => /💎/u.test(x)); if (i0 > 0) d = d.slice(i0);
@@ -1143,7 +1151,7 @@ function chuCopy(n) {
     .replace(/(?:(?:dt|diện tích|kích thước|kt|đất|nhà)\s*:?\s*)?\d+(?:[.,]\d+)?\s*m?\s*[x×*]\s*\d+(?:[.,]\d+)?\s*m?(?![\p{L}\d²])/giu, '').replace(/(?:(?:chiều|bề|nhà|đất)\s+)?(?:ngang|dài)\s*:?\s*(?:rộng|khoảng|gần|hơn)?\s*\d+(?:[.,]\d+)?\s*(?:m(?![\p{L}\d²]))?/giu, '')
     .replace(/(nở hậu[^,.:]*?)\s*:?\s*(?:ngang )?trước \d+(?:[.,]\d+)?\s*m,?\s*(?:ngang )?sau \d+(?:[.,]\d+)?\s*m/giu, '$1').replace(/(?:ngang )?(?:mặt )?(?:trước|sau) \d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])\s*(?=,|\.|nở hậu)/giu, (x, i, t) => /ngang|mặt/i.test(x) ? '' : x).replace(/(nở hậu)(?: khoảng)? \d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])/giu, '$1').replace(/\(\s*\)/g, '').replace(/\s+([,.])/g, '$1').replace(/(?:,\s*){2,}/g, ', ').replace(/(:|\.|^)\s*,\s*/g, '$1 ').replace(/,\s*\./g, '.').replace(/ {2,}/g, ' ').trim();
   const dau = anGia(doiDt(boSo(d[0] || '')), n), than = d.slice(1).map(x => anGia(gon(doiDt(boSo(x.normalize('NFKC').normalize('NFC')))), n).replace(/\?(?=[.,])/g, '').replace(/^(\P{L}*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())).filter(x => /[\p{L}\d]/u.test(x.replace(/(?:đặc điểm|ưu điểm|lợi ích)\s*:/iu, '')));
-  return [tieuDeTim(dau), ...cauDuong(than, n), dc && 'Mã tin: ' + maTin(dc)].filter(Boolean).join('\n');
+  return [tieuDeTim(dau), ...cauKhuVuc(cauDuong(than, n), n, tieuDeTim(dau)), dc && 'Mã tin: ' + maTin(dc)].filter(Boolean).join('\n');
 }
 function khungMoTa(n) {
   const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); const dm = el('div', null, 'daumt'); dm.append(el('h2', 'Mô tả')); if (!KHACH) dm.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt')); k.append(dm); const c = form.indexOf('💎');
@@ -1350,7 +1358,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-27';
+const BAN = '20261230-28';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
