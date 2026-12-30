@@ -138,7 +138,7 @@ body:not(.thue) .th,body.thue .bn,body.hoi .nh,body:not(.hoi) .hh,body.hoi.duyet
 #bangcho .ng form,#bangcho .ng .sdt{grid-column:1/-1;margin:0}#bangcho .ng form{grid-template-columns:minmax(0,1fr) auto}#bangcho .ng form button{grid-column:auto;background:#111}#bangcho .ng .sdt{justify-self:start}#bangcho input.dai{grid-column:1/-1}
 #the dd a,#the .themso{color:#0b57d0;font-weight:700;text-decoration:underline;padding:10px 0;margin:-10px 0}#the .themso{border:0;background:none;font:inherit;font-weight:700;cursor:pointer}
 a.zalo,#the .chu a.zalo,#the dd a.zalo{display:inline-grid;place-items:center;min-height:34px;margin:0 0 0 8px;padding:0 13px;border-radius:99px;background:#0068ff;color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;vertical-align:middle;white-space:nowrap}
-#bangcho .ss .hn .zl,.ss .hn .zl{background:#0068ff;color:#fff}.kz{white-space:nowrap}#bangcho .zd{margin:-4px 0 14px}#bangcho .zd .zalo{margin:0}
+#bangcho .ss .hn .zl,.ss .hn .zl{background:#0068ff;color:#fff}#the .luoi button.taihet{background:#e5322d;color:#fff;font-weight:700}.kz{white-space:nowrap}#bangcho .zd{margin:-4px 0 14px}#bangcho .zd .zalo{margin:0}
 #bangcho .khoa{color:#5b6367;text-decoration:line-through}
 #bangcho form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0 14px}#bangcho form button{grid-column:span 2;background:#e5322d;color:#fff}
 #bangcho .maoi{padding:14px;border-radius:14px;background:#eef3fb}#bangcho .maoi b{display:block;font-size:20px;letter-spacing:.06em;margin:4px 0 8px}#bangcho .maoi button{background:#111;color:#fff}
@@ -1010,7 +1010,7 @@ function khungAnh(n, [loai, ten]) {
     const b = el('button', 'Đang tải…'); b.type = 'button'; b.dataset.id = a.id; b.setAttribute('aria-label', `${ten} ${i + 1}`);
     b.onclick = () => xemAnh(ds, i); l.append(b); canhAnh.observe(b);
   });
-  if (loai === 'nha' && ds.length) { const t = el('button', `Tải hết ${ds.length} hình`, 'doclai'); t.type = 'button'; t.onclick = () => taiHet(n, ds, t); l.append(t); }
+  if (loai === 'nha' && ds.length) { const t = el('button', `Tải hết ${ds.length} hình`, 'doclai taihet'); t.type = 'button'; t.onclick = () => taiHet(n, ds, t); l.append(t); }
   if (quyen !== 'admin') { if (!ds.length) l.append(el('span', loai === 'so' && !n.cua_toi ? 'Chỉ admin và người nhập căn này xem được' : 'Chưa có')); k.append(el('h2', ten + (ds.length ? ` (${ds.length})` : '')), l); return k; }
   const nh = el('label', '+ Thêm ảnh'), f = el('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true; f.setAttribute('aria-label', 'Thêm ' + ten.toLowerCase());
   f.onchange = () => themAnh(n, loai, [...f.files]); nh.append(f); l.append(nh);
@@ -1127,7 +1127,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-4';
+const BAN = '20261230-5';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
