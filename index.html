@@ -183,6 +183,8 @@ body[data-trang=user] #cho{bottom:190px}
 .leaflet-tooltip.tentod{background:none;border:0;box-shadow:none;padding:0;font-size:13px;font-weight:700;color:#123f9c;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
 .leaflet-popup-content{font:500 14px/1.45 Quicksand,system-ui,sans-serif;margin:12px 16px}
 .leaflet-popup-content b{display:block;font-size:15px}
+.tenph span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:12.5px;font-weight:700;color:#475569;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}.vt .leaflet-control-attribution{font-size:10px}.vt .tenga{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 4px #000}.vt .tenph span{color:#ffe45c;text-shadow:0 0 3px #000,0 0 3px #000,0 0 4px #000}
+#vetinh[aria-pressed=true]{background:#111;color:#fff}
 .sb{display:grid;place-items:center;border-radius:50%;background:#123f6b;border:2px solid #fff;box-shadow:0 1px 4px #0006}.sb svg{width:14px;height:14px}
 #bangqh .cg{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;align-items:center;margin:0 0 4px;font-size:14px;font-weight:500}
 #bangqh .cg i{width:20px;height:20px;border-radius:50%;border:2px solid #1f5fe0;background:#1f5fe040;box-sizing:border-box}
@@ -266,9 +268,10 @@ body.sua .dy{display:none!important}
   <button id="vitri" aria-label="Vị trí của tôi" title="Vị trí của tôi"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg></button>
   <button id="tatca" aria-label="Xem tất cả nhà" title="Xem tất cả nhà"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="tailai" aria-label="Tải lại từ Google Sheet" title="Tải lại từ Google Sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
-  <button id="moqh" aria-label="Quy hoạch metro, đường sắt" title="Quy hoạch metro, đường sắt" aria-expanded="false" aria-controls="bangqh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button>
+  <button id="moqh" aria-label="Quy hoạch metro, ranh phường" title="Quy hoạch metro, ranh phường" aria-expanded="false" aria-controls="bangqh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button>
+  <button id="vetinh" aria-label="Ảnh vệ tinh" title="Ảnh vệ tinh" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 11.5 4-4 4 4-4 4zM9.5 4.5 7 7 3.5 3.5 6 1zM20.5 15.500 18 18l3.500 3.500L24 19zM8.200 5.800l3 3M15.300 12.800l3.500 3.500M4 14a6 6 0 0 0 6 6M4 18a2 2 0 0 0 2 2"/></svg></button>
 </div>
-<div id="bangqh" role="group" aria-label="Metro, đường sắt" hidden></div>
+<div id="bangqh" role="group" aria-label="Quy hoạch, ranh phường" hidden></div>
 <button id="nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="kh">Nhập hàng</span><span class="us">Ký gửi bán, cho thuê, thẩm định giá, kiểm tra quy hoạch</span></button>
 <button id="cho" hidden></button>
 <button id="nhac" hidden></button>
@@ -379,18 +382,30 @@ function doiNguon() {
   nen.setUrl(NGUON[nguon]);
 }
 const nen = L.tileLayer(NGUON[nguon], {maxZoom:19, referrerPolicy:'strict-origin-when-cross-origin', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+// Anh ve tinh Esri, them lop ten duong. Nho lua chon tren tung may
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const anhVT = L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Ảnh: Esri, Maxar, Earthstar Geographics'}), tenVT = L.tileLayer(ESRI + 'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, zIndex:2});
+let veTinh = false;
+function doiNen(vt) {
+  veTinh = vt; [nen, anhVT, tenVT].forEach(l => l.remove()); (vt ? [anhVT, tenVT] : [nen]).forEach(l => l.addTo(map));
+  const b = $('vetinh'), t = vt ? 'Về bản đồ thường' : 'Ảnh vệ tinh'; b.setAttribute('aria-pressed', vt); b.title = t;
+  document.documentElement.classList.toggle('vt', vt); try { localStorage.setItem('nen_vt', vt ? '1' : '0'); } catch (e) {}
+}
+$('vetinh').onclick = () => { doiNen(!veTinh); vePhuong(); };
+try { if (localStorage.getItem('nen_vt') === '1') doiNen(true); } catch (e) {}
 // O ban do tai hong hay treo thi Leaflet bo trang luon: tu tai lai, gian dan, toi da 6 lan moi o
 function vaBanDo(tuDau) {
   if (document.hidden) return;
   const nay = Date.now(); let hu = 0;
-  for (const k in nen._tiles) {
-    const o = nen._tiles[k].el; if (o.classList.contains('leaflet-tile-loaded')) continue;
+  const lopNen = veTinh ? anhVT : nen;
+  for (const k in lopNen._tiles) {
+    const o = lopNen._tiles[k].el; if (o.classList.contains('leaflet-tile-loaded')) continue;
     if (tuDau) o.lan = 0;
     if (!o.luc) o.luc = nay;
     const hong = o.complete && !o.naturalWidth, lan = o.lan || 0; if (hong || nay - o.luc > 9000) hu++;
     if (lan < 6 && nay - o.luc > (hong ? 1500 : 12000) * (lan + 1)) { o.lan = lan + 1; o.luc = nay; const u = o.src; o.src = ''; o.src = u; }
   }
-  if (hu > 1) doiNguon();
+  if (hu > 1 && !veTinh) doiNguon();
 }
 setInterval(vaBanDo, 1000);
 const moLai = () => { if (!document.hidden) { map.invalidateSize({pan:false}); vaBanDo(true); } };
@@ -652,6 +667,26 @@ function veQH() {
   });
 }
 map.on('zoomend', veQH);
+// ---- Ranh phuong, xa (phuong.json tao bang cong-cu/ranh_phuong.py tu OpenStreetMap). d: doan ranh, p.v: vong gom chi so doan, so am la dao chieu ----
+let PH = null, choPH = null, lopRanh = null, mauRanh = '';
+map.createPane('ranh').style.cssText = 'z-index:340;pointer-events:none'; map.createPane('tenph').style.cssText = 'z-index:345;pointer-events:none';
+const lopTenPh = L.layerGroup().addTo(map);
+const taiPhuong = () => choPH || (choPH = fetch('phuong.json?v=1').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  d.p.forEach(p => { p.g = p.v.map(v => v.flatMap((i, k) => { const q = i >= 0 ? d.d[i] : [...d.d[~i]].reverse(); return k ? q.slice(1) : q; })); p.b = L.latLngBounds(p.g.flat()); });
+  PH = d; vePhuong(); if (dangChon) { const y = $('the').scrollTop; moThe(dangChon); $('the').scrollTop = y; }
+}).catch(() => { choPH = null; }));
+function vePhuong() {
+  if (!PH) return;
+  const co = bat('phuong') && map.getZoom() >= 10, mau = veTinh ? '#ffe45c' : '#475569';
+  if (!lopRanh || mauRanh !== mau) { if (lopRanh) lopRanh.remove(); mauRanh = mau; lopRanh = L.polyline(PH.d, {pane:'ranh', renderer:L.canvas({pane:'ranh', padding:.3}), interactive:false, color:mau, weight:veTinh ? 2.2 : 1.6, opacity:veTinh ? 1 : .75, dashArray:'5 4', smoothFactor:1}); }
+  if (co) lopRanh.addTo(map); else lopRanh.remove();
+  lopTenPh.clearLayers(); if (!co) return;
+  const mpp = 153800 / 2 ** map.getZoom(), khung = map.getBounds(); // met moi diem anh o TP.HCM
+  PH.p.forEach(p => { if (p.r * 2 / mpp > 64 && khung.contains(p.c)) L.marker(p.c, {pane:'tenph', interactive:false, keyboard:false, icon:L.divIcon({className:'tenph', html:el('span', p.n).outerHTML, iconSize:[0, 0]})}).addTo(lopTenPh); });
+}
+map.on('moveend', vePhuong);
+const phuongTai = (la, ln) => PH ? PH.p.find(p => p.b.contains([la, ln]) && p.g.reduce((c, v) => { for (let i = 1; i < v.length; i++) { const a = v[i - 1], b = v[i]; if ((a[0] > la) !== (b[0] > la) && ln < (b[1] - a[1]) * (la - a[0]) / (b[0] - a[0]) + a[1]) c = !c; } return c; }, false)) : null;
+setTimeout(taiPhuong, 1200);
 const net = t => `<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h34" stroke="${t.m}" stroke-width="5" ${NET[t.t] ? `stroke-dasharray="${NET[t.t]}"` : ''}/></svg>`;
 const dai = t => t.c && t.c.startsWith('Mới có hình') ? `đã vẽ ${phay(t.km, 1)} km` : t.l === 'sat' ? '' : `khoảng ${phay(t.km, 1)} km`;
 const soGa = t => t.ga.length && !/^Chưa có vị trí ga/.test(t.c || '') ? `${t.ga.length} ga có vị trí` : '';
@@ -663,14 +698,17 @@ function chonTuyen(t) {
 function veBangQH() {
   const b = $('bangqh'), t = tuyenChon, nut = (c, cls, f) => { const x = el('button', c, cls); x.type = 'button'; x.onclick = f; return x; };
   b.classList.toggle('mot', !!t);
-  if (!QH) return b.replaceChildren(el('h2', 'Metro, đường sắt'), el('p', 'Đang tải…'));
+  if (!QH) return b.replaceChildren(el('h2', 'Quy hoạch, ranh phường'), el('p', 'Đang tải…'));
   if (t) {
     const ol = el('ol'); ol.style.setProperty('--m', t.m);
     if (soGa(t)) t.ga.forEach(i => { const g = QH.ga[i], li = el('li'), x = nut(null, '', () => { map.setView(g.p, 15, {animate:false}); if (innerWidth < 700) map.panBy([0, 110], {animate:false}); }); x.append(el('i'), el('span', g.n)); li.append(x); ol.append(li); });
     b.replaceChildren(nut('‹ Tất cả tuyến', 'lui', () => { tuyenChon = null; veQH(); veBangQH(); }), el('h2', t.n), el('p', [TT[t.t], dai(t), soGa(t)].filter(Boolean).join(', '), 'so'), ...(t.c ? [el('p', t.c)] : []), ol);
     b.scrollTop = 0; return;
   }
-  const o = [el('h2', 'Metro, đường sắt')];
+  const o = [el('h2', 'Quy hoạch, ranh phường')];
+  { const l = el('label'), i = el('input'); i.type = 'checkbox'; i.checked = bat('phuong'); i.id = 'lopphuong';
+    i.onchange = () => { nhoLop.phuong = i.checked; try { localStorage.setItem('lop_qh', JSON.stringify(nhoLop)); } catch (e) {} if (i.checked && !PH) taiPhuong().then(() => { if (!PH) bao('Chưa tải được ranh phường, thử lại sau'); }); vePhuong(); };
+    l.append(i, 'Ranh phường, xã'); o.push(l); }
   for (const k in LOP) {
     const l = el('label'), i = el('input'); i.type = 'checkbox'; i.checked = bat(k); i.id = 'lop' + k;
     i.onchange = () => { nhoLop[k] = i.checked; try { localStorage.setItem('lop_qh', JSON.stringify(nhoLop)); } catch (e) {} veQH(); };
@@ -688,7 +726,7 @@ function veBangQH() {
   [['kt', 'Đang chạy'], ['xd', 'Đang xây'], ['qh', 'Quy hoạch: metro', 'metro'], ['qh', 'Quy hoạch: đường sắt nhẹ LRT', 'lrt'], ['qh', 'Quy hoạch: xe buýt nhanh BRT', 'brt'], ['qh', 'Quy hoạch: đường sắt', 'sat']].forEach(([k, ten, l]) => o.push(el('h3', ten), ...QH.tuyen.filter(t => t.t === k && (!l || t.l === l)).sort((a, b) => (a.l > b.l) - (a.l < b.l) || a.n.localeCompare(b.n, 'vi', {numeric:true})).map(hop)));
   const p = el('p', 'Đủ 18 tuyến metro, 14 tuyến LRT và BRT theo quy hoạch TP.HCM đến năm 2050 (Quyết định 7308 ngày 31/10/2026). Hướng tuyến còn thiếu lấy theo '), a = el('a', 'bản đồ VnExpress');
   a.href = 'https://vnexpress.net/tra-cuu-nha-ban-gan-tuyen-metro-nao-trong-quy-hoach-tp-hcm-5161325.html'; a.target = '_blank'; a.rel = 'noopener'; p.append(a, ', phần còn lại từ OpenStreetMap.');
-  b.replaceChildren(...o, p, el('p', 'Chỉ để tham khảo, không phải căn cứ giải tỏa. Hướng tuyến và vị trí ga còn thay đổi ở các bước sau.'));
+  b.replaceChildren(...o, p, el('p', 'Chỉ để tham khảo, không phải căn cứ giải tỏa. Hướng tuyến và vị trí ga còn thay đổi ở các bước sau. Ranh 168 phường, xã, đặc khu lấy từ OpenStreetMap ngày 30/12/2026.'));
 }
 function xemTuyen(t) {
   const hep = innerWidth < 700, h = $('bangqh').offsetHeight;
@@ -745,7 +783,9 @@ function khungQH(n) {
   const k = el('section', null, 'qh'); k.append(el('h2', 'Thửa đất, đường, quy hoạch'));
   const dl = el('dl'), tin = duongTin(n.mo_ta_day_du || n.mo_ta), dg = n.duong || tin;
   [['Số tờ', n.so_to], ['Số thửa', n.so_thua], ['Phường', n.phuong], ['Đường', dg]].forEach(([t, v]) => {
-    const d = el('dd', v || 'chưa có', v ? '' : 'trong'); if (t === 'Đường' && !n.duong && v) d.append(el('span', 'theo mô tả', 'phu')); dl.append(el('dt', t), d);
+    const d = el('dd', v || 'chưa có', v ? '' : 'trong'); if (t === 'Đường' && !n.duong && v) d.append(el('span', 'theo mô tả', 'phu'));
+    if (t === 'Phường') { const p = phuongTai(n.la, n.ln); if (p && thuong(p.n.replace(/^(Phường|Xã|Đặc khu)\s+/, '')) !== thuong(String(v || '').replace(/^(phường|xã)\s+/i, ''))) d.append(el('span', `theo vị trí ghim: ${p.n} (tên mới)`, 'phu')); }
+    dl.append(el('dt', t), d);
   });
   const xt = xeThong(n); [['Xe', xt.xe], ['Thông/cụt', xt.thong]].forEach(([t, v]) => dl.append(el('dt', t), el('dd', v || 'chưa có', v ? '' : 'trong')));
   k.append(dl);
@@ -1204,7 +1244,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-13';
+const BAN = '20261230-14';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
