@@ -50,6 +50,13 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 @media(hover:none){.mui{display:none}}
 #loc button[aria-pressed=true]{background:#111;color:#fff}
 :is(button,input,select,a):focus-visible{outline:3px solid #1a73e8;outline-offset:1px}
+#chumau{position:fixed;z-index:890;top:122px;right:10px;width:172px;background:#fffffff2;border-radius:12px;box-shadow:0 2px 8px #0003;font-size:11.5px;line-height:1.3;color:#111}
+#chumau:not([open]){width:auto}
+#chumau summary{padding:7px 11px;min-height:30px;font-weight:700;cursor:pointer}
+#chumau ul{list-style:none;margin:0;padding:0 11px 9px;display:grid;gap:5px}
+#chumau li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:7px;align-items:start}
+#chumau i{width:20px;height:12px;margin-top:1px;border-radius:4px}
+@media(min-width:1000px){#chumau{top:12px;right:12px;width:200px}#day{max-width:calc(100% - 214px)}}
 #nut{position:fixed;z-index:900;left:12px;bottom:28px;display:flex;gap:10px}
 #nut button{width:52px;height:52px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 12px #0004;cursor:pointer;display:grid;place-items:center}
 #nut svg{width:24px;height:24px}
@@ -241,6 +248,13 @@ body.sua .dy{display:none!important}
     <button id="phai" class="mui" aria-label="Xem khoảng giá sau" hidden>›</button>
   </div>
 </div>
+<details id="chumau" class="kh" open><summary>Màu khung giá</summary><ul>
+  <li><i style="background:#e5322d"></i>Đơn giá rẻ nhất trong 3 km</li>
+  <li><i style="background:linear-gradient(90deg,#ffee99,#ffb300)"></i>Nên gọi chủ: có căn cùng cỡ rẻ hơn, hoặc sắp tới hạn 60 ngày</li>
+  <li><i style="background:#fff;box-shadow:inset 0 0 0 1px #8b9297"></i>Nhà bán bình thường</li>
+  <li><i style="background:#1557b0"></i>Cho thuê</li>
+  <li><i style="background:#4a5157"></i>Đã bán, đã cho thuê</li>
+</ul></details>
 <div id="dauu" class="us"><button type="button" id="dangky">Đăng ký làm agent</button><a href="agent">Vào trang agent</a></div>
 <div id="nut">
   <button id="vitri" aria-label="Vị trí của tôi" title="Vị trí của tôi"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg></button>
@@ -376,6 +390,8 @@ setInterval(vaBanDo, 1000);
 const moLai = () => { if (!document.hidden) { map.invalidateSize({pan:false}); vaBanDo(true); } };
 document.addEventListener('visibilitychange', moLai); addEventListener('pageshow', moLai); addEventListener('online', moLai);
 const lop = L.layerGroup().addTo(map);
+try { if (localStorage.getItem('chu_mau') === '0') $('chumau').open = false; } catch (e) {} // nho lua chon thu gon tren tung may
+$('chumau').ontoggle = () => { try { localStorage.setItem('chu_mau', $('chumau').open ? '1' : '0'); } catch (e) {} };
 
 function bao(t, lau = 4000) { $('bao').textContent = t; $('bao').hidden = false; clearTimeout(hen); hen = setTimeout(() => $('bao').hidden = true, lau); }
 function el(ten, chu, cls) { const e = document.createElement(ten); if (chu != null) e.textContent = chu; if (cls) e.className = cls; return e; }
@@ -1127,7 +1143,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-5';
+const BAN = '20261230-6';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
