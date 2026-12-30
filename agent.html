@@ -1078,7 +1078,7 @@ function soanMoTa(n) {
   return {form:[d1, '💎 ' + dau, dd && `📍 Đặc điểm: ${dd}.`, y.uu.length && '🌟 Ưu điểm: ' + cau(y.uu), y.loi.length && '💎 Lợi ích: ' + cau(y.loi)].filter(Boolean).join('\n'), luu:y.luu, goc:g.trim()};
 }
 // ---- Ban copy de dang tin: bo huong, bo ngang x dai, dien tich so dep, so nha giau trong chu (chu so va chu cai in nghieng, dau cham in dam) ----
-const MOC = [['chợ Bến Thành', 10.7725, 106.698], ['Landmark 81', 10.7949, 106.7219], ['sân bay Tân Sơn Nhất', 10.8132, 106.6625], ['công viên Đầm Sen', 10.7687, 106.6355], ['bệnh viện Chợ Rẫy', 10.7577, 106.6594], ['bến xe Miền Tây', 10.7407, 106.6187], ['chợ Bình Tây', 10.7497, 106.6511], ['Đại học Bách Khoa', 10.7721, 106.6579], ['Aeon Tân Phú', 10.8018, 106.618], ['Aeon Bình Tân', 10.7427, 106.6119]];
+const damThang = t => t.normalize('NFD').replace(/[A-Za-z0-9]/g, c => { const k = c.charCodeAt(0); return String.fromCodePoint(k < 58 ? 0x1D7CE + k - 48 : k < 91 ? 0x1D400 + k - 65 : 0x1D41A + k - 97); });
 function dtDep(x) { // so dep: tan cung 6, 8, 9 hoac tong cac chu so chia het cho 9; uu tien len, khong qua 3% va 2m2; cau noi ro 'so ghi' thi giu dung so
   x = so(x); if (!(x > 0)) return ''; const dep = k => /[689]$/.test(k) || k % 9 === 0;
   for (let k = Math.ceil(x); k <= Math.min(x * 1.03, x + 2); k++) if (dep(k)) return String(k);
@@ -1097,7 +1097,7 @@ function chepMoTa(t) { // chep ca ban co dinh dang lan ban chu thuong; may khong
 }
 function anGia(t, n) { // an phan le cua gia: 4.8 ty -> 4 TỶ?, 11.8 trieu/thang -> 11 TRIỆU/THÁNG?; muc giam gia va gia cu giu nguyen
   const thue = laThue(n), gt = so(n.gia_thue), chan = x => Math.floor(so(x.normalize('NFKC')) + 1e-9);
-  t = t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*t\.?\s*(?:ỷ|ỉ)(?!\p{L})(?:\s*\d+(?![\d.,]*\s*[\p{L}]))?\s*\??/giu, (x, a) => chan(a) > 0 ? chan(a) + ' TỶ?' : 'dưới 1 TỶ');
+  t = t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*t\.?\s*(?:ỷ|ỉ)(?!\p{L})(?:\s*\d+(?![\d.,]*\s*[\p{L}]))?\s*\??/giu, (x, a) => chan(a) > 0 ? chan(a) + ' T.Ỷ?' : 'dưới 1 T.Ỷ');
   return !thue || !(gt > 0) ? t : t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*(?:triệu|tr)(?!\p{L})(\s*(?:\/|mỗi|một|1)?\s*tháng)?/giu, (x, a, b) => Math.abs(so(a.normalize('NFKC')) - gt) < .01 ? chan(a) + ' TRIỆU' + (b ? '/THÁNG?' : '?') : x);
 }
 function giauVao(t, ma) { // danh dau lan luot tung ky tu cua ma theo thu tu xuat hien trong t; tra [chu da danh dau, so ky tu da giau]
@@ -1113,19 +1113,10 @@ function chuCopy(n) {
   const HUONG = '(?:đông|tây|nam|bắc)', gon = t => t.replace(/(^|[,.:]\s*)[^,.:]*(?:hướng\s*:|chếch)[^,.(]*(?:\([^)]*\))?/giu, (x, a) => /(?:đông|tây|nam|bắc)/i.test(x) || /hướng\s*:/i.test(x) ? a : x).replace(new RegExp(`(?:(?:nhà|cửa|ban công|mặt tiền)\\s+)?hướng\\s*:?\\s*(?:chính\\s+)?${HUONG}(?:[\\s–-]*${HUONG})*(?!\\s*\\p{L})(?:\\s*\\([^)]*\\))?`, 'giu'), '')
     .replace(/(?:(?:dt|diện tích|kích thước|kt|đất|nhà)\s*:?\s*)?\d+(?:[.,]\d+)?\s*m?\s*[x×*]\s*\d+(?:[.,]\d+)?\s*m?(?![\p{L}\d²])/giu, '').replace(/(?:(?:chiều|bề|nhà|đất)\s+)?(?:ngang|dài)\s*:?\s*(?:rộng|khoảng|gần|hơn)?\s*\d+(?:[.,]\d+)?\s*(?:m(?![\p{L}\d²]))?/giu, '')
     .replace(/\(\s*\)/g, '').replace(/\s+([,.])/g, '$1').replace(/(?:,\s*){2,}/g, ', ').replace(/(:|\.|^)\s*,\s*/g, '$1 ').replace(/,\s*\./g, '.').replace(/ {2,}/g, ' ').trim();
-  const dau = anGia(doiDt(boSo(d[0] || '')), n), than = d.slice(1).map(x => anGia(gon(doiDt(boSo(x.normalize('NFKC').normalize('NFC')))), n).replace(/^(\P{L}*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())).filter(x => /[\p{L}\d]/u.test(x.replace(/(?:đặc điểm|ưu điểm|lợi ích)\s*:/iu, '')));
-  let [t, k] = giauVao(than.join('\n'), ma), them = [];
-  // chu trong mo ta khong du thi them cau co that: khoang cach duong chim bay, so toilet, ngay dang
-  const cau = n.la > 0 ? MOC.map(([ten, a, b]) => [Math.hypot((n.la - a) * 110.57, (n.ln - b) * 109.4), ten]).filter(x => x[0] >= .5 && x[0] < 15).map(([km, ten]) => `Cách ${ten} khoảng ${km.toFixed(1)}km.`) : [];
-  if (so(n.so_wc) > 0) cau.push(`Nhà có ${so(n.so_wc)} toilet.`); if (dep) cau.push(`Diện tích ${dep}m².`);
-  cau.push('Đăng ngày ' + new Date().toLocaleDateString('en-GB') + '.');
-  while (k < ma.length && them.length < 4) {
-    const con = ma.slice(k), tot = cau.map((c, i) => [giauVao(c, con)[1], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1])[0]; if (!tot || !tot[0]) break;
-    const [x, m] = giauVao(cau.splice(tot[1], 1)[0], con); them.push(x); k += m;
-  }
-  if (them.some(x => /^\P{L}*[C𝐶𝑐]ách|^𝐶/u.test(x))) them.push('(Khoảng cách tính theo đường thẳng.)');
-  if (k < ma.length) { them.push('Mã tin: ' + ma.slice(k).map(kieuGiau).join('')); k = ma.length; }
-  return [dau, t, them.length && '📌 Thông tin thêm: ' + them.join(' ')].filter(Boolean).join('\n');
+  const dau = anGia(doiDt(boSo(d[0] || '')), n).replace(/(?:dưới )?\d+ (?:T\.Ỷ\??|TRIỆU(?:\/THÁNG)?\?)/gu, damThang), than = d.slice(1).map(x => anGia(gon(doiDt(boSo(x.normalize('NFKC').normalize('NFC')))), n).replace(/^(\P{L}*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())).filter(x => /[\p{L}\d]/u.test(x.replace(/(?:đặc điểm|ưu điểm|lợi ích)\s*:/iu, '')));
+  let [t, k] = giauVao(than.join('\n'), ma);
+  if (k < ma.length) t += ' ' + ma.slice(k).map(kieuGiau).join(''); // mo ta khong du chu: phan con lai cua so nha dat cuoi bai, khong them cau nao
+  return [dau, t.trim()].filter(Boolean).join('\n');
 }
 function khungMoTa(n) {
   const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); const dm = el('div', null, 'daumt'); dm.append(el('h2', 'Mô tả')); if (!KHACH) dm.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt')); k.append(dm); const c = form.indexOf('💎');
@@ -1332,7 +1323,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-21';
+const BAN = '20261230-22';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
