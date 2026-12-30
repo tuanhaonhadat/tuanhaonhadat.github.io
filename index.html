@@ -60,6 +60,7 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 #nut{position:fixed;z-index:900;left:12px;bottom:28px;display:flex;gap:10px}
 #nut button{width:52px;height:52px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 12px #0004;cursor:pointer;display:grid;place-items:center}
 #nut svg{width:24px;height:24px}
+#nut{flex-wrap:wrap-reverse;max-width:calc(100vw - 76px);pointer-events:none}#nut>*{pointer-events:auto}#vetc{order:9;height:52px;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;border-radius:99px;background:#a81e1e;color:#fff;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 12px #0004}body[data-trang=agent] #vetc{display:none}
 #bao{position:fixed;z-index:1200;pointer-events:none;left:50%;top:124px;transform:translateX(-50%);width:max-content;max-width:90vw;background:#111;color:#fff;padding:10px 18px;border-radius:14px}
 #the{position:fixed;z-index:1100;left:12px;bottom:12px;width:min(420px,calc(100vw - 24px));max-height:min(70vh,620px);overflow:auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 40px #0005}
 #nhap{position:fixed;z-index:900;right:10px;bottom:112px;height:52px;padding:0 20px 0 16px;border:0;border-radius:99px;background:#e5322d;color:#fff;font:inherit;box-shadow:0 3px 14px #0005;cursor:pointer;display:flex;align-items:center;gap:8px}
@@ -111,7 +112,7 @@ body:not(.thue) .th,body.thue .bn,body.hoi .nh,body:not(.hoi) .hh,body.hoi.duyet
 #cactang{grid-column:span 6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#cactang p{grid-column:span 3;margin:0 0 -6px;font-size:14px}#phieu #cactang label{grid-column:span 1}
 #dauu{position:fixed;z-index:1000;top:12px;right:12px;display:flex;gap:8px}
 #dauu>*{height:48px;display:grid;place-items:center;padding:0 16px;border:0;border-radius:99px;background:#fff;color:#111;font:inherit;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 10px #0003;cursor:pointer}
-#dauu a{background:#111;color:#fff}
+#dauu a{background:#111;color:#fff}#dauu .tc{background:#a81e1e;font-weight:700}#dauu{flex-wrap:wrap;justify-content:flex-end;left:12px;pointer-events:none}#dauu>*{pointer-events:auto}
 #capma{min-height:52px;border:0;border-radius:99px;background:#e5322d;color:#fff;font:inherit;font-size:16px;cursor:pointer}
 #cho{position:fixed;z-index:900;right:10px;bottom:174px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#111;color:#fff;font:inherit;box-shadow:0 3px 14px #0005;cursor:pointer}
 #nhac{position:fixed;z-index:900;right:10px;bottom:232px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:#111;font:inherit;box-shadow:0 3px 14px #0005;cursor:pointer}
@@ -264,8 +265,9 @@ body.sua .dy{display:none!important}
   <li><i style="background:#1557b0"></i>Cho thuê</li>
   <li><i style="background:#4a5157"></i>Đã bán, đã cho thuê</li>
 </ul></details>
-<div id="dauu" class="us"><button type="button" id="dangky">Đăng ký làm agent</button><a href="agent">Vào trang agent</a></div>
+<div id="dauu" class="us"><a class="tc" href="/trangchu/">Trang chủ</a><button type="button" id="dangky">Đăng ký làm agent</button><a href="agent">Vào trang agent</a></div>
 <div id="nut">
+  <a id="vetc" class="kh" href="/trangchu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/></svg>Trang chủ</a>
   <button id="vitri" aria-label="Vị trí của tôi" title="Vị trí của tôi"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg></button>
   <button id="tatca" aria-label="Xem tất cả nhà" title="Xem tất cả nhà"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="tailai" aria-label="Tải lại từ Google Sheet" title="Tải lại từ Google Sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
@@ -1358,7 +1360,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-28';
+const BAN = '20261231-29';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
