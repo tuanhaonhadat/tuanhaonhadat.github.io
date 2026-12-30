@@ -229,7 +229,7 @@ body[data-trang=user] #cho{bottom:190px}
 body.sua .dy{display:none!important}
 #the .dong{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:#f0f2f3;font:inherit;font-size:22px;cursor:pointer}
 #the dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;margin:16px 0;font-size:15px;font-weight:500}
-#the .mota h2{font-size:18px;margin:0 0 8px}#the .mota p{margin:0 0 10px;font-size:15px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}#the .formmt{white-space:pre-line}#the .copymt{display:block;width:100%;min-height:46px;margin:0 0 14px;border:0;border-radius:23px;background:#0b57d0;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}#the .luumt{color:#8a3b00}#the .mota summary{cursor:pointer;min-height:44px;line-height:44px;font-size:15px;color:#0b57d0}
+#the .mota h2{font-size:18px;margin:0 0 8px}#the .mota p{margin:0 0 10px;font-size:15px;font-weight:500;line-height:1.5;overflow-wrap:anywhere}#the .formmt{white-space:pre-line}#the .daumt{display:flex;align-items:center;gap:12px;margin:0 0 8px}#the .daumt h2{margin:0}#the .copymt{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#0b57d0;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}#the .luumt{color:#8a3b00}#the .mota summary{cursor:pointer;min-height:44px;line-height:44px;font-size:15px;color:#0b57d0}
 #the dt{color:#5b6367}#the dd{margin:0;overflow-wrap:anywhere}
 .nutt{display:flex;gap:8px;flex-wrap:wrap}
 .nutt a{flex:1;min-width:130px;text-align:center;padding:12px;border-radius:99px;text-decoration:none;background:#f0f2f3;color:#111}
@@ -1123,9 +1123,8 @@ function chuCopy(n) {
   return [dau, t, them.length && '📌 Thông tin thêm: ' + them.join(' ')].filter(Boolean).join('\n');
 }
 function khungMoTa(n) {
-  const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); k.append(el('h2', 'Mô tả')); const c = form.indexOf('💎');
+  const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); const dm = el('div', null, 'daumt'); dm.append(el('h2', 'Mô tả')); if (!KHACH) dm.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt')); k.append(dm); const c = form.indexOf('💎');
   if (c > 0) k.append(el('p', form.slice(0, c).trim(), 'formmt')); k.append(el('p', form.slice(Math.max(c, 0)), 'formmt dangtin'));
-  if (!KHACH) k.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt'));
   if (luu.length) k.append(el('p', 'Lưu ý khi tư vấn: ' + luu.join(', ') + '.', 'luumt'));
   if (goc) { const d = el('details'); d.append(el('summary', 'Xem tin gốc'), el('p', goc, 'formmt')); k.append(d); }
   return k;
@@ -1328,7 +1327,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-19';
+const BAN = '20261230-20';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
