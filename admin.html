@@ -1087,7 +1087,7 @@ function dtDep(x) { // so dep: tan cung 6, 8, 9 hoac tong cac chu so chia het ch
 const soNhaGiau = n => (String(n.dia_chi || '').trim().match(/^[A-Za-z]{0,2}\d[\dA-Za-z]*(?:[/.-][\dA-Za-z]+)*(?=[\s,]|$)/) || [''])[0];
 const maTin = dc => dc.replace(/[/-]/g, '.').toUpperCase().replace(/\d/g, c => (+c + 1) % 10);
 const tieuDeTron = t => t.split('²').map(x => x.normalize('NFKC')).join('²').replace(/D\u0336/g, 'Đ').replace(/d\u0336/g, 'đ').normalize('NFC').replace(/ {2,}/g, ' '); // go kieu chu ve chu thuong
-const damHet = t => dam(tieuDeTron(t).replace(/Đ/g, 'D\u0336').replace(/đ/g, 'd\u0336')); // khong co chu Đ dam nghieng san: dung D dam nghieng them gach ngang
+const tieuDeTim = t => tieuDeTron(t).replace(/²/g, '2').toUpperCase(); // tieu de dang tin: chu Viet that, viet hoa cho noi, de Google va mang xa hoi tim thay
 const htmlMoTa = t => { const an = x => x.replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'})[c]), [a, ...b] = t.split('\n'); return `<b><i>${an(tieuDeTron(a))}</i></b>` + b.map(x => '<br>' + an(x)).join(''); };
 function chepMoTa(t) { // chep ca ban co dinh dang lan ban chu thuong; may khong ho tro thi chi chu thuong
   const thuongThoi = () => navigator.clipboard.writeText(t); if (!navigator.clipboard) return Promise.reject();
@@ -1143,7 +1143,7 @@ function chuCopy(n) {
     .replace(/(?:(?:dt|diện tích|kích thước|kt|đất|nhà)\s*:?\s*)?\d+(?:[.,]\d+)?\s*m?\s*[x×*]\s*\d+(?:[.,]\d+)?\s*m?(?![\p{L}\d²])/giu, '').replace(/(?:(?:chiều|bề|nhà|đất)\s+)?(?:ngang|dài)\s*:?\s*(?:rộng|khoảng|gần|hơn)?\s*\d+(?:[.,]\d+)?\s*(?:m(?![\p{L}\d²]))?/giu, '')
     .replace(/(nở hậu[^,.:]*?)\s*:?\s*(?:ngang )?trước \d+(?:[.,]\d+)?\s*m,?\s*(?:ngang )?sau \d+(?:[.,]\d+)?\s*m/giu, '$1').replace(/(?:ngang )?(?:mặt )?(?:trước|sau) \d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])\s*(?=,|\.|nở hậu)/giu, (x, i, t) => /ngang|mặt/i.test(x) ? '' : x).replace(/(nở hậu)(?: khoảng)? \d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])/giu, '$1').replace(/\(\s*\)/g, '').replace(/\s+([,.])/g, '$1').replace(/(?:,\s*){2,}/g, ', ').replace(/(:|\.|^)\s*,\s*/g, '$1 ').replace(/,\s*\./g, '.').replace(/ {2,}/g, ' ').trim();
   const dau = anGia(doiDt(boSo(d[0] || '')), n), than = d.slice(1).map(x => anGia(gon(doiDt(boSo(x.normalize('NFKC').normalize('NFC')))), n).replace(/\?(?=[.,])/g, '').replace(/^(\P{L}*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())).filter(x => /[\p{L}\d]/u.test(x.replace(/(?:đặc điểm|ưu điểm|lợi ích)\s*:/iu, '')));
-  return [damHet(dau), ...cauDuong(than, n), dc && 'Mã tin: ' + maTin(dc)].filter(Boolean).join('\n');
+  return [tieuDeTim(dau), ...cauDuong(than, n), dc && 'Mã tin: ' + maTin(dc)].filter(Boolean).join('\n');
 }
 function khungMoTa(n) {
   const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); const dm = el('div', null, 'daumt'); dm.append(el('h2', 'Mô tả')); if (!KHACH) dm.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt')); k.append(dm); const c = form.indexOf('💎');
@@ -1350,7 +1350,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-26';
+const BAN = '20261230-27';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
