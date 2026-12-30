@@ -1077,7 +1077,7 @@ function soanMoTa(n) {
   const dd = [ng && da && `${ng} x ${da}`, dt && dt + 'm2', tp, n.huong && 'hướng ' + n.huong].filter(Boolean).join(', '), cau = a => hoaDau(a.join(', ')) + '.';
   return {form:[d1, '💎 ' + dau, dd && `📍 Đặc điểm: ${dd}.`, y.uu.length && '🌟 Ưu điểm: ' + cau(y.uu), y.loi.length && '💎 Lợi ích: ' + cau(y.loi)].filter(Boolean).join('\n'), luu:y.luu, goc:g.trim()};
 }
-// ---- Ban copy de dang tin: bo huong, bo ngang x dai, dien tich so dep, so nha giau trong chu (chu so in dam, chu cai in nghieng, dau cham thanh dau cham rong) ----
+// ---- Ban copy de dang tin: bo huong, bo ngang x dai, dien tich so dep, so nha giau trong chu (chu so va chu cai in nghieng, dau cham in dam) ----
 const MOC = [['chợ Bến Thành', 10.7725, 106.698], ['Landmark 81', 10.7949, 106.7219], ['sân bay Tân Sơn Nhất', 10.8132, 106.6625], ['công viên Đầm Sen', 10.7687, 106.6355], ['bệnh viện Chợ Rẫy', 10.7577, 106.6594], ['bến xe Miền Tây', 10.7407, 106.6187], ['chợ Bình Tây', 10.7497, 106.6511], ['Đại học Bách Khoa', 10.7721, 106.6579], ['Aeon Tân Phú', 10.8018, 106.618], ['Aeon Bình Tân', 10.7427, 106.6119]];
 function dtDep(x) { // so dep: tan cung 6, 8, 9 hoac tong cac chu so chia het cho 9; uu tien len, khong qua 3% va 2m2; cau noi ro 'so ghi' thi giu dung so
   x = so(x); if (!(x > 0)) return ''; const dep = k => /[689]$/.test(k) || k % 9 === 0;
@@ -1086,7 +1086,15 @@ function dtDep(x) { // so dep: tan cung 6, 8, 9 hoac tong cac chu so chia het ch
   return String(Math.round(x));
 }
 const soNhaGiau = n => (String(n.dia_chi || '').trim().match(/^[A-Za-z]{0,2}\d[\dA-Za-z]*(?:[/.-][\dA-Za-z]+)*(?=[\s,]|$)/) || [''])[0];
-const kieuGiau = c => /\d/.test(c) ? String.fromCodePoint(0x1D7CE + +c) : c === '.' ? '．' : c === 'h' ? 'ℎ' : String.fromCodePoint(c < 'a' ? 0x1D434 + c.charCodeAt(0) - 65 : 0x1D44E + c.charCodeAt(0) - 97);
+// Chu thuong (Facebook, Zalo) khong co so in nghieng: dung kieu so khac 𝟶-𝟿; noi nhan dinh dang (Word, Gmail) thi htmlGiau cho nghieng va dam that
+const kieuGiau = c => /\d/.test(c) ? String.fromCodePoint(0x1D7F6 + +c) : c === '.' ? '．' : c === 'h' ? 'ℎ' : String.fromCodePoint(c < 'a' ? 0x1D434 + c.charCodeAt(0) - 65 : 0x1D44E + c.charCodeAt(0) - 97);
+const htmlGiau = t => [...t].map(c => { const u = c.codePointAt(0), g = u >= 0x1D7F6 && u <= 0x1D7FF ? u - 0x1D7F6 : c === 'ℎ' ? 'h' : u >= 0x1D434 && u < 0x1D44E ? String.fromCharCode(65 + u - 0x1D434) : u >= 0x1D44E && u < 0x1D468 ? String.fromCharCode(97 + u - 0x1D44E) : null;
+  return g !== null ? `<i>${g}</i>` : c === '．' ? '<b>.</b>' : c === '\n' ? '<br>' : c.replace(/[&<>]/, x => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'})[x]); }).join('');
+function chepMoTa(t) { // chep ca ban co dinh dang lan ban chu thuong; may khong ho tro thi chi chu thuong
+  const thuongThoi = () => navigator.clipboard.writeText(t); if (!navigator.clipboard) return Promise.reject();
+  if (!window.ClipboardItem || !navigator.clipboard.write) return thuongThoi();
+  try { return navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t], {type:'text/plain'}), 'text/html':new Blob([htmlGiau(t)], {type:'text/html'})})]).catch(thuongThoi); } catch (e) { return thuongThoi(); }
+}
 function giauVao(t, ma) { // danh dau lan luot tung ky tu cua ma theo thu tu xuat hien trong t; tra [chu da danh dau, so ky tu da giau]
   const a = [...t]; let k = 0;
   for (let i = 0; i < a.length && k < ma.length; i++) if (a[i].toLowerCase() === ma[k].toLowerCase()) { a[i] = kieuGiau(a[i]); k++; }
@@ -1117,7 +1125,7 @@ function chuCopy(n) {
 function khungMoTa(n) {
   const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); k.append(el('h2', 'Mô tả')); const c = form.indexOf('💎');
   if (c > 0) k.append(el('p', form.slice(0, c).trim(), 'formmt')); k.append(el('p', form.slice(Math.max(c, 0)), 'formmt dangtin'));
-  if (!KHACH) k.append(nutBam('Copy mô tả', () => { const hong = () => bao('Chưa copy được, thử lại'); navigator.clipboard ? navigator.clipboard.writeText(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), hong) : hong(); }, 'copymt'));
+  if (!KHACH) k.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt'));
   if (luu.length) k.append(el('p', 'Lưu ý khi tư vấn: ' + luu.join(', ') + '.', 'luumt'));
   if (goc) { const d = el('details'); d.append(el('summary', 'Xem tin gốc'), el('p', goc, 'formmt')); k.append(d); }
   return k;
@@ -1320,7 +1328,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-18';
+const BAN = '20261230-19';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
