@@ -715,8 +715,10 @@ const SO_CU = /^(?:[A-ZĐ]{2}\d{6}|70\d{9}|79\d{13})$/;
 const cuTheoTen = (p, dc) => { const t = thuong(boPX(p)).replace(/^0+(?=\d)/, ''), ds = DS_CU.filter(x => x.t === t), k = thuong(quanTin(String(dc || '')) || '').replace(/^quan\s*/, ''); return ds.find(x => x.q === k) || (ds.length === 1 ? ds[0] : null); };
 function phuongSo(kq, dc) {
   if (!kq?.phuong) return kq;
+  { const [p, q] = kq.phuong.split(/,\s*/), k = thuong(q || '').replace(/^(?:quan|huyen|thanh pho|tp\.?)\s*/, ''), ds = q && !tachPhuong(kq.phuong) ? DS_CU.filter(c => c.t === thuong(boPX(p)).replace(/^0+(?=\d)/, '')) : []; // may doc dinh chu sau ten quan ("Binh Thanh Tong") hoac thieu chu ("Phu")
+    const c = ds.find(c => k.startsWith(c.q + ' ')) || cuTheoTen(p, dc); if (ds.length && c && ds.includes(c)) kq.phuong = tenCu(c); }
   let x = tachPhuong(kq.phuong, dc); if ((!x || (x.moi && SO_CU.test(kq.seri || ''))) && !kq.phuong.includes(',')) { const c = cuTheoTen(kq.phuong, dc); if (c) x = {cu:c}; }
-  if (x) kq.phuong = x.cu ? (kq.phuong.includes(',') ? kq.phuong : tenCu(x.cu)) : x.moi; // da co quan thi giu dung nhu so
+  if (x) kq.phuong = x.cu ? (/,\s*(?:thành phố|tp)/i.test(kq.phuong) ? kq.phuong : tenCu(x.cu)) : x.moi; // so ghi thanh pho Thu Duc thi giu dung nhu so
   return kq;
 }
 const loaiPhuong = (v, dc) => { const x = tachPhuong(v, dc); return x ? (x.cu ? 'phường cũ ' : 'phường mới ') + v : 'phường ' + v; };
@@ -1279,7 +1281,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-16';
+const BAN = '20261230-17';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1476,7 +1478,7 @@ const nutBam = (t, f, cls) => { const b = el('button', t, cls); b.type = 'button
 const KHOA_DC = 'doi_chieu_phuong'; let dcKq = {}, dcChay = 0, dcDung = false; try { dcKq = JSON.parse(localStorage.getItem(KHOA_DC)) || {}; } catch (e) {}
 const idSo = n => (n.anh || []).filter(a => a.loai === 'so').map(a => a.id);
 function soPhuong(n) { // nhom: '' chua doc, khop, cu (so ghi phuong cu cua dung phuong moi dang ghi), khac, trong (Sheet bo trong), mo (khong doc duoc)
-  const k = dcKq[n.ma_can]; if (!k || k.i !== idSo(n).join()) return {nhom:''}; if (!k.p) return {nhom:'mo'};
+  const k = dcKq[n.ma_can]; if (!k || k.i !== idSo(n).join()) return {nhom:''}; if (!k.p) return {nhom:'mo'}; k.p = phuongSo({phuong:k.p}, n.dia_chi).phuong;
   const a = tachPhuong(k.p, n.dia_chi), b = tachPhuong(n.phuong, n.dia_chi); if (!n.phuong) return {nhom:'trong', p:k.p};
   if (a && b ? (a.cu ? a.cu === b.cu : !!b.moi && a.moi === b.moi) : thuong(k.p) === thuong(n.phuong)) return {nhom:'khop', p:k.p};
   return {nhom:(a?.cu && b?.moi && a.cu.moi.includes(b.moi)) || (b?.cu && a?.moi && b.cu.moi.includes(a.moi)) ? 'cu' : 'khac', p:k.p};
@@ -1497,7 +1499,7 @@ function bangPhuong() {
   if (dcChay) o.push(el('p', `Đang đọc, còn ${con} căn. Đừng đóng trang.`), nutBam('Dừng', () => { dcDung = true; }));
   else if (con) o.push(nutBam(con === co.length ? 'Bắt đầu đối chiếu' : `Đọc ${con} căn còn lại`, doiChieu));
   if (con < co.length) o.push(el('p', `Khớp sổ: ${nhom('khop').length} căn.`));
-  [['khac', 'Khác phường trên sổ'], ['cu', 'Sổ ghi tên khác, nhưng cùng một nơi'], ['trong', 'Đang bỏ trống phường'], ['mo', 'Chưa đọc được phường trên sổ']].forEach(([t, ten]) => {
+  [['khac', 'Khác phường trên sổ'], ['cu', 'Sổ ghi tên khác, nhưng cùng một nơi'], ['trong', 'Đang bỏ trống phường'], ['mo', 'Chưa đọc được phường, cần thêm hình trang sổ ghi địa chỉ thửa đất']].forEach(([t, ten]) => {
     const ds = nhom(t); if (!ds.length) return; o.push(el('h3', `${ten} (${ds.length})`));
     ds.forEach(({n, p}) => { const d = el('div', null, 'can'); d.append(nutBam(tenGon(n), () => toiCan(n), 'ten'), el('p', `Đang ghi: ${n.phuong || 'trống'}${p ? '. Sổ ghi: ' + p : ''}`)); o.push(d); });
   });
