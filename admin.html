@@ -137,6 +137,8 @@ body:not(.thue) .th,body.thue .bn,body.hoi .nh,body:not(.hoi) .hh,body.hoi.duyet
 #bangcho .ng{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #e3e7e9}
 #bangcho .ng form,#bangcho .ng .sdt{grid-column:1/-1;margin:0}#bangcho .ng form{grid-template-columns:minmax(0,1fr) auto}#bangcho .ng form button{grid-column:auto;background:#111}#bangcho .ng .sdt{justify-self:start}#bangcho input.dai{grid-column:1/-1}
 #the dd a,#the .themso{color:#0b57d0;font-weight:700;text-decoration:underline;padding:10px 0;margin:-10px 0}#the .themso{border:0;background:none;font:inherit;font-weight:700;cursor:pointer}
+a.zalo,#the .chu a.zalo,#the dd a.zalo{display:inline-grid;place-items:center;min-height:34px;margin:0 0 0 8px;padding:0 13px;border-radius:99px;background:#0068ff;color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;vertical-align:middle;white-space:nowrap}
+#bangcho .ss .hn .zl,.ss .hn .zl{background:#0068ff;color:#fff}.kz{white-space:nowrap}#bangcho .zd{margin:-4px 0 14px}#bangcho .zd .zalo{margin:0}
 #bangcho .khoa{color:#5b6367;text-decoration:line-through}
 #bangcho form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0 14px}#bangcho form button{grid-column:span 2;background:#e5322d;color:#fff}
 #bangcho .maoi{padding:14px;border-radius:14px;background:#eef3fb}#bangcho .maoi b{display:block;font-size:20px;letter-spacing:.06em;margin:4px 0 8px}#bangcho .maoi button{background:#111;color:#fff}
@@ -530,12 +532,18 @@ function nutDaBan(n) {
 }
 // Chu nha: may chu chi gui cho admin va nguoi nhap can do. Dau chu (moi gioi nam chu nha): moi agent xem duoc
 const LIEN = [['chu_nha', 'Chủ nhà'], ['dau_chu', 'Đầu chủ']];
+// Nut mo Zalo theo so di dong; so ban, so thieu thi khong co nut
+function nutZalo(sdt, ten, chu = 'Zalo', cls = 'zalo') {
+  const s = String(sdt || '').replace(/\D/g, '').replace(/^84(?=\d{9}$)/, '0'); if (!/^0[35789]\d{8}$/.test(s)) return '';
+  const a = el('a', chu, cls); a.href = 'https://zalo.me/' + s; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', `Nhắn Zalo ${ten || s}`); return a;
+}
+const kemZalo = (a, sdt, ten) => { const s = el('span', null, 'kz'); s.append(a, nutZalo(sdt, ten)); return s; }; // so va nut luon nam cung dong
 function khungChu(n) {
   const rieng = quyen === 'admin' || n.cua_toi; if (!rieng && !n.ten_dau_chu && !n.sdt_dau_chu) return [];
   const k = el('div', null, 'chu');
   LIEN.filter(([o]) => rieng || o === 'dau_chu').forEach(([o, nhan]) => {
     const ten = n['ten_' + o], sdt = n['sdt_' + o], p = el('p'); p.append(el('small', nhan));
-    if (sdt) { const a = el('a', sdt); a.href = 'tel:' + sdt.replace(/[^\d+]/g, ''); p.append(a, ten ? ' - ' + ten : ''); } else if (ten) p.append(ten);
+    if (sdt) { const a = el('a', sdt); a.href = 'tel:' + sdt.replace(/[^\d+]/g, ''); p.append(kemZalo(a, sdt, ten), ten ? ' - ' + ten : ''); } else if (ten) p.append(ten);
     const thieu = !sdt && !ten ? 'tên và số điện thoại' : !sdt ? 'số điện thoại' : !ten ? 'tên' : '';
     if (thieu && quyen === 'admin') { if (sdt || ten) p.append(el('br')); p.append(nutBam('Thêm ' + thieu, () => moSua(n, (ten ? 'sdt_' : 'ten_') + o))); }
     else if (!sdt && !ten) p.append(el('span', 'Chưa có, bạn nhờ admin thêm giúp', 'trong'));
@@ -551,7 +559,7 @@ function moThe(n) {
   Object.keys(NHAN).filter(k => n[k] && k !== 'mo_ta_day_du' && !/_(?:dau_chu|chu_nha)$/.test(k)).forEach(k => {
     const d = el('dd', n[k] + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
     if (k === 'nguoi_nhap') {
-      if (n.sdt_nguoi_nhap) { const a = el('a', n.sdt_nguoi_nhap); a.href = 'tel:' + n.sdt_nguoi_nhap; d.append(' - ', a); }
+      if (n.sdt_nguoi_nhap) { const a = el('a', n.sdt_nguoi_nhap); a.href = 'tel:' + n.sdt_nguoi_nhap; d.append(' - ', kemZalo(a, n.sdt_nguoi_nhap, n.nguoi_nhap)); }
       else if (TRANG === 'admin') d.append(' ', nutBam('Thêm số', () => { dong(); ve(); mucCho = 'nguoi'; moCho(true); }, 'themso'));
     }
     if (k === 'dien_tich_m2' && n[k].includes('/')) { const [cn, tt] = n[k].split('/'); d.append(el('span', `Sổ công nhận ${cn.replace('.', ',')} m², thực tế sử dụng ${tt.replace('.', ',')} m². Đơn giá tính theo diện tích công nhận.`, 'phu')); }
@@ -821,7 +829,7 @@ function thanSoSanh(k) {
   } else d.append(el('p', 'Trong 3 km chưa có căn nào khác trên bản đồ để so sánh. Nhập thêm hàng khu này thì bảng tự có.'));
   if (n.nhat_ky_lh) { const u = el('ul'); n.nhat_ky_lh.split('\n').slice(0, 5).forEach(t => u.append(el('li', t))); d.append(el('p', 'Đã trao đổi với chủ:'), u); }
   const h = el('div', null, 'hn');
-  LIEN.filter(([o]) => n['sdt_' + o]).forEach(([o, nhan], i) => { const s = n['sdt_' + o], a = el('a', `Gọi ${nhan.toLowerCase()} ${s}${n['ten_' + o] ? ' - ' + n['ten_' + o] : ''}`, i ? '' : 'chinh'); a.href = 'tel:' + s.replace(/[^\d+]/g, ''); h.append(a); });
+  LIEN.filter(([o]) => n['sdt_' + o]).forEach(([o, nhan], i) => { const s = n['sdt_' + o], a = el('a', `Gọi ${nhan.toLowerCase()} ${s}${n['ten_' + o] ? ' - ' + n['ten_' + o] : ''}`, i ? '' : 'chinh'); a.href = 'tel:' + s.replace(/[^\d+]/g, ''); h.append(a, nutZalo(s, n['ten_' + o], 'Zalo ' + nhan.toLowerCase(), 'zl')); });
   if (!h.childNodes.length) d.append(el('p', 'Chưa có SĐT chủ nhà hoặc đầu chủ.', 'phu'));
   h.append(nutBam('Chép tin tư vấn giá', () => { const hong = () => bao('Chưa chép được, thử lại'); navigator.clipboard ? navigator.clipboard.writeText(chuTuVan(k)).then(() => bao('Đã chép, mở Zalo rồi dán gửi đi'), hong) : hong(); })); d.append(h);
   const o = (t, goiY) => { const l = el('label', t), i = el('input'); i.autocomplete = 'off'; i.placeholder = goiY; l.append(i); d.append(l); return i; };
@@ -1119,7 +1127,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-3';
+const BAN = '20261230-4';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1330,6 +1338,7 @@ function veBangCho() {
     if (ad) { dong(n.yeu_cau === 'Đăng ký làm agent' ? ['SĐT ' + n.sdt_dau_chu, 'sinh năm ' + n.nam_sinh, n.chung_chi ? 'chứng chỉ ' + n.chung_chi : 'chưa có chứng chỉ', n.cap_nhat].join(', ') : [n.yeu_cau, 'người gửi: ' + (n.yeu_cau ? [n.ten_chu_nha || n.ten_dau_chu || 'khách', n.sdt_chu_nha || n.sdt_dau_chu].filter(Boolean).join(' ') : [n.nguoi_nhap, n.sdt_nguoi_nhap].filter(Boolean).join(' - ')), n.cap_nhat].filter(Boolean).join(', ')); dong(n.trung_ma && 'Trùng số seri sổ với ' + n.trung_ma, 'tta'); }
     else { dong([n.yeu_cau, n.ma_can].filter(Boolean).join(', ')); dong(n.kiem_duyet || 'Đã duyệt', 'tta'); if (n.kiem_duyet === 'Đã trả lời') dong(n.quy_hoach && 'Kết quả quy hoạch: ' + n.quy_hoach, 'ldo'); dong(n.ly_do && (n.kiem_duyet === 'Đã trả lời' ? 'Trả lời: ' : 'Lời nhắn: ') + n.ly_do, 'ldo'); }
     o.push(k);
+    if (ad) { const [t, sd] = n.yeu_cau ? [n.ten_chu_nha || n.ten_dau_chu, n.sdt_chu_nha || n.sdt_dau_chu] : [n.nguoi_nhap, n.sdt_nguoi_nhap], z = nutZalo(sd, t, 'Zalo ' + (t || 'người gửi')); if (z) { const d = el('div', null, 'zd'); d.append(z); o.push(d); } }
   });
   $('bangcho').replaceChildren(...o);
 }
@@ -1349,10 +1358,10 @@ function bangNguoi() {
     const kh = nutBam(p.dung ? 'Khóa' : 'Mở', () => doi(p.quyen, !p.dung)); kh.setAttribute('aria-label', (p.dung ? 'Khóa ' : 'Mở khóa ') + p.ten);
     if (p.toi) { s.disabled = kh.disabled = true; kh.textContent = 'Bạn'; }
     const so1 = nutBam(p.sdt ? `${p.sdt}, sửa số` : 'Thêm số điện thoại', () => {
-      const fs = el('form'), i = el('input'), l = el('button', 'Lưu số'); i.type = 'tel'; i.value = p.sdt || ''; i.placeholder = 'Số điện thoại'; i.setAttribute('aria-label', 'Số điện thoại của ' + p.ten); fs.append(i, l); so1.replaceWith(fs); i.focus();
+      const fs = el('form'), i = el('input'), l = el('button', 'Lưu số'); i.type = 'tel'; i.value = p.sdt || ''; i.placeholder = 'Số điện thoại'; i.setAttribute('aria-label', 'Số điện thoại của ' + p.ten); fs.append(i, l); so1.parentNode.replaceWith(fs); i.focus();
       fs.onsubmit = e => { e.preventDefault(); l.disabled = true; l.textContent = 'Đang lưu…'; goi('ghiSdtNguoi', p.khoa, i.value).then(k => { nguoi = k; veBangCho(); bao(`Đã lưu số của ${p.ten}`); tai(); }, e => { l.disabled = false; l.textContent = 'Lưu số'; bao('Chưa lưu được: ' + e.message, 8000); }); };
-    }, 'sdt'); so1.setAttribute('aria-label', (p.sdt ? 'Sửa số điện thoại của ' : 'Thêm số điện thoại cho ') + p.ten);
-    d.append(el('span', p.ten, p.dung ? '' : 'khoa'), s, kh, so1); o.push(d);
+    }); so1.setAttribute('aria-label', (p.sdt ? 'Sửa số điện thoại của ' : 'Thêm số điện thoại cho ') + p.ten);
+    const hs = el('div', null, 'sdt'); hs.append(so1, nutZalo(p.sdt, p.ten)); d.append(el('span', p.ten, p.dung ? '' : 'khoa'), s, kh, hs); o.push(d);
   });
   return o;
 }
