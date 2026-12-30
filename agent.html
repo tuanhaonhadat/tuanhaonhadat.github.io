@@ -1279,7 +1279,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-15';
+const BAN = '20261230-16';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1472,16 +1472,48 @@ function moCho(mo) {
 $('cho').onclick = () => { if (mucCho === 'nhac') mucCho = 'tin'; moCho($('bangcho').hidden); };
 $('nhac').onclick = () => { mucCho = 'nhac'; $('bao').hidden = true; moCho(true); };
 const nutBam = (t, f, cls) => { const b = el('button', t, cls); b.type = 'button'; b.onclick = f; return b; };
+// Doi chieu phuong trong Sheet voi hinh so: chi doc va bao, khong ghi gi
+const KHOA_DC = 'doi_chieu_phuong'; let dcKq = {}, dcChay = 0, dcDung = false; try { dcKq = JSON.parse(localStorage.getItem(KHOA_DC)) || {}; } catch (e) {}
+const idSo = n => (n.anh || []).filter(a => a.loai === 'so').map(a => a.id);
+function soPhuong(n) { // nhom: '' chua doc, khop, cu (so ghi phuong cu cua dung phuong moi dang ghi), khac, trong (Sheet bo trong), mo (khong doc duoc)
+  const k = dcKq[n.ma_can]; if (!k || k.i !== idSo(n).join()) return {nhom:''}; if (!k.p) return {nhom:'mo'};
+  const a = tachPhuong(k.p, n.dia_chi), b = tachPhuong(n.phuong, n.dia_chi); if (!n.phuong) return {nhom:'trong', p:k.p};
+  if (a && b ? (a.cu ? a.cu === b.cu : !!b.moi && a.moi === b.moi) : thuong(k.p) === thuong(n.phuong)) return {nhom:'khop', p:k.p};
+  return {nhom:(a?.cu && b?.moi && a.cu.moi.includes(b.moi)) || (b?.cu && a?.moi && b.cu.moi.includes(a.moi)) ? 'cu' : 'khac', p:k.p};
+}
+async function doiChieu() {
+  if (dcChay) return; const ds = nha.filter(n => n.ma_can && idSo(n).length && !soPhuong(n).nhom); dcChay = ds.length; dcDung = false; veBangCho();
+  await lanLuot(ds, async n => {
+    if (dcDung) return; let p = '', hong = 0;
+    for (const id of idSo(n)) try { const k = phuongSo(await goi('docSo', (await taiAnh(id)).split(',')[1]), n.dia_chi); if (k.phuong && (!p || tachPhuong(k.phuong, n.dia_chi))) p = k.phuong; if (p && tachPhuong(p, n.dia_chi)) break; } catch (e) { hong++; }
+    if (p || !hong) { dcKq[n.ma_can] = {p, i:idSo(n).join()}; try { localStorage.setItem(KHOA_DC, JSON.stringify(dcKq)); } catch (e) {} } // loi mang thi lan sau doc lai
+    dcChay--; if (mucCho === 'phuong' && !$('bangcho').hidden) { const y = $('bangcho').scrollTop; veBangCho(); $('bangcho').scrollTop = y; }
+  }, 4);
+  dcChay = 0; if (mucCho === 'phuong' && !$('bangcho').hidden) veBangCho();
+}
+function bangPhuong() {
+  const co = nha.filter(n => n.ma_can && idSo(n).length), kq = co.map(n => ({n, ...soPhuong(n)})), nhom = t => kq.filter(k => k.nhom === t), con = nhom('').length;
+  const o = [el('p', `Đọc tên phường trên hình sổ rồi so với phường đang ghi. Trang chỉ báo chỗ khác, không tự sửa. Có ${co.length} căn có hình sổ, ${nha.length - co.length} căn chưa có.`)];
+  if (dcChay) o.push(el('p', `Đang đọc, còn ${con} căn. Đừng đóng trang.`), nutBam('Dừng', () => { dcDung = true; }));
+  else if (con) o.push(nutBam(con === co.length ? 'Bắt đầu đối chiếu' : `Đọc ${con} căn còn lại`, doiChieu));
+  if (con < co.length) o.push(el('p', `Khớp sổ: ${nhom('khop').length} căn.`));
+  [['khac', 'Khác phường trên sổ'], ['cu', 'Sổ ghi tên khác, nhưng cùng một nơi'], ['trong', 'Đang bỏ trống phường'], ['mo', 'Chưa đọc được phường trên sổ']].forEach(([t, ten]) => {
+    const ds = nhom(t); if (!ds.length) return; o.push(el('h3', `${ten} (${ds.length})`));
+    ds.forEach(({n, p}) => { const d = el('div', null, 'can'); d.append(nutBam(tenGon(n), () => toiCan(n), 'ten'), el('p', `Đang ghi: ${n.phuong || 'trống'}${p ? '. Sổ ghi: ' + p : ''}`)); o.push(d); });
+  });
+  return o;
+}
 function veBangCho() {
   const h = el('header'), ad = TRANG === 'admin', x = nutBam('×', () => moCho(false)); x.setAttribute('aria-label', 'Đóng');
   h.append(el('h2', ad ? 'Quản trị' : KHACH ? 'Tin của tôi' : mucCho === 'nhac' ? 'Nhắc gọi chủ nhà' : 'Hàng chờ duyệt của tôi'), x); const o = [h];
   if (ad) {
     const t = el('div', null, 'tab');
-    [['tin', `Chờ duyệt (${cho.length})`], ['nhac', `Gọi chủ (${canGoi().filter(k => k.ly.length).length})`], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
+    [['tin', `Chờ duyệt (${cho.length})`], ['nhac', `Gọi chủ (${canGoi().filter(k => k.ly.length).length})`], ['phuong', 'Phường'], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
     o.push(t);
   }
   if (mucCho === 'nhac') o.push(...bangNhac());
   else if (ad && mucCho === 'nguoi') o.push(...bangNguoi());
+  else if (ad && mucCho === 'phuong') o.push(...bangPhuong());
   else if (!cho.length) o.push(el('p', ad ? 'Không có tin nào chờ duyệt.' : KHACH ? 'Bạn chưa gửi tin nào.' : quyen === 'admin' ? 'Bạn không có hàng nào chờ duyệt. Hàng nhập bằng mã admin lên bản đồ ngay.' : 'Bạn không có hàng nào chờ duyệt.'));
   else cho.slice().reverse().forEach(n => {
     const k = ad ? nutBam('', () => moDuyet(n), 'tin') : el('div', null, 'tin'), dong = (t, c) => t && k.append(el('span', t, c));
