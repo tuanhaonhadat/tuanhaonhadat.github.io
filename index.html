@@ -1099,6 +1099,41 @@ function anGia(t, n) { // an phan le cua gia: 4.8 ty -> 4 TỶ?, 11.8 trieu/than
   t = t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*t\.?\s*(?:ỷ|ỉ)(?!\p{L})(?:\s*\d+(?![\d.,]*\s*[\p{L}]))?\s*\??/giu, (x, a) => chan(a) > 0 ? chan(a) + ' T.Ỷ?' : 'dưới 1 T.Ỷ');
   return !thue || !(gt > 0) ? t : t.replace(/([\d𝟎-𝟗]+(?:[.,][\d𝟎-𝟗]+)?)\s*(?:triệu|tr)(?!\p{L})(\s*(?:\/|mỗi|một|1)?\s*tháng)?/giu, (x, a, b) => Math.abs(so(a.normalize('NFKC')) - gt) < .01 ? chan(a) + ' TRIỆU' + (b ? '/THÁNG?' : '?') : x);
 }
+const SO_M = /(\d+(?:[.,]\d+)?)(?=\s*(?:m(?![\p{L}\d²])|(?:-|–|đến)\s*\d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])))/gu, KHONG_TRUOC = /lộ giới|cách|bên hông|hẻm hông|hẻm sau|hẻm chính|hẻm lớn|hẻm phụ|vỉa hè|hẹp|có lề \d|bản vẽ sổ chỉ|sát nhà trên sổ|sẹc|xẹt|ra (?:hẻm|đường|mặt tiền)|sau nhà|sau có hẻm|nở hậu|ban công|lối đi chung|đầu hẻm rộng/iu, CO_M = new RegExp(SO_M.source, 'iu');
+function rongDuong(n) { // be rong duong truoc nha: tin ghi nhieu so thi lay so cao hon
+  const ds = String(n.mo_ta || '').normalize('NFKC').normalize('NFC').split(/\.\s+|\n|\.$|\s[–-]\s?|[–]/), laDuong = x => /hẻm|đường|hxh|rộng|đầu chủ/iu.test(x) && !KHONG_TRUOC.test(x), doan = c => c.replace(/\([^)]*\)/g, '').split(/,\s+/);
+  const co = c => doan(c).filter(laDuong).flatMap(x => [...x.matchAll(SO_M)].map(m => [so(m[1]), m[1], /trên\s*$/iu.test(x.slice(0, m.index))])).filter(m => m[0] >= 1 && m[0] <= 60).sort((a, b) => b[0] - a[0])[0];
+  const cau = ds.filter(c => /(?:đường|hẻm)[^,.:]{0,12} trước nhà/iu.test(c)), khac = ds.filter(c => /(?:hẻm|hxh|đường)(?! trước)[^,]{0,30}\d\s*m(?![\p{L}\d²])/iu.test(c));
+  for (const c of [...cau, ...khac]) { const m = co(c); if (m) return (m[2] ? 'trên ' : '') + m[1] + 'm'; }
+  return '';
+}
+function cauDuong(than, n) { // gom moi doan ta duong thanh mot cau, bo nguon "theo so", "dau chu ghi"
+  const rong = rongDuong(n), xt = xeThong(n); let tai = false, nho = false;
+  const boNguon = p => p.replace(/\s*\(?(?:theo|trên|trong)\s+(?:(?:bản vẽ|sơ đồ|tin|tọa độ|trên|của)\s+)*(?:sổ|đầu chủ|bản vẽ)(?! hồng)(?: năm \d{4})?\)?/giu, '').replace(/\s*(?:và\s+)?đầu chủ (?:ghi|báo)(?: khoảng)?\s*\d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])/giu, '').replace(/đầu chủ (?:ghi|báo)\s*/giu, '');
+  const giu = p => {
+    p = p.trim(); if (/^(?:sổ (?:ghi|công nhận)|trên sổ|phần (?:sổ )?công nhận|số nhà (?:mới|cũ)|diện tích sổ|mặt hông$)/iu.test(p)) return '';
+    let q = p.replace(/^(?:đường|hẻm) trước nhà\s*:\s*/iu, ''); const dau = q !== p;
+    if (/xe tải/iu.test(q) && !/tránh/iu.test(q)) tai = true; if (/xe hơi nhỏ|xe hơi mini/iu.test(q)) nho = true;
+    q = boNguon(q).replace(/^và\s+|^sơ đồ sổ\s+/iu, '').trim();
+    if (/^(?:hẻm|đường)(?: nhựa| xi măng| bê tông)?(?: 2 chiều)? thông(?: (?:2 đầu|tứ hướng|tứ tung|thoáng))?$/iu.test(q) || /^(?:hẻm |đường )?(?:hẻm )?(?:xe hơi|xe tải|xe hơi và xe tải|xe hơi nhỏ)(?: (?:đều )?(?:vào|đậu|đỗ|tới)(?: (?:được|thoải mái))?(?: (?:tới|tận|đến))?(?: (?:nhà|cửa))?(?: được)?)?$/iu.test(q)) return '';
+    if (/^(?:khu |hẻm )?(?:(?:vực )?(?:dân trí cao|an ninh|yên tĩnh|sạch sẽ)(?:,? và )?)+$/iu.test(q)) return '';
+    if (rong && (/^(?:hẻm|đường|hxh|mặt tiền đường khu dân cư)/iu.test(q) || /^(?:rộng|khoảng \d)/iu.test(q) && dau || /^rộng (?:khoảng )?\d/iu.test(q)) && !KHONG_TRUOC.test(q) && CO_M.test(q)) return '';
+    if (dau && /^(?:hẻm|đường)(?! (?:thông )?ra )/iu.test(q)) return '';
+    return q;
+  };
+  let ra = than.map(d => { const m = d.match(/^([^\p{L}\d]*(?:đặc điểm|ưu điểm|lợi ích)\s*:\s*)([\s\S]*?)\.?$/iu); if (!m || /đặc điểm/iu.test(m[1])) return d; const y = m[2].split(/,\s+/).map(giu).filter(Boolean); return y.length ? m[1] + hoaDau(y.join(', ')) + '.' : ''; }).filter(Boolean);
+  const xe = xt.xe === 'Xe hơi' ? (tai ? 'xe hơi, xe tải' : nho ? 'xe hơi nhỏ' : 'xe hơi') : xt.xe === 'Xe máy' ? 'xe máy' : '', thong = xt.thong === 'Thông';
+  if (!rong && !xe && !thong) return ra;
+  // moi can mot cach viet: chon theo dia chi nen bam lai van ra dung cau cu
+  let h = 2166136299; for (const c of String(n.dia_chi || '') + n.ma_can) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; const chon = ds => { const x = ds[h % ds.length]; h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; return x; };
+  const a = rong && xe ? chon([`đường ${rong} ${xe} tới nhà`, `đường trước nhà rộng ${rong}, ${xe} tới tận cửa`, `đường rộng ${rong}, ${xe} ra vào thuận tiện`, `trước nhà là đường ${rong}, ${xe} vào tận nơi`, `mặt đường rộng ${rong}, ${xe} ghé tận cửa`, `lối vào rộng ${rong}, ${xe} tới nhà dễ dàng`, `đường ${rong} sạch thoáng, ${xe} tới tận nhà`, `nhà nằm trên đường ${rong}, ${xe} đi lại thoải mái`, `${xe} tới tận nhà, đường rộng ${rong}`, `đường vào nhà rộng ${rong}, ${xe} tới trước cửa`])
+    : rong ? chon([`đường trước nhà rộng ${rong}`, `đường rộng ${rong} sạch thoáng`, `lối vào nhà rộng ${rong}`, `trước nhà là đường ${rong}`]) : xe ? chon([`${xe} tới tận nhà`, `đường ${xe} tới nhà`, `đường trước nhà ${xe} ra vào thuận tiện`, `${xe} ghé tận cửa`, `lối vào thuận tiện, ${xe} tới trước nhà`, `đường sạch thoáng, ${xe} vào tận nơi`]) : '';
+  const b = thong ? chon(['đường thông tứ hướng', 'thông ra nhiều ngả, đi đâu cũng tiện', 'đường thông thoáng bốn phía', 'thông nhiều hướng, ra vào linh hoạt', 'đường thông các ngả, di chuyển nhanh gọn', 'đường thông suốt, kết nối nhiều hướng', 'đường thông tứ phía, tiện đi lại', 'thông bốn hướng, đi làm đi chợ đều tiện']) : '';
+  const c = chon(['dân trí cao, sạch sẽ, an ninh', 'khu dân trí cao, an ninh và sạch sẽ', 'hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt', 'an ninh tốt, dân trí cao, môi trường sạch sẽ', 'cư dân văn minh, đường sá sạch đẹp, sống an tâm', 'xóm giềng thân thiện, sạch sẽ, an ninh', 'khu ở yên ổn, sạch đẹp, dân trí cao', 'nếp sống văn minh, sạch sẽ, an ninh', 'không gian sống sạch sẽ, an ninh, dân trí cao', 'dân cư hiền hòa, đường phố sạch, an ninh tốt']);
+  const kieu = chon([[[a, b, c]], [[a, b], [c]], [[a], [b, c]], [[c], [a, b]]]), cau = kieu.map(x => hoaDau(x.filter(Boolean).join(', '))).filter(Boolean).join('. ') + '.';
+  const i = ra.findIndex(x => /lợi ích\s*:/iu.test(x)); if (i >= 0) ra[i] = ra[i].replace(/^([^:]*:\s*)/u, (_, x) => x + cau + ' '); else ra.push('💎 Lợi ích: ' + cau);
+  return ra;
+}
 function chuCopy(n) {
   const dep = dtDep(n.dien_tich_m2), dt = so(n.dien_tich_m2), dc = soNhaGiau(n), ne = x => x.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
   let d = soanMoTa(n).form.split('\n').map(x => x.trim()).filter(Boolean); const i0 = d.findIndex(x => /💎/u.test(x)); if (i0 > 0) d = d.slice(i0);
@@ -1106,9 +1141,9 @@ function chuCopy(n) {
   const boSo = t => dc.length > 1 && /\D/.test(dc) ? t.replace(new RegExp(`(^|[^\\d.,/])(?:số nhà |nhà số |số )?${[...dc].map(c => /[/.-]/.test(c) ? '[/.-]' : ne(c)).join('')}(?![\\d/]|[.,]\\d)`, 'giu'), '$1').replace(/[/.-]/.test(dc) ? new RegExp(`(hẻm|hxh|ngõ)\\s+${ne(dc.split(/[/.-]/)[0])}(?![\\p{L}\\d]|\\s*m(?!\\p{L})|[.,/]\\d)`, 'giu') : /(?!)/, '$1') : t;
   const HUONG = '(?:đông|tây|nam|bắc)', gon = t => t.replace(/(^|[,.:]\s*)[^,.:]*(?:hướng\s*:|chếch)[^,.(]*(?:\([^)]*\))?/giu, (x, a) => /(?:đông|tây|nam|bắc)/i.test(x) || /hướng\s*:/i.test(x) ? a : x).replace(new RegExp(`(?:(?:nhà|cửa|ban công|mặt tiền)\\s+)?hướng\\s*:?\\s*(?:chính\\s+)?${HUONG}(?:[\\s–-]*${HUONG})*(?!\\s*\\p{L})(?:\\s*\\([^)]*\\))?`, 'giu'), '')
     .replace(/(?:(?:dt|diện tích|kích thước|kt|đất|nhà)\s*:?\s*)?\d+(?:[.,]\d+)?\s*m?\s*[x×*]\s*\d+(?:[.,]\d+)?\s*m?(?![\p{L}\d²])/giu, '').replace(/(?:(?:chiều|bề|nhà|đất)\s+)?(?:ngang|dài)\s*:?\s*(?:rộng|khoảng|gần|hơn)?\s*\d+(?:[.,]\d+)?\s*(?:m(?![\p{L}\d²]))?/giu, '')
-    .replace(/\(\s*\)/g, '').replace(/\s+([,.])/g, '$1').replace(/(?:,\s*){2,}/g, ', ').replace(/(:|\.|^)\s*,\s*/g, '$1 ').replace(/,\s*\./g, '.').replace(/ {2,}/g, ' ').trim();
+    .replace(/(nở hậu[^,.:]*?)\s*:?\s*(?:ngang )?trước \d+(?:[.,]\d+)?\s*m,?\s*(?:ngang )?sau \d+(?:[.,]\d+)?\s*m/giu, '$1').replace(/(?:ngang )?(?:mặt )?(?:trước|sau) \d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])\s*(?=,|\.|nở hậu)/giu, (x, i, t) => /ngang|mặt/i.test(x) ? '' : x).replace(/(nở hậu)(?: khoảng)? \d+(?:[.,]\d+)?\s*m(?![\p{L}\d²])/giu, '$1').replace(/\(\s*\)/g, '').replace(/\s+([,.])/g, '$1').replace(/(?:,\s*){2,}/g, ', ').replace(/(:|\.|^)\s*,\s*/g, '$1 ').replace(/,\s*\./g, '.').replace(/ {2,}/g, ' ').trim();
   const dau = anGia(doiDt(boSo(d[0] || '')), n), than = d.slice(1).map(x => anGia(gon(doiDt(boSo(x.normalize('NFKC').normalize('NFC')))), n).replace(/\?(?=[.,])/g, '').replace(/^(\P{L}*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase())).filter(x => /[\p{L}\d]/u.test(x.replace(/(?:đặc điểm|ưu điểm|lợi ích)\s*:/iu, '')));
-  return [damHet(dau), ...than, dc && 'Mã tin: ' + maTin(dc)].filter(Boolean).join('\n');
+  return [damHet(dau), ...cauDuong(than, n), dc && 'Mã tin: ' + maTin(dc)].filter(Boolean).join('\n');
 }
 function khungMoTa(n) {
   const k = el('section', null, 'mota'), {form, luu, goc} = soanMoTa(n); const dm = el('div', null, 'daumt'); dm.append(el('h2', 'Mô tả')); if (!KHACH) dm.append(nutBam('Copy mô tả', () => { chepMoTa(chuCopy(n)).then(() => bao('Đã copy mô tả, mở nơi cần đăng rồi dán'), () => bao('Chưa copy được, thử lại')); }, 'copymt')); k.append(dm); const c = form.indexOf('💎');
@@ -1315,7 +1350,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-25';
+const BAN = '20261230-26';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
