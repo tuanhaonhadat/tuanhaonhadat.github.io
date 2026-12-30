@@ -123,6 +123,7 @@ body:not(.thue) .th,body.thue .bn,body.hoi .nh,body:not(.hoi) .hh,body.hoi.duyet
 .ss :is(th,td){padding:7px 4px;border-top:1px solid #e3e7e9;text-align:right;vertical-align:top;white-space:nowrap}
 .ss :is(th,td):first-child{text-align:left;white-space:normal;padding-left:0;overflow-wrap:anywhere}
 .ss th{border:0;color:#5b6367;font-weight:600}.ss td small{display:block;font-size:12px;color:#5b6367}
+#bangcho .ss .lk,.ss .lk{display:block;width:100%;min-height:32px;margin:-4px 0 0;padding:4px 0;border:0;border-radius:4px;background:none;color:#0b57d0;font:inherit;font-size:13px;font-weight:700;text-align:left;text-decoration:underline;overflow-wrap:anywhere;cursor:pointer}
 .ss .minh td{font-weight:700;background:#f5f7f8}.ss .re{color:#b51a16;font-weight:700}
 .ss label{display:grid;gap:4px;font-size:14px;margin:8px 0}
 #bangcho .ss input,.ss input{width:100%;min-height:46px;border:1px solid #aab2b6;border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:#fff;color:#111}
@@ -869,13 +870,18 @@ function chuTuVan(k) { // tin gui chu nha: khong ghi so nha hay SDT cua can khac
   return [`Chào anh/chị${(t => t && ' ' + t)(n.sdt_chu_nha || n.ten_chu_nha ? n.ten_chu_nha || '' : n.ten_dau_chu || '')}, em gửi giá các căn gần nhà ${tenGon(n)} để mình tham khảo:`, 'Nhà mình: ' + dong(n), ...k.gan.slice(0, 6).map((g, i) => `${i + 1}. Cách ${cachChu(g.cach)}: ${dong(g.x)}${g.ban ? ', đã bán' : ''}`),
     cao ? `Đơn giá nhà mình đang cao hơn trung bình khoảng ${cao}%. Anh/chị xem mình điều chỉnh giá để dễ bán hơn không ạ?` : 'Anh/chị cho em hỏi giá nhà mình hiện có thay đổi gì không ạ?'].join('\n');
 }
+// Mo chi tiet mot can tu danh sach hay bang so sanh; can dang bi bo loc an thi xoa bo loc
+function toiCan(n) {
+  moCho(false); if (!hien().includes(n)) { khoang = 0; trangThai = loaiXem = ''; $('tim').value = ''; $('xoa').onclick(); veLoc(); }
+  dangChon = n; map.setView([n.la, n.ln], 17, {animate:false}); ve(); moThe(n);
+}
 function thanSoSanh(k) {
   const n = k.n, d = el('div', null, 'ss');
   if (k.gan.length) {
     const b = el('table'), hang = (o, cls, the = 'td') => { const r = el('tr', null, cls); o.forEach(c => { const t = el(the); if (the === 'th') t.scope = 'col'; t.append(...[].concat(c)); r.append(t); }); return r; };
     const cot = x => [phay(so(x.dien_tich_m2), 1), x.so_tang || '?', donGia(x) > 0 && donGia(x) < Infinity ? phay(donGia(x), 1) : '?'].map(t => /NaN/.test(t) ? '?' : t);
     b.append(hang(['Căn', 'Giá', 'm²', 'Tầng', 'Triệu/m²'], '', 'th'), hang([['Nhà mình', el('small', tenGon(n))], giaChu(n), ...cot(n)], 'minh'));
-    k.gan.slice(0, 6).forEach(g => b.append(hang([[tenGon(g.x), el('small', `cách ${cachChu(g.cach)}${g.giong ? ', cùng DT và tầng' : ''}${g.ban ? ', đã bán' : ''}`)], el('span', giaChu(g.x), so(g.x.gia_ty) < so(n.gia_ty) ? 're' : ''), ...cot(g.x)])));
+    k.gan.slice(0, 6).forEach(g => b.append(hang([[nutBam(tenGon(g.x), () => toiCan(g.x), 'lk'), el('small', `cách ${cachChu(g.cach)}${g.giong ? ', cùng DT và tầng' : ''}${g.ban ? ', đã bán' : ''}`)], el('span', giaChu(g.x), so(g.x.gia_ty) < so(n.gia_ty) ? 're' : ''), ...cot(g.x)])));
     d.append(b);
     if (!k.gan.some(g => g.giong)) d.append(el('p', 'Trong 3 km chưa có căn nào cùng diện tích và cùng số tầng, bảng trên là các căn gần nhất.', 'phu'));
     if (k.tb && so(n.dien_tich_m2) > 0) {
@@ -909,7 +915,7 @@ function bangNhac() {
   o.push(el('p', den.length ? `${den.length} căn cần gọi lại chủ nhà để tư vấn giá.` : ds.length ? 'Hôm nay chưa có căn nào cần gọi lại chủ nhà.' : 'Bạn chưa có nhà nào đang bán trên bản đồ.'));
   const muc = (k, mo) => {
     const d = el('div', null, 'can'), h = el('h3'), t = el('details'), n = k.n;
-    h.append(nutBam(`${tenGon(n)}, ${giaChu(n)}`, () => { moCho(false); if (!hien().includes(n)) { khoang = 0; trangThai = loaiXem = ''; $('tim').value = ''; $('xoa').onclick(); veLoc(); } dangChon = n; map.setView([n.la, n.ln], 17, {animate:false}); ve(); moThe(n); }, 'ten')); d.append(h);
+    h.append(nutBam(`${tenGon(n)}, ${giaChu(n)}`, () => toiCan(n), 'ten')); d.append(h);
     if (k.ly.length) { const u = el('ul'); k.ly.forEach(x => u.append(el('li', x))); d.append(u); } else d.append(el('p', `Nhắc vào ngày ${k.han.toLocaleDateString('vi-VN')}`));
     t.open = mo; t.append(el('summary', 'Bảng so sánh và ghi nhận liên hệ'), thanSoSanh(k)); d.append(t); return d;
   };
@@ -1183,7 +1189,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261230-8';
+const BAN = '20261230-9';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
