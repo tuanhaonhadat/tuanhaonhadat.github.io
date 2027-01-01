@@ -1,0 +1,70 @@
+{
+"can": [],
+"quan": {},
+"coDs": [],
+"tay": {
+"08.5": {
+"loai": "nhapho",
+"quan": "tanbinh",
+"slug": "ban-nha-phuong-10-tan-binh-54m2-3-tang",
+"h": [
+{
+"f": "bep-va-ban-an.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Bếp và bàn ăn nhà bán phường 10 Tân Bình, tủ bếp xanh, trần gỗ",
+"ten": "Bếp và bàn ăn"
+},
+{
+"f": "phong-khach.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Phòng khách nhà bán hẻm xe hơi Tân Bình, có sẵn sofa và máy lạnh",
+"ten": "Phòng khách"
+},
+{
+"f": "san-thuong.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Sân thượng nhà 3 tầng Tân Bình, giàn hoa giấy, lát gạch bông",
+"ten": "Sân thượng"
+},
+{
+"f": "phong-ngu-lon.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Phòng ngủ có tủ âm tường, bàn trang điểm và giường",
+"ten": "Phòng ngủ"
+},
+{
+"f": "san-truoc.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Sân trước trong nhà, để được xe hơi mini",
+"ten": "Sân trước để xe"
+},
+{
+"f": "ban-an.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Bàn ăn bốn ghế cạnh cầu thang",
+"ten": "Bàn ăn"
+},
+{
+"f": "phong-ngu-nho.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Phòng ngủ thứ hai có tủ gỗ và máy lạnh",
+"ten": "Phòng ngủ thứ hai"
+},
+{
+"f": "cau-thang.jpg",
+"w": 1200,
+"h": 1600,
+"alt": "Cầu thang đá và lối vào phòng ngủ",
+"ten": "Cầu thang"
+}
+]
+}
+}
+}

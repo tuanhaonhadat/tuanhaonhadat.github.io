@@ -1,0 +1,38 @@
+name: Tu dong dang hang
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.tu-dang/**', '.github/workflows/tu-dang.yml']
+permissions:
+  contents: write
+  id-token: write
+  pages: write
+concurrency:
+  group: tu-dang
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - name: Lay hang, lam hinh, dung trang
+        run: python .tu-dang/dang.py phut=25 toi_da=5
+      - name: Dua len trang
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          # 60 ngay khong co gi moi thi GitHub tat lich, nen 30 ngay ghi mot dong
+          if git diff --cached --quiet && [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then date -u +%F > .tu-dang/con-chay.txt; git add -A; fi
+          if git diff --cached --quiet; then echo 'Khong co gi moi'; exit 0; fi
+          git commit -qm "Tu dong cap nhat hang dang"
+          git push -q origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent

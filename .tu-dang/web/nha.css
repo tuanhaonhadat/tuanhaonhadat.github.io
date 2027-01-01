@@ -1,0 +1,26 @@
+/* trang rieng cua tung can */
+.nhinh{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:min(66vh,600px)}
+.nhinh button{padding:0;border:0;background:var(--xam);cursor:zoom-in;overflow:hidden;position:relative;border-radius:20px}
+.nhinh img{width:100%;height:100%!important;object-fit:cover}
+.nhinh button:first-child{grid-row:span 2}.nhinh button:nth-child(n+6){display:none}
+.nhinh.n1{grid-template-columns:minmax(0,560px)}.nhinh.n2{grid-template-columns:1fr 1fr}.nhinh.n2 button{grid-row:span 2}.nhinh.n3{grid-template-columns:1.25fr 1fr}.nhinh.n4 button:nth-child(2){grid-row:span 2}
+.nhinh span{position:absolute;left:10px;bottom:10px;background:#10142be0;color:#fff;font:500 14px/1.3 "Be Vietnam Pro",sans-serif;padding:5px 11px;border-radius:99px}
+.nkh{background:var(--xam);border-radius:28px;padding:44px 20px;text-align:center}
+.ncan{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;padding-block:34px 0;align-items:start}
+.ncan h1{font-size:clamp(27px,3.5vw,40px)}.ncan .noi{color:var(--mo);margin:0}.giatren{display:none}
+.ncan dl{display:flex;flex-wrap:wrap;gap:18px 40px;margin:26px 0 8px;padding:18px 0;border-block:1px solid var(--vien)}.ncan dt{color:var(--mo);font-size:14px}.ncan dd{margin:0;font-weight:700;font-size:20px;line-height:1.3}
+.ncan h2{font-size:25px;margin:32px 0 8px}.ncan article :is(p,ul){max-width:66ch}.ncan ul{margin:0;padding-left:20px}.ncan li{margin:5px 0}
+.ncan aside{position:sticky;top:92px;background:var(--dam);color:#fff;padding:26px 24px;border-radius:32px}
+.toi{display:flex;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid #ffffff30}.toi img{flex:none;width:104px;border-radius:50%;background:#fff;border:3px solid #fff}.toi b{display:block;font-size:22px;line-height:1.3}.toi span{display:block;font-size:15px;line-height:1.45;margin-top:4px}
+.ncan aside .gia{font-size:32px;font-weight:700;line-height:1.15;margin:0 0 6px}.ncan aside .bt{width:100%;margin-top:10px}.ncan aside small{display:block;margin-top:16px;font-size:14px}
+#day{display:none}
+#xem{border:0;padding:0;background:none;max-width:96vw;max-height:94vh;color:#fff}#xem::backdrop{background:#0b1030ee}
+#xem img{max-width:96vw;max-height:80vh;width:auto;margin:auto}#xem div{display:flex;justify-content:center;gap:10px;padding-top:12px}
+#xem button{font:700 16px "Be Vietnam Pro",sans-serif;padding:12px 20px;border:0;border-radius:99px;background:#fff;color:var(--muc);cursor:pointer}
+@media(max-width:860px){
+ .nhinh,.nhinh[class]{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:0}
+ .nhinh button,.nhinh button:nth-child(n+6){display:block;flex:0 0 88%;aspect-ratio:4/5;max-height:62vh;scroll-snap-align:center}.nhinh.n1 button{flex-basis:100%}
+ .giatren{display:block;font-size:26px;font-weight:700;color:var(--do);margin:0 0 6px}
+ .ncan{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:22px}.ncan aside{position:static}.ncan dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ #day{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;z-index:40;inset:auto 0 0;background:#fff;padding:8px 16px max(8px,env(safe-area-inset-bottom));box-shadow:0 -2px 14px #17204d33}.chan{padding-bottom:104px}
+}
