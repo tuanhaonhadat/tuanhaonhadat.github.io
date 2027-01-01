@@ -72,6 +72,29 @@ if (loc) {
   loc.onchange = chay;
   chay();
 }
+// sao chep noi dung co du phong cho WebView (Zalo, Facebook, TikTok)
+const saoChep = async text => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+      document.body.append(ta);
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+};
 // chia se nhanh qua bang chia se he thong (Zalo, Messenger, ung dung mang xa hoi khac)
 const chiaSeNoiDung = async text => {
   const data = { text };
@@ -87,41 +110,64 @@ const chiaSeNoiDung = async text => {
       if (err?.name === 'AbortError') return 'cancelled';
     }
   }
-  try {
-    await navigator.clipboard.writeText(text);
-    return 'copied';
-  } catch {
-    return 'manual';
-  }
+  return (await saoChep(text)) ? 'copied' : 'manual';
 };
 window.chiaSeNoiDung = chiaSeNoiDung;
+window.saoChepNoiDung = saoChep;
 // soan tin nhan gui Zalo / chia se mang xa hoi
 const lh = $('#soan');
 if (lh) {
   const tin = () => [
-    `Chào Tuấn Hào, tôi là ${lh.ten.value.trim() || '...'}.`,
-    `Tôi cần: ${lh.can.value}.`,
-    lh.noi.value.trim() && `Khu vực: ${lh.noi.value.trim()}.`,
-    lh.sdt.value.trim() && `SĐT của tôi: ${lh.sdt.value.trim()}.`,
-    lh.them.value.trim()
+    `Chào Tuấn Hào, tôi là ${lh.ten?.value.trim() || '...'}.`,
+    `Tôi cần: ${lh.can?.value || ''}.`,
+    lh.noi?.value.trim() && `Khu vực: ${lh.noi.value.trim()}.`,
+    lh.sdt?.value.trim() && `SĐT của tôi: ${lh.sdt.value.trim()}.`,
+    lh.them?.value.trim()
   ].filter(Boolean).join('\n');
   const q = location.hash.slice(1);
-  if (q === 'kygui') lh.can.value = 'Ký gửi bán nhà';
-  else if (q === 'chothue') lh.can.value = 'Ký gửi cho thuê nhà';
-  lh.onsubmit = async e => {
-    e.preventDefault();
-    const t = tin(), ra = $('#ketsoan'), txt = $('#ketsoan textarea'), msg = $('#ketsoan p'), sms = $('#ketsoan [data-sms]');
+  if (q === 'kygui' && lh.can) lh.can.value = 'Ký gửi bán nhà';
+  else if (q === 'chothue' && lh.can) {
+    lh.can.value = 'Ký gửi cho thuê nhà';
+    lh.scrollIntoView({ block: 'start' });
+  }
+  const ra = $('#ketsoan'), txt = $('#ketsoan textarea'), msg = $('#ketsoan p'), sms = $('#ketsoan [data-sms]');
+  const nutChiaSe = $('#ketsoan [data-chiase]'), nutChep = $('#ketsoan [data-chep]');
+  const nhanChepGoc = nutChep?.textContent;
+  let henChep;
+  const chuanBi = () => {
+    const t = tin();
     if (txt) txt.value = t;
     if (ra) ra.hidden = false;
     if (sms) sms.href = 'sms:0899507868?body=' + encodeURIComponent(t);
+    return t;
+  };
+  const xuLyChiaSe = async () => {
+    const t = chuanBi();
     const trangThai = await chiaSeNoiDung(t);
     if (msg) {
-      if (trangThai === 'shared') msg.textContent = 'Đã mở bảng chia sẻ. Bạn có thể bấm gửi lại hoặc chép nội dung bên dưới.';
-      else if (trangThai === 'cancelled') msg.textContent = 'Bạn đã đóng bảng chia sẻ. Có thể bấm gửi lại hoặc chép nội dung bên dưới.';
+      if (trangThai === 'shared') msg.textContent = 'Đã mở bảng chia sẻ. Bạn có thể bấm "Chia sẻ lại" hoặc sao chép nội dung bên dưới.';
+      else if (trangThai === 'cancelled') msg.textContent = 'Bạn đã đóng bảng chia sẻ. Có thể bấm "Chia sẻ lại" hoặc sao chép nội dung bên dưới.';
       else if (trangThai === 'copied') msg.textContent = 'Trình duyệt này chưa hỗ trợ mở bảng chia sẻ nên đã chép sẵn nội dung. Bạn dán vào Zalo, Messenger hoặc ứng dụng muốn gửi.';
-      else msg.textContent = 'Bạn chép nội dung dưới đây rồi dán vào Zalo, Messenger hoặc ứng dụng muốn gửi.';
+      else msg.textContent = 'Bạn bấm "Sao chép" hoặc chép thủ công nội dung dưới đây rồi dán vào Zalo, Messenger hoặc ứng dụng muốn gửi.';
     }
     if (ra && trangThai !== 'shared') ra.scrollIntoView({ block: 'nearest' });
   };
+  lh.onsubmit = e => {
+    e.preventDefault();
+    xuLyChiaSe();
+  };
+  if (nutChiaSe) nutChiaSe.onclick = xuLyChiaSe;
+  if (nutChep) {
+    nutChep.onclick = async () => {
+      const t = chuanBi();
+      const ok = await saoChep(t);
+      if (msg) msg.textContent = ok
+        ? 'Đã sao chép nội dung. Bạn dán vào Zalo, Messenger hoặc ứng dụng muốn gửi.'
+        : 'Chưa tự sao chép được. Bạn giữ chọn ô nội dung bên dưới rồi chép nhé.';
+      clearTimeout(henChep);
+      nutChep.textContent = ok ? 'Đã sao chép' : 'Thử chép tay';
+      henChep = setTimeout(() => { nutChep.textContent = nhanChepGoc; }, 2200);
+    };
+  }
 }
 })();
