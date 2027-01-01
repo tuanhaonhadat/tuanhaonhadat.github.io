@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản đồ nhà bán</title>
+<title>Tuấn Hào Nhà Đất</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
@@ -344,7 +344,7 @@ body.sua .dy{display:none!important}
 <svg id="tam" viewBox="0 0 24 24" hidden><path d="M12 24C7 17 4 13.500 4 9a8 8 0 0 1 16 0c0 4.500-3 8-8 15z" fill="#e5322d"/><circle cx="12" cy="9" r="3" fill="#fff"/></svg>
 <div id="ghim" hidden><p>Kéo bản đồ để mũi ghim chỉ đúng căn nhà</p><div><button id="thoi">Quay lại</button><button id="datday">Đặt ở đây</button></div></div>
 <form id="cong" novalidate hidden>
-  <div><h2>Bản đồ nhà bán</h2>
+  <div><h2>Tuấn Hào Nhà Đất</h2>
   <label>Mã của bạn<input id="ma" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="loima"></label>
   <p id="loima" role="alert" hidden></p>
   <button id="vao">Vào</button>
@@ -360,7 +360,7 @@ const $ = id => document.getElementById(id);
 // Mot file dung cho 3 trang: / (khach, khong ma), /agent, /admin. Quyen that do may chu quyet dinh, trang chi an hien nut.
 const TRANG = (location.pathname.match(/\/(agent|admin)(?:\.html)?\/?$/) || [, 'user'])[1], KHACH = TRANG === 'user';
 document.body.dataset.trang = TRANG;
-document.title = {user:'Bản đồ quy hoạch', agent:'Bản đồ nhà bán', admin:'Quản trị nhà bán'}[TRANG]; document.querySelector('#cong h2').textContent = document.title;
+document.title = {user:'Kiểm Tra Quy Hoạch', agent:'So Sánh Giá Nhà', admin:'Tuấn Hào Nhà Đất'}[TRANG]; document.querySelector('#cong h2').textContent = document.title;
 let quyen = KHACH ? 'user' : 'agent', cho = [], dangDuyet = null;
 const so = v => parseFloat(String(v ?? '').replace(',', '.'));
 const thuong = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
@@ -1398,7 +1398,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-1';
+const BAN = '20270102-2';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
