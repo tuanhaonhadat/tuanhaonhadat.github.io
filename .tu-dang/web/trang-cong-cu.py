@@ -57,7 +57,7 @@ b=vt('/congcu/',('Công cụ','/congcu/'))
 trang('/congcu/','Công cụ nhà đất: thẩm định giá, tính vay, thuế phí | Tuấn Hào Nhà Đất','Các công cụ miễn phí khi mua bán nhà: thẩm định giá, tính lãi vay, thuế phí, tra giá đất, chuyển tọa độ VN-2000.',b+'<section class="k" style="padding-bottom:84px"><h1>Công cụ nhà đất</h1><p class="nho" style="margin-bottom:26px">Miễn phí, không cần đăng ký. Số bạn nhập không gửi đi đâu.</p><div class="ong">'+''.join(f'<a href="/congcu/{a}/"><h3>{t}</h3><p>{m}</p></a>' for a,t,m in CC)+'<a href="/banggiadat/"><h3>Tra bảng giá đất</h3><p>Giá đất Nhà nước theo tên đường, tính luôn cho nhà trong hẻm.</p></a></div></section>')
 # bang gia dat
 b=vt('/banggiadat/',('Bảng giá đất','/banggiadat/'))
-D=json.loads((W/'gia-dat.json').read_text(encoding='utf8'));cao={}
+D=json.loads((K/'banggiadat/gia-dat.json').read_text(encoding='utf8'));cao={}
 for r in D['r']:
     if r[4]>cao.get(r[1],(0,))[0]: cao[r[1]]=(r[4],D['w'][r[0]])
 top=sorted(cao.items(),key=lambda x:-x[1][0])[:10];f1=lambda n:f'{n/1000:.1f}'.replace('.',',').replace(',0','')
@@ -72,4 +72,4 @@ trang('/banggiadat/','Tra bảng giá đất TP.HCM 2026 theo tên đường | T
 <p class="nho" style="margin-top:18px">Nguồn: <a href="{_nq[1]}" rel="noopener">Nghị quyết 87/2025/NQ-HĐND, Phụ lục II</a>. Chưa gồm địa bàn Bình Dương và Bà Rịa - Vũng Tàu cũ. Khi làm hồ sơ, bạn đối chiếu lại với cơ quan thuế.</p></section>
 <section class="phan k"><h2>Cách tính cho nhà trong hẻm</h2><div class="bang"><table><thead><tr><th>Vị trí</th><th>Nhà nằm ở đâu</th><th class="s">So với mặt tiền</th></tr></thead><tbody><tr><td>1</td><td>Có ít nhất một mặt giáp đường có tên trong bảng giá</td><td class="s">100%</td></tr><tr><td>2</td><td>Giáp hẻm rộng từ 5 m</td><td class="s">50%</td></tr><tr><td>3</td><td>Giáp hẻm rộng từ 3 m đến dưới 5 m</td><td class="s">40%</td></tr><tr><td>4</td><td>Các vị trí còn lại</td><td class="s">32%</td></tr></tbody></table></div><p>Thửa đất cách mép đường từ 100 m trở lên được giảm thêm 10%.</p></section>
 <section class="phan k"><h2>10 đường có giá đất ở cao nhất</h2><div class="bang" style="max-width:760px"><table><thead><tr><th>Đường</th><th>Phường</th><th class="s">Triệu đồng/m²</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{c[1]}</td><td class="s">{f1(c[0])}</td></tr>' for a,c in top)}</tbody></table></div></section>'''+hoi(HB),js=('gia-dat.js',),ld=[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub('<[^>]+>','',a)}} for q,a in HB]}])
-shutil.copy(W/'gia-dat.json',K/'banggiadat/gia-dat.json')
+

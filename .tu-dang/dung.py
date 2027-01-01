@@ -8,7 +8,7 @@ LOAI={'nhapho':('Nhà phố bán','Bán nhà phố','bán','Nhà phố'),'canho'
 DL=json.loads((pathlib.Path(__file__).parent/'can.json').read_text(encoding='utf8'));NHA=sorted(DL['can'],key=lambda n:(bool(n['h']),n['ngay'],n['k']),reverse=True) # can.json do dang.py ghi
 for a,b in DL['quan'].items(): QUAN.setdefault(a,b)
 CHINH=list(QUAN)[:6]
-v=lambda f:'/web/'+f+'?v='+hashlib.md5((W/f).read_bytes()).hexdigest()[:8]
+v=lambda f:'/web/'+f+'?v='+hashlib.md5((K/'web'/f).read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:8]
 e=html.escape
 hoa1=lambda t:t[:1].upper()+t[1:]
 LOGO='<svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 16 17 4l14 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17v13M25 17v13M9 23.5h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
@@ -26,7 +26,14 @@ def chan(noi=True):
 FONT='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">'
 MAP=[]
 AI={"@type":"RealEstateAgent","@id":G+"/trangchu/#toi","name":"Tuấn Hào Nhà Đất","url":G+"/trangchu/","telephone":"+84899507868","image":G+"/hinh/tuan-hao-nha-dat.jpg","areaServed":["Tân Bình","Quận 11","Tân Phú","Quận 6","Bình Tân","Bình Thạnh"],"sameAs":["https://www.tiktok.com/@tuanhaonhadat"]}
+# Cac trang nay sua tay thang tren GitHub: bo dung khong ghi de, chi dua vao sitemap
+TAY=('/congcu/','/banggiadat/','/tintuc/','/gioithieu/','/lienhe/')
 def trang(dg,td,mt,than,js=(),ld=None,an=False,anh='/hinh/bia-san-thuong.jpg',loai='website',sua=None,day='',cuoi=True,css=()):
+    if dg.startswith(TAY) and (K/dg.strip('/')/'index.html').exists():
+        if sys.argv[2:]==['menu']: # chi khi doi menu: thay dung khuc dau trang
+            p=K/dg.strip('/')/'index.html';c=p.read_bytes().decode('utf8');m,n=re.subn(r'<header class="dau k">.*?</header>',lambda _:dau(dg),c,flags=re.S);assert n==1,dg;p.write_bytes(m.encode('utf8'))
+        if not an: MAP.append((dg,sua or NGAY))
+        return
     d=K/dg.strip('/');d.mkdir(parents=True,exist_ok=True);u=G+dg
     lds=[{"@context":"https://schema.org",**x} for x in (ld or [])]
     vt=[('Trang chủ','/trangchu/')]+DUONG.get(dg,[])
@@ -88,8 +95,6 @@ exec((W/'trang-cong-cu.py').read_text(encoding='utf8'))
 exec((W/'trang-chinh.py').read_text(encoding='utf8'))
 # ---- trang tung can
 exec((W/'trang-can.py').read_text(encoding='utf8'))
-(K/'web').mkdir(exist_ok=True)
-for f in ('giao-dien.css','nha.css','nha.js','chung.js','cong-cu.js','toa-do.js','gia-dat.js'): shutil.copy(W/f,K/'web'/f)
 (K/'web/bieu-tuong.svg').write_text(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#c91f2b'),encoding='utf8')
 MAP.sort(key=lambda u:(u[0]!='/trangchu/',u))
 (K/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{G+u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in MAP)+'</urlset>\n',encoding='utf8',newline='\n')

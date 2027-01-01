@@ -114,6 +114,9 @@ const chiaSeNoiDung = async text => {
 };
 window.chiaSeNoiDung = chiaSeNoiDung;
 window.saoChepNoiDung = saoChep;
+// trang chu: bung them can hot, moi lan 12 can
+const hn = $('#hotnua'), th = $('#themhot');
+if (hn) th.onclick = () => { const c = [...hn.content.children].slice(0, 12), dau = c[0]; $('#hot').append(...c); dau?.focus(); if (!hn.content.children.length) th.parentNode.remove(); };
 // soan tin nhan gui Zalo / chia se mang xa hoi
 const lh = $('#soan');
 if (lh) {

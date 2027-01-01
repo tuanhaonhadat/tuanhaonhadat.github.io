@@ -107,3 +107,5 @@ details.hoi{border-bottom:1px solid var(--vien);max-width:860px}.hoi summary{cur
 .ghi-uudai a{color:var(--do);font-weight:700;text-underline-offset:3px}
 .ghi-uudai .chip1{justify-self:start;margin-top:6px;padding:8px 14px;background:#fff;border:1px solid var(--vien)}
 .kq .bt.v{background:#ffffff1a;color:#fff!important;box-shadow:inset 0 0 0 1.5px #ffffff4d}
+.can .kh{display:grid;place-items:center;aspect-ratio:4/3;background:var(--xam);color:var(--mo);font-weight:500}.can .h .the{justify-content:flex-start}.can .h .the>:last-child{margin-left:auto}.can .h .the .d{background:var(--do);color:#fff}
+.tieu{text-align:center;padding-block:70px 90px}.tieu .day{justify-content:center}
