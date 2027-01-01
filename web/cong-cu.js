@@ -29,6 +29,7 @@ const docTienUrl = raw => {
 const vnd = n => Math.round(n).toLocaleString('vi-VN') + ' đ';
 const p1 = (n, d = 2) => n.toLocaleString('vi-VN', {maximumFractionDigits: d});
 const chu = n => n >= 1e9 ? p1(n / 1e9, 3) + ' tỷ' : n >= 1e6 ? p1(n / 1e6, 1) + ' triệu' : n ? vnd(n) : '';
+const dinhDangTien = n => n >= 1e6 ? `${vnd(n)} (${chu(n)})` : vnd(n);
 const tien = o => +String(o.value).replace(/\D/g, '') || 0;
 const sole = o => { const v = parseSoThapPhan(o.value); return Number.isFinite(v) ? v : 0; };
 const ra = (to, ds, ghi) => {
@@ -56,13 +57,17 @@ const gop = (v, r, n) => r ? v * r / (1 - (1 + r) ** -n) : v / n;
 
 const laTrangVay = M.dataset.may === 'vay';
 const laTrangMua = M.dataset.may === 'mua';
+const laTrangThue = M.dataset.may === 'thue';
 const coLocLaiSuat = laTrangMua || laTrangVay;
+const coNutCopy = laTrangMua || laTrangVay || laTrangThue;
 const oLaiChinh = laTrangMua ? M.lai : laTrangVay ? M.lai1 : null;
 const SO_GOI_NGAN_HANG = 3;
+const NHAN_COPY_MAC_DINH = 'Sao chép tóm tắt gửi Zalo';
 
 let uuDaiHienTai = null, goiDangChon = null, laCheDoSauUuDai = false, goiTuUrl = null;
 let tuDongLai = true, tuDongNam = true, tuDongUuDai = true;
 let bangLai = null, thangBang = '', loiTaiBang = false;
+let tomTatHienTai = '', henResetCopy = 0;
 
 const namMacDinh = coLocLaiSuat
   ? Math.min(45, Math.max(1, Math.round(parseSoThapPhan(M.nam?.defaultValue || M.nam?.value || '20')) || 20))
@@ -92,6 +97,120 @@ const nhanUuDai = () => {
     laTrangVay && !tuDongUuDai && 'thời gian ưu đãi tự chỉnh'
   ].filter(Boolean).join(', ');
   return ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm${chinh ? ' • ' + chinh : ''})`];
+};
+
+const chenStyleCopyNeuCan = () => {
+  if ($('#style-copy')) return;
+  const st = document.createElement('style');
+  st.id = 'style-copy';
+  st.textContent = [
+    '.bt[hidden]{display:none !important}',
+    'button.bt{appearance:none;width:100%;font-family:inherit;cursor:pointer;touch-action:manipulation;box-sizing:border-box;transition:background-color .15s ease,border-color .15s ease,color .15s ease}',
+    'button.bt:focus-visible{outline:2px solid #0f766e;outline-offset:2px}',
+    '.kq button.bt.t.da-chep{background:#e6f2ef;border-color:#0f766e;color:#0b4f4a}',
+    '.hop-copy{margin-top:8px;display:flex;flex-direction:column;gap:4px}',
+    '.hop-copy[hidden]{display:none !important}',
+    '.hop-copy small{color:#7a271a;font-size:.82rem;line-height:1.4}',
+    '.hop-copy textarea{width:100%;min-height:132px;padding:8px 10px;border:1px solid #b7d2cc;border-radius:8px;background:#fff;color:#1f2937;font:inherit;font-size:.84rem;line-height:1.45;resize:vertical;box-sizing:border-box}'
+  ].join('\n');
+  document.head.append(st);
+};
+
+const saoChepVanBan = async text => {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.readOnly = true;
+  ta.setAttribute('aria-hidden', 'true');
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;font-size:16px;opacity:0';
+  document.body.append(ta);
+  try {
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    return Boolean(document.execCommand && document.execCommand('copy'));
+  } catch {
+    return false;
+  } finally {
+    ta.remove();
+  }
+};
+
+const layNutCopy = () => {
+  if (!coNutCopy) return null;
+  let nut = $('#nut-copy');
+  if (!nut) {
+    const hopKq = $('.kq');
+    if (!hopKq) return null;
+    chenStyleCopyNeuCan();
+    nut = document.createElement('button');
+    nut.type = 'button';
+    nut.id = 'nut-copy';
+    nut.className = 'bt t';
+    nut.textContent = NHAN_COPY_MAC_DINH;
+    nut.title = 'Sao chép tóm tắt kết quả để dán gửi Zalo';
+    nut.hidden = true;
+    const nutZalo = hopKq.querySelector('a.bt.d');
+    if (nutZalo) nutZalo.after(nut);
+    else hopKq.append(nut);
+  }
+  if (!nut.dataset.ganCopy) {
+    nut.dataset.ganCopy = '1';
+    nut.addEventListener('click', async () => {
+      if (!tomTatHienTai) return;
+      clearTimeout(henResetCopy);
+      const ok = await saoChepVanBan(tomTatHienTai);
+      const hopLoi = $('#hop-copy');
+      if (ok) {
+        if (hopLoi) hopLoi.hidden = true;
+        nut.classList.add('da-chep');
+        nut.textContent = 'Đã sao chép — dán vào Zalo';
+        henResetCopy = setTimeout(() => {
+          nut.classList.remove('da-chep');
+          nut.textContent = NHAN_COPY_MAC_DINH;
+        }, 2600);
+      } else {
+        nut.classList.remove('da-chep');
+        nut.textContent = NHAN_COPY_MAC_DINH;
+        let hop = hopLoi;
+        if (!hop) {
+          hop = document.createElement('div');
+          hop.id = 'hop-copy';
+          hop.className = 'hop-copy';
+          const lb = document.createElement('small');
+          lb.textContent = 'Trình duyệt không cho tự sao chép. Bạn bấm giữ vào khung dưới rồi chọn Sao chép nhé:';
+          const ta = document.createElement('textarea');
+          ta.readOnly = true;
+          ta.setAttribute('aria-label', 'Nội dung tóm tắt để sao chép thủ công');
+          hop.append(lb, ta);
+          nut.after(hop);
+        }
+        const ta = hop.querySelector('textarea');
+        ta.value = tomTatHienTai;
+        hop.hidden = false;
+        ta.focus();
+        ta.select();
+      }
+    });
+  }
+  return nut;
+};
+
+const capNhatNutCopy = text => {
+  tomTatHienTai = text || '';
+  const nut = layNutCopy();
+  if (!nut) return;
+  nut.hidden = !tomTatHienTai;
+  const hop = $('#hop-copy');
+  if (hop && !hop.hidden) {
+    if (!tomTatHienTai) hop.hidden = true;
+    else hop.querySelector('textarea').value = tomTatHienTai;
+  }
 };
 
 const capNhatNutTinhVay = thongTin => {
@@ -146,16 +265,19 @@ const MAY = {
     const namVal = parseSoThapPhan(M.nam.value), n = Number.isFinite(namVal) ? Math.round(namVal * 12) : 0;
 
     if (!Number.isFinite(lai1Val) || lai1Val < 0 || !Number.isFinite(lai2Val) || lai2Val < 0) {
+      capNhatNutCopy('');
       ra('Chưa đủ số', [], 'Nhập lãi suất hợp lệ (ví dụ: 3,99 hoặc 5.79).');
       $('#lich').replaceChildren();
       return;
     }
     if (!Number.isFinite(uuDaiVal) || uuDaiVal < 0) {
+      capNhatNutCopy('');
       ra('Chưa đủ số', [], 'Nhập thời gian ưu đãi hợp lệ (số tháng từ 0 trở lên).');
       $('#lich').replaceChildren();
       return;
     }
     if (!vay || n <= 0 || n > 540) {
+      capNhatNutCopy('');
       ra('Chưa đủ số', [], 'Nhập số tiền vay và thời hạn từ 1 đến 45 năm.');
       $('#lich').replaceChildren();
       return;
@@ -180,6 +302,41 @@ const MAY = {
       }
     }
 
+    const ghi = n1 > 0 && n1 < n && sau > dau
+      ? `Hết ưu đãi, mỗi tháng trả thêm khoảng ${chu(sau - dau)}. Bạn nên tính theo mức này trước khi vay.`
+      : deu ? '' : 'Trả giảm dần: tháng đầu cao nhất, sau đó giảm mỗi tháng.';
+
+    const rawTuoi = (M.tuoi?.value || '').trim();
+    const tuoiHopLe = /^\d+$/.test(rawTuoi) && +rawTuoi >= 18 && +rawTuoi <= 85;
+    const dongLai = n1 === 0
+      ? `• Lãi suất áp dụng: ${p1(lai2Val, 2)}%/năm (không có giai đoạn ưu đãi)`
+      : n1 >= n
+        ? `• Lãi suất ưu đãi: ${p1(lai1Val, 2)}%/năm (suốt ${p1(namVal, 2)} năm)`
+        : `• Lãi ưu đãi: ${p1(lai1Val, 2)}%/năm (${n1} tháng) | Lãi sau ưu đãi: ${p1(lai2Val, 2)}%/năm`;
+    const goiText = laCheDoSauUuDai
+      ? 'Lãi sau ưu đãi'
+      : uuDaiHienTai
+        ? `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm)`
+        : '';
+
+    capNhatNutCopy([
+      'Tóm tắt tính lãi vay mua nhà',
+      `• Cách trả nợ: ${deu ? 'Trả đều hằng tháng' : 'Trả giảm dần'}`,
+      gia > 0 && `• Giá nhà: ${dinhDangTien(gia)}`,
+      `• Số tiền vay: ${dinhDangTien(vay)}${gia > 0 ? ` (${p1(vay / gia * 100, 0)}% giá nhà)` : ''}`,
+      gia > 0 && `• Vốn tự có: ${vnd(Math.max(0, gia - vay))}`,
+      tuoiHopLe && `• Tuổi người vay: ${rawTuoi} tuổi`,
+      goiText && `• Gói đang chọn: ${goiText}`,
+      `• Thời hạn vay: ${p1(namVal, 2)} năm`,
+      dongLai,
+      `• Trả tháng đầu tiên: ${vnd(dau)}`,
+      n1 < n && n1 > 0 && `• Từ tháng ${n1 + 1}, hết ưu đãi: ${vnd(sau)}`,
+      `• Tổng lãi phải trả: ${vnd(tong)}`,
+      `• Tổng gốc và lãi: ${vnd(vay + tong)}`,
+      ghi && `• Ghi chú: ${ghi}`,
+      'Nguồn: https://tuanhaonhadat.github.io/congcu/tinhvay/'
+    ].filter(Boolean).join('\n'));
+
     ra(
       vnd(dau),
       [
@@ -189,9 +346,7 @@ const MAY = {
         ['Tổng lãi phải trả', vnd(tong)],
         ['Tổng gốc và lãi', vnd(vay + tong)]
       ],
-      n1 > 0 && n1 < n && sau > dau
-        ? `Hết ưu đãi, mỗi tháng trả thêm khoảng ${chu(sau - dau)}. Bạn nên tính theo mức này trước khi vay.`
-        : deu ? '' : 'Trả giảm dần: tháng đầu cao nhất, sau đó giảm mỗi tháng.'
+      ghi
     );
     $('#lich').replaceChildren(...nam.map(d => {
       const tr = document.createElement('tr');
@@ -210,12 +365,14 @@ const MAY = {
     if (!Number.isFinite(laiVal) || laiVal < 0) {
       capNhatNutTinhVay(null);
       capNhatNutThuePhi(0);
+      capNhatNutCopy('');
       return ra('Chưa đủ số', [], 'Nhập lãi suất hợp lệ (ví dụ: 5,79 hoặc 5.79).');
     }
     const namVal = parseSoThapPhan(M.nam.value), n = Number.isFinite(namVal) ? Math.round(namVal * 12) : 0;
     if (n <= 0 || n > 540) {
       capNhatNutTinhVay(null);
       capNhatNutThuePhi(0);
+      capNhatNutCopy('');
       return ra('Chưa đủ số', [], 'Nhập thời hạn từ 1 đến 45 năm.');
     }
     const r = laiVal / 1200, du = Math.max(0, thu - chi), tra = Math.min(du, thu * tl);
@@ -226,6 +383,11 @@ const MAY = {
     const vayTron = Math.round(vay);
     const rawTuoi = (M.tuoi?.value || '').trim();
     const tuoiHopLe = /^\d+$/.test(rawTuoi) && +rawTuoi >= 18 && +rawTuoi <= 85;
+    const ghi = cham
+      ? 'Mức này bị giới hạn bởi vốn tự có: công cụ lấy phần vay tối đa 70% giá nhà.'
+      : du <= 0
+        ? 'Chi tiêu đang bằng hoặc cao hơn thu nhập nên chưa tính phần vay.'
+        : 'Đã chừa sẵn khoảng 0,65% giá nhà cho lệ phí trước bạ và công chứng.';
 
     capNhatNutThuePhi(giaTron);
     capNhatNutTinhVay(giaTron > 0 && vayTron > 0 ? {
@@ -239,6 +401,29 @@ const MAY = {
       sau: laCheDoSauUuDai
     } : null);
 
+    const nhText = laCheDoSauUuDai
+      ? `Lãi sau ưu đãi (${p1(laiVal, 2)}%/năm)`
+      : uuDaiHienTai
+        ? `${uuDaiHienTai.bank} (${p1(laiVal, 2)}%/năm${uuDaiHienTai.thoiGianText ? ` trong ${uuDaiHienTai.thoiGianText}` : ''})`
+        : `Tự nhập (${p1(laiVal, 2)}%/năm)`;
+    const tyleText = M.tyle.selectedOptions?.[0]?.textContent?.trim() || `${p1(tl * 100, 0)}% thu nhập`;
+
+    capNhatNutCopy(giaTron > 0 ? [
+      'Tóm tắt dự toán mua nhà phù hợp',
+      `• Giá nhà phù hợp: ${chu(giaTron)}`,
+      `• Vốn tự có: ${dinhDangTien(co)}`,
+      `• Thu nhập / Chi tiêu: ${vnd(thu)} / ${vnd(chi)} mỗi tháng`,
+      `• Mức trả nợ tối đa: ${tyleText}`,
+      tuoiHopLe && `• Tuổi người vay: ${rawTuoi} tuổi`,
+      `• Lãi suất tính toán: ${nhText}`,
+      `• Thời hạn vay: ${p1(namVal, 2)} năm`,
+      `• Số tiền cần vay: ${vnd(vay)}`,
+      `• Trả ngân hàng mỗi tháng: ${vnd(tt)} (${thu ? p1(tt / thu * 100, 0) : 0}% thu nhập)`,
+      `• Còn lại mỗi tháng: ${vnd(du - tt)}`,
+      ghi && `• Ghi chú: ${ghi}`,
+      'Nguồn: https://tuanhaonhadat.github.io/congcu/muanhaphuhop/'
+    ].filter(Boolean).join('\n') : '');
+
     ra(
       chu(giaTron) || '0 đ',
       [
@@ -248,7 +433,7 @@ const MAY = {
         ['Phần trả nợ trên thu nhập', thu ? p1(tt / thu * 100, 0) + '%' : '0%'],
         ['Còn lại mỗi tháng', vnd(du - tt)]
       ],
-      cham ? 'Mức này bị giới hạn bởi vốn tự có: công cụ lấy phần vay tối đa 70% giá nhà.' : du <= 0 ? 'Chi tiêu đang bằng hoặc cao hơn thu nhập nên chưa tính phần vay.' : 'Đã chừa sẵn khoảng 0,65% giá nhà cho lệ phí trước bạ và công chứng.'
+      ghi
     );
   },
   thue() {
@@ -256,10 +441,28 @@ const MAY = {
     if (M.dientu.checked) { giam = Math.min(tb * .1, 12650000); tb -= giam; }
     const B = [[5e7, 0, 5e4, 0], [1e8, 0, 1e5, 0], [1e9, 0, 0, .001], [3e9, 1e9, 1e6, .0006], [5e9, 3e9, 22e5, .0005], [1e10, 5e9, 32e5, .0004], [1e11, 1e10, 52e5, .0003], [Infinity, 1e11, 322e5, .0002]].find(b => g <= b[0]);
     const cc = g ? Math.min(7e7, B[2] + (g - B[1]) * B[3]) : 0, tn = M.mien.checked ? 0 : g * .02, trathay = M.trathay.checked, mua = tb + cc + (trathay ? tn : 0);
+    const ghi = nn > hd
+      ? 'Giá Nhà nước cao hơn giá mua nên thuế, phí tính theo giá Nhà nước.'
+      : trathay ? '' : 'Thuế thu nhập cá nhân thường do bên bán nộp nên không cộng vào tổng của bên mua.';
+
+    capNhatNutCopy(g > 0 ? [
+      'Tóm tắt thuế, phí mua nhà',
+      `• Giá mua trên hợp đồng: ${dinhDangTien(hd)}`,
+      nn > 0 && `• Giá Nhà nước: ${dinhDangTien(nn)}`,
+      nn > hd && `• Giá tính thuế, phí: ${dinhDangTien(g)}`,
+      `• Tổng thuế, phí bên mua trả: ${vnd(mua)}`,
+      `• Lệ phí trước bạ: ${vnd(tb)}${giam ? ` (đã giảm 10%: ${vnd(giam)})` : ''}`,
+      `• Phí công chứng: ${vnd(cc)}`,
+      `• Thuế thu nhập cá nhân (${trathay ? 'bên mua trả' : 'bên bán nộp'}): ${M.mien.checked ? '0 đ (được miễn)' : vnd(tn)}`,
+      `• Giá mua cộng phần bên mua trả: ${vnd(hd + mua)}`,
+      ghi && `• Ghi chú: ${ghi}`,
+      'Nguồn: https://tuanhaonhadat.github.io/congcu/thuephi/'
+    ].filter(Boolean).join('\n') : '');
+
     ra(
       vnd(mua),
       [['Lệ phí trước bạ', vnd(tb)], giam && ['Đã giảm 10% trước bạ', vnd(giam)], ['Phí công chứng', vnd(cc)], [`Thuế thu nhập cá nhân (${trathay ? 'bên mua trả' : 'bên bán nộp'})`, vnd(tn)], ['Giá mua cộng phần bên mua trả', vnd(hd + mua)]],
-      nn > hd ? 'Giá Nhà nước cao hơn giá mua nên thuế, phí tính theo giá Nhà nước.' : trathay ? '' : 'Thuế thu nhập cá nhân thường do bên bán nộp nên không cộng vào tổng của bên mua.'
+      ghi
     );
   },
   dinhgia() {
@@ -841,9 +1044,4 @@ if (coLocLaiSuat) {
   }
 }
 
-M.addEventListener('input', onSua);
-M.addEventListener('change', onSua);
-apDungUrlBanDau();
-m();
-napBangLaiSuat();
-})();
+M.addEventListener('
