@@ -101,7 +101,9 @@ details.hoi{border-bottom:1px solid var(--vien);max-width:860px}.hoi summary{cur
 .dd{flex-wrap:wrap}.kq dl div{flex-wrap:wrap;gap:0 16px}.kq dd{margin-left:auto}#ketsoan textarea{min-height:170px}
 @media(max-width:520px){.so3{flex-wrap:nowrap}.so3 div{padding-right:10px;margin-right:10px}.so3 b{font-size:18px;white-space:nowrap}.so3 span{font-size:13px;white-space:nowrap}}
 @media(max-width:600px){#bangkq thead{display:none}#bangkq tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;border-bottom:1px solid var(--vien)}#bangkq td{border:0;padding:4px 0}#bangkq td:nth-child(-n+2){grid-column:1/-1}#bangkq .s{text-align:left;white-space:normal}#bangkq .s::before{display:block;font-size:13px;font-weight:400;color:#565d78;content:"Mặt tiền"}#bangkq td:nth-child(4)::before{content:"Vị trí đã chọn"}#bangkq td:nth-child(5)::before{content:"Cả thửa"}}
+/* hop hien uu dai ngan hang theo tuoi */
 .ghi-uudai{background:var(--xam);border:1.5px solid var(--vien);border-left:4px solid var(--do);border-radius:20px;padding:14px 18px;font-size:15px;line-height:1.5;display:grid;gap:4px}
 .ghi-uudai b{color:var(--muc)}
 .ghi-uudai a{color:var(--do);font-weight:700;text-underline-offset:3px}
 .ghi-uudai .chip1{justify-self:start;margin-top:6px;padding:8px 14px;background:#fff;border:1px solid var(--vien)}
+.kq .bt.v{background:#ffffff1a;color:#fff!important;box-shadow:inset 0 0 0 1.5px #ffffff4d}
