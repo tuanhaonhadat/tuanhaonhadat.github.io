@@ -14,7 +14,6 @@ const parseSoThapPhan = raw => {
   } else if (viTriCham !== -1) {
     if (s.split('.').length > 2) return NaN;
   }
-  // Cho phép trạng thái đang gõ dở như "5," hoặc "5." để không nháy lỗi
   return /^-?\d+(\.\d*)?$/.test(s) ? Number(s) : NaN;
 };
 
@@ -237,7 +236,6 @@ const apDungTheoTuoi = (capNhatSo, laBlur = false) => {
   const tuoi = coTuoi && tuoiHopLe ? +raw : null;
 
   if (coTuoi && !tuoiHopLe) {
-    // Không nháy lỗi khi mới gõ 1 chữ số (vd: đang gõ "2" để thành "28")
     if (laBlur || raw.length >= 2) {
       veHopUuDai([['span', 'Nhập số tuổi từ 18 đến 85 để tự lọc ưu đãi theo độ tuổi.']], false, true);
     }
@@ -388,7 +386,6 @@ const napBangLaiSuat = async () => {
       rowItems.push({bank, rate, rateMax, months, thoiGianText, maxNam: rowMaxNam, note, ...tuoiDk});
     });
 
-    // Nếu ngân hàng có ưu đãi riêng theo tuổi thì dòng "khách khác" tự loại trừ khoảng tuổi đó
     const excludeRanges = rowItems.filter(d => d.isAgePromo).map(d => [d.minAge, d.maxAge]);
     rowItems.forEach(d => {
       d.excludeRanges = d.isOther ? excludeRanges : [];
