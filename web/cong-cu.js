@@ -77,7 +77,7 @@ const chiaSe = async text => {
 };
 
 // Trang thai dong bo bang lai suat tu /congcu/laisuat/
-let uuDaiHienTai = null, goiDangChon = null;
+let uuDaiHienTai = null, goiDangChon = null, khoaGoiTuUrl = '';
 let tuDongLai = true, tuDongNam = true, tuDongUuDai = true;
 let bangLai = null, thangBang = '';
 
@@ -96,6 +96,8 @@ const uudaiMacDinh = oUuDai
   ? Math.max(0, Math.round(parseFloat(String(oUuDai.defaultValue || oUuDai.value || 12).replace(',', '.')) || 12))
   : 12;
 
+const khoaGoi = g => `${g.bank}|${g.rate}|${g.months || 0}|${g.isAgePromo ? g.maxAge : 'all'}`;
+
 const capNhatLinkThuePhi = () => {
   const linkTp = $('#nut-thuephi');
   if (!linkTp || !M.gia) return;
@@ -104,7 +106,7 @@ const capNhatLinkThuePhi = () => {
 };
 
 // Gan toan bo so lieu da tinh tu trang Mua nha phu hop sang nut "Tinh tiep khoan vay"
-const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai }) => {
+const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai, goi }) => {
   const linkVay = document.querySelector('.kq a[href^="/congcu/tinhvay/"]');
   if (!linkVay) return;
   const u = new URL('/congcu/tinhvay/', location.origin);
@@ -114,6 +116,7 @@ const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai }) => {
   if (tuoi) q.set('tuoi', String(tuoi));
   if (nam > 0) q.set('nam', String(nam));
   if (lai !== '' && lai != null && Number.isFinite(+lai) && +lai >= 0) q.set('lai1', String(lai));
+  if (goi) q.set('goi', khoaGoi(goi));
   linkVay.href = u.pathname + (q.toString() ? '?' + q.toString() : '');
 };
 
@@ -211,7 +214,7 @@ const MAY = {
     const tl = +M.tyle.value;
     const du = Math.max(0, thu - chi), tra = Math.min(du, thu * tl);
     if (!n || n > 540) {
-      capNhatLinkTinhVay({ gia: 0, vay: 0, tuoi: M.tuoi?.value.trim() || '', nam: 0, lai: '' });
+      capNhatLinkTinhVay({ gia: 0, vay: 0, tuoi: M.tuoi?.value.trim() || '', nam: 0, lai: '', goi: goiDangChon || uuDaiHienTai });
       return ra('Chưa đủ số', [], 'Nhập thời hạn từ 1 đến 45 năm.');
     }
     let vay = r ? tra * (1 - (1 + r) ** -n) / r : tra * n;
@@ -225,7 +228,8 @@ const MAY = {
       vay: Math.min(Math.round(vay), giaTron || Infinity),
       tuoi: M.tuoi?.value.trim() || '',
       nam: namSo,
-      lai: M.lai?.value.trim() !== '' ? laiSo : ''
+      lai: M.lai?.value.trim() !== '' ? laiSo : '',
+      goi: tuDongLai ? (goiDangChon || uuDaiHienTai) : null
     });
 
     ra(chu(giaTron) || '0 đ', [
@@ -250,7 +254,7 @@ const MAY = {
     const trathay = !!M.trathay?.checked;
     const trathaycc = !!M.trathaycc?.checked;
     const mua = tb + (trathaycc ? cc : 0) + (trathay ? tn : 0);
-    capNhatLinkTinhVay({ gia: hd, vay: Math.round(hd * .6), tuoi: '', nam: 0, lai: '' });
+    capNhatLinkTinhVay({ gia: hd, vay: Math.round(hd * .6), tuoi: '', nam: 0, lai: '', goi: null });
     const luuY = [];
     if (nn > hd) luuY.push('Giá Nhà nước cao hơn giá mua nên thuế, phí tính theo giá Nhà nước.');
     if (!trathaycc) luuY.push('Phí công chứng mua bán đang tính bên bán trả nên chưa cộng vào tổng của bên mua.');
@@ -344,7 +348,12 @@ const datThamSoUrl = () => {
     datSo(M.tuoi, q.get('tuoi'), 18, 85);
     if (datSo(M.nam, q.get('nam'), 1, 45)) tuDongNam = false;
     if (datSo(M.uudai, q.get('uudai'), 0, 540)) tuDongUuDai = false;
-    if (datSo(M.lai1, q.get('lai1'), 0, 30)) tuDongLai = false;
+    if (q.get('goi')) {
+      khoaGoiTuUrl = q.get('goi');
+      tuDongLai = true;
+    } else if (datSo(M.lai1, q.get('lai1'), 0, 30)) {
+      tuDongLai = false;
+    }
     datSo(M.lai2, q.get('lai2'), 0, 30);
   } else if (mode === 'mua') {
     datTien(M.co, q.get('co'));
@@ -352,7 +361,12 @@ const datThamSoUrl = () => {
     datTien(M.chi, q.get('chi'));
     datSelect(M.tyle, q.get('tyle'));
     datSo(M.tuoi, q.get('tuoi'), 18, 85);
-    if (datSo(M.lai, q.get('lai'), 0, 30)) tuDongLai = false;
+    if (q.get('goi')) {
+      khoaGoiTuUrl = q.get('goi');
+      tuDongLai = true;
+    } else if (datSo(M.lai, q.get('lai'), 0, 30)) {
+      tuDongLai = false;
+    }
     if (datSo(M.nam, q.get('nam'), 1, 45)) tuDongNam = false;
   } else if (mode === 'thue') {
     datTien(M.gia, q.get('gia'));
@@ -388,6 +402,7 @@ const layLinkSoLieu = () => {
     if (M.uudai?.value.trim() !== '') q.set('uudai', String(Math.max(0, sole(M.uudai))));
     if (M.lai1?.value.trim() !== '') q.set('lai1', String(Math.max(0, sole(M.lai1))));
     if (M.lai2?.value.trim() !== '') q.set('lai2', String(Math.max(0, sole(M.lai2))));
+    if (tuDongLai && (goiDangChon || uuDaiHienTai)) q.set('goi', khoaGoi(goiDangChon || uuDaiHienTai));
   } else if (mode === 'mua') {
     if (tien(M.co)) q.set('co', String(tien(M.co)));
     if (tien(M.thu)) q.set('thu', String(tien(M.thu)));
@@ -396,6 +411,7 @@ const layLinkSoLieu = () => {
     if (M.tuoi?.value.trim()) q.set('tuoi', M.tuoi.value.trim());
     if (M.lai?.value.trim() !== '') q.set('lai', String(Math.max(0, sole(M.lai))));
     if (sole(M.nam) > 0) q.set('nam', String(sole(M.nam)));
+    if (tuDongLai && (goiDangChon || uuDaiHienTai)) q.set('goi', khoaGoi(goiDangChon || uuDaiHienTai));
   } else if (mode === 'thue') {
     if (tien(M.gia)) q.set('gia', String(tien(M.gia)));
     if (tien(M.nhanuoc)) q.set('nhanuoc', String(tien(M.nhanuoc)));
@@ -437,8 +453,6 @@ function tachDoTuoi(line) {
   }
   return { minAge: 0, maxAge: Infinity, isAgePromo: false, ageText: '' };
 }
-
-const khoaGoi = g => `${g.bank}|${g.rate}|${g.months || 0}|${g.isAgePromo ? g.maxAge : 'all'}`;
 
 function ganGhiChuNho(el, text) {
   const label = el?.closest('label');
@@ -757,6 +771,14 @@ async function napBangLaiSuat() {
     return;
   }
   bangLai = ds;
+  if (khoaGoiTuUrl) {
+    const khop = ds.find(g => khoaGoi(g) === khoaGoiTuUrl);
+    if (khop) {
+      goiDangChon = khop;
+      tuDongLai = true;
+    }
+    khoaGoiTuUrl = '';
+  }
   apDungTheoTuoi(tuDongLai || tuDongNam || (oUuDai && tuDongUuDai));
   m();
 }
