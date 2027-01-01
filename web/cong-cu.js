@@ -14,7 +14,6 @@ const parseSoThapPhan = raw => {
   } else if (viTriCham !== -1) {
     if (s.split('.').length > 2) return NaN;
   }
-  // Cho phép trạng thái đang gõ dở như "5." hoặc "5," để kết quả không nháy lỗi
   return /^-?\d+(\.\d*)?$/.test(s) ? Number(s) : NaN;
 };
 
@@ -126,27 +125,111 @@ if (M.dataset.may === 'mua') {
   const oNam = M.querySelector('input[name="nam"]');
   const khungUuDai = $('#uudai-nh');
 
-  // DỮ LIỆU MẪU: thay bằng dữ liệu thật hoặc fetch từ JSON bảng lãi suất của bạn
-  const BANG_LAI_SUAT = [
-    {nganHang: 'Ngân hàng mẫu A', tenGoi: 'Gói ưu đãi người trẻ', laiUuDai: 3.99, thangUuDai: 12, laiSauUuDai: 10.5, tuoiMin: 18, tuoiMax: 35, namToiDa: 35, tuoiTatToanMax: 70},
-    {nganHang: 'Ngân hàng mẫu B', tenGoi: 'Gói mua nhà ở lần đầu', laiUuDai: 5.79, thangUuDai: 24, laiSauUuDai: 11.0, tuoiMin: 18, tuoiMax: 45, namToiDa: 30, tuoiTatToanMax: 70},
-    {nganHang: 'Ngân hàng mẫu C', tenGoi: 'Gói vay nhà phố phổ thông', laiUuDai: 6.5, thangUuDai: 12, laiSauUuDai: 11.5, tuoiMin: 18, tuoiMax: 65, namToiDa: 25, tuoiTatToanMax: 75}
-  ];
+  // Bảng /congcu/laisuat/ chưa ghi tuổi tất toán tối đa.
+  // Đổi null thành 70 hoặc 75 nếu muốn tự chặn thời hạn vay theo tuổi tất toán.
+  const TUOI_TAT_TOAN_MAC_DINH = null;
 
-  // Đổi true nếu muốn tự điền ô lai bằng mức sau ưu đãi (an toàn hơn khi tính dài hạn)
-  const DUNG_LAI_SAU_UU_DAI = false;
-
-  let goiDangApDung = null;
+  let DS_UU_DAI = [];
+  let dangTai = true;
+  let loiTai = false;
+  let dangCoKetQua = false;
   let lastAppliedTuoi = null;
 
   const escHtml = str => String(str).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const dinhDangInput = n => Number.isFinite(n) ? Number(n.toFixed(2)).toString() : '';
 
+  const tachDong = td => {
+    const dong = [''];
+    td.childNodes.forEach(node => {
+      if (node.nodeName === 'BR') dong.push('');
+      else dong[dong.length - 1] += node.textContent || '';
+    });
+    return dong.map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  };
+
+  const layLai = s => {
+    const khoang = s.match(/(\d+(?:[.,]\d+)?)\s*%?\s*(?:đến|-|–)\s*(\d+(?:[.,]\d+)?)\s*%/i);
+    if (khoang) return {min: parseSoThapPhan(khoang[1]), max: parseSoThapPhan(khoang[2])};
+    const don = s.match(/(\d+(?:[.,]\d+)?)\s*%/);
+    if (don) { const v = parseSoThapPhan(don[1]); return {min: v, max: v}; }
+    return null;
+  };
+
+  const layThoiGianUuDai = s => {
+    const t = s.match(/trong\s*(\d+)\s*(tháng|năm)/i);
+    return t ? `${t[1]} ${t[2].toLowerCase()}` : '';
+  };
+
+  const layDieuKienTuoi = s => {
+    const t = s.toLowerCase();
+    if (/khách\s*khác|còn\s*lại/.test(t)) return {laKhachKhac: true, coDieuKienTuoi: false, tuoiMin: 18, tuoiMax: 85};
+    let k;
+    if ((k = t.match(/từ\s*(\d+)\s*(?:đến|-|–)\s*(\d+)\s*tuổi/))) return {laKhachKhac: false, coDieuKienTuoi: true, tuoiMin: +k[1], tuoiMax: +k[2]};
+    if ((k = t.match(/từ\s*(\d+)\s*tuổi\s*trở\s*xuống|tối\s*đa\s*(\d+)\s*tuổi/))) return {laKhachKhac: false, coDieuKienTuoi: true, tuoiMin: 18, tuoiMax: +(k[1] || k[2])};
+    if ((k = t.match(/dưới\s*(\d+)\s*tuổi/))) return {laKhachKhac: false, coDieuKienTuoi: true, tuoiMin: 18, tuoiMax: +k[1] - 1};
+    if ((k = t.match(/từ\s*(\d+)\s*tuổi\s*trở\s*lên/))) return {laKhachKhac: false, coDieuKienTuoi: true, tuoiMin: +k[1], tuoiMax: 85};
+    if ((k = t.match(/trên\s*(\d+)\s*tuổi/))) return {laKhachKhac: false, coDieuKienTuoi: true, tuoiMin: +k[1] + 1, tuoiMax: 85};
+    return {laKhachKhac: false, coDieuKienTuoi: false, tuoiMin: 18, tuoiMax: 85};
+  };
+
+  const layNamToiDa = s => {
+    const k = String(s || '').match(/(?:tối\s*đa|lên\s*đến|tới)\s*(\d+)\s*năm/i);
+    return k ? +k[1] : null;
+  };
+
+  const taiBangLaiSuat = async () => {
+    try {
+      const res = await fetch('/congcu/laisuat/', {cache: 'no-cache'});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      const rows = [...doc.querySelectorAll('.bang table tbody tr')];
+      const ketQua = [];
+
+      rows.forEach(tr => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length < 2) return;
+        const nganHang = tds[0].textContent.replace(/\s+/g, ' ').trim();
+        const ghiChu = tds[2] ? tds[2].textContent.replace(/\s+/g, ' ').trim() : '';
+        const namToiDa = layNamToiDa(ghiChu);
+        const cacDong = tachDong(tds[1]).map(dong => {
+          const lai = layLai(dong);
+          if (!lai || !Number.isFinite(lai.min)) return null;
+          return {
+            nganHang,
+            laiUuDai: lai.min,
+            laiUuDaiMax: lai.max,
+            thoiGianUuDai: layThoiGianUuDai(dong),
+            moTa: dong,
+            ghiChu,
+            namToiDa,
+            ...layDieuKienTuoi(dong)
+          };
+        }).filter(Boolean);
+
+        // Nếu ngân hàng có dòng ưu đãi riêng theo tuổi thì "khách khác" tự loại trừ các khoảng tuổi đó
+        const khoangLoaiTru = cacDong.filter(d => d.coDieuKienTuoi).map(d => [d.tuoiMin, d.tuoiMax]);
+        cacDong.forEach(d => {
+          d.khoangLoaiTru = d.laKhachKhac ? khoangLoaiTru : [];
+          ketQua.push(d);
+        });
+      });
+
+      DS_UU_DAI = ketQua;
+      loiTai = ketQua.length === 0;
+    } catch (err) {
+      loiTai = true;
+      console.warn('Không tải được bảng lãi suất:', err);
+    } finally {
+      dangTai = false;
+      if (oTuoi && oTuoi.value.trim()) xuLyTuoi(false);
+    }
+  };
+
   const anKhung = () => {
     if (!khungUuDai) return;
     khungUuDai.hidden = true;
     khungUuDai.innerHTML = '';
-    goiDangApDung = null;
+    dangCoKetQua = false;
   };
 
   const hienThongBao = (html, laLoi = false) => {
@@ -156,6 +239,158 @@ if (M.dataset.may === 'mua') {
     khungUuDai.innerHTML = html;
   };
 
-  const locGoiTheoTuoi = tuoi => BANG_LAI_SUAT
-    .filter(g => tuoi >= g.tuoiMin && tuoi <= g.tuoiMax)
-    .map(g => ({...g, namApDung: Math.min(g.namTo
+  const locTheoTuoi = tuoi => DS_UU_DAI
+    .filter(g => g.laKhachKhac
+      ? !g.khoangLoaiTru.some(([a, b]) => tuoi >= a && tuoi <= b)
+      : (tuoi >= g.tuoiMin && tuoi <= g.tuoiMax))
+    .map(g => {
+      let namApDung = g.namToiDa;
+      if (namApDung !== null && TUOI_TAT_TOAN_MAC_DINH !== null) {
+        namApDung = Math.min(namApDung, Math.max(0, TUOI_TAT_TOAN_MAC_DINH - tuoi));
+      }
+      return {...g, namApDung};
+    });
+
+  const dinhDangKhoangLai = g => g.laiUuDaiMax > g.laiUuDai
+    ? `${p1(g.laiUuDai)}–${p1(g.laiUuDaiMax)}%/năm`
+    : `${p1(g.laiUuDai)}%/năm`;
+
+  const xuLyTuoi = (laBlur = false) => {
+    if (!oTuoi || !oLai || !oNam || !khungUuDai) return;
+    const chuoi = oTuoi.value.trim();
+
+    if (oTuoi.validity.badInput) {
+      lastAppliedTuoi = null;
+      dangCoKetQua = false;
+      if (laBlur) hienThongBao('Vui lòng nhập tuổi là số nguyên (ví dụ: 28).', true);
+      return;
+    }
+
+    if (!chuoi) {
+      lastAppliedTuoi = null;
+      anKhung();
+      return;
+    }
+
+    // Không ghi đè nếu người dùng chỉ bấm vào ô tuổi rồi rời ra mà không đổi số
+    if (laBlur && chuoi === lastAppliedTuoi) return;
+
+    const tuoi = parseSoThapPhan(chuoi);
+    if (!Number.isInteger(tuoi)) {
+      lastAppliedTuoi = null;
+      dangCoKetQua = false;
+      if (laBlur) hienThongBao('Vui lòng nhập tuổi là số nguyên (ví dụ: 28).', true);
+      return;
+    }
+
+    if (tuoi < 18) {
+      lastAppliedTuoi = null;
+      dangCoKetQua = false;
+      if (laBlur || chuoi.length >= 2) hienThongBao('Độ tuổi vay mua nhà thường từ 18 đến 85 tuổi.', true);
+      else anKhung();
+      return;
+    }
+
+    if (tuoi > 85) {
+      lastAppliedTuoi = null;
+      dangCoKetQua = false;
+      hienThongBao('Độ tuổi vượt quá giới hạn hỗ trợ (tối đa 85 tuổi).', true);
+      return;
+    }
+
+    if (dangTai) {
+      hienThongBao('Đang tải bảng lãi suất mới nhất...');
+      return;
+    }
+
+    if (loiTai) {
+      lastAppliedTuoi = null;
+      dangCoKetQua = false;
+      hienThongBao('Chưa tải được bảng lãi suất tự động. Bạn vẫn có thể tự nhập lãi suất và thời hạn bên dưới.', true);
+      return;
+    }
+
+    const dsPhuHop = locTheoTuoi(tuoi);
+    if (!dsPhuHop.length) {
+      lastAppliedTuoi = chuoi;
+      dangCoKetQua = false;
+      hienThongBao(`Chưa có gói phù hợp trong bảng lãi suất cho độ tuổi <b>${tuoi}</b>. Bạn có thể tự nhập lãi suất và thời hạn bên dưới.`, true);
+      return;
+    }
+
+    // 1. Lãi ưu đãi thấp nhất khớp tuổi
+    const laiTotNhat = [...dsPhuHop].sort((a, b) => a.laiUuDai - b.laiUuDai)[0];
+
+    // 2. Thời hạn vay tối đa cao nhất ghi trong bảng (giới hạn 45 năm cho khớp công thức mua())
+    const coNam = dsPhuHop.filter(g => g.namApDung !== null && g.namApDung >= 1);
+    const namTotNhat = coNam.length ? coNam.sort((a, b) => b.namApDung - a.namApDung)[0] : null;
+    const namDien = namTotNhat ? Math.min(45, namTotNhat.namApDung) : null;
+
+    oLai.value = dinhDangInput(laiTotNhat.laiUuDai);
+    if (namDien !== null) oNam.value = String(namDien);
+    oLai.setCustomValidity('');
+    oNam.setCustomValidity('');
+    lastAppliedTuoi = chuoi;
+    dangCoKetQua = true;
+
+    const tg = laiTotNhat.thoiGianUuDai ? ` (${escHtml(laiTotNhat.thoiGianUuDai)})` : '';
+    const cacGoiRieng = dsPhuHop.filter(g => g.coDieuKienTuoi && g !== laiTotNhat);
+
+    let html = `<strong>Kết quả lọc cho tuổi ${tuoi}</strong> (theo <a href="/congcu/laisuat/">bảng lãi suất</a>)<br>`;
+    html += `• Lãi ưu đãi thấp nhất: <b>${escHtml(laiTotNhat.nganHang)} – ${dinhDangKhoangLai(laiTotNhat)}</b>${tg}.`;
+    if (namDien !== null) {
+      html += `<br>• Thời hạn vay tối đa ghi trong bảng: <b>${namDien} năm</b> (${escHtml(namTotNhat.nganHang)}).`;
+    }
+    if (cacGoiRieng.length) {
+      html += `<br><small>Ưu đãi riêng khác cho tuổi ${tuoi}: ` +
+        cacGoiRieng.map(g => `${escHtml(g.nganHang)} ${dinhDangKhoangLai(g)}${g.thoiGianUuDai ? ' (' + escHtml(g.thoiGianUuDai) + ')' : ''}${g.ghiChu ? ' – ' + escHtml(g.ghiChu) : ''}`).join('; ') +
+        `.</small>`;
+    }
+    if (TUOI_TAT_TOAN_MAC_DINH === null && namDien !== null && tuoi + namDien > 70) {
+      html += `<br><small>Lưu ý: ngân hàng thường giới hạn tuổi khi tất toán (khoảng 70–75 tuổi), bạn nên hỏi lại thời hạn thực tế được duyệt.</small>`;
+    }
+    html += `<br><small>Đây là lãi ưu đãi ban đầu; để tính an toàn dài hạn bạn có thể tự chỉnh ô lãi suất lên mức sau ưu đãi.</small>`;
+
+    hienThongBao(html);
+    m();
+  };
+
+  const danhDauChinhTay = () => {
+    if (!dangCoKetQua || !khungUuDai || khungUuDai.hidden) return;
+    if (!khungUuDai.querySelector('.da-chinh')) {
+      const note = document.createElement('small');
+      note.className = 'da-chinh';
+      note.style.display = 'block';
+      note.style.marginTop = '4px';
+      note.textContent = 'Bạn đang tự chỉnh lãi suất/thời hạn (sửa lại ô tuổi nếu muốn áp dụng lại mức gợi ý).';
+      khungUuDai.appendChild(note);
+    }
+  };
+
+  const kiemTraSoLeKhiBlur = (input, tenTruong, choPhepKhong) => {
+    const raw = input.value.trim();
+    if (!raw) return;
+    const val = parseSoThapPhan(raw);
+    const hopLe = !/[.,]$/.test(raw) && Number.isFinite(val) && (choPhepKhong ? val >= 0 : val > 0);
+    input.setCustomValidity(hopLe ? '' : `${tenTruong} không hợp lệ (ví dụ: 5,79 hoặc 5.79)`);
+    if (!hopLe) input.reportValidity();
+  };
+
+  if (oTuoi && oLai && oNam && khungUuDai) {
+    oTuoi.addEventListener('input', () => xuLyTuoi(false));
+    oTuoi.addEventListener('blur', () => xuLyTuoi(true));
+    oLai.addEventListener('input', () => { oLai.setCustomValidity(''); danhDauChinhTay(); });
+    oNam.addEventListener('input', () => { oNam.setCustomValidity(''); danhDauChinhTay(); });
+    oLai.addEventListener('blur', () => kiemTraSoLeKhiBlur(oLai, 'Lãi suất', true));
+    oNam.addEventListener('blur', () => kiemTraSoLeKhiBlur(oNam, 'Thời hạn vay', false));
+    taiBangLaiSuat();
+  }
+}
+
+const q = new URLSearchParams(location.search);
+if (+q.get('gia') && M.gia) { M.gia.value = q.get('gia'); M.gia.dispatchEvent(new Event('input', {bubbles: true})); }
+
+M.addEventListener('input', e => { if (e.target.name !== 'tuoi') m(); });
+M.addEventListener('change', e => { if (e.target.name !== 'tuoi') m(); });
+m();
+})();
