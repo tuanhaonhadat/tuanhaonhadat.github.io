@@ -117,6 +117,24 @@ const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai }) => {
   linkVay.href = u.pathname + (q.toString() ? '?' + q.toString() : '');
 };
 
+// Dong bo 3 dieu kien giam 10% le phi truoc ba qua VNeID
+const dkVneid = () => [...M.querySelectorAll('input[data-dk-vneid]')];
+const capNhatTrangThaiVneid = () => {
+  const ds = dkVneid();
+  const oChinh = M.dientu;
+  if (!ds.length || !oChinh) return;
+  const daDat = ds.filter(x => x.checked).length;
+  const du = daDat === ds.length;
+  oChinh.checked = du;
+  const ket = $('#ket-vneid');
+  if (ket) {
+    ket.className = 'ket-vneid ' + (du ? 'dat' : 'chua');
+    ket.textContent = du
+      ? '✓ Đủ cả 3 điều kiện — đã tự động tick chọn giảm 10% lệ phí trước bạ (tối đa 12,65 triệu đ).'
+      : `Đã đạt ${daDat}/${ds.length} điều kiện. Cần tick đủ cả 3 mục trên để được tự động chọn giảm 10%.`;
+  }
+};
+
 const MAY = {
   vay() {
     const gia = tien(M.gia);
@@ -230,17 +248,20 @@ const MAY = {
     const cc = g ? Math.min(7e7, B[2] + (g - B[1]) * B[3]) : 0;
     const tn = M.mien?.checked ? 0 : g * .02;
     const trathay = !!M.trathay?.checked;
-    const mua = tb + cc + (trathay ? tn : 0);
+    const trathaycc = !!M.trathaycc?.checked;
+    const mua = tb + (trathaycc ? cc : 0) + (trathay ? tn : 0);
     capNhatLinkTinhVay({ gia: hd, vay: Math.round(hd * .6), tuoi: '', nam: 0, lai: '' });
+    const luuY = [];
+    if (nn > hd) luuY.push('Giá Nhà nước cao hơn giá mua nên thuế, phí tính theo giá Nhà nước.');
+    if (!trathaycc) luuY.push('Phí công chứng mua bán đang tính bên bán trả nên chưa cộng vào tổng của bên mua.');
+    if (!trathay) luuY.push('Thuế thu nhập cá nhân thường do bên bán nộp nên chưa cộng vào tổng của bên mua.');
     ra(vnd(mua), [
       ['Lệ phí trước bạ', vnd(tb)],
       giam && ['Đã giảm 10% trước bạ', vnd(giam)],
-      ['Phí công chứng', vnd(cc)],
+      [`Phí công chứng mua bán (${trathaycc ? 'bên mua trả' : 'bên bán trả'})`, vnd(cc)],
       [`Thuế thu nhập cá nhân (${trathay ? 'bên mua trả' : 'bên bán nộp'})`, vnd(tn)],
       ['Giá mua cộng phần bên mua trả', vnd(hd + mua)]
-    ], nn > hd
-      ? 'Giá Nhà nước cao hơn giá mua nên thuế, phí tính theo giá Nhà nước.'
-      : trathay ? '' : 'Thuế thu nhập cá nhân thường do bên bán nộp nên không cộng vào tổng của bên mua.');
+    ], luuY.join(' '));
   },
   dinhgia() {
     // Hoi quy tren gia rao cua cac can trong kho hang, chi dang he so, khong co dia chi hay gia tung can
@@ -285,7 +306,7 @@ if (mode === 'vay') {
   }
 }
 
-// Doc tham so URL de mo dung link chia se / nut "Tinh tiep khoan vay" (khong ghi de bang lai suat tu dong)
+// Doc tham so URL de mo dung link chia se / nut "Tinh tiep khoan vay"
 const datThamSoUrl = () => {
   const q = new URLSearchParams(location.search);
   if (![...q.keys()].length) return;
@@ -338,7 +359,11 @@ const datThamSoUrl = () => {
     datTien(M.nhanuoc, q.get('nhanuoc'));
     datCheck(M.mien, q.get('mien'));
     datCheck(M.trathay, q.get('trathay'));
-    datCheck(M.dientu, q.get('dientu'));
+    datCheck(M.trathaycc, q.get('trathaycc'));
+    if (q.get('dientu') === '1' || q.get('dientu') === 'true') {
+      dkVneid().forEach(x => { x.checked = true; });
+      if (M.dientu) M.dientu.checked = true;
+    }
   } else if (mode === 'dinhgia') {
     datSelect(M.quan, q.get('quan'));
     datSo(M.dt, q.get('dt'), 1, 1000);
@@ -348,6 +373,7 @@ const datThamSoUrl = () => {
   }
 };
 datThamSoUrl();
+if (mode === 'thue') capNhatTrangThaiVneid();
 
 // Tao link chia se kem dung so lieu dang nhap
 const layLinkSoLieu = () => {
@@ -375,6 +401,7 @@ const layLinkSoLieu = () => {
     if (tien(M.nhanuoc)) q.set('nhanuoc', String(tien(M.nhanuoc)));
     if (M.mien?.checked) q.set('mien', '1');
     if (M.trathay?.checked) q.set('trathay', '1');
+    if (M.trathaycc?.checked) q.set('trathaycc', '1');
     if (M.dientu?.checked) q.set('dientu', '1');
   } else if (mode === 'dinhgia') {
     if (M.quan?.value) q.set('quan', M.quan.value);
@@ -785,6 +812,7 @@ const taoTomTat = () => {
     if (tien(M.nhanuoc)) dauVao.push(`- Giá bảng giá Nhà nước: ${chu(tien(M.nhanuoc))}`);
     if (M.mien?.checked) dauVao.push('- Miễn thuế TNCN: nhà duy nhất');
     if (M.trathay?.checked) dauVao.push('- Thuế TNCN: bên mua trả thay');
+    if (M.trathaycc?.checked) dauVao.push('- Phí công chứng mua bán: bên mua trả thay');
     if (M.dientu?.checked) dauVao.push('- Trước bạ: giảm 10% qua VNeID');
   }
 
@@ -869,6 +897,18 @@ if (nutCopyLink) {
 }
 
 const onSua = e => {
+  if (mode === 'thue' && e.isTrusted) {
+    if (e.target?.matches('input[data-dk-vneid]')) {
+      capNhatTrangThaiVneid();
+    } else if (e.target === M.dientu) {
+      // Khong cho tu tick truc tiep neu chua tick du 3 dieu kien VNeID
+      const ds = dkVneid();
+      if (ds.length) {
+        if (!M.dientu.checked) ds.forEach(x => { x.checked = false; });
+        capNhatTrangThaiVneid();
+      }
+    }
+  }
   if (laCongCuVay && e.isTrusted) {
     if (M.tuoi && e.target === M.tuoi) {
       goiDangChon = null;
