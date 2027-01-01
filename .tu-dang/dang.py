@@ -31,6 +31,7 @@ def lam(x):
     import anh,cv2;cv2.setNumThreads(1)
     try: return x[0],anh.xu_ly(x[1])
     except Exception as l: return x[0],'loi '+type(l).__name__
+BAN=int(re.search(r'BAN=(\d+)',(T/'anh.py').read_text(encoding='utf8'))[1])
 def chay():
     f=T/'can.json';cu=json.loads(f.read_text(encoding='utf8'));co={n['k']:n for n in cu['can']}
     with tempfile.TemporaryDirectory() as t:
@@ -46,6 +47,8 @@ def chay():
         ids=n.pop('_anh');n.pop('_che');c=co.get(n['k'],{});n['_cu']=c
         n.update(slug=c.get('slug') or TAY.get(n['matin'],{}).get('slug') or n['slug'],h=c.get('h',[]),bo=c.get('bo',[]),sua=c.get('sua',NAY))
         if n['matin'] in TAY and n['quan']==TAY[n['matin']]['quan'] and n['loai']==TAY[n['matin']]['loai']: n['h']=TAY[n['matin']]['h'];n['_ids']=[];continue
+        n['ban']=c.get('ban',BAN)
+        if n['ban']!=BAN: n['_hcu']=(n['h'],n['bo'],n['ban']);n['h']=[];n['bo']=[];n['ban']=BAN # doi cach xu ly: lam lai hinh
         b={bam(i):i for i in ids};n['h']=[x for x in n['h'] if x.get('k') in b];n['bo']=[x for x in n['bo'] if x in b]
         xong={x['k'] for x in n['h']}|set(n['bo']);n['_ids']=[i for h,i in b.items() if h not in xong] if len(n['h'])<HINH else [];n['_tt']={h:j for j,h in enumerate(b)}
         if n['_ids']: viec.append(n)
@@ -75,7 +78,8 @@ def chay():
                 if dem%20==19: print(dem+1,'can xong hinh',round(time.time()-BD),'giay',flush=True)
     ra=[];cho=0
     for n in ds:
-        c=n.pop('_cu');con=n.pop('_ids');n.pop('_tt',0)
+        c=n.pop('_cu');con=n.pop('_ids');n.pop('_tt',0);hc=n.pop('_hcu',0)
+        if con and hc: n['h'],n['bo'],n['ban']=hc # chua lam lai kip thi giu hinh cu
         if con and not n['h']: # hinh chua lam kip: doi lan sau, khong dang trang trong
             cho+=1
             if not c: continue

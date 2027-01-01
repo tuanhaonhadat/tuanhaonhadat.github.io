@@ -2,7 +2,7 @@
 import io,re,unicodedata,pathlib
 import numpy as np,cv2
 from PIL import Image,ImageOps,ImageFilter,ImageDraw,ImageFont
-D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=1 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
+D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=2 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
 _o=_m=None
 def may():
     global _o,_m
@@ -30,7 +30,18 @@ def xu_ly(du_lieu):
         t=thuong(t);n=len(t.replace(' ',''));co=bool(re.search(r'\d',t));s=float(s)
         if n<2 or s<(.3 if co else .5): continue
         q=np.array(q);x0,y0=q.min(0);x1,y1=q.max(0);chu+=' '+t;dt+=(x1-x0)*(y1-y0);p=max(8,(y1-y0)*.35);che.append((x0-p,y0-p,x1+p,y1+p))
-    if GIAY.search(chu) or len(che)>=22 or dt>w*h*.16: return None
+    giay=len(che)
+    # do lai tren ban phong to, nhay hon: so nha nho, bien so, bang hieu xa. Khong can doc ra chu, thay dang chu la lam mo
+    D=o.text_detector;pp=D.postprocess_op;cu=pp.box_thresh,pp.thresh;pp.box_thresh,pp.thresh=.35,.2
+    try:
+        for dai in (2050,3000):
+            f=dai/max(w,h);r=D(cv2.resize(x,None,fx=f,fy=f,interpolation=cv2.INTER_CUBIC))[0]
+            for q in (r if r is not None else []):
+                q=np.array(q)/f;x0,y0=q.min(0);x1,y1=q.max(0)
+                if (x1-x0)*(y1-y0)>w*h*.03: continue
+                p=max(6,(y1-y0)*.3);che.append((x0-p,y0-p,x1+p,y1+p))
+    finally: pp.box_thresh,pp.thresh=cu
+    if GIAY.search(chu) or giay>=22 or dt>w*h*.16: return None
     m.setInputSize((w,h));mat=m.detect(x)[1]
     for f in (mat if mat is not None else []):
         fx,fy,fw,fh=f[:4]
