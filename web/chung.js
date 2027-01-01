@@ -1,10 +1,24 @@
 (() => {
-const $= (s, g = document) => g.querySelector(s),$$ = (s, g = document) => [...g.querySelectorAll(s)];
-const dau = $('.dau'), mo =$('#momenu');
+const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
+const dau = $('.dau'), mo = $('#momenu');
 if (mo && dau) mo.onclick = () => mo.setAttribute('aria-expanded', dau.classList.toggle('mo'));
 addEventListener('keydown', e => { if (e.key === 'Escape' && dau?.classList.contains('mo')) mo?.click(); });
 // trinh chieu dau trang
-const bia = $('.bia'); if (bia) { const a = $$('article', bia), nut = $('[data-dung]', bia); if (a.length && nut) { let i = 0, chay = !matchMedia('(prefers-reduced-motion:reduce)').matches, h; const di = d => { a[i].classList.remove('on'); i = (i + d + a.length) \% a.length; a[i].classList.add('on'); }; const ve = () => { clearInterval(h); if (chay) h = setInterval(di, 6500, 1); nut.setAttribute('aria-label', chay ? 'Dừng chạy hình' : 'Chạy hình tiếp'); nut.innerHTML = chay ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>'; }; $$('[data-di]', bia).forEach(b => b.onclick = () => { di(+b.dataset.di); ve(); });
+const bia = $('.bia');
+if (bia) {
+  const a = $$('article', bia), nut = $('[data-dung]', bia);
+  if (a.length && nut) {
+    let i = 0, chay = !matchMedia('(prefers-reduced-motion:reduce)').matches, h;
+    const di = d => { a[i].classList.remove('on'); i = (i + d + a.length) % a.length; a[i].classList.add('on'); };
+    const ve = () => {
+      clearInterval(h);
+      if (chay) h = setInterval(di, 6500, 1);
+      nut.setAttribute('aria-label', chay ? 'Dừng chạy hình' : 'Chạy hình tiếp');
+      nut.innerHTML = chay
+        ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+    };
+    $$('[data-di]', bia).forEach(b => b.onclick = () => { di(+b.dataset.di); ve(); });
     nut.onclick = () => { chay = !chay; ve(); };
     ve();
   }
@@ -13,11 +27,13 @@ const bia = $('.bia'); if (bia) { const a = $$('article', bia), nut = $('[data-d
 const tim = $('.tim');
 if (tim) {
   let loai = 'ban';
-  const f = $('form', tim), kieu = f?.kieu; if (f && kieu) { $$('.tab button', tim).forEach(b => b.onclick = () => {
+  const f = $('form', tim), kieu = f?.kieu;
+  if (f && kieu) {
+    $$('.tab button', tim).forEach(b => b.onclick = () => {
       if (b.dataset.den) return void (location.href = b.dataset.den);
       loai = b.dataset.loai;
-      $$('.tab button', tim).forEach(x => x.setAttribute('aria-pressed', x === b));$$
-('[data-gia]', f).forEach(s => { s.hidden = s.dataset.gia !== loai; s.disabled = s.hidden; });
+      $$('.tab button', tim).forEach(x => x.setAttribute('aria-pressed', x === b));
+      $$('[data-gia]', f).forEach(s => { s.hidden = s.dataset.gia !== loai; s.disabled = s.hidden; });
     });
     f.onsubmit = e => {
       e.preventDefault();
@@ -29,7 +45,9 @@ if (tim) {
   }
 }
 // loc danh sach can
-const loc = $('#loc'); if (loc) { const can = $$('.luoi .can'), q = new URLSearchParams(location.search), het = $('#khongco'), dem = $('#dem');
+const loc = $('#loc');
+if (loc) {
+  const can = $$('.luoi .can'), q = new URLSearchParams(location.search), het = $('#khongco'), dem = $('#dem');
   const chay = () => {
     const rawGia = loc.gia?.value || '';
     const [minRaw, maxRaw] = rawGia ? rawGia.split('-') : ['0', ''];
