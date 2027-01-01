@@ -119,9 +119,25 @@ const capNhatNutTinhVay = thongTin => {
   nut.hidden = false;
 };
 
+const capNhatNutThuePhi = gia => {
+  const nut = $('#nut-thuephi');
+  if (!nut) return;
+  const giaTron = Math.round(Number(gia) || 0);
+  if (giaTron <= 0) {
+    nut.hidden = true;
+    nut.href = '/congcu/thuephi/';
+    return;
+  }
+  const p = new URLSearchParams();
+  p.set('gia', String(giaTron));
+  nut.href = '/congcu/thuephi/?' + p.toString();
+  nut.hidden = false;
+};
+
 const MAY = {
   vay() {
     const gia = tien(M.gia), vay = Math.min(tien(M.vay), gia || Infinity);
+    capNhatNutThuePhi(gia);
     $('#tyle').textContent = gia ? `${chu(vay)}, bằng ${p1(vay / gia * 100, 0)}% giá nhà` : chu(vay);
 
     const lai1Raw = M.lai1.value.trim(), lai1Val = lai1Raw ? parseSoThapPhan(lai1Raw) : 0;
@@ -193,11 +209,13 @@ const MAY = {
     const laiRaw = M.lai.value.trim(), laiVal = laiRaw ? parseSoThapPhan(laiRaw) : 0;
     if (!Number.isFinite(laiVal) || laiVal < 0) {
       capNhatNutTinhVay(null);
+      capNhatNutThuePhi(0);
       return ra('Chưa đủ số', [], 'Nhập lãi suất hợp lệ (ví dụ: 5,79 hoặc 5.79).');
     }
     const namVal = parseSoThapPhan(M.nam.value), n = Number.isFinite(namVal) ? Math.round(namVal * 12) : 0;
     if (n <= 0 || n > 540) {
       capNhatNutTinhVay(null);
+      capNhatNutThuePhi(0);
       return ra('Chưa đủ số', [], 'Nhập thời hạn từ 1 đến 45 năm.');
     }
     const r = laiVal / 1200, du = Math.max(0, thu - chi), tra = Math.min(du, thu * tl);
@@ -209,6 +227,7 @@ const MAY = {
     const rawTuoi = (M.tuoi?.value || '').trim();
     const tuoiHopLe = /^\d+$/.test(rawTuoi) && +rawTuoi >= 18 && +rawTuoi <= 85;
 
+    capNhatNutThuePhi(giaTron);
     capNhatNutTinhVay(giaTron > 0 && vayTron > 0 ? {
       gia: giaTron,
       vay: vayTron,
@@ -784,4 +803,47 @@ const onSua = e => {
       tuDongUuDai = true;
       apDungTheoTuoi(true, false);
     } else if (e.target === oLaiChinh) {
-      goi
+      goiTuUrl = null;
+      oLaiChinh.setCustomValidity('');
+      goiDangChon = null;
+      laCheDoSauUuDai = false;
+      tuDongLai = false;
+      uuDaiHienTai = null;
+      apDungTheoTuoi(false);
+    } else if (e.target === M.nam) {
+      goiTuUrl = null;
+      M.nam.setCustomValidity('');
+      tuDongNam = false;
+      apDungTheoTuoi(false);
+    } else if (laTrangVay && e.target === M.uudai) {
+      goiTuUrl = null;
+      M.uudai.setCustomValidity('');
+      tuDongUuDai = false;
+      if (laCheDoSauUuDai && sole(M.uudai) > 0) laCheDoSauUuDai = false;
+      apDungTheoTuoi(false);
+    } else if (laTrangVay && e.target === M.lai2) {
+      goiTuUrl = null;
+      M.lai2.setCustomValidity('');
+      if (laCheDoSauUuDai && Math.abs(sole(M.lai2) - sole(M.lai1)) > 1e-6) laCheDoSauUuDai = false;
+      apDungTheoTuoi(false);
+    }
+  }
+  m();
+};
+
+if (coLocLaiSuat) {
+  M.tuoi?.addEventListener('blur', () => apDungTheoTuoi(false, true));
+  oLaiChinh?.addEventListener('blur', () => kiemTraSoLeKhiBlur(oLaiChinh, 'Lãi suất', true));
+  M.nam?.addEventListener('blur', () => kiemTraSoLeKhiBlur(M.nam, 'Thời hạn vay', false));
+  if (laTrangVay) {
+    M.uudai?.addEventListener('blur', () => kiemTraSoLeKhiBlur(M.uudai, 'Thời gian ưu đãi', true));
+    M.lai2?.addEventListener('blur', () => kiemTraSoLeKhiBlur(M.lai2, 'Lãi sau ưu đãi', true));
+  }
+}
+
+M.addEventListener('input', onSua);
+M.addEventListener('change', onSua);
+apDungUrlBanDau();
+m();
+napBangLaiSuat();
+})();
