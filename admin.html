@@ -527,6 +527,8 @@ const HINH = {
   'Cụt':'<path d="M4 8a1 1 0 0 1 1 -1h14a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-14a1 1 0 0 1 -1 -1zM7 16v4M7.5 16l9 -9M13.5 16l6.5 -6.5M4 13.5l6.5 -6.5M17 16v4M5 20h4M15 20h4M17 7v-2M7 7v-2"/>',
   ngu:'<path d="M5 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M22 17v-3h-20M2 8v9M12 14h10v-2a3 3 0 0 0 -3 -3h-7z"/>'};
 function xeThong(n) { // {xe, thong}: o Duong ghi rieng tung muc thi theo o do, khong thi doc tin; khong ro thi ''
+  // Nho ket qua theo tung can; o Duong hoac mo ta doi chu thi doc lai. De gon trong mot ham vi .tu-dang/soan.js chep rieng ham nay
+  const nho = xeThong.nho ||= new WeakMap(), c = nho.get(n); if (c && c.duong === n.duong && c.mo_ta === n.mo_ta) return c.kq;
   const muc = String(n.duong || '').normalize('NFKC').split(',').map(x => thuong(x).trim()), cuoi = m => muc.filter(x => m.test(x)).pop() || '';
   let t = [muc.join(', '), thuong(String(n.mo_ta || '').normalize('NFKC'))].join('\n').replace(/\bo to\b|\boto\b/g, 'xe hoi').replace(/\bhxh\b/g, 'hem xe hoi').replace(/\bhxm\b/g, 'hem xe may');
   const x0 = cuoi(/^(?:(?:duong|hem) )?xe (?:hoi|may)$/), d0 = cuoi(/^(?:(?:duong|hem) )?(?:thong|cut)$/);
@@ -538,7 +540,7 @@ function xeThong(n) { // {xe, thong}: o Duong ghi rieng tung muc thi theo o do, 
     : /(?:hem|duong|ngo)[^.;,\n]{0,25}xe may|xe may[^.;,\n]{0,10}\b(?:vao|toi|den) |(?:^|[.,;\n])\s*xe may\s*(?:[.,;\n]|$)/.test(k) ? 'Xe máy' : '';
   const th = t.search(/(?:(?<!giao )(?:hem|duong|ngo)|xe hoi)[^.;,\n]{0,25}(?<!giao |khong )\bthong\b(?! (?:thoang|tin|so|gio))|(?:^|[.,;\n])\s*thong\s*(?:[.,;\n]|$)/), cu = t.search(/(?<!khong |khong bi |khong phai )\bcut\b/);
   const thong = d0 ? (/thong/.test(d0) ? 'Thông' : 'Cụt') : th >= 0 && (cu < 0 || th < cu) ? 'Thông' : cu >= 0 ? 'Cụt' : '';
-  return {xe, thong};
+  const kq = Object.freeze({xe, thong}); nho.set(n, {duong:n.duong, mo_ta:n.mo_ta, kq}); return kq;
 }
 const soPhong = n => Math.round(so(n.so_phong_ngu)) > 0 ? Math.round(so(n.so_phong_ngu)) : 0;
 const chuTomTat = n => { const {xe, thong} = xeThong(n), pn = soPhong(n); return [xe, thong && 'đường ' + thong.toLowerCase(), pn && pn + ' phòng ngủ'].filter(Boolean).join(', '); };
@@ -547,17 +549,34 @@ function hangHinh(n) {
   [[xe], [thong], [pn && 'ngu', pn]].forEach(([h, chu]) => { if (!h) return; const s = el('span'); s.innerHTML = '<svg viewBox="0 0 24 24">' + HINH[h] + '</svg>'; if (chu) s.append(String(chu)); k.append(s); });
   return k.childNodes.length ? k : null;
 }
+// Giu lai ghim da ve: chi tao lai ghim co noi dung doi, chi them/bot ghim theo bo loc, doi can dang chon thi chi doi lop CSS
+const nhoGhim = new WeakMap(); let dangVe = new Set();
+function ghimCua(n) {
+  const tt = thuong(n.tt), v = mauNhac(n), gia = giaChu(n).replace('triệu/tháng', 'tr/tháng'), {xe, thong} = xeThong(n);
+  const cls = 'gia' + (laThue(n) ? ' thue' : '') + (n.tot ? ' hot' : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : '');
+  const khoa = JSON.stringify([n.la, n.ln, gia, cls, xe, thong, soPhong(n), n.dia_chi, v]), c = nhoGhim.get(n);
+  if (c && c.khoa === khoa) return c;
+  if (c) lop.removeLayer(c.m);
+  const p = el('div', gia, cls), hh = hangHinh(n); if (hh) { p.classList.add('co'); p.append(hh); }
+  if (v) n.tot ? p.style.boxShadow = `0 0 0 4px ${v.nen}, 0 3px 12px #0004` : (p.style.background = v.nen, p.style.color = v.chu); // can do sap toi han: giu nen do, them vien tim
+  const z = n.tot ? 500 : v ? 300 : 0;
+  const m = L.marker([n.la, n.ln], {icon:L.divIcon({className:'o', html:p, iconSize:null}), title:[n.dia_chi, chuTomTat(n)].filter(Boolean).join('\n'), riseOnHover:true, zIndexOffset:z});
+  m.on('click', () => { moBang(false); dangChon = n; ve(); moThe(n); });
+  const moi = {m, khoa, z, chon:false}; nhoGhim.set(n, moi); return moi;
+}
 function ve(dangGo) {
-  lop.clearLayers();
-  const ds = hien();
-  if (dangChon && !ds.includes(dangChon)) dong();
+  const ds = hien(), nay = new Set(ds);
+  if (dangChon && !nay.has(dangChon)) dong();
+  dangVe.forEach(n => { if (!nay.has(n)) lop.removeLayer(nhoGhim.get(n).m); });
   ds.forEach(n => {
-    const tt = thuong(n.tt), p = el('div', giaChu(n).replace('triệu/tháng', 'tr/tháng'), 'gia' + (laThue(n) ? ' thue' : '') + (n.tot ? ' hot' : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : '')), v = mauNhac(n);
-    const hh = hangHinh(n); if (hh) { p.classList.add('co'); p.append(hh); }
-    if (v) n.tot ? p.style.boxShadow = `0 0 0 4px ${v.nen}, 0 3px 12px #0004` : (p.style.background = v.nen, p.style.color = v.chu); // can do sap toi han: giu nen do, them vien tim
-    const m = L.marker([n.la, n.ln], {icon:L.divIcon({className:'o' + (n === dangChon ? ' chon' : ''), html:p, iconSize:null}), title:[n.dia_chi, chuTomTat(n)].filter(Boolean).join('\n'), riseOnHover:true, zIndexOffset:n === dangChon ? 2000 : n.tot ? 500 : v ? 300 : 0});
-    m.on('click', () => { moBang(false); dangChon = n; ve(); moThe(n); }).addTo(lop);
+    const g = ghimCua(n), chon = n === dangChon;
+    if (g.chon !== chon) {
+      g.chon = chon; g.m.options.icon.options.className = 'o' + (chon ? ' chon' : ''); // de khi lop duoc go ra gan lai van dung
+      g.m.getElement()?.classList.toggle('chon', chon); g.m.setZIndexOffset(chon ? 2000 : g.z);
+    }
+    if (!lop.hasLayer(g.m)) lop.addLayer(g.m);
   });
+  dangVe = nay;
   if (dangGo !== true && nha.length && !ds.length) bao('Không có căn nào khớp bộ lọc');
 }
 function dong() { dangChon = null; $('the').hidden = true; $('nut').hidden = $('nhap').hidden = false; }
@@ -859,15 +878,27 @@ function khungQH(n) {
 }
 // ---- Trang thai: don gia thap hon trung binh cac can khac (chua ban) trong 1,7 km thi la Hot ----
 const phay = (x, le) => x.toFixed(le).replace(/\.?0+$/, m => le ? '' : m).replace('.', ',');
+// So lieu da doi ra so cua tung can, va ket qua nhac goi chu. Moi lan du lieu nha doi deu goi danhGia, o do xoa het de tinh lai
+let nhoSo = new WeakMap(), nhoNhac = new WeakMap();
+function soCua(n) {
+  let c = nhoSo.get(n);
+  if (!c) { const dg = donGia(n); nhoSo.set(n, c = {gia:so(n.gia_ty), dt:so(n.dien_tich_m2), tang:so(n.so_tang), ban:daBan(n), thue:laThue(n), dg, coDg:dg > 0 && dg < Infinity}); }
+  return c;
+}
+function locGan(n) { // loai nhanh can chac chan xa hon 1,7 km bang phep tru, con lai moi do khoang cach that
+  const dLa = BAN_KINH / 111000, dLn = dLa / Math.max(.01, Math.cos(n.la * Math.PI / 180)) * 1.01, goc = [n.la, n.ln];
+  return x => Math.abs(x.la - n.la) > dLa || Math.abs(x.ln - n.ln) > dLn ? Infinity : map.distance(goc, [x.la, x.ln]);
+}
 function danhGia(ds) {
-  const dg = donGia;
+  nhoSo = new WeakMap(); nhoNhac = new WeakMap();
+  const dg = n => soCua(n).dg, ban = ds.filter(x => !soCua(x).ban && soCua(x).coDg);
   ds.forEach(n => {
     if (laThue(n)) { n.tt = thuong(n.trang_thai).trim() === 'da cho thue' ? 'Đã cho thuê' : 'Còn trống'; return; } // khong so voi gia ban
     const g = dg(n); n.don_gia = g > 0 && g < Infinity ? phay(g, 1) + ' triệu/m²' : '';
-    if (daBan(n)) { n.tt = 'Đã bán'; return; }
+    if (soCua(n).ban) { n.tt = 'Đã bán'; return; }
     n.tt = 'Bình thường';
     if (!n.don_gia) { n.so_sanh = 'Thiếu diện tích nên chưa so sánh được'; return; }
-    const gan = ds.filter(x => x !== n && !daBan(x) && dg(x) > 0 && dg(x) < Infinity && map.distance([n.la, n.ln], [x.la, x.ln]) < BAN_KINH);
+    const xa = locGan(n), gan = ban.filter(x => x !== n && xa(x) < BAN_KINH);
     if (!gan.length) { n.so_sanh = 'Chưa có căn nào khác trong 1,7 km để so sánh'; return; }
     const tb = gan.reduce((t, x) => t + dg(x), 0) / gan.length, lech = Math.round(Math.abs(g / tb - 1) * 100);
     if (g < tb) n.tt = 'Hot';
@@ -889,11 +920,12 @@ const tenGon = n => String(n.dia_chi || '').split(',')[0].replace(/(?:\s+\d+(?:[
 const cungDuong = (n, x) => { const a = xeThong(n), b = xeThong(x); return (!a.xe || a.xe === b.xe) && (!a.thong || a.thong === b.thong); };
 const chuDuong = n => { const {xe, thong} = xeThong(n); return xe || thong ? `${xe ? xe.toLowerCase() : 'chưa ghi xe hơi hay xe máy'}, ${thong ? 'đường ' + thong.toLowerCase() : 'chưa ghi thông hay cụt'}` : 'chưa ghi đường vào'; };
 const tieuChi = n => { const {xe, thong} = xeThong(n); return ['cùng diện tích', 'số tầng', xe.toLowerCase(), thong && 'đường ' + thong.toLowerCase()].filter(Boolean).join(', '); };
-const cungCo = (n, x) => so(x.so_tang) === so(n.so_tang) && Math.abs(so(x.dien_tich_m2) - so(n.dien_tich_m2)) <= so(n.dien_tich_m2) * LECH_DT + 1e-9;
+const cungCo = (n, x) => { const a = soCua(n), b = soCua(x); return b.tang === a.tang && Math.abs(b.dt - a.dt) <= a.dt * LECH_DT + 1e-9; };
 function xetNhac(n) {
-  const gan = nha.filter(x => x !== n && !laThue(x) && so(x.gia_ty) > 0).map(x => ({x, cach:map.distance([n.la, n.ln], [x.la, x.ln]), co:cungCo(n, x), ban:daBan(x)})).filter(g => g.cach < BAN_KINH);
+  const gan = [], xa = locGan(n);
+  nha.forEach(x => { const s = soCua(x); if (x === n || s.thue || !(s.gia > 0)) return; const cach = xa(x); if (cach < BAN_KINH) gan.push({x, cach, co:cungCo(n, x), ban:s.ban}); });
   gan.forEach(g => { g.giong = g.co && cungDuong(n, g.x); });
-  gan.sort((a, b) => b.giong - a.giong || b.co - a.co || a.ban - b.ban || (a.co ? so(a.x.gia_ty) - so(b.x.gia_ty) : a.cach - b.cach));
+  gan.sort((a, b) => b.giong - a.giong || b.co - a.co || a.ban - b.ban || (a.co ? soCua(a.x).gia - soCua(b.x).gia : a.cach - b.cach));
   const reHon = gan.filter(g => g.giong && !g.ban && so(g.x.gia_ty) < so(n.gia_ty));
   const cu = new Map(String(n.da_so_sanh || '').split(';').map(t => { const i = t.lastIndexOf(':'); return [t.slice(0, i), so(t.slice(i + 1))]; }));
   const moi = reHon.filter(g => !(cu.get(g.x.ma_can) <= so(g.x.gia_ty))); // da tu van voi can nay roi thi thoi, tru khi no ha gia tiep
@@ -911,15 +943,21 @@ function xetNhac(n) {
   return {n, gan, reHon, moi, ly, dang, han, tb, soTinh:tinh.length, nhom:g1.length ? tieuChi(n) : g2.length ? 'cùng diện tích, số tầng (khác đường vào)' : 'bất kỳ'};
 }
 const cachChu = m => (m < 100 ? 'dưới 0,1' : phay(m / 1000, 1)) + ' km';
-const canGoi = () => nha.filter(n => nhacDuoc(n) && (TRANG === 'admin' || n.cua_toi)).map(xetNhac);
+const canNhac = n => nhacDuoc(n) && (TRANG === 'admin' || n.cua_toi);
+const canGoi = () => nha.filter(canNhac).map(xetNhac);
+function nhacGon(n) { // ban rut gon de to mau va dem, nho tron ngay; qua ngay moi thi tinh lai
+  const ngay = new Date().toDateString(), c = nhoNhac.get(n); if (c && c.ngay === ngay) return c;
+  const k = xetNhac(n), moi = {ngay, con:conHan(k), moi:k.moi.length, ly:k.ly.length}; nhoNhac.set(n, moi); return moi;
+}
+const soCanGoi = () => nha.filter(n => canNhac(n) && nhacGon(n).ly).length;
 // Mau nhac tren khung gia. Tim: con duoi 30 ngay toi han 60 ngay, cang gan cang dam. Cam: co can cung co re hon va gia minh khong thap hon trung binh khu (can Hot thi khong to cam)
 const TRUOC_NHAC = 30;
 const conHan = k => k.han ? Math.max(0, -quaNgay(k.han)) : 0; // so ngay con lai toi han 60 ngay
 function mauNhac(n) {
-  if (!nhacDuoc(n) || (TRANG !== 'admin' && !n.cua_toi)) return null;
-  const k = xetNhac(n), con = conHan(k);
+  if (!canNhac(n)) return null;
+  const k = nhacGon(n), con = k.con;
   if (con <= TRUOC_NHAC) { const t = 1 - con / (TRUOC_NHAC + 1), l = Math.round(88 - 46 * t); return {nen:`hsl(275 70% ${l}%)`, chu:l < 62 ? '#fff' : '#111'}; }
-  return k.moi.length && n.tt !== 'Hot' ? {nen:'#ffb300', chu:'#111'} : null;
+  return k.moi && n.tt !== 'Hot' ? {nen:'#ffb300', chu:'#111'} : null;
 }
 // Nha sap toi han 60 ngay chua ban duoc: do lai thong tin da nhap, neu yeu to co the lam kho ban va de xuat. Trich nguyen cau trong tin lam bang chung, khong doan
 function lyDoKhoBan(n, k) {
@@ -1360,7 +1398,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20261231-29';
+const BAN = '20270102-1';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1542,7 +1580,7 @@ const choDuyet = n => !n.kiem_duyet || n.kiem_duyet === 'Chờ duyệt';
 function veCho() {
   const sl = KHACH ? cho.length : cho.filter(choDuyet).length; $('cho').hidden = !quyen || (KHACH && !cho.length);
   $('cho').textContent = (KHACH ? 'Tin của tôi' : 'Chờ duyệt') + (sl ? ` (${sl})` : '');
-  const sn = KHACH || !quyen ? 0 : canGoi().filter(k => k.ly.length).length; $('nhac').hidden = KHACH || !quyen || !nha.length; $('nhac').classList.toggle('co', sn > 0);
+  const sn = KHACH || !quyen ? 0 : soCanGoi(); $('nhac').hidden = KHACH || !quyen || !nha.length; $('nhac').classList.toggle('co', sn > 0);
   $('nhac').textContent = 'Nhắc gọi chủ' + (sn ? ` (${sn})` : ''); if (sn && $('bangcho').hidden) bao(`Có ${sn} căn cần gọi lại chủ nhà để tư vấn giá`, 6000);
   if (!$('bangcho').hidden) veBangCho();
 }
@@ -1589,7 +1627,7 @@ function veBangCho() {
   h.append(el('h2', ad ? 'Quản trị' : KHACH ? 'Tin của tôi' : mucCho === 'nhac' ? 'Nhắc gọi chủ nhà' : 'Hàng chờ duyệt của tôi'), x); const o = [h];
   if (ad) {
     const t = el('div', null, 'tab');
-    [['tin', `Chờ duyệt (${cho.length})`], ['nhac', `Gọi chủ (${canGoi().filter(k => k.ly.length).length})`], ['phuong', 'Phường'], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
+    [['tin', `Chờ duyệt (${cho.length})`], ['nhac', `Gọi chủ (${soCanGoi()})`], ['phuong', 'Phường'], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
     o.push(t);
   }
   if (mucCho === 'nhac') o.push(...bangNhac());
