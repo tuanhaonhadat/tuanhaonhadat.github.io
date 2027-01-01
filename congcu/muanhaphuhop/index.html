@@ -1,54 +1,571 @@
-<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mua nhà giá bao nhiêu là phù hợp | Tuấn Hào Nhà Đất</title><meta name="description" content="Tính mức giá nhà vừa sức từ số tiền đang có, thu nhập, chi tiêu và lãi suất vay.">
-<link rel="canonical" href="https://tuanhaonhadat.github.io/congcu/muanhaphuhop/"><meta property="og:url" content="https://tuanhaonhadat.github.io/congcu/muanhaphuhop/"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Tuấn Hào Nhà Đất"><meta property="og:title" content="Mua nhà giá bao nhiêu là phù hợp | Tuấn Hào Nhà Đất"><meta property="og:description" content="Tính mức giá nhà vừa sức từ số tiền đang có, thu nhập, chi tiêu và lãi suất vay."><meta property="og:image" content="https://tuanhaonhadat.github.io/hinh/bia-san-thuong.jpg">
-<link rel="icon" href="/web/bieu-tuong.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap"><link rel="stylesheet" href="/web/giao-dien.css?v=a2982141">
-<style>
-.bt[hidden]{display:none !important}
-button.bt{appearance:none;width:100%;font-family:inherit;cursor:pointer;touch-action:manipulation;box-sizing:border-box;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-button.bt:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
-.kq button.bt.t.da-chep{background:#e6f2ef;border-color:#0f766e;color:#0b4f4a}
-.hop-copy{margin-top:8px;display:flex;flex-direction:column;gap:4px}
-.hop-copy[hidden]{display:none !important}
-.hop-copy small{color:#7a271a;font-size:.82rem;line-height:1.4}
-.hop-copy textarea{width:100%;min-height:132px;padding:8px 10px;border:1px solid #b7d2cc;border-radius:8px;background:#fff;color:#1f2937;font:inherit;font-size:.84rem;line-height:1.45;resize:vertical;box-sizing:border-box}
-.ghi-uudai[hidden]{display:none !important}
-.ghi-uudai{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:-4px 0 16px;padding:12px 14px;border-radius:10px;border:1px solid #cce0dc;border-left:4px solid #0f766e;background:#f2f8f7;color:#1f2937;font-size:.92rem;line-height:1.5}
-.ghi-uudai .tieu-de-uudai{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.ghi-uudai .tieu-de-uudai strong{color:#0b4f4a;font-weight:700}
-.ghi-uudai .tieu-de-uudai a{color:#0f766e;font-size:.84rem;font-weight:500;text-decoration:underline;text-underline-offset:2px}
-.ghi-uudai .tieu-de-uudai a:hover{color:#0b4f4a}
-.ghi-uudai .nut-uudai{display:flex;flex-wrap:wrap;gap:8px}
-.ghi-uudai .nut-goi{appearance:none;border:1px solid #b7d2cc;border-radius:999px;background:#fff;color:#0b4f4a;font:inherit;font-size:.84rem;font-weight:500;line-height:1.25;padding:7px 12px;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-.ghi-uudai .nut-goi:hover{background:#e6f2ef;border-color:#0f766e}
-.ghi-uudai .nut-goi:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
-.ghi-uudai .nut-goi.dang-chon{background:#0f766e;border-color:#0f766e;color:#fff}
-.ghi-uudai .nut-goi.an-toan{border-color:#d6b87c;background:#fffaf0;color:#7c5106}
-.ghi-uudai .nut-goi.an-toan:hover{background:#fef1d6;border-color:#b47b15}
-.ghi-uudai .nut-goi.an-toan:focus-visible{outline:2px solid #9a6700;outline-offset:2px}
-.ghi-uudai .nut-goi.an-toan.dang-chon{background:#9a6700;border-color:#9a6700;color:#fff}
-.ghi-uudai .ct-uudai{display:flex;flex-direction:column;gap:3px}
-.ghi-uudai .ct-uudai b{color:#0b4f4a;font-weight:700}
-.ghi-uudai .ct-uudai span{color:#374151;font-size:.88rem}
-.ghi-uudai .chip1{align-self:flex-start;appearance:none;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;background:#fff;color:#0f766e;font:inherit;font-size:.82rem;font-weight:500;line-height:1.25;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease,color .15s ease}
-.ghi-uudai .chip1:hover{background:#e6f2ef}
-.ghi-uudai .chip1:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
-.ghi-uudai.loi{border-color:#f3c8c8;border-left-color:#b42318;background:#fef4f3;color:#7a271a}
-.ghi-uudai.loi b,.ghi-uudai.loi span{color:#7a271a}
-.may form label small[data-ls]{display:block;margin-top:2px}
-@media (max-width:600px){
-  .ghi-uudai{padding:10px 12px;font-size:.88rem;gap:7px}
-  .ghi-uudai .nut-goi{font-size:.8rem;padding:6px 10px}
-  .ghi-uudai .ct-uudai span{font-size:.84rem}
-  .ghi-uudai .chip1{font-size:.8rem;padding:6px 11px}
-}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mua nhà giá bao nhiêu là phù hợp", "url": "https://tuanhaonhadat.github.io/congcu/muanhaphuhop/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"}, "provider": {"@type": "RealEstateAgent", "@id": "https://tuanhaonhadat.github.io/trangchu/#toi", "name": "Tuấn Hào Nhà Đất", "url": "https://tuanhaonhadat.github.io/trangchu/", "telephone": "+84899507868", "image": "https://tuanhaonhadat.github.io/hinh/tuan-hao-nha-dat.jpg", "areaServed": ["Tân Bình", "Quận 11", "Tân Phú", "Quận 6", "Bình Tân", "Bình Thạnh"], "sameAs": ["https://www.tiktok.com/@tuanhaonhadat"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://tuanhaonhadat.github.io/trangchu/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ", "item": "https://tuanhaonhadat.github.io/congcu/"}, {"@type": "ListItem", "position": 3, "name": "Mua nhà phù hợp", "item": "https://tuanhaonhadat.github.io/congcu/muanhaphuhop/"}]}</script></head><body class="w">
-<header class="dau k"><a class="ten" href="/trangchu/"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 16 17 4l14 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17v13M25 17v13M9 23.5h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Tuấn Hào Nhà Đất</a><button id="momenu" type="button" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav aria-label="Menu chính"><ul class="muc"><li class=con><a href="/nhapho/">Nhà bán</a><ul><li><a href="/nhapho/">Nhà phố bán</a></li><li><a href="/nhapho/tanbinh/">Nhà phố Tân Bình</a></li><li><a href="/canho/">Căn hộ bán</a></li><li><a href="/canho/tanbinh/">Căn hộ Tân Bình</a></li></ul></li><li class=con><a href="/nhaphochothue/">Cho thuê</a><ul><li><a href="/nhaphochothue/">Nhà phố cho thuê</a></li><li><a href="/nhaphochothue/tanbinh/">Nhà thuê Tân Bình</a></li><li><a href="/canhochothue/">Căn hộ cho thuê</a></li><li><a href="/canhochothue/tanbinh/">Căn hộ thuê Tân Bình</a></li></ul></li><li><a href="/banggiadat/">Bảng giá đất</a></li><li class=con><a href="/congcu/" aria-current="page">Công cụ</a><ul><li><a href="/congcu/thamdinh/">Thẩm định giá</a></li><li><a href="/congcu/tinhvay/">Tính lãi vay</a></li><li><a href="/congcu/muanhaphuhop/">Mua nhà phù hợp</a></li><li><a href="/congcu/thuephi/">Thuế, phí mua nhà</a></li><li><a href="/congcu/laisuat/">Bảng lãi suất</a></li><li><a href="/congcu/toado/">Chuyển tọa độ VN-2000</a></li></ul></li><li><a href="/tintuc/">Tin tức</a></li><li><a href="/gioithieu/">Giới thiệu</a></li><li><a href="/lienhe/">Liên hệ</a></li></ul></nav></header>
-<main><nav class="duong k" aria-label="Vị trí trang"><a href="/trangchu/">Trang chủ</a> / <a href="/congcu/">Công cụ</a> / Mua nhà phù hợp</nav><section class="k"><nav class="cc" aria-label="Các công cụ"><a href="/congcu/thamdinh/">Thẩm định giá</a><a href="/congcu/tinhvay/">Tính lãi vay</a><a href="/congcu/muanhaphuhop/" aria-current=page>Mua nhà phù hợp</a><a href="/congcu/thuephi/">Thuế, phí mua nhà</a><a href="/congcu/laisuat/">Bảng lãi suất</a><a href="/congcu/toado/">Chuyển tọa độ VN-2000</a></nav><h1>Bạn nên tìm nhà giá bao nhiêu?</h1><p class="nho" style="max-width:62ch;margin-bottom:26px">Nhập tiền đang có, thu nhập và chi tiêu của cả nhà mỗi tháng.</p><div class="may"><form data-may="mua"><label><b>Số tiền đang có</b><span class="dv"><input name="co" inputmode="numeric" autocomplete="off" data-tien value="2000000000"><i>đ</i></span><small data-chu></small></label><div class="hai"><label><b>Thu nhập mỗi tháng</b><span class="dv"><input name="thu" inputmode="numeric" autocomplete="off" data-tien value="60000000"><i>đ</i></span><small data-chu></small></label><label><b>Chi tiêu mỗi tháng</b><span class="dv"><input name="chi" inputmode="numeric" autocomplete="off" data-tien value="25000000"><i>đ</i></span><small data-chu></small></label></div>
-<label><b>Phần thu nhập dùng để trả nợ</b><select name="tyle"><option value="0.4">Tối đa 40% (an toàn)</option><option value="0.3">Tối đa 30% (thoải mái)</option><option value="0.5">Tối đa 50% (căng)</option></select></label>
-<label><b>Tuổi người vay (để lọc ưu đãi theo tuổi)</b><span class="dv"><input name="tuoi" type="number" min="18" max="85" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 28"><i>tuổi</i></span><small>Tự lấy lãi suất ưu đãi thấp nhất và thời hạn tối đa theo bảng lãi suất.</small></label>
-<div id="uudai-nh" class="ghi-uudai" aria-live="polite" hidden></div>
-<div class="hai"><label><b>Lãi suất vay</b><span class="dv"><input name="lai" inputmode="decimal" autocomplete="off" value="11"><i>%/năm</i></span><small>Nên lấy mức sau ưu đãi</small></label><label><b>Thời hạn vay</b><span class="dv"><input name="nam" inputmode="decimal" autocomplete="off" value="20"><i>năm</i></span></label></div></form><aside class="kq" aria-live="polite"><span>Giá nhà phù hợp</span><div class="to">–</div><dl></dl><p class="ghi" hidden></p><a class="bt d" href="https://zalo.me/0899507868">Nhắn Zalo tư vấn</a><button class="bt t" id="nut-copy" type="button" title="Sao chép tóm tắt kết quả để dán gửi Zalo" hidden>Sao chép tóm tắt gửi Zalo</button><a class="bt t" id="nut-tinhvay" href="/congcu/tinhvay/" title="Chuyển sang trang Tính lãi vay kèm sẵn các số vừa tính">Tính lịch trả chi tiết</a><a class="bt t" id="nut-thuephi" href="/congcu/thuephi/" title="Chuyển sang trang Thuế, phí mua nhà kèm sẵn giá nhà vừa tính">Tính thuế, phí</a><a class="bt t" href="/nhapho/">Xem nhà đang bán</a></aside></div></section><div style="height:84px"></div></main>
-<footer class="chan k"><a class="ten" href="/trangchu/"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M3 16 17 4l14 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17v13M25 17v13M9 23.5h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Tuấn Hào Nhà Đất</a><div class="cot"><div><h3>Mua bán, cho thuê nhà TP.HCM</h3><p>Khu vực Tân Bình, Quận 11, Tân Phú, Quận 6, Bình Tân, Bình Thạnh.</p><ul><li><a href="tel:0899507868">Điện thoại: 0899 507 868</a></li><li><a href="https://zalo.me/0899507868">Zalo: 0899 507 868</a></li><li><a href="https://www.tiktok.com/@tuanhaonhadat">TikTok: @tuanhaonhadat</a></li></ul></div><div><h3>Nhà đất</h3><ul><li><a href="/nhapho/">Nhà phố bán</a></li><li><a href="/canho/">Căn hộ bán</a></li><li><a href="/nhaphochothue/">Nhà phố cho thuê</a></li><li><a href="/canhochothue/">Căn hộ cho thuê</a></li></ul></div><div><h3>Trang</h3><ul><li><a href="/trangchu/">Trang chủ</a></li><li><a href="/gioithieu/">Giới thiệu</a></li><li><a href="/tintuc/">Tin tức</a></li><li><a href="/banggiadat/">Bảng giá đất</a></li><li><a href="/lienhe/">Liên hệ</a></li></ul></div><div><h3>Công cụ</h3><ul><li><a href="/congcu/thamdinh/">Thẩm định giá</a></li><li><a href="/congcu/tinhvay/">Tính lãi vay</a></li><li><a href="/congcu/muanhaphuhop/">Mua nhà phù hợp</a></li><li><a href="/congcu/thuephi/">Thuế, phí mua nhà</a></li><li><a href="/congcu/laisuat/">Bảng lãi suất</a></li><li><a href="/congcu/toado/">Chuyển tọa độ VN-2000</a></li></ul></div></div><p class="cuoi">© 2026 Tuấn Hào Nhà Đất</p></footer><div class="noi2"><a href="tel:0899507868" aria-label="Gọi 0899 507 868"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg></a><a href="https://zalo.me/0899507868" aria-label="Nhắn Zalo 0899 507 868">Zalo</a></div>
-<script src="/web/chung.js?v=9ca2e16d" defer></script><script src="/web/cong-cu.js?v=20270106" defer></script></body></html>
+(() => {
+const $ = s => document.querySelector(s), M = document.querySelector('.may form'); if (!M) return;
+
+const parseSoThapPhan = raw => {
+  if (raw === null || raw === undefined) return NaN;
+  let s = String(raw).trim().replace(/\s+/g, '');
+  if (!s) return NaN;
+  const viTriPhay = s.lastIndexOf(','), viTriCham = s.lastIndexOf('.');
+  if (viTriPhay !== -1 && viTriCham !== -1) {
+    s = viTriPhay > viTriCham ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  } else if (viTriPhay !== -1) {
+    if (s.split(',').length > 2) return NaN;
+    s = s.replace(',', '.');
+  } else if (viTriCham !== -1) {
+    if (s.split('.').length > 2) return NaN;
+  }
+  // Cho phép trạng thái đang gõ dở như "5," hoặc "5." để kết quả không nháy lỗi
+  return /^-?\d+(\.\d*)?$/.test(s) ? Number(s) : NaN;
+};
+
+const docTienUrl = raw => {
+  if (raw === null) return NaN;
+  const s = raw.trim();
+  if (/^\d+$/.test(s)) return Number(s);
+  const v = parseSoThapPhan(s);
+  return Number.isFinite(v) && v >= 0 ? Math.round(v) : NaN;
+};
+
+const datTienInput = (el, val) => {
+  if (!el || !Number.isFinite(val) || val < 0) return;
+  el.value = val > 0 ? String(val) : '';
+  el.dispatchEvent(new Event('input', {bubbles: true}));
+};
+
+const vnd = n => Math.round(n).toLocaleString('vi-VN') + ' đ';
+const p1 = (n, d = 2) => n.toLocaleString('vi-VN', {maximumFractionDigits: d});
+const chu = n => n >= 1e9 ? p1(n / 1e9, 3) + ' tỷ' : n >= 1e6 ? p1(n / 1e6, 1) + ' triệu' : n ? vnd(n) : '';
+const dinhDangTien = n => n >= 1e6 ? `${vnd(n)} (${chu(n)})` : vnd(n);
+const tien = o => +String(o.value).replace(/\D/g, '') || 0;
+const sole = o => { const v = parseSoThapPhan(o.value); return Number.isFinite(v) ? v : 0; };
+const ra = (to, ds, ghi) => {
+  $('.kq .to').textContent = to;
+  $('.kq dl').replaceChildren(...ds.filter(Boolean).map(([a, b]) => {
+    const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd');
+    t.textContent = a; v.textContent = b; d.append(t, v); return d;
+  }));
+  const g = $('.kq .ghi'); g.hidden = !ghi; g.textContent = ghi || '';
+};
+
+M.querySelectorAll('[data-tien]').forEach(o => {
+  const ve = () => {
+    const n = tien(o);
+    o.value = n ? n.toLocaleString('vi-VN') : '';
+    const s = o.closest('label').querySelector('small[data-chu]');
+    if (s) s.textContent = chu(n);
+  };
+  o.addEventListener('input', ve);
+  ve();
+});
+M.addEventListener('submit', e => e.preventDefault());
+
+const gop = (v, r, n) => r ? v * r / (1 - (1 + r) ** -n) : v / n;
+
+const laTrangVay = M.dataset.may === 'vay';
+const laTrangMua = M.dataset.may === 'mua';
+const laTrangThue = M.dataset.may === 'thue';
+const coLocLaiSuat = laTrangMua || laTrangVay;
+const coNutCopy = laTrangMua || laTrangVay || laTrangThue;
+const oLaiChinh = laTrangMua ? M.lai : laTrangVay ? M.lai1 : null;
+const SO_GOI_NGAN_HANG = 3;
+const NHAN_COPY_MAC_DINH = 'Sao chép tóm tắt gửi Zalo';
+const NHAN_COPY_LINK_MAC_DINH = 'Sao chép link kèm số liệu';
+const GOC_WEB_MAC_DINH = 'https://tuanhaonhadat.github.io';
+
+let uuDaiHienTai = null, goiDangChon = null, laCheDoSauUuDai = false, goiTuUrl = null, mucLaiSauUrl = null;
+let tuDongLai = true, tuDongNam = true, tuDongUuDai = true;
+let bangLai = null, thangBang = '', loiTaiBang = false;
+let tomTatHienTai = '', linkChiaSeHienTai = '', henResetCopy = 0, henResetCopyLink = 0;
+
+const namMacDinh = coLocLaiSuat
+  ? Math.min(45, Math.max(1, Math.round(parseSoThapPhan(M.nam?.defaultValue || M.nam?.value || '20')) || 20))
+  : 20;
+const uudaiMacDinh = laTrangVay
+  ? Math.max(0, Math.round(parseSoThapPhan(M.uudai?.defaultValue || M.uudai?.value || '12')) || 0)
+  : 0;
+const laiSauMacDinh = coLocLaiSuat
+  ? Math.max(0, parseSoThapPhan(laTrangVay ? (M.lai2?.defaultValue || M.lai2?.value || '11') : (M.lai?.defaultValue || M.lai?.value || '11')) || 11)
+  : 11;
+
+const layMucLaiSauUuDai = () => {
+  if (laTrangVay && M.lai2) {
+    const v = parseSoThapPhan(M.lai2.value);
+    if (Number.isFinite(v) && v > 0) return v;
+  }
+  if (laTrangMua && Number.isFinite(mucLaiSauUrl) && mucLaiSauUrl >= 0) return mucLaiSauUrl;
+  return laiSauMacDinh;
+};
+
+const nhanUuDai = () => {
+  if (laCheDoSauUuDai) {
+    return ['Mức lãi đang tính', `Lãi sau ưu đãi (${p1(layMucLaiSauUuDai(), 2)}%/năm${tuDongNam ? '' : ' • hạn tự chỉnh'})`];
+  }
+  if (!uuDaiHienTai) return null;
+  const chinh = [
+    !tuDongNam && 'hạn tự chỉnh',
+    laTrangVay && !tuDongUuDai && 'thời gian ưu đãi tự chỉnh'
+  ].filter(Boolean).join(', ');
+  return ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm${chinh ? ' • ' + chinh : ''})`];
+};
+
+const taoLinkChiaSe = params => {
+  const p = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => {
+    if (v === null || v === undefined || v === '') return;
+    p.set(k, String(v));
+  });
+  const origin = /^https?:$/i.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)
+    ? location.origin
+    : GOC_WEB_MAC_DINH;
+  const duongDan = laTrangMua
+    ? '/congcu/muanhaphuhop/'
+    : laTrangVay
+      ? '/congcu/tinhvay/'
+      : '/congcu/thuephi/';
+  const qs = p.toString().replace(/\+/g, '%20');
+  return `${origin}${duongDan}${qs ? '?' + qs : ''}`;
+};
+
+const chenStyleCopyNeuCan = () => {
+  if ($('#style-copy')) return;
+  const st = document.createElement('style');
+  st.id = 'style-copy';
+  st.textContent = [
+    '.bt[hidden]{display:none !important}',
+    'button.bt{appearance:none;width:100%;font-family:inherit;cursor:pointer;touch-action:manipulation;box-sizing:border-box;transition:background-color .15s ease,border-color .15s ease,color .15s ease}',
+    'button.bt:focus-visible{outline:2px solid #0f766e;outline-offset:2px}',
+    '.kq button.bt.t.da-chep{background:#e6f2ef;border-color:#0f766e;color:#0b4f4a}',
+    '.hop-copy{margin-top:8px;display:flex;flex-direction:column;gap:4px}',
+    '.hop-copy[hidden]{display:none !important}',
+    '.hop-copy small{color:#7a271a;font-size:.82rem;line-height:1.4}',
+    '.hop-copy textarea{width:100%;min-height:132px;padding:8px 10px;border:1px solid #b7d2cc;border-radius:8px;background:#fff;color:#1f2937;font:inherit;font-size:.84rem;line-height:1.45;resize:vertical;box-sizing:border-box}',
+    '.hop-copy.la-link textarea{min-height:72px;word-break:break-all}'
+  ].join('\n');
+  document.head.append(st);
+};
+
+const saoChepVanBan = async text => {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.readOnly = true;
+  ta.setAttribute('aria-hidden', 'true');
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;font-size:16px;opacity:0';
+  document.body.append(ta);
+  try {
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    return Boolean(document.execCommand && document.execCommand('copy'));
+  } catch {
+    return false;
+  } finally {
+    ta.remove();
+  }
+};
+
+const hienHopCopyThuCong = (nut, text, moTa, laLink) => {
+  let hop = $('#hop-copy');
+  if (!hop) {
+    hop = document.createElement('div');
+    hop.id = 'hop-copy';
+    hop.className = 'hop-copy';
+    const lb = document.createElement('small');
+    const ta = document.createElement('textarea');
+    ta.readOnly = true;
+    hop.append(lb, ta);
+  }
+  hop.dataset.nguon = nut.id;
+  hop.classList.toggle('la-link', Boolean(laLink));
+  hop.querySelector('small').textContent = moTa;
+  const ta = hop.querySelector('textarea');
+  ta.setAttribute('aria-label', laLink ? 'Đường link kèm số liệu để sao chép thủ công' : 'Nội dung tóm tắt để sao chép thủ công');
+  ta.value = text;
+  nut.after(hop);
+  hop.hidden = false;
+  ta.focus();
+  ta.select();
+};
+
+const layNutCopy = () => {
+  if (!coNutCopy) return null;
+  let nut = $('#nut-copy');
+  if (!nut) {
+    const hopKq = $('.kq');
+    if (!hopKq) return null;
+    chenStyleCopyNeuCan();
+    nut = document.createElement('button');
+    nut.type = 'button';
+    nut.id = 'nut-copy';
+    nut.className = 'bt t';
+    nut.textContent = NHAN_COPY_MAC_DINH;
+    nut.title = 'Sao chép tóm tắt kết quả để dán gửi Zalo';
+    nut.hidden = true;
+    const nutZalo = hopKq.querySelector('a.bt.d');
+    if (nutZalo) nutZalo.after(nut);
+    else hopKq.append(nut);
+  }
+  if (!nut.dataset.ganCopy) {
+    nut.dataset.ganCopy = '1';
+    nut.addEventListener('click', async () => {
+      if (!tomTatHienTai) return;
+      clearTimeout(henResetCopy);
+      const ok = await saoChepVanBan(tomTatHienTai);
+      const hopLoi = $('#hop-copy');
+      if (ok) {
+        if (hopLoi) hopLoi.hidden = true;
+        nut.classList.add('da-chep');
+        nut.textContent = 'Đã sao chép — dán vào Zalo';
+        henResetCopy = setTimeout(() => {
+          nut.classList.remove('da-chep');
+          nut.textContent = NHAN_COPY_MAC_DINH;
+        }, 2600);
+      } else {
+        nut.classList.remove('da-chep');
+        nut.textContent = NHAN_COPY_MAC_DINH;
+        hienHopCopyThuCong(
+          nut,
+          tomTatHienTai,
+          'Trình duyệt không cho tự sao chép. Bạn bấm giữ vào khung dưới rồi chọn Sao chép nhé:',
+          false
+        );
+      }
+    });
+  }
+  return nut;
+};
+
+const layNutCopyLink = () => {
+  if (!coNutCopy) return null;
+  let nut = $('#nut-copy-link');
+  if (!nut) {
+    const hopKq = $('.kq');
+    if (!hopKq) return null;
+    chenStyleCopyNeuCan();
+    const nutCopy = layNutCopy();
+    nut = document.createElement('button');
+    nut.type = 'button';
+    nut.id = 'nut-copy-link';
+    nut.className = 'bt t';
+    nut.textContent = NHAN_COPY_LINK_MAC_DINH;
+    nut.title = 'Sao chép đường link kèm sẵn các con số đã nhập để gửi Zalo';
+    nut.hidden = true;
+    const nutZalo = hopKq.querySelector('a.bt.d');
+    if (nutCopy) nutCopy.after(nut);
+    else if (nutZalo) nutZalo.after(nut);
+    else hopKq.append(nut);
+  }
+  if (!nut.dataset.ganCopyLink) {
+    nut.dataset.ganCopyLink = '1';
+    nut.addEventListener('click', async () => {
+      if (!linkChiaSeHienTai) return;
+      clearTimeout(henResetCopyLink);
+      const ok = await saoChepVanBan(linkChiaSeHienTai);
+      const hopLoi = $('#hop-copy');
+      if (ok) {
+        if (hopLoi) hopLoi.hidden = true;
+        nut.classList.add('da-chep');
+        nut.textContent = 'Đã sao chép link — gửi Zalo ngay';
+        henResetCopyLink = setTimeout(() => {
+          nut.classList.remove('da-chep');
+          nut.textContent = NHAN_COPY_LINK_MAC_DINH;
+        }, 2600);
+      } else {
+        nut.classList.remove('da-chep');
+        nut.textContent = NHAN_COPY_LINK_MAC_DINH;
+        hienHopCopyThuCong(
+          nut,
+          linkChiaSeHienTai,
+          'Trình duyệt không cho tự sao chép. Bạn bấm giữ vào khung dưới rồi chọn Sao chép đường link nhé:',
+          true
+        );
+      }
+    });
+  }
+  return nut;
+};
+
+const capNhatNutCopy = text => {
+  tomTatHienTai = text || '';
+  const nut = layNutCopy();
+  if (!nut) return;
+  nut.hidden = !tomTatHienTai;
+  const hop = $('#hop-copy');
+  if (hop && !hop.hidden && hop.dataset.nguon === 'nut-copy') {
+    if (!tomTatHienTai) hop.hidden = true;
+    else hop.querySelector('textarea').value = tomTatHienTai;
+  }
+};
+
+const capNhatNutCopyLink = url => {
+  linkChiaSeHienTai = url || '';
+  const nut = layNutCopyLink();
+  if (!nut) return;
+  nut.hidden = !linkChiaSeHienTai;
+  const hop = $('#hop-copy');
+  if (hop && !hop.hidden && hop.dataset.nguon === 'nut-copy-link') {
+    if (!linkChiaSeHienTai) hop.hidden = true;
+    else hop.querySelector('textarea').value = linkChiaSeHienTai;
+  }
+};
+
+const capNhatNutTinhVay = thongTin => {
+  const nut = $('#nut-tinhvay');
+  if (!nut) return;
+  if (!thongTin) {
+    nut.hidden = true;
+    nut.href = '/congcu/tinhvay/';
+    return;
+  }
+  const p = new URLSearchParams();
+  p.set('gia', String(thongTin.gia));
+  p.set('vay', String(thongTin.vay));
+  if (thongTin.tuoi) p.set('tuoi', thongTin.tuoi);
+  p.set('lai', String(thongTin.lai));
+  p.set('nam', String(thongTin.nam));
+  if (thongTin.sau) {
+    p.set('sau', '1');
+    p.set('uudai', '0');
+  } else if (thongTin.nh) {
+    p.set('nh', thongTin.nh);
+    if (thongTin.uudai) p.set('uudai', String(thongTin.uudai));
+  }
+  nut.href = '/congcu/tinhvay/?' + p.toString().replace(/\+/g, '%20');
+  nut.hidden = false;
+};
+
+const capNhatNutThuePhi = gia => {
+  const nut = $('#nut-thuephi');
+  if (!nut) return;
+  const giaTron = Math.round(Number(gia) || 0);
+  if (giaTron <= 0) {
+    nut.hidden = true;
+    nut.href = '/congcu/thuephi/';
+    return;
+  }
+  const p = new URLSearchParams();
+  p.set('gia', String(giaTron));
+  nut.href = '/congcu/thuephi/?' + p.toString();
+  nut.hidden = false;
+};
+
+const MAY = {
+  vay() {
+    const gia = tien(M.gia), vay = Math.min(tien(M.vay), gia || Infinity);
+    capNhatNutThuePhi(gia);
+    $('#tyle').textContent = gia ? `${chu(vay)}, bằng ${p1(vay / gia * 100, 0)}% giá nhà` : chu(vay);
+
+    const lai1Raw = M.lai1.value.trim(), lai1Val = lai1Raw ? parseSoThapPhan(lai1Raw) : 0;
+    const lai2Raw = M.lai2.value.trim(), lai2Val = lai2Raw ? parseSoThapPhan(lai2Raw) : 0;
+    const uuDaiRaw = M.uudai.value.trim(), uuDaiVal = uuDaiRaw ? parseSoThapPhan(uuDaiRaw) : 0;
+    const namVal = parseSoThapPhan(M.nam.value), n = Number.isFinite(namVal) ? Math.round(namVal * 12) : 0;
+
+    if (!Number.isFinite(lai1Val) || lai1Val < 0 || !Number.isFinite(lai2Val) || lai2Val < 0) {
+      capNhatNutCopy('');
+      capNhatNutCopyLink('');
+      ra('Chưa đủ số', [], 'Nhập lãi suất hợp lệ (ví dụ: 3,99 hoặc 5.79).');
+      $('#lich').replaceChildren();
+      return;
+    }
+    if (!Number.isFinite(uuDaiVal) || uuDaiVal < 0) {
+      capNhatNutCopy('');
+      capNhatNutCopyLink('');
+      ra('Chưa đủ số', [], 'Nhập thời gian ưu đãi hợp lệ (số tháng từ 0 trở lên).');
+      $('#lich').replaceChildren();
+      return;
+    }
+    if (!vay || n <= 0 || n > 540) {
+      capNhatNutCopy('');
+      capNhatNutCopyLink('');
+      ra('Chưa đủ số', [], 'Nhập số tiền vay và thời hạn từ 1 đến 45 năm.');
+      $('#lich').replaceChildren();
+      return;
+    }
+
+    const n1 = Math.max(0, Math.min(Math.round(uuDaiVal), n));
+    const r1 = lai1Val / 1200, r2 = lai2Val / 1200;
+    const deu = M.cach.value === 'deu';
+    let du = vay, tong = 0, dau = 0, sau = 0, cao = 0, nam = [], g = 0, l = 0, tra = 0;
+
+    for (let i = 0; i < n; i++) {
+      const r = i < n1 ? r1 : r2;
+      if (i === 0 || i === n1) tra = gop(du, r, n - i);
+      const lai = du * r, goc = i === n - 1 ? du : deu ? tra - lai : vay / n, t = goc + lai;
+      du -= goc; tong += lai; g += goc; l += lai;
+      if (!i) dau = t;
+      if (i === n1) sau = t;
+      cao = Math.max(cao, t);
+      if ((i + 1) % 12 === 0 || i === n - 1) {
+        nam.push([Math.ceil((i + 1) / 12), g, l, Math.max(0, du)]);
+        g = l = 0;
+      }
+    }
+
+    const ghi = n1 > 0 && n1 < n && sau > dau
+      ? `Hết ưu đãi, mỗi tháng trả thêm khoảng ${chu(sau - dau)}. Bạn nên tính theo mức này trước khi vay.`
+      : deu ? '' : 'Trả giảm dần: tháng đầu cao nhất, sau đó giảm mỗi tháng.';
+
+    const rawTuoi = (M.tuoi?.value || '').trim();
+    const tuoiHopLe = /^\d+$/.test(rawTuoi) && +rawTuoi >= 18 && +rawTuoi <= 85;
+    const dongLai = n1 === 0
+      ? `• Lãi suất áp dụng: ${p1(lai2Val, 2)}%/năm (không có giai đoạn ưu đãi)`
+      : n1 >= n
+        ? `• Lãi suất ưu đãi: ${p1(lai1Val, 2)}%/năm (suốt ${p1(namVal, 2)} năm)`
+        : `• Lãi ưu đãi: ${p1(lai1Val, 2)}%/năm (${n1} tháng) | Lãi sau ưu đãi: ${p1(lai2Val, 2)}%/năm`;
+    const goiText = laCheDoSauUuDai
+      ? 'Lãi sau ưu đãi'
+      : uuDaiHienTai
+        ? `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm)`
+        : '';
+
+    capNhatNutCopy([
+      'Tóm tắt tính lãi vay mua nhà',
+      `• Cách trả nợ: ${deu ? 'Trả đều hằng tháng' : 'Trả giảm dần'}`,
+      gia > 0 && `• Giá nhà: ${dinhDangTien(gia)}`,
+      `• Số tiền vay: ${dinhDangTien(vay)}${gia > 0 ? ` (${p1(vay / gia * 100, 0)}% giá nhà)` : ''}`,
+      gia > 0 && `• Vốn tự có: ${vnd(Math.max(0, gia - vay))}`,
+      tuoiHopLe && `• Tuổi người vay: ${rawTuoi} tuổi`,
+      goiText && `• Gói đang chọn: ${goiText}`,
+      `• Thời hạn vay: ${p1(namVal, 2)} năm`,
+      dongLai,
+      `• Trả tháng đầu tiên: ${vnd(dau)}`,
+      n1 < n && n1 > 0 && `• Từ tháng ${n1 + 1}, hết ưu đãi: ${vnd(sau)}`,
+      `• Tổng lãi phải trả: ${vnd(tong)}`,
+      `• Tổng gốc và lãi: ${vnd(vay + tong)}`,
+      ghi && `• Ghi chú: ${ghi}`,
+      'Nguồn: https://tuanhaonhadat.github.io/congcu/tinhvay/'
+    ].filter(Boolean).join('\n'));
+
+    capNhatNutCopyLink(taoLinkChiaSe({
+      gia,
+      vay,
+      cach: deu ? '' : 'giam',
+      tuoi: tuoiHopLe ? rawTuoi : '',
+      nam: Number(namVal.toFixed(2)),
+      uudai: Math.round(uuDaiVal),
+      lai: Number(lai1Val.toFixed(4)),
+      lai2: Number(lai2Val.toFixed(4)),
+      sau: laCheDoSauUuDai ? '1' : '',
+      nh: !laCheDoSauUuDai && tuDongLai && uuDaiHienTai ? uuDaiHienTai.bank : ''
+    }));
+
+    ra(
+      vnd(dau),
+      [
+        nhanUuDai(),
+        n1 < n && n1 > 0 && [`Từ tháng ${n1 + 1}, hết ưu đãi`, vnd(sau)],
+        ['Vốn tự có', vnd(Math.max(0, gia - vay))],
+        ['Tổng lãi phải trả', vnd(tong)],
+        ['Tổng gốc và lãi', vnd(vay + tong)]
+      ],
+      ghi
+    );
+    $('#lich').replaceChildren(...nam.map(d => {
+      const tr = document.createElement('tr');
+      d.forEach((x, i) => {
+        const td = document.createElement('td');
+        td.textContent = i ? vnd(x) : x;
+        if (i) td.className = 's';
+        tr.append(td);
+      });
+      return tr;
+    }));
+  },
+  mua() {
+    const co = tien(M.co), thu = tien(M.thu), chi = tien(M.chi), tl = +M.tyle.value;
+    const laiRaw = M.lai.value.trim(), laiVal = laiRaw ? parseSoThapPhan(laiRaw) : 0;
+    if (!Number.isFinite(laiVal) || laiVal < 0) {
+      capNhatNutTinhVay(null);
+      capNhatNutThuePhi(0);
+      capNhatNutCopy('');
+      capNhatNutCopyLink('');
+      return ra('Chưa đủ số', [], 'Nhập lãi suất hợp lệ (ví dụ: 5,79 hoặc 5.79).');
+    }
+    const namVal = parseSoThapPhan(M.nam.value), n = Number.isFinite(namVal) ? Math.round(namVal * 12) : 0;
+    if (n <= 0 || n > 540) {
+      capNhatNutTinhVay(null);
+      capNhatNutThuePhi(0);
+      capNhatNutCopy('');
+      capNhatNutCopyLink('');
+      return ra('Chưa đủ số', [], 'Nhập thời hạn từ 1 đến 45 năm.');
+    }
+    const r = laiVal / 1200, du = Math.max(0, thu - chi), tra = Math.min(du, thu * tl);
+    let vay = r ? tra * (1 - (1 + r) ** -n) / r : tra * n;
+    const tran = co / .3 * .7, cham = vay > tran; vay = Math.min(vay, tran);
+    const gia = (co + vay) / 1.0065, tt = gop(vay, r, n);
+    const giaTron = gia >= 1e7 ? Math.floor(gia / 1e7) * 1e7 : Math.round(gia);
+    const vayTron = Math.round(vay);
+    const rawTuoi = (M.tuoi?.value || '').trim();
+    const tuoiHopLe = /^\d+$/.test(rawTuoi) && +rawTuoi >= 18 && +rawTuoi <= 85;
+    const ghi = cham
+      ? 'Mức này bị giới hạn bởi vốn tự có: công cụ lấy phần vay tối đa 70% giá nhà.'
+      : du <= 0
+        ? 'Chi tiêu đang bằng hoặc cao hơn thu nhập nên chưa tính phần vay.'
+        : 'Đã chừa sẵn khoảng 0,65% giá nhà cho lệ phí trước bạ và công chứng.';
+
+    capNhatNutThuePhi(giaTron);
+    capNhatNutTinhVay(giaTron > 0 && vayTron > 0 ? {
+      gia: giaTron,
+      vay: vayTron,
+      tuoi: tuoiHopLe ? rawTuoi : '',
+      lai: Number(laiVal.toFixed(4)),
+      nam: Number(namVal.toFixed(2)),
+      nh: !laCheDoSauUuDai && tuDongLai && uuDaiHienTai ? uuDaiHienTai.bank : '',
+      uudai: !laCheDoSauUuDai && tuDongLai && uuDaiHienTai?.months ? uuDaiHienTai.months : null,
+      sau: laCheDoSauUuDai
+    } : null);
+
+    const nhText = laCheDoSauUuDai
+      ? `Lãi sau ưu đãi (${p1(laiVal, 2)}%/năm)`
+      : uuDaiHienTai
+        ? `${uuDaiHienTai.bank} (${p1(laiVal, 2)}%/năm${uuDaiHienTai.thoiGianText ? ` trong ${uuDaiHienTai.thoiGianText}` : ''})`
+        : `Tự nhập (${p1(laiVal, 2)}%/năm)`;
+    const tyleText = M.tyle.selectedOptions?.[0]?.textContent?.trim() || `${p1(tl * 100, 0)}% thu nhập`;
+
+    capNhatNutCopy(giaTron > 0 ? [
+      'Tóm tắt dự toán mua nhà phù hợp',
+      `• Giá nhà phù hợp: ${chu(giaTron)}`,
+      `• Vốn tự có: ${dinhDangTien(co)}`,
+      `• Thu nhập / Chi tiêu: ${vnd(thu)} / ${vnd(chi)} mỗi tháng`,
+      `• Mức trả nợ tối đa: ${tyleText}`,
+      tuoiHopLe && `• Tuổi người vay: ${rawTuoi} tuổi`,
+      `• Lãi suất tính toán: ${nhText}`,
+      `• Thời hạn vay: ${p1(namVal, 2)} năm`,
+      `• Số tiền cần vay: ${vnd(vay)}`,
+      `• Trả ngân hàng mỗi tháng: ${vnd(tt)} (${thu ? p1(tt / thu * 100, 0) : 0}% thu nhập)`,
+      `• Còn lại mỗi tháng: ${vnd(du - tt)}`,
+      ghi && `• Ghi chú: ${ghi}`,
+      'Nguồn: https://tuanhaonhadat.github.io/congcu/muanhaphuhop/'
+    ].filter(Boolean).join('\n') : '');
+
+    capNhatNutCopyLink(giaTron > 0 ? taoLinkChiaSe({
+      co,
+      thu,
+      chi,
+      tyle: M.tyle.value,
+      tuoi: tuoiHopLe ? rawTuoi : '',
+      lai: Number(laiVal.toFixed(4)),
+      nam: Number(namVal.toFixed(2)),
+      sau: laCheDoSauUuDai ? '1' : '',
+      nh: !laCheDoSauUuDai && tuDongLai && uuDaiHienTai ? uuDaiHienTai.bank : ''
+    }) : '');
+
+    ra(
+      chu(giaTron) || '0 đ',
+      [
+        nhanUuDai(),
+        ['Số tiền cần vay', vnd(vay)],
+        ['Trả ngân hàng mỗi tháng', vnd(tt)],
+        ['Phần trả nợ trên thu nhập', thu ? p1(tt / thu * 100, 0) + '%' : '0%'],
+        ['Còn lại mỗi tháng', vnd(du - tt)]
+      ],
+      ghi
+    );
+  },
+  thue() {
+    const hd =
