@@ -103,6 +103,20 @@ const capNhatLinkThuePhi = () => {
   linkTp.href = gia > 0 ? `/congcu/thuephi/?gia=${gia}` : '/congcu/thuephi/';
 };
 
+// Gan toan bo so lieu da tinh tu trang Mua nha phu hop sang nut "Tinh tiep khoan vay"
+const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai }) => {
+  const linkVay = document.querySelector('.kq a[href^="/congcu/tinhvay/"]');
+  if (!linkVay) return;
+  const u = new URL('/congcu/tinhvay/', location.origin);
+  const q = u.searchParams;
+  if (gia > 0) q.set('gia', String(Math.round(gia)));
+  if (vay > 0) q.set('vay', String(Math.round(vay)));
+  if (tuoi) q.set('tuoi', String(tuoi));
+  if (nam > 0) q.set('nam', String(nam));
+  if (lai !== '' && lai != null && Number.isFinite(+lai) && +lai >= 0) q.set('lai1', String(lai));
+  linkVay.href = u.pathname + (q.toString() ? '?' + q.toString() : '');
+};
+
 const MAY = {
   vay() {
     const gia = tien(M.gia);
@@ -172,17 +186,31 @@ const MAY = {
   },
   mua() {
     const co = tien(M.co), thu = tien(M.thu), chi = tien(M.chi);
-    const r = Math.max(0, sole(M.lai)) / 1200;
-    const n = Math.round(sole(M.nam) * 12);
+    const laiSo = Math.max(0, sole(M.lai));
+    const r = laiSo / 1200;
+    const namSo = sole(M.nam);
+    const n = Math.round(namSo * 12);
     const tl = +M.tyle.value;
     const du = Math.max(0, thu - chi), tra = Math.min(du, thu * tl);
-    if (!n || n > 540) return ra('Chưa đủ số', [], 'Nhập thời hạn từ 1 đến 45 năm.');
+    if (!n || n > 540) {
+      capNhatLinkTinhVay({ gia: 0, vay: 0, tuoi: M.tuoi?.value.trim() || '', nam: 0, lai: '' });
+      return ra('Chưa đủ số', [], 'Nhập thời hạn từ 1 đến 45 năm.');
+    }
     let vay = r ? tra * (1 - (1 + r) ** -n) / r : tra * n;
     // Giu dung tran vay toi da 70% gia nha sau khi chua san 0,65% phi truoc ba va cong chung
     const tran = co * .7 / .3065, cham = vay > tran;
     vay = Math.min(vay, tran);
-    const gia = (co + vay) / 1.0065, tt = gop(vay, r, n);
-    ra(chu(Math.floor(gia / 1e7) * 1e7) || '0 đ', [
+    const gia = (co + vay) / 1.0065, giaTron = Math.floor(gia / 1e7) * 1e7, tt = gop(vay, r, n);
+
+    capNhatLinkTinhVay({
+      gia: giaTron,
+      vay: Math.min(Math.round(vay), giaTron || Infinity),
+      tuoi: M.tuoi?.value.trim() || '',
+      nam: namSo,
+      lai: M.lai?.value.trim() !== '' ? laiSo : ''
+    });
+
+    ra(chu(giaTron) || '0 đ', [
       uuDaiHienTai && ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm${tuDongNam ? '' : ' • hạn tự chỉnh'})`],
       ['Số tiền cần vay', vnd(vay)],
       ['Trả ngân hàng mỗi tháng', vnd(tt)],
@@ -203,6 +231,7 @@ const MAY = {
     const tn = M.mien?.checked ? 0 : g * .02;
     const trathay = !!M.trathay?.checked;
     const mua = tb + cc + (trathay ? tn : 0);
+    capNhatLinkTinhVay({ gia: hd, vay: Math.round(hd * .6), tuoi: '', nam: 0, lai: '' });
     ra(vnd(mua), [
       ['Lệ phí trước bạ', vnd(tb)],
       giam && ['Đã giảm 10% trước bạ', vnd(giam)],
@@ -256,7 +285,7 @@ if (mode === 'vay') {
   }
 }
 
-// Doc tham so URL de mo dung link chia se (khong ghi de bang bang lai suat tu dong)
+// Doc tham so URL de mo dung link chia se / nut "Tinh tiep khoan vay" (khong ghi de bang lai suat tu dong)
 const datThamSoUrl = () => {
   const q = new URLSearchParams(location.search);
   if (![...q.keys()].length) return;
@@ -537,7 +566,6 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
     );
   }
 
-  // Render hop #uudai-nh theo dung class CSS cua tinhvay
   const tieu = document.createElement('div');
   tieu.className = 'tieu-de-uudai';
   const st = document.createElement('strong');
@@ -788,7 +816,6 @@ if (nutShare) {
   let hen;
   nutShare.addEventListener('click', async () => {
     const text = taoTomTat();
-    // Goi chiaSe() ngay trong su kien bam (khong await truoc do de iOS Safari khong chan)
     const tt = await chiaSe(text);
     clearTimeout(hen);
     nutShare.classList.remove('da-chep');
