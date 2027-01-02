@@ -74,13 +74,13 @@ const viec = {
   }),
   async dungHang() { await chrome.alarms.clear('hang'); await kho.remove('hang'); return {ok: 1}; },
   async quet() { await kho.set({quetTay: Date.now()}); await chrome.tabs.create({url: NH.QUET}); return {ok: 1}; },
-  zlXong: m => ZL.xong(m), zlThem: m => ZL.them(m), zlLenh: m => ZL.lenh({...m, viec: m.lenh}), zlLen: m => ZL.len(m), ngu: ({ms}) => new Promise(k => setTimeout(() => k({ok: 1}), Math.min(5000, +ms || 0))), // tab ngam bi Chrome ham dong ho nen nho day dem giup
+  zlXong: m => ZL.xong(m), zlThem: m => ZL.them(m), zlLenh: m => ZL.lenh({...m, viec: m.lenh}), zlLen: m => ZL.len(m), zlQuet: (m, tu) => ZL.quet(m, tu), zlQuetXong: m => ZL.quetXong(m), ngu: ({ms}) => new Promise(k => setTimeout(() => k({ok: 1}), Math.min(5000, +ms || 0))), // tab ngam bi Chrome ham dong ho nen nho day dem giup
   async nguon({tin}) {
     const {trang = 'agent'} = await kho.get('trang');
     await kho.set({nguon: {tin, luc: Date.now()}}); await moTab(WEB + trang, WEB + trang + '*'); return {ok: 1};
   }
 };
-chrome.runtime.onMessage.addListener((m, ai, tl) => { if (ai.id !== chrome.runtime.id || !viec[m?.viec]) return; viec[m.viec](m).then(tl, e => tl({loi: e.message})); return true; });
+chrome.runtime.onMessage.addListener((m, ai, tl) => { if (ai.id !== chrome.runtime.id || !viec[m?.viec]) return; viec[m.viec](m, ai).then(tl, e => tl({loi: e.message})); return true; });
 // Ban cu luu link nhom dan tay: chuyen sang danh sach moi
 kho.get(['nhom', 'dsNhom']).then(({nhom, dsNhom = {}}) => { if (!nhom) return; nhom.forEach(u => { const m = u.match(/groups\/([\w.-]+)/); if (m && !dsNhom[m[1]]) dsNhom[m[1]] = {ten: m[1], tay: 1, dat: 'tp'}; }); kho.set({dsNhom}).then(() => kho.remove('nhom')); });
 // Bo cap nhat chep ban moi vao thu muc; thay so ban tren dia khac ban dang chay thi tu nap lai, tru khi vua soan tin

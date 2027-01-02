@@ -1,5 +1,6 @@
 // Gui tin Zalo cham khach, lan luot tung nguoi qua Zalo Web dang dang nhap tren may nay. Chi chay khi nguoi dung bam Gui tren trang /quanly.
 // zl: {ai, ds: [{id, khach, ten, sdt, gd, noi, tt, lan, luc, ghi, len}], a, b, tu, den, toi, la, ke, dung, vi}
+// ztim: ten tren Zalo, de tim nguoi khong co so; cach: trong so ngay nay da co tin qua lai thi khong gui; qua: nguoi dung bao van gui
 // tt: cho (doi luot) | dang | xong | thulai (chac chan chua gui) | kiemtra (co the da gui, khong tu gui lai) | bo
 const ZL = (() => {
 const O_ZALO = 'https://chat.zalo.me/*', CHO_KQ = 3 * PHUT, TOI_DA = 60;
@@ -27,7 +28,7 @@ async function timTab() { // Zalo chi cho mot tab hoat dong: uu tien tab dang ch
   return {loi: 'Zalo Web chưa đăng nhập hoặc chưa tải xong. Bạn mở chat.zalo.me, đăng nhập rồi bấm Chạy tiếp.'};
 }
 async function chot(z, m, kq) { // ghi ket qua mot tin va hen tin sau
-  m.tt = kq.tt; m.ghi = String(kq.ghi || '').slice(0, 300); m.nguoiLa = kq.nguoiLa ? 1 : 0; m.luc = Date.now(); m.len = 0; await kho.remove('zlBam');
+  m.tt = kq.tt; m.ghi = String(kq.ghi || '').slice(0, 300); m.nguoiLa = kq.nguoiLa ? 1 : 0; m.moiNhan = kq.moiNhan ? 1 : 0; m.cuoi = +kq.cuoi || 0; m.luc = Date.now(); m.len = 0; await kho.remove('zlBam');
   if (kq.tt === 'xong' || kq.tt === 'kiemtra') { const n = await daGuiHomNay(); await kho.set({zlNgay: {ngay: ngayVN(), n: n + 1}}); z.hong = 0; } else z.hong = (z.hong || 0) + (kq.rieng ? 0 : 1);
   z.ke = Date.now() + (kq.tt === 'thulai' && kq.rieng ? 15000 : nghiZ(z));
   if (kq.tt === 'kiemtra' && !kq.rieng) z.khongRo = (z.khongRo || 0) + 1; else if (kq.tt === 'xong') z.khongRo = 0;
@@ -50,32 +51,43 @@ async function chay1() {
   const t = await timTab(); if (t.loi) return void await tamDung(z, t.loi);
   if (t.ban) { z.ke = Date.now() + PHUT; z.vi = t.ban; await luu(z); return void await hen(z.ke); } // nguoi dung dang go hoac con tin soan do
   m.tt = 'dang'; m.lan = (m.lan || 0) + 1; m.luc = Date.now(); m.ghi = ''; z.vi = ''; await kho.remove('zlBam'); await luu(z); await hen(m.luc + CHO_KQ + 1000);
-  try { await hoiTab(t.tab.id, {zalo: 'gui', id: m.id, sdt: m.sdt, noi: m.noi, la: z.la || m.la, thu: m.thu}); } catch (e) { const {zlBam} = await kho.get('zlBam'); if (zlBam !== m.id) await chot(z, m, {tt: 'thulai', ghi: 'Không nối được với trang Zalo.'}); }
+  try { await hoiTab(t.tab.id, {zalo: 'gui', id: m.id, sdt: m.sdt, noi: m.noi, la: z.la || m.la, thu: m.thu, ztim: m.ztim, cach: m.cach, qua: m.qua}); } catch (e) { const {zlBam} = await kho.get('zlBam'); if (zlBam !== m.id) await chot(z, m, {tt: 'thulai', ghi: 'Không nối được với trang Zalo.'}); }
 }
-const sach = m => ({id: m.id, khach: String(m.khach || '').slice(0, 40), ten: String(m.ten || '').slice(0, 120), sdt: String(m.sdt || '').replace(/\D/g, ''), gd: String(m.gd || '').slice(0, 30), noi: String(m.noi || '').trim().slice(0, 2000), thu: m.thu ? 1 : 0, tt: 'cho', lan: 0, luc: Date.now(), ghi: '', len: 0});
+const sach = m => ({id: m.id, khach: String(m.khach || '').slice(0, 40), ten: String(m.ten || '').slice(0, 120), sdt: String(m.sdt || '').replace(/\D/g, ''), gd: String(m.gd || '').slice(0, 30), noi: String(m.noi || '').trim().slice(0, 2000), thu: m.thu ? 1 : 0, ztim: String(m.ztim || '').slice(0, 200), cach: Math.min(365, Math.max(0, +m.cach || 0)), tt: 'cho', lan: 0, luc: Date.now(), ghi: '', len: m.giu ? 1 : 0}); // len 1: so tren may chu da ghi dung trang thai nay
+const aiNhan = x => x.sdt || x.ztim;
 return {
   chay,
   async xong({id, kq}) { return motLuot(async () => { const z = await doc(), m = z?.ds.find(x => x.id === id && x.tt === 'dang'); if (m && ['xong', 'thulai', 'kiemtra'].includes(kq?.tt)) await chot(z, m, kq); return {ok: 1}; }); },
   async them({ai, ds, a, b, tu, den, toi, la}) { return motLuot(async () => {
     const cu = await doc(); if (cu && cu.ai !== ai && cu.ds.some(x => x.tt === 'cho' || x.tt === 'dang')) return {loi: 'Máy này đang gửi dở cho một tài khoản khác.'};
-    const moi = (ds || []).map(sach).filter(m => /^Z[0-9a-f]{16}$/.test(m.id) && m.noi && (m.thu || /^0\d{9}$/.test(m.sdt))); if (!moi.length) return {loi: 'Chưa có khách nào có số điện thoại hợp lệ.'};
-    const giu = cu?.ai === ai ? cu.ds.filter(x => /^(cho|dang)$/.test(x.tt) || /^(xong|kiemtra)$/.test(x.tt) && !x.len && !x.thu || Date.now() - x.luc < 2 * NGAY) : [], dangCo = new Set(giu.filter(x => /^(cho|dang)$/.test(x.tt)).map(x => x.sdt));
+    const moi = (ds || []).map(sach).filter(m => /^Z[0-9a-f]{16}$/.test(m.id) && m.noi && (m.thu || /^0\d{9}$/.test(m.sdt) || !m.sdt && m.ztim)); if (!moi.length) return {loi: 'Chưa có khách nào có số điện thoại hợp lệ.'};
+    const giu = cu?.ai === ai ? cu.ds.filter(x => /^(cho|dang)$/.test(x.tt) || !x.len && !x.thu || Date.now() - x.luc < 2 * NGAY) : [], dangCo = new Set(giu.filter(x => /^(cho|dang)$/.test(x.tt)).map(aiNhan));
     const vuaGui = Math.max(0, ...(cu?.ds || []).filter(x => /^(xong|kiemtra)$/.test(x.tt)).map(x => x.luc)); // them dot moi van giu khoang nghi
-    a = Math.max(60, +a || 90); b = Math.max(a, +b || 240); const z = {ai, ds: [...giu, ...moi.filter(m => m.thu || !dangCo.has(m.sdt))].slice(-400), a, b, tu: gio(tu) ? tu : '08:00', den: gio(den) ? den : '20:30', toi: Math.min(TOI_DA, Math.max(1, +toi || 30)), la: la ? 1 : 0, ke: Math.max(Date.now(), vuaGui ? vuaGui + a * 1000 : 0), dung: 0, vi: '', hong: 0};
+    a = Math.max(60, +a || 90); b = Math.max(a, +b || 240); const z = {ai, ds: [...giu, ...moi.filter(m => m.thu || !dangCo.has(aiNhan(m)))].slice(-400), a, b, tu: gio(tu) ? tu : '08:00', den: gio(den) ? den : '20:30', toi: Math.min(TOI_DA, Math.max(1, +toi || 30)), la: la ? 1 : 0, ke: Math.max(Date.now(), vuaGui ? vuaGui + a * 1000 : 0), dung: 0, vi: '', hong: 0};
     if (doiPhut(z.tu) >= doiPhut(z.den)) { z.tu = '08:00'; z.den = '20:30'; } await luu(z); await hen(z.ke); return {ok: 1, n: moi.length};
   }).then(r => { if (r.ok) setTimeout(chay, 300); return r; }); },
   async lenh({ai, viec: v, id}) { return motLuot(async () => {
     const z = await doc(); if (!z || z.ai !== ai) return {loi: 'Không thấy đợt gửi nào.'}; const m = z.ds.find(x => x.id === id);
     if (v === 'dung') { z.dung = 1; z.vi = ''; await hen(0); }
     else if (v === 'tiep') { z.dung = 0; z.vi = ''; z.hong = 0; z.khongRo = 0; await hen(Math.max(z.ke || 0, Date.now() + 500)); }
-    else if (v === 'huy') { z.ds = z.ds.filter(x => x.tt !== 'cho'); }
-    else if (v === 'thu' && m && m.tt === 'thulai') { if (m.nguoiLa) m.la = 1; m.tt = 'cho'; m.ghi = ''; m.luc = Date.now(); z.dung = 0; z.vi = ''; z.hong = 0; await hen(Math.max(z.ke || 0, Date.now() + 500)); }
+    else if (v === 'huy') { for (const x of z.ds) if (x.tt === 'cho') { x.tt = 'bo'; x.len = 0; x.ghi = 'Bạn đã hủy.'; } }
+    else if (v === 'thu' && m && m.tt === 'thulai') { if (m.nguoiLa) m.la = 1; if (m.moiNhan) m.qua = 1; m.tt = 'cho'; m.len = 0; m.ghi = ''; m.luc = Date.now(); z.dung = 0; z.vi = ''; z.hong = 0; await hen(Math.max(z.ke || 0, Date.now() + 500)); }
     else if (v === 'daGui' && m && m.tt === 'kiemtra') { m.tt = 'xong'; m.ghi = 'Bạn xác nhận đã gửi.'; m.len = 0; }
-    else if (v === 'bo' && m && /^(cho|thulai|kiemtra)$/.test(m.tt)) { m.tt = 'bo'; m.len = 1; }
+    else if (v === 'bo' && m && /^(cho|thulai|kiemtra)$/.test(m.tt)) { m.tt = 'bo'; m.len = 0; }
     else return {loi: 'Không làm được việc này.'};
     await luu(z); return {ok: 1};
   }); },
   async len({ai, ids}) { return motLuot(async () => { const z = await doc(); if (z?.ai === ai) { const s = new Map(ids); for (const x of z.ds) if (s.get(x.id) === x.tt) x.len = 1; await luu(z); } return {ok: 1}; }); },
+  // Quet danh ba theo the phan loai. the rong: chi lay ten cac the. Mo tab Zalo len truoc vi tab an thi Zalo khong ve danh sach, xong tra lai tab cu
+  async quet({ai, the}, tu) {
+    const {zlQuet: q} = await kho.get('zlQuet'); if (q?.tt === 'dang' && Date.now() - q.luc < 5 * PHUT) return {loi: 'Đang quét dở, bạn chờ một chút.'}; if (await this.ban()) return {loi: 'Đang gửi một tin, bạn chờ gửi xong rồi quét.'};
+    const id = Date.now(), ghi = x => kho.set({zlQuet: {ai, id, luc: Date.now(), the, ve: tu?.tab?.id || 0, ...x}}); await ghi({tt: 'dang'});
+    (async () => { const t = await timTab(); if (t.loi || t.ban) return ghi({tt: 'loi', loi: (t.loi || t.ban).replace('Chạy tiếp', 'quét lại').replace('thì máy gửi tiếp', 'rồi quét lại').replace('máy chờ bạn xong rồi gửi tiếp', 'bạn xong rồi bấm quét lại')});
+      await chrome.tabs.update(t.tab.id, {active: true}); await chrome.windows.update(t.tab.windowId, {focused: true}).catch(() => {}); await ngu(600); const r = await hoiTab(t.tab.id, {zalo: 'quet', id, the}); if (r?.loi) await ghi({tt: 'loi', loi: 'Zalo đang bận, bạn thử lại sau ít phút.'});
+    })().catch(() => ghi({tt: 'loi', loi: 'Không nối được với trang Zalo, bạn tải lại trang Zalo rồi quét lại.'}));
+    return {ok: 1};
+  },
+  async quetXong({id, kq}) { const {zlQuet: q} = await kho.get('zlQuet'); if (q?.id !== id) return {ok: 1}; await kho.set({zlQuet: {...q, ...kq, luc: Date.now(), tt: kq.loi ? 'loi' : 'xong'}}); if (q.ve) { const t = await chrome.tabs.update(q.ve, {active: true}).catch(() => null); if (t) await chrome.windows.update(t.windowId, {focused: true}).catch(() => {}); } return {ok: 1}; },
   async ban() { const z = await doc(); return !!z?.ds.some(x => x.tt === 'dang'); }, // dang gui thi khong tu nap lai tien ich
   async moLai() { const z = await doc(); if (z && !z.dung && z.ds.some(x => /^(cho|dang)$/.test(x.tt)) && !await chrome.alarms.get('zalo')) await hen(Math.max(z.ke || 0, Date.now() + 5000)); }
 };
