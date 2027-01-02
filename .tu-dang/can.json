@@ -88,7 +88,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "949a6db15bb3",
@@ -183,7 +183,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "43e5d6adff44",
@@ -275,7 +275,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "7f93ba37b49f",
@@ -340,7 +340,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "a02a81e117dd",
@@ -432,7 +432,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "b18c8ce711c1",
@@ -524,7 +524,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "976d79fbafea",
@@ -617,7 +617,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "cd8faf569bf6",
@@ -708,7 +708,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "a1f7e875142b",
@@ -801,7 +801,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "ca6be4f13bbd",
@@ -877,7 +877,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "2cee1c086cf9",
@@ -977,7 +977,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "0a7b2cb31dcb",
@@ -1172,7 +1172,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "671bd51e9116",
@@ -1261,7 +1261,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "89d4f28fe16a",
@@ -1305,12 +1305,6 @@
 "ngay": "2026-12-29",
 "h": [
 {
-"k": "09a4379f62",
-"f": "nha-09a4379f62.jpg",
-"w": 960,
-"h": 1280
-},
-{
 "k": "b64a2917a5",
 "f": "nha-b64a2917a5.jpg",
 "w": 960,
@@ -1351,11 +1345,17 @@
 "f": "nha-727d71c899.jpg",
 "w": 960,
 "h": 1280
+},
+{
+"k": "f7d3de372b",
+"f": "nha-f7d3de372b.jpg",
+"w": 960,
+"h": 1280
 }
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "67d67658db5b",
@@ -1443,7 +1443,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "b803b7fb745e",
@@ -1532,7 +1532,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "992b91cbdc55",
@@ -1621,7 +1621,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "245c7c6cb8ba",
@@ -1712,7 +1712,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "f177f2492a56",
@@ -1802,7 +1802,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "1e723dcf5892",
@@ -1896,7 +1896,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "e2c85e73b284",
@@ -1989,7 +1989,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "eefd2b460353",
@@ -2085,7 +2085,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "393f35bd3713",
@@ -2150,7 +2150,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "6f2e143fc5d2",
@@ -2242,7 +2242,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "2049885af7e9",
@@ -2343,7 +2343,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "7b95efcf3c17",
@@ -2440,7 +2440,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "fd13390fd0b2",
@@ -2541,7 +2541,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "51ed5727f408",
@@ -2635,7 +2635,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "f9a037fa18ba",
@@ -2736,7 +2736,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "dec330da2f01",
@@ -2834,7 +2834,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "a28680af3c59",
@@ -2932,7 +2932,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "01107c3bb6bd",
@@ -3027,7 +3027,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "11f386f00b39",
@@ -3090,7 +3090,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "7098c06db6a5",
@@ -3189,7 +3189,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "85a598afa5b8",
@@ -3250,7 +3250,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "43cfbe738b7b",
@@ -3323,7 +3323,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "fceb2c6d0598",
@@ -3396,7 +3396,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "28cb65b275b4",
@@ -3485,7 +3485,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "0257b76b5448",
@@ -3567,7 +3567,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "c17ed75fbd02",
@@ -3656,7 +3656,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "6d50566237e9",
@@ -3726,7 +3726,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "ef0840ceaa26",
@@ -3808,7 +3808,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "b23e94b6b623",
@@ -3870,7 +3870,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "9b012edc3799",
@@ -3917,7 +3917,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "fd96aedc94f9",
@@ -4001,7 +4001,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "65f7deb0e1ed",
@@ -4100,7 +4100,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "883bcac83da7",
@@ -4197,7 +4197,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "00cad1e1287b",
@@ -4294,7 +4294,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "9e93be503c4b",
@@ -4389,7 +4389,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "f3e6d776ff4c",
@@ -4487,7 +4487,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "8585734b2d68",
@@ -4585,7 +4585,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "2712f2102e08",
@@ -4683,7 +4683,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "ee019ab19758",
@@ -4765,7 +4765,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "325c56a6b398",
@@ -4861,7 +4861,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "7be714625d05",
@@ -4957,7 +4957,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "8d0d3966a680",
@@ -5099,7 +5099,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "b66f0b8acc42",
@@ -5148,7 +5148,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "1b953e302579",
@@ -5382,7 +5382,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "92d2d50b75cc",
@@ -5505,7 +5505,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "3131600bb4ee",
@@ -5580,7 +5580,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "ea1efb0a3f3c",
@@ -5697,7 +5697,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "6fb12bd8c245",
@@ -5790,7 +5790,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "f4dbaa65d1e7",
@@ -5889,7 +5889,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "afbc1adc6912",
@@ -5966,7 +5966,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "25ddc339a65f",
@@ -6056,7 +6056,7 @@
 ],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "e4e2459b33f9",
@@ -17660,6 +17660,1029 @@
 {
 "k": "b1ce134162",
 "f": "nha-b1ce134162.jpg",
+"w": 612,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "0cdf1af3d37d",
+"loai": "nhapho",
+"quan": "tanbinh",
+"tenquan": "Tân Bình",
+"ten": "Bán nhà hẻm xe hơi phường Tân Hòa, Tân Bình, 52m², 5 tầng",
+"phuong": "phường Tân Hòa",
+"noi": "Phường Tân Hòa, quận Tân Bình, TP.HCM",
+"slug": "ban-nha-phuong-tan-hoa-52m2-5-tang-0cdf1",
+"gia": "Nhỉnh 11 tỷ",
+"ty": 11.5,
+"dt": "52",
+"tang": 5,
+"pn": 5,
+"wc": 5,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [
+"Đầy đủ nội thất"
+],
+"uu": [
+"Nhà mới đẹp 5 tầng",
+"Sàn và mái bê tông cốt thép",
+"Tặng nội thất cao cấp",
+"Có sân thượng",
+"Có ban công",
+"Một số thiết bị đã tháo nên cần kiểm lại nội thất tặng kèm",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường 7m xe hơi, xe tải tới nhà",
+"Đường thông các ngả, di chuyển nhanh gọn, khu ở yên ổn, sạch đẹp, dân trí cao"
+],
+"matin": "24.27",
+"hot": 0,
+"ngay": "2026-11-26",
+"h": [
+{
+"k": "34a0f52c93",
+"f": "nha-34a0f52c93.jpg",
+"w": 612,
+"h": 395
+},
+{
+"k": "ac19bbbf5f",
+"f": "nha-ac19bbbf5f.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "4dc73f1f22",
+"f": "nha-4dc73f1f22.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "0d68df5047",
+"f": "nha-0d68df5047.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "0e78ee171b",
+"f": "nha-0e78ee171b.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "79490dcedc",
+"f": "nha-79490dcedc.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "4f015836e2",
+"f": "nha-4f015836e2.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "6953ef8085",
+"f": "nha-6953ef8085.jpg",
+"w": 612,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "560d8be1c4bb",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Tân Phú, Tân Phú, 81m², 3 tầng",
+"phuong": "phường Tân Phú",
+"noi": "Phường Tân Phú, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-tan-phu-81m2-3-tang-560d8",
+"gia": "Nhỉnh 7 tỷ",
+"ty": 7.5,
+"dt": "81",
+"tang": 3,
+"pn": 5,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà mới đẹp 3 tầng",
+"Sàn và mái bê tông cốt thép",
+"Nhà trống sáng sủa",
+"Có ban công",
+"Sổ hồng riêng"
+],
+"loi": [
+"Nhà nằm trên đường 5m, xe hơi đi lại thoải mái",
+"Đường thông các ngả, di chuyển nhanh gọn, dân cư hiền hòa, đường phố sạch, an ninh tốt"
+],
+"matin": "43.2.29",
+"hot": 0.4,
+"ngay": "2026-11-17",
+"h": [
+{
+"k": "272e51c5f4",
+"f": "nha-272e51c5f4.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "5554e677d7",
+"f": "nha-5554e677d7.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "3b2a310e84",
+"f": "nha-3b2a310e84.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "1150829d8c",
+"f": "nha-1150829d8c.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "08dfdbcf05",
+"f": "nha-08dfdbcf05.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "c1f6d28ea0",
+"f": "nha-c1f6d28ea0.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "bbafdcec4d",
+"f": "nha-bbafdcec4d.jpg",
+"w": 612,
+"h": 665
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "04603c9161e3",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thạnh, Tân Phú, 81m², 3 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-81m2-3-tang-04603",
+"gia": "Nhỉnh 7 tỷ",
+"ty": 7.5,
+"dt": "81",
+"tang": 3,
+"pn": 4,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp 3 tầng",
+"Bê tông cốt thép",
+"Dài rộng thoáng",
+"Có ban công",
+"Sân trên lợp tôn",
+"Sổ hồng riêng"
+],
+"loi": [
+"Lối vào rộng 5m, xe hơi tới nhà dễ dàng, thông bốn hướng, đi làm đi chợ đều tiện, không gian sống sạch sẽ, an ninh, dân trí cao",
+"Hẻm thông ra Tô Hiệu"
+],
+"matin": "371.85",
+"hot": 0.22,
+"ngay": "2026-11-04",
+"h": [
+{
+"k": "da3d8ce242",
+"f": "nha-da3d8ce242.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "01cc6b8007",
+"f": "nha-01cc6b8007.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "0f2706372b",
+"f": "nha-0f2706372b.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "80e671a538",
+"f": "nha-80e671a538.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "cc466a1c89",
+"f": "nha-cc466a1c89.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "0059a7a0d5",
+"f": "nha-0059a7a0d5.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "a1b1c44866",
+"f": "nha-a1b1c44866.jpg",
+"w": 612,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "9f5cb6b9f04a",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 76m², 3 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-76m2-3-tang-9f5cb",
+"gia": "Nhỉnh 7 tỷ",
+"ty": 7.5,
+"dt": "76",
+"tang": 3,
+"pn": 5,
+"wc": 5,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp còn mới",
+"Bê tông cốt thép",
+"Lô góc",
+"2 mặt hẻm",
+"2 xe tải tránh nhau",
+"Có 5 ban công",
+"Sổ hồng riêng"
+],
+"loi": [
+"Hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt",
+"Đường rộng 8m, xe hơi ra vào thuận tiện, đường thông thoáng bốn phía"
+],
+"matin": "222.7",
+"hot": 0.29,
+"ngay": "2026-12-15",
+"h": [
+{
+"k": "357cce5bba",
+"f": "nha-357cce5bba.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "1d72a517dd",
+"f": "nha-1d72a517dd.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "61bcee7664",
+"f": "nha-61bcee7664.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "92f4c3921b",
+"f": "nha-92f4c3921b.jpg",
+"w": 507,
+"h": 817
+},
+{
+"k": "00b1acf203",
+"f": "nha-00b1acf203.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "2e6c143861",
+"f": "nha-2e6c143861.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "3a188ead9d",
+"f": "nha-3a188ead9d.jpg",
+"w": 612,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "fea040ec0415",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 90m², 3 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-90m2-3-tang-fea04",
+"gia": "Nhỉnh 9 tỷ",
+"ty": 9.5,
+"dt": "90",
+"tang": 3,
+"pn": 4,
+"wc": 5,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Sân thượng trước lợp ngói",
+"Sàn và mái bê tông cốt thép",
+"Trong nhà sáng",
+"Có sân thượng",
+"Có ban công",
+"Nở hậu",
+"Một mảng tường phòng ngủ có vết thấm nên cần xem kỹ",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường trước nhà rộng 9m, xe hơi, xe tải tới tận cửa, đường thông các ngả, di chuyển nhanh gọn, không gian sống sạch sẽ, an ninh, dân trí cao"
+],
+"matin": "39.27",
+"hot": 0.24,
+"ngay": "2026-12-08",
+"h": [
+{
+"k": "3fa62af90d",
+"f": "nha-3fa62af90d.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "7282c32eaf",
+"f": "nha-7282c32eaf.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "3212da8dde",
+"f": "nha-3212da8dde.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "c21425da08",
+"f": "nha-c21425da08.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "bd4fa425d1",
+"f": "nha-bd4fa425d1.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "46cad024b9",
+"f": "nha-46cad024b9.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "e227748755",
+"f": "nha-e227748755.jpg",
+"w": 612,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "1c66cfb65f94",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thạnh, Tân Phú, 48m², 5 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-48m2-5-tang-1c66c",
+"gia": "Nhỉnh 8 tỷ",
+"ty": 8.5,
+"dt": "48",
+"tang": 5,
+"pn": 4,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [
+"Đầy đủ nội thất"
+],
+"uu": [
+"Nhà mới đẹp 5 tầng",
+"Sân thượng sân vườn",
+"Bê tông cốt thép",
+"Để lại nội thất cao cấp",
+"Có sân thượng",
+"Có 3 ban công",
+"Sổ hồng riêng"
+],
+"loi": [
+"An ninh tốt, dân trí cao, môi trường sạch sẽ",
+"Đường rộng 8m, xe hơi ra vào thuận tiện, đường thông tứ phía, tiện đi lại"
+],
+"matin": "475.64.0",
+"hot": 0,
+"ngay": "2026-11-25",
+"h": [
+{
+"k": "ebd919d1b1",
+"f": "nha-ebd919d1b1.jpg",
+"w": 1226,
+"h": 817
+},
+{
+"k": "8db9344c69",
+"f": "nha-8db9344c69.jpg",
+"w": 1226,
+"h": 817
+},
+{
+"k": "85d7870a88",
+"f": "nha-85d7870a88.jpg",
+"w": 1125,
+"h": 817
+},
+{
+"k": "3b664f92f3",
+"f": "nha-3b664f92f3.jpg",
+"w": 1226,
+"h": 817
+},
+{
+"k": "1e3c2d54e9",
+"f": "nha-1e3c2d54e9.jpg",
+"w": 796,
+"h": 817
+},
+{
+"k": "57a11fc00e",
+"f": "nha-57a11fc00e.jpg",
+"w": 640,
+"h": 799
+},
+{
+"k": "596cce3395",
+"f": "nha-596cce3395.jpg",
+"w": 542,
+"h": 817
+},
+{
+"k": "c079d74da1",
+"f": "nha-c079d74da1.jpg",
+"w": 1090,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "83dd02e95175",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 54m², 5 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-54m2-5-tang-83dd0",
+"gia": "Nhỉnh 8 tỷ",
+"ty": 8.5,
+"dt": "54",
+"tang": 5,
+"pn": 9,
+"wc": 10,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [
+"Đầy đủ nội thất"
+],
+"uu": [
+"Nhà đẹp 5 tầng",
+"Đúc bê tông cốt thép",
+"Đang làm căn hộ dịch vụ đủ nội thất",
+"Có sân thượng",
+"Có 4 ban công",
+"Diện tích thực tế khoảng 65m²",
+"Sân trước lợp mái che",
+"Sổ hồng riêng"
+],
+"loi": [
+"Lối vào rộng 5m, xe hơi tới nhà dễ dàng",
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt"
+],
+"matin": "43.60",
+"hot": 0,
+"ngay": "2026-07-26",
+"h": [
+{
+"k": "65132e7816",
+"f": "nha-65132e7816.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "8cbba213b7",
+"f": "nha-8cbba213b7.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "2de1271ae3",
+"f": "nha-2de1271ae3.jpg",
+"w": 1280,
+"h": 592
+},
+{
+"k": "1bf509e96f",
+"f": "nha-1bf509e96f.jpg",
+"w": 1280,
+"h": 584
+},
+{
+"k": "2586c64de2",
+"f": "nha-2586c64de2.jpg",
+"w": 1280,
+"h": 598
+},
+{
+"k": "d19f13678c",
+"f": "nha-d19f13678c.jpg",
+"w": 1280,
+"h": 592
+},
+{
+"k": "1aa8883f5a",
+"f": "nha-1aa8883f5a.jpg",
+"w": 612,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "84aeab8ac380",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 81m², 3 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-81m2-3-tang-84aea",
+"gia": "Nhỉnh 9 tỷ",
+"ty": 9.5,
+"dt": "81",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp 3 tầng",
+"Mái bê tông cốt thép",
+"Nhà trống sáng sủa",
+"Có giếng trời",
+"Có sân thượng trước",
+"Có ban công",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường 7m sạch thoáng, xe hơi tới tận nhà, không gian sống sạch sẽ, an ninh, dân trí cao"
+],
+"matin": "246.35",
+"hot": 0.04,
+"ngay": "2026-12-26",
+"h": [
+{
+"k": "ee03ba22e9",
+"f": "nha-ee03ba22e9.jpg",
+"w": 458,
+"h": 817
+},
+{
+"k": "0103c681fa",
+"f": "nha-0103c681fa.jpg",
+"w": 458,
+"h": 817
+},
+{
+"k": "aad5f6f981",
+"f": "nha-aad5f6f981.jpg",
+"w": 458,
+"h": 817
+},
+{
+"k": "a226d52c24",
+"f": "nha-a226d52c24.jpg",
+"w": 458,
+"h": 817
+},
+{
+"k": "26640cb7f1",
+"f": "nha-26640cb7f1.jpg",
+"w": 458,
+"h": 817
+},
+{
+"k": "59a8555a28",
+"f": "nha-59a8555a28.jpg",
+"w": 458,
+"h": 817
+},
+{
+"k": "bd3aa5a981",
+"f": "nha-bd3aa5a981.jpg",
+"w": 458,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "97517d19fd36",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 81m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-81m2-4-tang-97517",
+"gia": "Nhỉnh 7 tỷ",
+"ty": 7.5,
+"dt": "81",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép",
+"Có lối đi bên hông",
+"Có sân thượng",
+"Có ban công",
+"Sổ hồng riêng"
+],
+"loi": [
+"An ninh tốt, dân trí cao, môi trường sạch sẽ",
+"Đường 5m sạch thoáng, xe hơi tới tận nhà"
+],
+"matin": "56.38.7",
+"hot": 0.23,
+"ngay": "2026-12-04",
+"h": [
+{
+"k": "47c33b8f50",
+"f": "nha-47c33b8f50.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "ed49a718c1",
+"f": "nha-ed49a718c1.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "1b7b0e4ade",
+"f": "nha-1b7b0e4ade.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "dc094bb6a8",
+"f": "nha-dc094bb6a8.jpg",
+"w": 562,
+"h": 817
+},
+{
+"k": "c0d461e584",
+"f": "nha-c0d461e584.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "d987ff5bfc",
+"f": "nha-d987ff5bfc.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "bc8cd608a5",
+"f": "nha-bc8cd608a5.jpg",
+"w": 340,
+"h": 780
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "b84d765365b8",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe máy phường Bình Trị Đông, Bình Tân, 41m², 3 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-41m2-3-tang-b84d7",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "41",
+"tang": 3,
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà mới đẹp 3 tầng",
+"Đúc bê tông cốt thép",
+"Kết cấu: 2 đến 3 phòng ngủ",
+"Có phòng thờ",
+"Có 1 ban công",
+"Nở hậu",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường trước nhà rộng 3m, xe máy tới tận cửa, thông bốn hướng, đi làm đi chợ đều tiện",
+"An ninh tốt, dân trí cao, môi trường sạch sẽ"
+],
+"matin": "85.24.32B",
+"hot": 0.17,
+"ngay": "2026-12-21",
+"h": [
+{
+"k": "ead8c3c4f6",
+"f": "nha-ead8c3c4f6.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "3dd245b8e3",
+"f": "nha-3dd245b8e3.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "6724f09738",
+"f": "nha-6724f09738.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "73fbad187a",
+"f": "nha-73fbad187a.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "9b49d5de48",
+"f": "nha-9b49d5de48.jpg",
+"w": 930,
+"h": 817
+},
+{
+"k": "24c4c1c914",
+"f": "nha-24c4c1c914.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "a6f518cdfa",
+"f": "nha-a6f518cdfa.jpg",
+"w": 612,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "fba9739d185d",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 45m², 3 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-45m2-3-tang-fba97",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "45",
+"tang": 3,
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà mới đẹp 3 tầng",
+"Đúc bê tông cốt thép",
+"Có sân thượng trước và sau",
+"Có ban công",
+"Diện tích 41,4m²",
+"Một phần sân thượng lợp mái kính",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường 8m sạch thoáng, xe hơi tới tận nhà",
+"Nếp sống văn minh, sạch sẽ, an ninh",
+"Nhà trống sáng sủa dọn vào ở ngay"
+],
+"matin": "824.36.6.2",
+"hot": 0.03,
+"ngay": "2026-12-16",
+"h": [
+{
+"k": "f2b3eadd62",
+"f": "nha-f2b3eadd62.jpg",
+"w": 616,
+"h": 817
+},
+{
+"k": "984e37b851",
+"f": "nha-984e37b851.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "4bd2913c60",
+"f": "nha-4bd2913c60.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "b2fbccdf42",
+"f": "nha-b2fbccdf42.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "6f85cdcbaf",
+"f": "nha-6f85cdcbaf.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "4ef797b38f",
+"f": "nha-4ef797b38f.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "ff30749510",
+"f": "nha-ff30749510.jpg",
+"w": 1090,
+"h": 817
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "cdf98d2680c5",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 81m², 3 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-81m2-3-tang-cdf98",
+"gia": "Nhỉnh 7 tỷ",
+"ty": 7.5,
+"dt": "81",
+"tang": 3,
+"pn": 8,
+"wc": 8,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép",
+"Có ban công",
+"Nở hậu",
+"Một phần mái trên cùng lợp tôn",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường trước nhà rộng 6m, xe hơi tới tận cửa, thông ra nhiều ngả, đi đâu cũng tiện, nếp sống văn minh, sạch sẽ, an ninh",
+"Nhiều phòng tiện cho thuê"
+],
+"matin": "56.3.23",
+"hot": 0.26,
+"ngay": "2026-05-06",
+"h": [
+{
+"k": "c2af36c592",
+"f": "nha-c2af36c592.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "2012fa8501",
+"f": "nha-2012fa8501.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "de624c0664",
+"f": "nha-de624c0664.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "d4b3fba7c1",
+"f": "nha-d4b3fba7c1.jpg",
+"w": 1090,
+"h": 817
+},
+{
+"k": "4d414d88ed",
+"f": "nha-4d414d88ed.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "aa55fbe474",
+"f": "nha-aa55fbe474.jpg",
+"w": 612,
+"h": 817
+},
+{
+"k": "a472e73e10",
+"f": "nha-a472e73e10.jpg",
 "w": 612,
 "h": 817
 }
