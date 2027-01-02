@@ -785,7 +785,7 @@ function khungLink(n) {
   if (KHACH) return [];
   const d = el('section', null, 'klk'), h = el('div', null, 'hn'), p = el('p', 'Đang tìm trang của căn này…'); d.append(el('h2', 'Link đăng bài kéo khách'), p, h);
   (async () => {
-    const c = await timTrang(n) || (p.textContent = 'Đang chờ tạo trang cho khách, thường mất 15 đến 30 phút. Có trang là link tự hiện ở đây.', await new Promise(r => choTrang(n, p, r))), k = c.k;
+    const c = await timTrang(n) || (p.textContent = 'Đang chờ tạo trang cho khách, thường vài phút, chậm nhất khoảng 30 phút. Có trang là link tự hiện ở đây.', await new Promise(r => choTrang(n, p, r))), k = c.k;
     p.textContent = 'Bấm đúng kênh bạn sắp đăng để chép link, sau này biết khách tới từ đâu.';
     [['Facebook', 'facebook'], ['Zalo', 'zalo'], ['TikTok', 'tiktok'], ['YouTube', 'youtube']].forEach(([ten, tu]) => h.append(nutBam(ten, () => { const u = `https://tuanhaonhadat.github.io/${c.loai}/${c.quan}/${c.slug}/?tu=${tu}`; navigator.clipboard ? navigator.clipboard.writeText(u).then(() => bao('Đã chép link ' + ten + ', dán vào bài đăng'), () => bao('Chưa chép được: ' + u, 15000)) : bao(u, 15000); })));
     const s = (await layDo())?.can?.[k]; if (s) d.append(el('p', `30 ngày qua: ${s[2]} lượt xem, ${s[3]} lần bấm xem giá, ${s[4]} lần gọi hoặc Zalo, trung bình ở lại ${s[2] ? Math.round(s[5] / s[2]) : 0} giây.`, 'so'));
@@ -1376,7 +1376,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-21';
+const BAN = '20270102-22';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1403,6 +1403,16 @@ function docLaiSo(n) { // nut Doc lai hinh so tren the nha: dung hinh da luu
     } catch (e) { bao('Chưa đọc được sổ: ' + e.message, 9000); } finally { dangGui--; }
   });
 }
+// Admin luu nha xong thi nhac may chu tao trang cho khach ngay; cho gui xong het anh. Khong nhac duoc thi lich tu dong van lam
+let henTrang = 0;
+function taoTrang(cho = 4000) {
+  if (TRANG !== 'admin' || quyen !== 'admin') return;
+  clearTimeout(henTrang);
+  henTrang = setTimeout(async () => {
+    if (dangGui) return taoTrang();
+    try { const r = await goi('taoTrang'); if (r === 'cho') taoTrang(22000); else if (r === 'ok' && $('bao').hidden) bao('Đang tạo trang cho khách, vài phút nữa là chọn gửi được', 7000); } catch (e) {}
+  }, cho);
+}
 function guiAnh(n, ds) { // ds: [loai, File hoac base64]; cac luot gui xep hang noi nhau
   if (!n.ma_can) return bao('Căn này chưa có mã căn trong Sheet nên chưa gắn ảnh được');
   dangGui++;
@@ -1424,6 +1434,7 @@ function guiAnh(n, ds) { // ds: [loai, File hoac base64]; cac luot gui xep hang 
     if (c) n.ma_can = c.ma_can;
     const muc = [...new Set(ds.map(d => LOAI.find(l => l[0] === d[0])[1]))].join(', ');
     bao((hong.length ? `Đã lưu ${xong}/${ds.length} ảnh của ${n.ma_can}. Cần thêm lại ${hong.length} ảnh ở ${[...new Set(hong)].join(', ')}. Lỗi: ${loiCuoi}` : `Đã lưu ${xong} ảnh vào ${muc} của ${n.ma_can}`) + (tt && '. ' + tt), hong.length || tt ? 20000 : 5000);
+    if (xong && ds.some(d => d[0] === 'nha')) taoTrang(7000);
   });
 }
 function xemAnh(ds, i) {
@@ -1661,7 +1672,7 @@ function luuSua() {
   const d = dangDuyet, n = layForm(true, true); if (!n) return;
   const nut = $('luu'); nut.disabled = true; bao('Đang lưu…', 30000);
   goi('suaNha', d.ma_can, n).then(g => {
-    nut.disabled = false; moPhieu(false); if (!nhanGoi(g)) return; xemCan(g.ma); bao(`Đã lưu thay đổi ${g.ma}`, 5000);
+    nut.disabled = false; moPhieu(false); if (!nhanGoi(g)) return; xemCan(g.ma); bao(`Đã lưu thay đổi ${g.ma}`, 5000); taoTrang(7000);
   }, e => { nut.disabled = false; $('bao').hidden = true; loiO(null, 'Chưa lưu được: ' + e.message); });
 }
 function xemCan(ma) { const m = nha.find(x => x.ma_can === ma); if (!m) return; dangChon = m; ve(); if (dangChon) moThe(m); }
@@ -1690,7 +1701,7 @@ function xuLy(viec) {
   else if (viec !== 'cap_ma') { n = layForm(viec === 'duyet', viec === 'duyet'); if (!n) return; n.ly_do = O.ly_do.value.trim(); if (viec === 'tra_loi') { if (d.yeu_cau === 'Kiểm tra quy hoạch' ? !n.quy_hoach : !n.ly_do) return d.yeu_cau === 'Kiểm tra quy hoạch' ? loiO('quy_hoach', 'Ghi kết quả vào ô Quy hoạch trước.') : loiO('ly_do', 'Ghi câu trả lời vào ô Lời nhắn trước.'); } }
   const nut = [$('luu'), $('traloi'), $('tuchoi'), $('capma')], mo = k => nut.forEach(b => b.disabled = k); mo(true); bao('Đang lưu…', 30000);
   goi('duyetNha', d.ma_can, viec, n).then(g => {
-    mo(false); moPhieu(false); nhanGoi(g);
+    mo(false); moPhieu(false); nhanGoi(g); taoTrang();
     if (g.maCap) { mucCho = 'nguoi'; nguoi = null; maMoi = {ten:d.ten_dau_chu, ma:g.maCap, quyen:'agent', sdt:d.sdt_dau_chu}; }
     moCho(true);
     if (viec === 'duyet') { const m = nha.find(x => x.ma_can === g.ma); if (m) map.setView([m.la, m.ln], 17, {animate:false}); }
@@ -2046,6 +2057,7 @@ P.onsubmit = e => {
     if (m) { map.setView([m.la, m.ln], 17, {animate:false}); dangChon = m; ve(); moThe(m); }
     if (quyen === 'admin') bao(`Đã lưu ${kq.ma} vào Sheet`); else { bao(`Đã gửi ${kq.ma}, đang chờ admin duyệt`, 7000); moCho(true); }
     if (anh.length) guiAnh(m || {ma_can:kq.ma}, anh);
+    taoTrang(7000);
   };
   const hong = er => { xong(); loiO(null, 'Chưa lưu được: ' + er.message); };
   goi('themNha', n).then(duoc, hong);
@@ -2284,7 +2296,7 @@ function dungKhach() {
     x.y.forEach(y => { const l = el('li', null, y.hoi || y.muc === 1 ? 'h' : y.muc ? 'x' : 'v'); l.append(el('i', y.hoi || y.muc === 1 ? '!' : y.muc ? '✗' : '✓'), el('span', y.chu)); u.append(l); });
     d.append(h, el('p', [n.dien_tich_m2 && n.dien_tich_m2 + ' m²', so(n.so_tang) > 0 && phay(so(n.so_tang), 1) + ' tầng', soPhong(n) && soPhong(n) + ' phòng ngủ', n.phuong && 'phường ' + boPX(n.phuong)].filter(Boolean).join(', ')), u);
     const coTrang = t => { i.checked = chon.has(t.k); i.onchange = () => { i.checked ? chon.set(t.k, t) : chon.delete(t.k); demGui(); }; c.append(i, 'Chọn gửi khách'); d.append(c); };
-    timTrang(n).then(t => { if (t) return coTrang(t); const ch = el('small', 'Đang chờ tạo trang cho khách, thường mất 15 đến 30 phút. Có trang là ô chọn gửi tự hiện ở đây.'); d.append(ch); choTrang(n, ch, t => { ch.remove(); coTrang(t); }); });
+    timTrang(n).then(t => { if (t) return coTrang(t); const ch = el('small', 'Đang chờ tạo trang cho khách, thường vài phút, chậm nhất khoảng 30 phút. Có trang là ô chọn gửi tự hiện ở đây.'); d.append(ch); choTrang(n, ch, t => { ch.remove(); coTrang(t); }); });
     return d;
   };
   const nhanNut = () => { $('timkh').textContent = locKh ? `Đang lọc ${locKh.size} căn cho khách` : 'Tìm cho khách'; $('timkh').classList.toggle('co', !!locKh); };
