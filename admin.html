@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 #hotform{grid-column:span 6;padding:12px 14px;border-radius:14px;background:#f5f7f8}#hotform h3{margin:0 0 4px;font-size:16px}#hotform h3.v{color:#12693a}#hotform h3.x{color:#b51a16}body.thue #hotform{display:none}
 :is(.hott,#hotform) ul{list-style:none;margin:0;padding:0}:is(.hott,#hotform) li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e3e7e9}:is(.hott,#hotform) li>i{flex:none;width:18px;font-style:normal;font-weight:700;text-align:center;color:#5b6367}:is(.hott,#hotform) li.v>i{color:#12693a}:is(.hott,#hotform) li.x>i{color:#b51a16}:is(.hott,#hotform) li>div:not(.kc){flex:1;min-width:0}:is(.hott,#hotform) li b{display:block}:is(.hott,#hotform) li span{display:block;font-size:13px;color:#5b6367;overflow-wrap:anywhere}
 #hotform .kc{display:flex;flex:none;gap:6px}#hotform .kc button{min-height:40px;padding:6px 11px;border:1px solid #c3cbd0;border-radius:20px;background:#fff;color:#111;font:inherit;font-size:14px;cursor:pointer}#hotform .kc button[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
-.gia.hot{background:#e5322d;color:#fff}
+.gia.hot{background:#e5322d;color:#fff}.gia.hot.lot{background:#f8a5a0;color:#111}
 .gia.ban{background:#4a5157;color:#fff}.chon .gia.ban{outline-offset:2px}
 .gia.thue{background:#1557b0;color:#fff}
 .gia.thue.ban{background:#4a5157}
@@ -262,10 +262,11 @@ body.sua .dy{display:none!important}
   </div>
 </div>
 <details id="chumau" class="kh" open><summary>Màu khung giá</summary><ul>
-  <li><i style="background:#e5322d"></i>Đơn giá rẻ nhất trong 1,7 km</li>
+  <li><i style="background:#e5322d"></i>Căn Hot, đã chấm đủ tiêu chí</li>
+  <li><i style="background:#f8a5a0"></i>Căn Hot tạm tính, chưa cập nhật đủ tiêu chí</li>
   <li><i style="background:linear-gradient(90deg,#e0c8f5,#7920b6)"></i>Sắp tới hạn 60 ngày chưa bán được, bấm vào xem lý do</li>
   <li><i style="background:#ffb300"></i>Có căn tương tự rẻ hơn, nên gọi chủ</li>
-  <li><i style="background:#fff;box-shadow:inset 0 0 0 1px #8b9297"></i>Bình thường, hoặc đang Hot</li>
+  <li><i style="background:#fff;box-shadow:inset 0 0 0 1px #8b9297"></i>Bình thường</li>
   <li><i style="background:#1557b0"></i>Cho thuê</li>
   <li><i style="background:#4a5157"></i>Đã bán, đã cho thuê</li>
 </ul></details>
@@ -560,13 +561,13 @@ function hangHinh(n) {
 const nhoGhim = new WeakMap(); let dangVe = new Set();
 function ghimCua(n) {
   const tt = thuong(n.tt), v = mauNhac(n), gia = giaChu(n).replace('triệu/tháng', 'tr/tháng'), {xe, thong} = xeThong(n);
-  const cls = 'gia' + (laThue(n) ? ' thue' : '') + (n.tot ? ' hot' : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : '');
+  const cls = 'gia' + (laThue(n) ? ' thue' : '') + (n.muc ? ' hot' + (n.muc < 2 ? ' lot' : '') : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : '');
   const khoa = JSON.stringify([n.la, n.ln, gia, cls, xe, thong, soPhong(n), n.dia_chi, v]), c = nhoGhim.get(n);
   if (c && c.khoa === khoa) return c;
   if (c) lop.removeLayer(c.m);
   const p = el('div', gia, cls), hh = hangHinh(n); if (hh) { p.classList.add('co'); p.append(hh); }
-  if (v) n.tot ? p.style.boxShadow = `0 0 0 4px ${v.nen}, 0 3px 12px #0004` : (p.style.background = v.nen, p.style.color = v.chu); // can do sap toi han: giu nen do, them vien tim
-  const z = n.tot ? 500 : v ? 300 : 0;
+  if (v) n.muc ? p.style.boxShadow = `0 0 0 4px ${v.nen}, 0 3px 12px #0004` : (p.style.background = v.nen, p.style.color = v.chu); // can do sap toi han: giu nen do, them vien tim
+  const z = n.muc ? 300 + n.muc * 100 : v ? 300 : 0;
   const m = L.marker([n.la, n.ln], {icon:L.divIcon({className:'o', html:p, iconSize:null}), title:[n.dia_chi, chuTomTat(n)].filter(Boolean).join('\n'), riseOnHover:true, zIndexOffset:z});
   m.on('click', () => { moBang(false); dangChon = n; ve(); moThe(n); });
   const moi = {m, khoa, z, chon:false}; nhoGhim.set(n, moi); return moi;
@@ -883,7 +884,7 @@ function khungQH(n) {
   k.append(el('span', 'Khoảng cách tính theo đường chim bay, chỉ để tham khảo; chưa tính các tuyến chưa có hình như Tuyến 5 và đoạn Tham Lương – Tây Bắc.', 'phu'));
   return k;
 }
-// ---- Trang thai Hot: don gia thap hon trung binh cum can tuong dong dang ban (xem giaHot), va khong dinh diem loai nao ----
+// ---- Trang thai Hot: xem giaHot, tieuChiHot, mucHot ----
 const phay = (x, le) => x.toFixed(le).replace(/\.?0+$/, m => le ? '' : m).replace('.', ',');
 // So lieu da doi ra so cua tung can, va ket qua nhac goi chu. Moi lan du lieu nha doi deu goi danhGia, o do xoa het de tinh lai
 let nhoSo = new WeakMap(), nhoNhac = new WeakMap();
@@ -931,23 +932,29 @@ function tieuChiHot(n) { // [{ten, kq, chu: cau lam bang chung, xau, tot, tay}];
 }
 function giaHot(n, ban) { // chi so voi cum tuong dong dang ban: trong 1,7 km, cung so tang, dien tich lech toi 3%, tam gia lech toi 10%, cung loai duong xe
   const dg = x => soCua(x).dg, g = dg(n), xa = locGan(n), gan = ban.filter(x => x !== n && xa(x) < BAN_KINH), giong = gan.filter(x => cungCo(n, x) && cungDuong(n, x));
-  if (!giong.length) return {gan, dat:false, trong:true, chu:soCua(n).tang > 0 ? `Trong 1,7 km chưa có căn nào ${tieuChi(n)} để so` : 'Chưa ghi số tầng nên chưa so được'};
+  const tk = gan.reduce((t, x) => t + dg(x), 0) / gan.length, lk = Math.round(Math.abs(g / tk - 1) * 100), re = g < tk, khu = gan.length ? (lk ? `${re ? 'Thấp' : 'Cao'} hơn ${lk}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tk, 1)} triệu/m² của cả ${gan.length} căn trong 1,7 km` : ''; // re: re hon mat bang chung, de tam tinh Hot
+  if (!giong.length) return {gan, re, dat:false, trong:true, chu:[khu, soCua(n).tang > 0 ? `Chưa có căn nào ${tieuChi(n)} để so` : 'Chưa ghi số tầng nên chưa so với căn tương đồng được'].filter(Boolean).join('. ')};
   const tb = giong.reduce((t, x) => t + dg(x), 0) / giong.length, p = Math.abs(g / tb - 1) * 100, l = p < .05 ? '' : phay(p, 1);
-  return {gan, tb, dat:g <= tb * (1 - MUC_HOT) + 1e-9, chu:(l ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${l}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${giong.length} căn ${tieuChi(n)} trong 1,7 km`};
+  return {gan, re, tb, dat:g <= tb * (1 - MUC_HOT) + 1e-9, chu:(l ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${l}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${giong.length} căn ${tieuChi(n)} trong 1,7 km` + (g > tb * (1 - MUC_HOT) + 1e-9 ? '. ' + khu : '')};
 }
 const DAU_HOT = {loai:['✗', 'x'], chua:['?', 'h'], dat:['✓', 'v'], on:['–', 'h']}, gonHot = t => t.length > 150 ? t.slice(0, 148).trim() + '…' : t;
 function dongHot(kq, ten, chu, nut) { const [d, c] = DAU_HOT[kq], li = el('li', null, c), b = el('div'); b.append(el('b', ten), el('span', gonHot(chu))); li.append(el('i', d), b); if (nut) li.append(nut); return li; }
+// 2: Hot do dam, da co du tra loi moi tieu chi va gia dat; 1: Hot do lot, chua cap nhat du tieu chi hoac chua co can tuong dong, tam tinh theo mat bang 1,7 km; 0: khong Hot
+function mucHot(gia, tc) {
+  if (!gia || tc.some(t => t.kq === 'loai')) return 0;
+  const du = tc.every(t => t.kq === 'dat'); return du && gia.dat ? 2 : (!du || gia.trong) && (gia.re || gia.dat) ? 1 : 0;
+}
 function tomHot(gia, tc) {
-  const loai = tc.filter(t => t.kq === 'loai'), hoi = tc.filter(t => t.kq === 'chua').length;
-  return loai.length ? 'không đạt, dính: ' + loai.map(t => t.ten.toLowerCase()).join('; ') : !gia ? 'chưa đủ số liệu để so giá' : gia.trong ? 'chưa có căn tương đồng để so giá' : !gia.dat ? 'không đạt, giá chưa thấp hơn mặt bằng từ 7%' : 'đạt' + (hoi ? `, còn ${hoi} điểm nên hỏi thêm` : '');
+  const loai = tc.filter(t => t.kq === 'loai'), hoi = tc.filter(t => t.kq !== 'dat').length, muc = mucHot(gia, tc);
+  return loai.length ? 'không đạt, dính: ' + loai.map(t => t.ten.toLowerCase()).join('; ') : !gia ? 'chưa đủ số liệu để so giá' : muc === 2 ? 'đạt đủ tiêu chí' : muc ? 'tạm tính, ' + (hoi ? `còn ${hoi} tiêu chí chưa cập nhật` : 'chưa có căn tương đồng để so giá') : gia.trong || hoi ? 'không đạt, giá không thấp hơn mặt bằng khu vực' : 'không đạt, giá chưa thấp hơn căn tương đồng từ 7%';
 }
 const CHU_HOT = {loai:'', chua:'Chưa rõ, nên hỏi thêm', dat:'', on:'Không thấy ghi trong tin'};
 function khungHot(n) { // chi agent va admin thay: vi sao can nay Hot hay khong, diem nao con phai hoi
   if (KHACH || laThue(n) || daBan(n) || !n.hot) return [];
   const {gia, tc} = n.hot, d = el('details', null, 'hott'), u = el('ul');
-  d.append(el('summary', 'Căn Hot: ' + tomHot(gia, tc))); d.open = gia.dat && n.tt !== 'Hot';
+  d.append(el('summary', 'Căn Hot: ' + tomHot(gia, tc))); d.open = gia.re && n.tt !== 'Hot';
   u.append(dongHot(gia.dat ? 'dat' : gia.trong ? 'chua' : 'loai', 'Giá thấp hơn mặt bằng từ 7%', gia.chu), ...tc.map(t => dongHot(t.kq, t.ten, t.chu || CHU_HOT[t.kq])));
-  d.append(u, el('p', 'Máy chấm theo thông tin đã nhập. Bấm Sửa để xác nhận các điểm dấu ? và dấu –.')); return [d];
+  d.append(u, el('p', 'Máy chấm theo thông tin đã nhập. Bấm Sửa để xác nhận các điểm dấu ? và dấu –. Đủ hết và giá đạt thì khung giá chuyển sang đỏ đậm.')); return [d];
 }
 // Trong form Nhap hang: may tu cham ngay khi go; bam Khong / Co de xac nhan, luu vao cuoi o Quy hoach
 const TACH_XN = t => { const m = String(t || '').normalize('NFC').match(/;?\s*đã xác nhận:([^;\n]*)/i); return m ? [t.normalize('NFC').replace(m[0], '').trim(), m[1].trim()] : [String(t || ''), '']; };
@@ -968,7 +975,7 @@ function veHotForm() {
     });
     u.append(dongHot(x.kq, x.ten, x.chu || CHU_HOT[x.kq], o));
   });
-  const h = el('h3', 'Căn Hot: ' + tomHot(gia, tc), tc.some(x => x.kq === 'loai') || gia && !gia.dat && !gia.trong ? 'x' : gia?.dat ? 'v' : ''); h.setAttribute('role', 'status');
+  const h = el('h3', 'Căn Hot: ' + tomHot(gia, tc), mucHot(gia, tc) === 2 ? 'v' : gia && !mucHot(gia, tc) || tc.some(x => x.kq === 'loai') ? 'x' : ''); h.setAttribute('role', 'status');
   k.replaceChildren(h, el('p', 'Máy tự chấm theo thông tin bạn nhập. Biết chắc điểm nào thì bấm Không hoặc Có, bấm lần nữa để bỏ chọn.', 'phu'), u);
 }
 if (!KHACH) setInterval(veHotForm, 600); // o duoc may tu dien khong phat su kien nen xem lai deu dan, chi ve khi co thay doi
@@ -976,7 +983,7 @@ function danhGia(ds) {
   nhoSo = new WeakMap(); nhoNhac = new WeakMap();
   const dg = n => soCua(n).dg, ban = ds.filter(x => !soCua(x).ban && soCua(x).coDg);
   ds.forEach(n => {
-    n.hot = null;
+    n.hot = null; n.muc = 0;
     if (laThue(n)) { n.tt = thuong(n.trang_thai).trim() === 'da cho thue' ? 'Đã cho thuê' : 'Còn trống'; return; } // khong so voi gia ban
     const g = dg(n); n.don_gia = g > 0 && g < Infinity ? phay(g, 1) + ' triệu/m²' : '';
     if (soCua(n).ban) { n.tt = 'Đã bán'; return; }
@@ -984,8 +991,7 @@ function danhGia(ds) {
     if (!n.don_gia) { n.so_sanh = 'Thiếu diện tích nên chưa so sánh được'; return; }
     const gia = giaHot(n, ban), {gan} = gia; n.hot = {gia, tc:tieuChiHot(n)};
     if (!gan.length) { n.so_sanh = 'Chưa có căn nào khác trong 1,7 km để so sánh'; return; }
-    if (gia.dat && !n.hot.tc.some(t => t.kq === 'loai')) n.tt = 'Hot';
-    n.tot = gan.every(x => g <= dg(x)); // don gia thap nhat trong 1,7 km: khung gia mau do
+    n.muc = mucHot(gia, n.hot.tc); if (n.muc) n.tt = 'Hot';
     n.so_sanh = gia.chu;
   });
 }
@@ -1132,7 +1138,7 @@ function bangNhac() {
     if (k.ly.length) { const u = el('ul'); k.ly.forEach(x => u.append(el('li', x))); d.append(u); } else d.append(el('p', `Nhắc vào ngày ${k.han.toLocaleDateString('vi-VN')}`));
     t.open = mo; t.append(el('summary', 'Bảng so sánh và ghi nhận liên hệ'), thanSoSanh(k)); d.append(t); return d;
   };
-  if (ds.length) o.push(el('p', `Màu khung giá trên bản đồ: tím là sắp tới hoặc quá hạn ${HAN_NHAC} ngày chưa bán được, càng đậm càng gần, mở thẻ nhà để xem lý do; cam là có căn tương tự rẻ hơn (cùng diện tích, số tầng, xe hơi hay xe máy, đường thông hay cụt); đỏ là đơn giá thấp nhất trong 1,7 km; trắng là bình thường hoặc đang Hot.`));
+  if (ds.length) o.push(el('p', `Màu khung giá trên bản đồ: tím là sắp tới hoặc quá hạn ${HAN_NHAC} ngày chưa bán được, càng đậm càng gần, mở thẻ nhà để xem lý do; cam là có căn tương tự rẻ hơn (cùng diện tích, số tầng, xe hơi hay xe máy, đường thông hay cụt); đỏ đậm là căn Hot đã chấm đủ tiêu chí, đỏ lợt là căn Hot tạm tính chưa cập nhật đủ tiêu chí; trắng là bình thường.`));
   o.push(...den.map((k, i) => muc(k, i === 0)));
   if (chua.length) o.push(el('p', 'Chưa tới hạn:'), ...chua.map(k => muc(k, false)));
   return o;
@@ -1513,7 +1519,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-9';
+const BAN = '20270102-10';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
