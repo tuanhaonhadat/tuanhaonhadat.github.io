@@ -1377,7 +1377,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-28';
+const BAN = '20270102-29';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;

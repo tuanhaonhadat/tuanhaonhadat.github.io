@@ -85,7 +85,7 @@ export function taoHoi({thuong, DS_CU, DS_MOI}) {
       if (!dg) {
         const m = noi.cau.match(SO_NHA), sau = (m ? noi.cau.slice(m.index + m[0].length) : noi.cau.match(/\bduong (.*)/)?.[1] || '').split(',')[0].replace(/\b(duong|co|dinh|metro|khong|bi|nha|toi)\b.*$/, '').trim();
         if (sau.length > 4) {
-          const g = [...D.keys()].map(k => [lech(k, sau.split(' ').slice(0, k.split(' ').length).join(' ')), k]).filter(x => x[0] <= (x[1].length > 9 ? 2 : 1)).sort((a, b) => a[0] - b[0] || b[1].length - a[1].length).slice(0, 4);
+          const g = [...D.keys()].filter(k => k.length > 4).map(k => [lech(k, sau.split(' ').slice(0, k.split(' ').length).join(' ')), k]).filter(x => x[0] <= (x[1].length > 9 ? 2 : 1)).sort((a, b) => a[0] - b[0] || b[1].length - a[1].length).slice(0, 4);
           if (g.length) return {chu:['Tôi chưa thấy đúng tên đường này. Có phải bạn muốn hỏi đường:'], nut:g.map(([, k]) => ({chon:D.get(k)[0].ten, hoi:`${m ? m[1] + ' ' : ''}đường ${D.get(k)[0].ten}` + (noi.cu[0] ? `, phường ${noi.cu[0].p}` : noi.moi ? `, phường ${noi.moi}` : '') + (noi.q ? `, ${noi.q.quan}` : '')}))};
           if (CAUHOI.test(t0) && !m) return {mo:1};
           return {chu:['Tôi chưa tìm thấy tên đường này trên bản đồ. Bạn xem lại tên đường, hoặc nhắn Tuấn Hào Nhà Đất kiểm tra giúp.'], nut:[ZALO]};
