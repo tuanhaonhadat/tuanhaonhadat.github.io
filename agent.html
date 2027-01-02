@@ -1267,16 +1267,34 @@ const canhAnh = new IntersectionObserver(ds => ds.forEach(d => {
   canhAnh.unobserve(d.target);
   taiAnh(d.target.dataset.id).then(u => { const i = el('img'); i.src = u; i.alt = d.target.getAttribute('aria-label'); d.target.replaceChildren(i); }, () => d.target.textContent = 'Lỗi tải, bấm để thử lại');
 }));
+// Hinh admin tai ve mang san dau mo, cung kieu chu, co chu va do nghieng voi luc mo hinh lon (#xemanh .dau). File goc khong doi
+const khoDau = new Map();
+function dongDau(a, u) {
+  if (!khoDau.has(a.id)) { const p = veDau(u); khoDau.set(a.id, p); p.then(() => setTimeout(() => khoDau.delete(a.id), 180000), () => khoDau.delete(a.id)); }
+  return khoDau.get(a.id);
+}
+async function veDau(u) {
+  await document.fonts.load('700 23px Quicksand', 'Tuấn Hào Nhà Đất').catch(() => {});
+  const i = new Image(); i.src = u; await i.decode();
+  const w = i.naturalWidth, h = i.naturalHeight, c = el('canvas'), g = c.getContext('2d'), s = Math.max(w, h) / 520, W = 300, H = 190;
+  c.width = w; c.height = h; g.drawImage(i, 0, 0);
+  g.scale(s, s); g.font = '700 23px Quicksand,"Segoe UI",sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.42)'; g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = .7;
+  const nx = Math.ceil(w / s / W / 2) + 1, ny = Math.ceil(h / s / H / 2) + 1;
+  for (let y = -ny; y <= ny; y++) for (let x = -nx; x <= nx; x++) { g.save(); g.translate(w / s / 2 + x * W, h / s / 2 + y * H); g.rotate(-24 * Math.PI / 180); g.fillText('Tuấn Hào Nhà Đất', 0, 5); g.strokeText('Tuấn Hào Nhà Đất', 0, 5); g.restore(); }
+  const r = c.toDataURL('image/jpeg', .92); c.width = c.height = 0;
+  if (r.length < 1000) throw new Error('không đóng dấu được hình');
+  return r;
+}
 // Tai het hinh nha: dien thoai mo bang chia se (Luu n hinh vao Anh), may tinh luu tung file vao Downloads
 async function taiHet(n, ds, nut) {
-  const ten = String(n.dia_chi || n.ma_can).split(',')[0].replace(/[\\/:*?"<>|]+/g, '-').trim(); let xong = 0, sau = `Tải hết ${ds.length} hình`;
+  const ten = String(n.dia_chi || n.ma_can).split(',')[0].replace(/[\\/:*?"<>|]+/g, '-').trim(); let xong = 0, sau = `Tải hết ${ds.length} hình`; const dau = TRANG === 'admin' && quyen === 'admin';
   nut.disabled = true; dangGui++;
   try {
-    const lay = a => taiAnh(a.id).catch(() => taiAnh(a.id)).then(u => {
+    const lay = a => taiAnh(a.id).catch(() => taiAnh(a.id)).then(u => dau ? dongDau(a, u) : u).then(u => {
       nut.textContent = `Đang tải ${++xong}/${ds.length}`;
       const [d, b] = u.split(','), kieu = (d.match(/image\/[\w+]+/) || ['image/jpeg'])[0];
       return {b, kieu};
-    }, () => null);
+    }).catch(() => null);
     const f = (await Promise.all(ds.map(lay))).map((x, i) => x && new File([Uint8Array.from(atob(x.b), c => c.charCodeAt(0))], `${ten} - ${i + 1}.${x.kieu.slice(6).replace('jpeg', 'jpg')}`, {type:x.kieu})).filter(Boolean);
     const thieu = ds.length - f.length, them = thieu ? `, ${thieu} hình bị lỗi, bạn bấm lại để tải tiếp` : '';
     if (!f.length) return bao('Không tải được hình, kiểm tra mạng rồi thử lại');
@@ -1414,7 +1432,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-5';
+const BAN = '20270102-6';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1468,7 +1486,7 @@ function xemAnh(ds, i) {
   const di = x => xemAnh(ds, (i + x + ds.length) % ds.length), im = el('img'); im.alt = 'Ảnh ' + (i + 1);
   im.onclick = e => { e.stopPropagation(); h.classList.toggle('to'); };
   h.className = ''; h.hidden = false; h.onclick = dongAnh;
-  // Dau mo chi phu tren man hinh trang admin, chi cho hinh nha; file anh goc khong doi nen agent va khach khong thay
+  // Dau mo chi phu tren man hinh trang admin, chi cho hinh nha; file anh goc khong doi nen agent va khach khong thay. Luc admin tai ve thi dongDau() ve dau vao hinh
   let khung = im; if (TRANG === 'admin' && quyen === 'admin' && ds[i].loai === 'nha') { khung = el('div', null, 'dau'); khung.append(im); }
   h.replaceChildren(khung, nut('×', 'x', 'Đóng ảnh', dongAnh), ...(ds.length > 1 ? [nut('‹', 't', 'Ảnh trước', () => di(-1)), nut('›', 'p', 'Ảnh sau', () => di(1))] : []));
   h.di = ds.length > 1 ? di : null; h.querySelector('.x').focus();
