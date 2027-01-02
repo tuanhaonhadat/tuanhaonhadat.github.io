@@ -57,7 +57,7 @@ const khoa = t => { $('khung').hidden = true; $('cong').hidden = false; $('loima
 const nhan = g => { G = g; G.khach.sort((a, b) => b.cap_nhat.localeCompare(a.cap_nhat)); G.viec.sort((a, b) => (a.ngay + (a.gio || '99')).localeCompare(b.ngay + (b.gio || '99'))); };
 const MK = import('/web/mat-khau.js?v=1'); MK.then(m => m.hienAn($('ma')), () => {});
 const giuMa = k => { ma = k.ma; try { localStorage.setItem('ma_vao', ma); } catch (e) {} };
-let ZL = null; if (!NHUNG) import('./zalo.js?v=2').then(m => { ZL = m.default({el, them, nut, noi, bao, goi, form, moHop, dau, bang, hai, oChon, thuong, so, vn, cach, GD, DANG, lay: () => ({G, nha}), nhan, ve, moKhach, docNgay, dc, laThue, daXong, mapCan, oTim}); if (G && !H.open && !document.activeElement?.matches('input,textarea')) ve(); }, () => {});
+let ZL = null; if (!NHUNG) import('./zalo.js?v=3').then(m => { ZL = m.default({el, them, nut, noi, bao, goi, form, moHop, dau, bang, hai, oChon, thuong, so, vn, cach, GD, DANG, lay: () => ({G, nha}), nhan, ve, moKhach, docNgay, dc, laThue, daXong, mapCan, oTim}); if (G && !H.open && !document.activeElement?.matches('input,textarea')) ve(); }, () => {});
 async function tai() {
   if (NHUNG) { const d = await goi('ndLay'); ND = d.ds; PH = d.ph; G = {quyen: 'admin', ten: '', hom_nay: new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), khach: [], viec: [], nguoi: []}; $('cong').hidden = true; $('khung').hidden = false; return ve(); }
   const [g, d] = await Promise.all([goi('qlLay'), goi('layDuLieu', true)]); nhan(g); nha = d.ds || []; choDuyet = (d.cho || []).length;
