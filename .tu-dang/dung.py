@@ -6,6 +6,7 @@ SDT='0899507868';SO='0899 507 868';ZL='https://zalo.me/'+SDT
 QUAN={'tanbinh':'Tân Bình','quan11':'Quận 11','tanphu':'Tân Phú','quan6':'Quận 6','binhtan':'Bình Tân','binhthanh':'Bình Thạnh'}
 LOAI={'nhapho':('Nhà phố bán','Bán nhà phố','bán','Nhà phố'),'canho':('Căn hộ bán','Bán căn hộ','bán','Căn hộ'),'nhaphochothue':('Nhà phố cho thuê','Cho thuê nhà phố','cho thuê','Nhà phố'),'canhochothue':('Căn hộ cho thuê','Cho thuê căn hộ','cho thuê','Căn hộ')}
 DL=json.loads((pathlib.Path(__file__).parent/'can.json').read_text(encoding='utf8'));NHA=sorted(DL['can'],key=lambda n:(bool(n['h']),n['ngay'],n['k']),reverse=True) # can.json do dang.py ghi
+QT=json.loads(f.read_text(encoding='utf8'))['diem'] if (f:=pathlib.Path(__file__).parent/'quan-tam.json').exists() else {} # {k: diem khach quan tam 0-100}, do dang.py ghi
 for a,b in DL['quan'].items(): QUAN.setdefault(a,b)
 CHINH=list(QUAN)[:6]
 v=lambda f:'/web/'+f+'?v='+hashlib.md5((K/'web'/f).read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:8]
@@ -47,7 +48,7 @@ def trang(dg,td,mt,than,js=(),ld=None,an=False,anh='/hinh/bia-san-thuong.jpg',lo
 {dau(dg)}
 <main>{than}</main>
 {chan(cuoi)}{day}
-{''.join(f'<script src="{v(j)}" defer></script>' for j in ('chung.js',)+tuple(js))}</body></html>
+{''.join(f'<script src="{v(j)}" defer></script>' for j in ('chung.js','do.js')+tuple(js))}</body></html>
 '''
     (d/'index.html').write_text(s,encoding='utf8',newline='\n')
     if not an: MAP.append((dg,sua or NGAY))
@@ -56,7 +57,7 @@ def vt(dg,*d): DUONG[dg]=list(d);return '<nav class="duong k" aria-label="Vị t
 def the(n):
     u=f"/{n['loai']}/{n['quan']}/{n['slug']}/";h=(n.get('h') or [None])[0]
     o=f'<img src="{u}hinh/{h["f"]}" width="{h["w"]}" height="{h["h"]}" loading="lazy" alt="{e(h.get("alt") or n["ten"])}">' if h else '<div class="kh">Chưa có hình</div>'
-    return f'''<a class="can" href="{u}" data-quan="{n['quan']}" data-gia="{n['ty']}"><div class="h">{o}<div class="the"><span>Đang {LOAI[n['loai']][2]}</span>{'<span class="d">Hot</span>' if n['hot']>0 else ''}<span>{e(n['nhan'])}</span></div></div><div><h3>{e(n['ten'])}</h3><span class="nho">{e(n['noi'])}</span><span class="gia">{n['gia']}</span><span class="chip">{''.join(f'<span>{c}</span>' for c in chip(n))}</span><span class="bt" style="margin-top:auto">Xem nhà</span></div></a>'''
+    return f'''<a class="can" href="{u}" data-k="{n['k']}" data-quan="{n['quan']}" data-gia="{n['ty']}"><div class="h">{o}<div class="the"><span>Đang {LOAI[n['loai']][2]}</span>{'<span class="d">Nhiều người quan tâm</span>' if QT.get(n['k'],0)>=60 else '<span class="d">Hot</span>' if n['hot']>0 else ''}<span>{e(n['nhan'])}</span></div></div><div><h3>{e(n['ten'])}</h3><span class="nho">{e(n['noi'])}</span><span class="gia">{n['gia']}</span><span class="chip">{''.join(f'<span>{c}</span>' for c in chip(n))}</span><span class="bt" style="margin-top:auto">Xem nhà</span></div></a>'''
 def chip(n): return [t for t in (n['dt'] and n['dt']+' m²',n['tang'] and f"{n['tang']} tầng",n['pn'] and f"{n['pn']} phòng ngủ") if t]
 GIA=[('0-4','Dưới 4 tỷ'),('4-6','4 đến 6 tỷ'),('6-8','6 đến 8 tỷ'),('8-10','8 đến 10 tỷ'),('10-15','10 đến 15 tỷ'),('15-9999','Trên 15 tỷ')]
 THUE=[('0-10','Dưới 10 triệu'),('10-20','10 đến 20 triệu'),('20-40','20 đến 40 triệu'),('40-9999','Trên 40 triệu')]
