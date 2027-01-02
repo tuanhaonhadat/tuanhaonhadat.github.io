@@ -930,12 +930,12 @@ function tieuChiHot(n) { // [{ten, kq, chu: cau lam bang chung, xau, tot, tay}];
     xet('Điện cao thế, trạm biến áp trước nhà', 'vướng điện cao thế', 'không vướng điện cao thế', /cao thế|trạm (?:biến|điện)/, t => /cao thế (?:đi|chạy|băng|ngang|qua|sát|trên|trước)|(?:dưới|sát|có) (?:đường )?(?:dây )?(?:điện )?cao thế|trạm (?:biến áp|biến thế|biến điện|điện) (?:ngay |nằm |ở )*trước|trước (?:nhà |mặt tiền |cửa )?(?:có )?trạm (?:biến|điện)/.test(t) ? 'loai' : /cao thế|trạm (?:biến áp|biến thế|biến điện|điện)(?!\p{L})/u.test(t) ? 'chua' : ''),
     (x => (x.kq === 'on' && (x.kq = 'chua'), x))(xet('Xem nhà được, chủ chốt giá', 'chưa xem nhà được', 'xem nhà được', /(?!)/, () => ''))];
 }
-function giaHot(n, ban) { // chi so voi cum tuong dong dang ban: trong 1,7 km, cung so tang, dien tich lech toi 3%, tam gia lech toi 10%, cung loai duong xe
-  const dg = x => soCua(x).dg, g = dg(n), xa = locGan(n), gan = ban.filter(x => x !== n && xa(x) < BAN_KINH), giong = gan.filter(x => cungCo(n, x) && cungDuong(n, x));
+function giaHot(n, ban) { // so voi cum giong nhat trong 1,7 km (xem timCum); bac cuoi la ca khu, khong du giong de cham Hot do dam
+  const dg = x => soCua(x).dg, g = dg(n), xa = locGan(n), gan = ban.filter(x => x !== n && xa(x) < BAN_KINH), {bac, c:giong} = timCum(n, gan);
   const tk = gan.reduce((t, x) => t + dg(x), 0) / gan.length, lk = Math.round(Math.abs(g / tk - 1) * 100), re = g < tk, khu = gan.length ? (lk ? `${re ? 'Thấp' : 'Cao'} hơn ${lk}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tk, 1)} triệu/m² của cả ${gan.length} căn trong 1,7 km` : ''; // re: re hon mat bang chung, de tam tinh Hot
-  if (!giong.length) return {gan, re, dat:false, trong:true, chu:[khu, soCua(n).tang > 0 ? `Chưa có căn nào ${tieuChi(n)} để so` : 'Chưa ghi số tầng nên chưa so với căn tương đồng được'].filter(Boolean).join('. ')};
+  if (bac > 2 || !giong.length) return {gan, re, dat:false, trong:true, chu:[khu, 'Chưa có căn nào đủ giống để chấm, chỉ tham khảo'].filter(Boolean).join('. ')};
   const tb = giong.reduce((t, x) => t + dg(x), 0) / giong.length, p = Math.abs(g / tb - 1) * 100, l = p < .05 ? '' : phay(p, 1);
-  return {gan, re, tb, dat:g <= tb * (1 - MUC_HOT) + 1e-9, chu:(l ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${l}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${giong.length} căn ${tieuChi(n)} trong 1,7 km` + (g > tb * (1 - MUC_HOT) + 1e-9 ? '. ' + khu : '')};
+  return {gan, re, tb, dat:g <= tb * (1 - MUC_HOT) + 1e-9, chu:(l ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${l}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${giong.length} căn ${chuBac(n, bac)} trong 1,7 km` + (g > tb * (1 - MUC_HOT) + 1e-9 ? '. ' + khu : '')};
 }
 const DAU_HOT = {loai:['✗', 'x'], chua:['?', 'h'], dat:['✓', 'v'], on:['–', 'h']}, gonHot = t => t.length > 150 ? t.slice(0, 148).trim() + '…' : t;
 function dongHot(kq, ten, chu, nut) { const [d, c] = DAU_HOT[kq], li = el('li', null, c), b = el('div'); b.append(el('b', ten), el('span', gonHot(chu))); li.append(el('i', d), b); if (nut) li.append(nut); return li; }
@@ -996,7 +996,7 @@ function danhGia(ds) {
   });
 }
 // ---- Nhac lien he chu nha de tu van lai gia: 60 ngay chua ban / chua cap nhat gia / chua lien he, hoac co can re hon cung dien tich, cung so tang trong 1,7 km ----
-const HAN_NHAC = 60, LECH_DT = .03, LECH_GIA = .1, MUC_HOT = .07; // Hot: don gia thap hon trung binh cum tu 7%; ngay; cum so gia: dien tich lech toi 3%, tam gia lech toi 10% (nha 6,4 ty so voi 5,8-7 ty)
+const HAN_NHAC = 60, MUC_HOT = .07; // ngay; Hot: don gia thap hon trung binh cum tu 7%
 const daBan = n => thuong(n.trang_thai).trim() === 'da ban', donGia = n => so(n.gia_ty) * 1000 / so(n.dien_tich_m2);
 const nhacDuoc = n => !laThue(n) && !daBan(n) && (quyen === 'admin' || !!n.cua_toi);
 function docNgay(t) { // dd/MM/yyyy hoac yyyy-MM-dd
@@ -1006,16 +1006,24 @@ function docNgay(t) { // dd/MM/yyyy hoac yyyy-MM-dd
 const quaNgay = d => { const h = new Date(); return Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - d) / 864e5); };
 const tenGon = n => String(n.dia_chi || '').split(',')[0].replace(/(?:\s+\d+(?:[.,/]\d+)?){3,}$/, '').trim() || n.ma_can;
 // Can tuong tu: trong 1,7 km, cung dien tich (lech toi 3%), cung so tang, cung tam gia (lech toi 10%), cung xe hoi/xe may. Muc nao nha minh chua ghi thi bo qua, can kia chua ghi thi khong tinh la giong
-const cungDuong = (n, x) => { const a = xeThong(n), b = xeThong(x); return !a.xe || a.xe === b.xe; };
+// Cum so gia, luon trong 1,7 km: uu tien can giong nhat, chua du 3 can dang ban thi noi dan. [dien tich lech, so tang lech, co xet loai duong xe]. Nha minh chua ghi muc nao thi bo qua muc do
+const BAC_SO = [[.1, 0, 1], [.2, 1, 1], [.3, 1, 0], [Infinity, Infinity, 0]], DU_CUM = 3, TEN_BAC = ['Rất giống nhà mình', 'Khá giống', 'Gần giống', 'Cùng khu vực'];
+const bacSo = (n, x) => { const a = soCua(n), b = soCua(x), xe = xeThong(n).xe; return BAC_SO.findIndex(([d, t, x1], i) => i === 3 || Math.abs(b.dt - a.dt) <= a.dt * d + 1e-9 && (!(a.tang > 0) || Math.abs(b.tang - a.tang) <= t) && (!x1 || !xe || xeThong(x).xe === xe)); };
+function timCum(n, ds) { // ds: can dang ban trong 1,7 km
+  const b = ds.map(x => [x, bacSo(n, x)]); for (let i = 0; i < 4; i++) { const c = b.filter(y => y[1] <= i); if (c.length && c.length >= Math.min(DU_CUM, ds.length)) return {bac:i, c:c.map(y => y[0])}; }
+  return {bac:3, c:[]};
+}
+const chuBac = (n, i) => { // mo ta cum bang chu
+  if (i > 2) return 'cùng khu vực (chưa xét diện tích, số tầng)';
+  const [d, t, x1] = BAC_SO[i], {dt, tang} = soCua(n), xe = xeThong(n).xe;
+  return [`diện tích ${Math.round(dt * (1 - d))}–${Math.round(dt * (1 + d))} m²`, tang > 0 && (t ? `${Math.max(1, tang - t)}–${tang + t} tầng` : `${tang} tầng`), x1 && xe && 'đường ' + xe.toLowerCase()].filter(Boolean).join(', ');
+};
 const chuDuong = n => { const {xe, thong} = xeThong(n); return xe || thong ? `${xe ? xe.toLowerCase() : 'chưa ghi xe hơi hay xe máy'}, ${thong ? 'đường ' + thong.toLowerCase() : 'chưa ghi thông hay cụt'}` : 'chưa ghi đường vào'; };
-const tieuChi = n => { const {xe} = xeThong(n), g = soCua(n).gia; return ['cùng diện tích', 'số tầng', `tầm giá ${phay(g * (1 - LECH_GIA), 1)}–${phay(g * (1 + LECH_GIA), 1)} tỷ`, xe && 'đường ' + xe.toLowerCase()].filter(Boolean).join(', '); };
-const cungCo = (n, x) => { const a = soCua(n), b = soCua(x); return b.tang === a.tang && Math.abs(b.dt - a.dt) <= a.dt * LECH_DT + 1e-9 && Math.abs(b.gia - a.gia) <= a.gia * LECH_GIA + 1e-9; };
 function xetNhac(n) {
   const gan = [], xa = locGan(n);
-  nha.forEach(x => { const s = soCua(x); if (x === n || s.thue || !(s.gia > 0)) return; const cach = xa(x); if (cach < BAN_KINH) gan.push({x, cach, co:cungCo(n, x), ban:s.ban}); });
-  gan.forEach(g => { g.giong = g.co && cungDuong(n, g.x); }); gan.splice(0, Infinity, ...gan.filter(g => g.giong)); // chi so voi cum tuong dong
-  gan.sort((a, b) => b.giong - a.giong || b.co - a.co || a.ban - b.ban || (a.co ? soCua(a.x).gia - soCua(b.x).gia : a.cach - b.cach));
-  const reHon = gan.filter(g => g.giong && !g.ban && so(g.x.gia_ty) < so(n.gia_ty));
+  nha.forEach(x => { const s = soCua(x); if (x === n || s.thue || !(s.gia > 0)) return; const cach = xa(x); if (cach < BAN_KINH) gan.push({x, cach, bac:bacSo(n, x), coDg:s.coDg, ban:s.ban}); });
+  const {bac} = timCum(n, gan.filter(g => !g.ban && g.coDg).map(g => g.x)), ca = gan.splice(0); gan.push(...ca.filter(g => g.bac <= bac).sort((a, b) => a.bac - b.bac || a.ban - b.ban || a.cach - b.cach));
+  const reHon = ca.filter(g => !g.bac && !g.ban && so(g.x.gia_ty) < so(n.gia_ty)).sort((a, b) => soCua(a.x).gia - soCua(b.x).gia); // nhac goi chu chi theo can rat giong
   const cu = new Map(String(n.da_so_sanh || '').split(';').map(t => { const i = t.lastIndexOf(':'); return [t.slice(0, i), so(t.slice(i + 1))]; }));
   const moi = reHon.filter(g => !(cu.get(g.x.ma_can) <= so(g.x.gia_ty))); // da tu van voi can nay roi thi thoi, tru khi no ha gia tiep
   const dang = docNgay(n.ngay_dang) || docNgay(n.cap_nhat), gia = docNgay(n.cap_nhat_gia) || dang, goiCuoi = docNgay(n.lien_he);
@@ -1026,10 +1034,10 @@ function xetNhac(n) {
     if (gia && quaNgay(gia) >= HAN_NHAC) ly.push(`Giá ${quaNgay(gia)} ngày chưa cập nhật`);
     if (goiCuoi) ly.push(`Lần liên hệ chủ gần nhất cách đây ${quaNgay(goiCuoi)} ngày`);
   }
-  if (moi.length) ly.push(`Có ${moi.length} căn ${tieuChi(n)} trong 1,7 km rẻ hơn, thấp nhất ${giaChu(moi[0].x)}`);
+  if (moi.length) ly.push(`Có ${moi.length} căn ${chuBac(n, 0)} trong 1,7 km rẻ hơn, thấp nhất ${giaChu(moi[0].x)}`);
   const du = gan.filter(g => !g.ban && donGia(g.x) > 0 && donGia(g.x) < Infinity), tinh = du;
   const tb = tinh.length ? tinh.reduce((t, g) => t + donGia(g.x), 0) / tinh.length : 0;
-  return {n, gan, reHon, moi, ly, dang, han, tb, soTinh:tinh.length, nhom:tieuChi(n)};
+  return {n, gan, reHon, moi, ly, dang, han, tb, soTinh:tinh.length, bac, nhom:chuBac(n, bac)};
 }
 const cachChu = m => (m < 100 ? 'dưới 0,1' : phay(m / 1000, 1)) + ' km';
 const canNhac = n => nhacDuoc(n) && (TRANG === 'admin' || n.cua_toi);
@@ -1054,9 +1062,9 @@ function lyDoKhoBan(n, k) {
   const cau = (...o) => o.flatMap(t => String(t || '').split(/[\n;]+|\.(?=\s|$)/)).map(t => t.trim()).filter(Boolean);
   const tim = (ds, co, tru) => { const da = new Set(); return ds.filter(t => { let x = thuong(t); if (tru) x = x.replace(tru, ' '); if (!co.test(x) || da.has(x)) return false; da.add(x); return true; }).slice(0, 2).map(t => t.length > 170 ? t.slice(0, 168).trim() + '…' : t); };
   const S = so(n.dien_tich_m2), g = donGia(n), tin = cau(n.mo_ta), qh = cau(TACH_XN(n.quy_hoach)[0], n.lo_gioi && 'Lộ giới: ' + n.lo_gioi), pl = cau(n.phap_ly);
-  const cao = k.tb && g > 0 ? Math.round((g / k.tb - 1) * 100) : 0, nhom = `${k.soTinh} căn ${k.nhom} trong 1,7 km`, re = k.reHon[0];
+  const cao = k.tb && k.bac < 3 && g > 0 ? Math.round((g / k.tb - 1) * 100) : 0, nhom = `${k.soTinh} căn ${k.nhom} trong 1,7 km`, re = k.reHon[0];
   if (cao >= 5) them('Giá', `Đơn giá ${phay(g, 1)} triệu/m², cao hơn ${cao}% so với trung bình ${nhom}`, `Tư vấn chủ về khoảng ${phay(k.tb * S / 1000, 2)} tỷ là ngang trung bình${re ? `. Căn tương tự rẻ nhất đang rao ${giaChu(re.x)}` : ''}.`);
-  else if (re) them('Giá', `Có ${k.reHon.length} căn ${tieuChi(n)} trong 1,7 km rẻ hơn, thấp nhất ${giaChu(re.x)}`, 'Đưa chủ xem bảng so sánh bên dưới, hoặc nêu rõ điểm nhà mình hơn các căn đó để giữ giá.');
+  else if (re) them('Giá', `Có ${k.reHon.length} căn ${chuBac(n, 0)} trong 1,7 km rẻ hơn, thấp nhất ${giaChu(re.x)}`, 'Đưa chủ xem bảng so sánh bên dưới, hoặc nêu rõ điểm nhà mình hơn các căn đó để giữ giá.');
   const q = tim([...qh, ...tin], /(?:nam trong|thuoc|dinh|cat|lan)\b[^.]*(?:lo gioi|quy hoach|hem gioi)|(?:lo gioi|quy hoach)[^.]*(?:cat vao|lan vao|khong duoc cong nhan)|khong (?:duoc )?(?:so )?cong nhan|khong phu hop quy hoach|kiem tra (?:lai )?(?:quy hoach|truoc khi coc)|thao do|du kien mo|ranh quy hoach/, /khong (?:dinh|quy hoach|vuong|co)\b[^.,;]*(?:lo gioi|quy hoach)?|nam ngoai[^.,;]*|(?:on|quyet) dinh|khong lo gioi/g);
   if (q.length) them('Quy hoạch, lộ giới', q, 'Xin thông tin quy hoạch mới nhất rồi đưa khách xem ngay từ đầu. Tính giá theo phần sổ công nhận, nói rõ với khách phần không được công nhận.');
   const p = tim([...pl, ...tin], /the chap|vay ngan hang|chua giai chap|chua hoan cong|hoan cong chua xong|chua ro phan hoan cong|dang lam (?:so|hoan cong)|dat (?:trong )?lua|chua len tho cu|giay phep co thoi han|sai phep/, /da (?:xoa|giai) (?:the )?chap|ho tro [^.,;]*vay/g), pt = thuong(p.join(' '));
@@ -1085,7 +1093,7 @@ function khungKhoBan(n) {
 }
 function chuTuVan(k) { // tin gui chu nha: khong ghi so nha hay SDT cua can khac
   const n = k.n, dong = x => [so(x.dien_tich_m2) > 0 && phay(so(x.dien_tich_m2), 1) + ' m²', x.so_tang && x.so_tang + ' tầng', xeThong(x).xe.toLowerCase(), xeThong(x).thong && 'đường ' + xeThong(x).thong.toLowerCase(), giaChu(x) + (donGia(x) > 0 && donGia(x) < Infinity ? ` (${phay(donGia(x), 1)} triệu/m²)` : '')].filter(Boolean).join(', ');
-  const cao = k.tb && donGia(n) > k.tb ? Math.round((donGia(n) / k.tb - 1) * 100) : 0;
+  const cao = k.tb && k.bac < 3 && donGia(n) > k.tb ? Math.round((donGia(n) / k.tb - 1) * 100) : 0;
   return [`Chào anh/chị${(t => t && ' ' + t)(n.sdt_chu_nha || n.ten_chu_nha ? n.ten_chu_nha || '' : n.ten_dau_chu || '')}, em gửi giá các căn gần nhà ${tenGon(n)} để mình tham khảo:`, 'Nhà mình: ' + dong(n), ...k.gan.slice(0, 6).map((g, i) => `${i + 1}. Cách ${cachChu(g.cach)}: ${dong(g.x)}${g.ban ? ', đã bán' : ''}`),
     cao ? `Đơn giá nhà mình đang cao hơn trung bình khoảng ${cao}%. Anh/chị xem mình điều chỉnh giá để dễ bán hơn không ạ?` : 'Anh/chị cho em hỏi giá nhà mình hiện có thay đổi gì không ạ?'].join('\n');
 }
@@ -1100,14 +1108,15 @@ function thanSoSanh(k) {
     const b = el('table'), hang = (o, cls, the = 'td') => { const r = el('tr', null, cls); o.forEach(c => { const t = el(the); if (the === 'th') t.scope = 'col'; t.append(...[].concat(c)); r.append(t); }); return r; };
     const cot = x => [phay(so(x.dien_tich_m2), 1), x.so_tang || '?', donGia(x) > 0 && donGia(x) < Infinity ? phay(donGia(x), 1) : '?'].map(t => /NaN/.test(t) ? '?' : t);
     b.append(hang(['Căn', 'Giá', 'm²', 'Tầng', 'Triệu/m²'], '', 'th'), hang([['Nhà mình', el('small', tenGon(n)), el('small', chuDuong(n))], giaChu(n), ...cot(n)], 'minh'));
-    k.gan.slice(0, 6).forEach(g => b.append(hang([[nutBam(tenGon(g.x), () => toiCan(g.x), 'lk'), el('small', `cách ${cachChu(g.cach)}${g.ban ? ', đã bán' : ''}`), el('small', chuDuong(g.x)), ...(g.giong ? [el('small', xeThong(n).xe ? 'Tương tự nhà mình' : 'Cùng diện tích, số tầng, tầm giá', 'tu')] : [])], el('span', giaChu(g.x), so(g.x.gia_ty) < so(n.gia_ty) ? 're' : ''), ...cot(g.x)])));
+    k.gan.slice(0, 6).forEach(g => b.append(hang([[nutBam(tenGon(g.x), () => toiCan(g.x), 'lk'), el('small', `cách ${cachChu(g.cach)}${g.ban ? ', đã bán' : ''}`), el('small', chuDuong(g.x)), el('small', TEN_BAC[g.bac], g.bac < 2 ? 'tu' : '')], el('span', giaChu(g.x), so(g.x.gia_ty) < so(n.gia_ty) ? 're' : ''), ...cot(g.x)])));
     d.append(b);
     if (!xeThong(n).xe) d.append(el('p', `Nhà mình chưa ghi xe hơi hay xe máy nên chưa xét mục này. Bấm Sửa, ghi vào ô Đường để so đúng hơn.`, 'phu'));
+    d.append(el('p', k.bac > 2 ? 'Khu này ít hàng giống nhà mình nên bảng lấy mọi căn trong 1,7 km, chỉ để tham khảo mặt bằng giá.' : k.bac ? `Chưa đủ ${DU_CUM} căn rất giống nên đã nới ra: ${k.nhom}.` : `So với các căn ${k.nhom}.`, 'phu'));
     if (k.tb && so(n.dien_tich_m2) > 0) {
       const g = k.tb * so(n.dien_tich_m2) / 1000, l = Math.round((so(n.gia_ty) / g - 1) * 100);
       d.append(el('p', `Đơn giá trung bình ${phay(k.tb, 1)} triệu/m² của ${k.soTinh} căn ${k.nhom} đang bán trong 1,7 km. Tính theo đó nhà mình khoảng ${phay(g, 2)} tỷ, ${l ? `giá đang rao ${l > 0 ? 'cao' : 'thấp'} hơn ${Math.abs(l)}%` : 'xấp xỉ giá đang rao'}.`), el('p', 'Số tính máy móc từ các căn trên bản đồ, chưa xét hẻm rộng hay hẹp, hướng, nhà mới hay cũ.', 'phu'));
     }
-  } else d.append(el('p', `Trong 1,7 km chưa có căn nào ${tieuChi(n)} để so sánh. Nhập thêm hàng khu này thì bảng tự có.`));
+  } else d.append(el('p', `Trong 1,7 km chưa có căn nào khác trên bản đồ để so sánh. Nhập thêm hàng khu này thì bảng tự có.`));
   if (n.nhat_ky_lh) { const u = el('ul'); n.nhat_ky_lh.split('\n').slice(0, 5).forEach(t => u.append(el('li', t))); d.append(el('p', 'Đã trao đổi với chủ:'), u); }
   const h = el('div', null, 'hn');
   LIEN.filter(([o]) => n['sdt_' + o]).forEach(([o, nhan], i) => { const s = n['sdt_' + o], a = el('a', `Gọi ${nhan.toLowerCase()} ${s}${n['ten_' + o] ? ' - ' + n['ten_' + o] : ''}`, i ? '' : 'chinh'); a.href = 'tel:' + s.replace(/[^\d+]/g, ''); h.append(a, nutZalo(s, n['ten_' + o], 'Zalo ' + nhan.toLowerCase(), 'zl')); });
@@ -1138,7 +1147,7 @@ function bangNhac() {
     if (k.ly.length) { const u = el('ul'); k.ly.forEach(x => u.append(el('li', x))); d.append(u); } else d.append(el('p', `Nhắc vào ngày ${k.han.toLocaleDateString('vi-VN')}`));
     t.open = mo; t.append(el('summary', 'Bảng so sánh và ghi nhận liên hệ'), thanSoSanh(k)); d.append(t); return d;
   };
-  if (ds.length) o.push(el('p', `Màu khung giá trên bản đồ: tím là sắp tới hoặc quá hạn ${HAN_NHAC} ngày chưa bán được, càng đậm càng gần, mở thẻ nhà để xem lý do; cam là có căn tương tự rẻ hơn (cùng diện tích, số tầng, xe hơi hay xe máy, đường thông hay cụt); đỏ đậm là căn Hot đã chấm đủ tiêu chí, đỏ lợt là căn Hot tạm tính chưa cập nhật đủ tiêu chí; trắng là bình thường.`));
+  if (ds.length) o.push(el('p', `Màu khung giá trên bản đồ: tím là sắp tới hoặc quá hạn ${HAN_NHAC} ngày chưa bán được, càng đậm càng gần, mở thẻ nhà để xem lý do; cam là có căn tương tự rẻ hơn (diện tích lệch tối đa 10%, cùng số tầng, cùng xe hơi hay xe máy); đỏ đậm là căn Hot đã chấm đủ tiêu chí, đỏ lợt là căn Hot tạm tính chưa cập nhật đủ tiêu chí; trắng là bình thường.`));
   o.push(...den.map((k, i) => muc(k, i === 0)));
   if (chua.length) o.push(el('p', 'Chưa tới hạn:'), ...chua.map(k => muc(k, false)));
   return o;
@@ -1519,7 +1528,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-10';
+const BAN = '20270102-11';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
