@@ -74,6 +74,7 @@ const viec = {
   }),
   async dungHang() { await chrome.alarms.clear('hang'); await kho.remove('hang'); return {ok: 1}; },
   async quet() { await kho.set({quetTay: Date.now()}); await chrome.tabs.create({url: NH.QUET}); return {ok: 1}; },
+  zlXong: m => ZL.xong(m), zlThem: m => ZL.them(m), zlLenh: m => ZL.lenh({...m, viec: m.lenh}), zlLen: m => ZL.len(m), ngu: ({ms}) => new Promise(k => setTimeout(() => k({ok: 1}), Math.min(5000, +ms || 0))), // tab ngam bi Chrome ham dong ho nen nho day dem giup
   async nguon({tin}) {
     const {trang = 'agent'} = await kho.get('trang');
     await kho.set({nguon: {tin, luc: Date.now()}}); await moTab(WEB + trang, WEB + trang + '*'); return {ok: 1};
@@ -86,10 +87,11 @@ kho.get(['nhom', 'dsNhom']).then(({nhom, dsNhom = {}}) => { if (!nhom) return; n
 chrome.alarms.create('ban', {periodInMinutes: 5});
 Promise.all([kho.get('hang'), chrome.alarms.get('hang')]).then(([{hang: h}, a]) => { if (h?.luc && !a) chrome.alarms.create('hang', {when: Math.max(h.luc, Date.now() + PHUT)}); }); // nap lai tien ich, mo lai may: dat lai gio hen
 chrome.alarms.onAlarm.addListener(async a => {
-  if (a.name === 'hang') return void chayHang();
+  if (a.name === 'hang') return void chayHang(); if (a.name === 'zalo') return void ZL.chay();
   try {
     const moi = (await (await fetch(chrome.runtime.getURL('manifest.json'), {cache: 'no-store'})).json()).version, {viec, hang: h} = await kho.get(['viec', 'hang']), nghiLau = h?.cho === 'gio' && h.luc - Date.now() > 9e4 && Date.now() - (viec?.luc || 0) > 9e4; // dang nghi giua hai bai cung nap duoc, loat bai luu san
     if (viec && Date.now() - viec.luc > NGAY) await kho.remove('viec');
-    if (moi !== chrome.runtime.getManifest().version && (nghiLau || !(viec && Date.now() - Math.max(viec.luc, viec.hanTu || 0) < 15 * PHUT))) chrome.runtime.reload();
+    if (moi !== chrome.runtime.getManifest().version && !await ZL.ban() && (nghiLau || !(viec && Date.now() - Math.max(viec.luc, viec.hanTu || 0) < 15 * PHUT))) chrome.runtime.reload();
   } catch (e) {}
 });
+importScripts('nen-zalo.js'); ZL.moLai();
