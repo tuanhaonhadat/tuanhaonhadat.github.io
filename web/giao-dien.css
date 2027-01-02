@@ -113,3 +113,5 @@ details.hoi{border-bottom:1px solid var(--vien);max-width:860px}.hoi summary{cur
 /* popup nhu cau o trang chu */
 #nhucau{border:0;border-radius:28px;padding:0;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--muc);background:#fff}#nhucau::backdrop{background:#0b1030a6}
 #nhucau form{display:grid;gap:12px;padding:24px 22px}#nhucau h2{font-size:24px;margin:0}#nhucau p{margin:0}#nhucau label>b{display:block;font-size:15px;margin-bottom:5px}#nhucau small{display:block;color:var(--mo);font-size:14px;margin-top:4px;padding-left:4px}#nhucau .tick{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;cursor:pointer}#nhucau .tick input{width:22px;height:22px;accent-color:var(--do)}#nhucau [role=alert]{color:#b42318;font-weight:500}#nhucau [role=alert]:empty{display:none}
+#nhucau [data-xong]{display:grid;gap:12px;padding:24px 22px}#nhucau [data-xong] textarea{min-height:190px;font-size:15px}
+#nhucau form textarea{min-height:132px}#nhucau .chip:empty,#nhucau [role=status]:empty{display:none}#nhucau .nho{font-size:14px}
