@@ -31,6 +31,7 @@ def lam(x):
     import anh,cv2;cv2.setNumThreads(1)
     try: return x[0],anh.xu_ly(x[1],x[2])
     except Exception as l: return x[0],'loi '+type(l).__name__
+KHONG=set((T/'khong-dang.txt').read_text(encoding='utf8').split()) # hinh con chu lo dia chi ma may khong xoa duoc: khong dang
 BAN=int(re.search(r'BAN=(\d+)',(T/'anh.py').read_text(encoding='utf8'))[1])
 def chay():
     f=T/'can.json';cu=json.loads(f.read_text(encoding='utf8'));co={n['k']:n for n in cu['can']}
@@ -49,10 +50,10 @@ def chay():
         if n['matin'] in TAY and n['quan']==TAY[n['matin']]['quan'] and n['loai']==TAY[n['matin']]['loai']: n['h']=TAY[n['matin']]['h'];n['_ids']=[];continue
         n['ban']=c.get('ban',BAN)
         if n['ban']!=BAN: n['_hcu']=(n['h'],n['bo'],n['ban']);n['h']=[];n['bo']=[];n['ban']=BAN # doi cach xu ly: lam lai hinh
-        b={bam(i):i for i in ids};n['h']=[x for x in n['h'] if x.get('k') in b];n['bo']=[x for x in n['bo'] if x in b]
+        b={bam(i):i for i in ids if bam(i) not in KHONG};n['h']=[x for x in n['h'] if x.get('k') in b];n['bo']=[x for x in n['bo'] if x in b]
         xong={x['k'] for x in n['h']}|set(n['bo']);n['_ids']=[i for h,i in b.items() if h not in xong] if len(n['h'])<HINH else [];n['_tt']={h:j for j,h in enumerate(b)}
         if n['_ids']: viec.append(n)
-    viec.sort(key=lambda n:bool(n['h']));viec=viec[:TOI];print(len(ds),'can,',len(viec),'can can lam hinh',flush=True)
+    viec.sort(key=lambda n:bool(n['h'] or n.get('_hcu',([],))[0]));viec=viec[:TOI];print(len(ds),'can,',len(viec),'can can lam hinh',flush=True)
     if viec:
         if 'nha' not in DAT:
             subprocess.run([sys.executable,'-m','pip','install','-q','-r',str(T/'can-anh.txt')],check=True);subprocess.run([sys.executable,'-m','pip','install','-q','--no-deps','rapidocr-onnxruntime==1.2.3'],check=True)

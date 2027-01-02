@@ -1,9 +1,9 @@
 # Hinh dua len trang cong khai: xoa du lieu an, bo hinh giay to, xoa so nha, so dien thoai, bien so, ten duong bang mau nen quanh do
 # (nhu bang trong, khong phu o mo: chu trang yeu cau 02/01/2027), in ten nho va nhat giua hinh.
-import io,re,unicodedata,pathlib
+import io,re,unicodedata,pathlib,difflib
 import numpy as np,cv2
 from PIL import Image,ImageOps,ImageFilter,ImageDraw,ImageFont
-D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=4 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
+D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=5 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
 _o=_m=None
 def may():
     global _o,_m
@@ -36,10 +36,13 @@ def lam_dep(x):
     net=l-cv2.GaussianBlur(l,(0,0),1.3);l=np.clip(l+np.clip(net,-.05,.05)*.65,0,1)
     L[...,0]=l*100;ab=L[...,1:];do=np.sqrt((ab**2).sum(2,keepdims=True));L[...,1:]=ab*(1+.16*np.exp(-do/38)) # mau nhat len nhieu, mau dam len it
     return np.clip(cv2.cvtColor(L,cv2.COLOR_LAB2BGR)*255,0,255).astype(np.uint8)
-def can_xoa(t,s,che,cao):
+def can_xoa(t,s,che,cao,ngang=0,mep=False):
     """Chu nay co lo dia chi, so dien thoai, bien so khong. Chu khac (ten tiem, nhan do dung) de nguyen cho hinh dep."""
     g=re.sub(r'[^0-9a-z]','',t);so=len(re.findall(r'\d',g))
     if so>=2: return s>=.25
+    if so and mep and s>=.3: return True # bang so nha bi mep hinh cat bot
+    if cao<.015 and ngang>=4.5*cao and len(g)>=2 and s>=.15: return True # dong li ti tren bang hieu: thuong la dia chi, so dien thoai, may doc khong ra
+    if s>=.3 and len(g)>=5 and any(difflib.SequenceMatcher(None,g[i:i+len(c)+1],c).ratio()>=.82 for c in che for i in range(max(1,len(g)-len(c)+1))): return True
     if so==1: return s>=.4 and len(g)>1 or s>=.6 and cao<.05
     return s>=.5 and (any(c in g for c in che) or bool(re.match(r'(duong|hem|ngo|khu pho|to dan pho|kp)\b',t)))
 def xoa(x,q):
@@ -83,7 +86,7 @@ def xu_ly(du_lieu,che=()):
     xo=[]
     for q,t,s in o_chu:
         cx,cy=q.mean(0);cao=min(np.linalg.norm(q[1]-q[0]),np.linalg.norm(q[3]-q[0]))/h;dtq=cv2.contourArea(q.astype(np.float32))/(w*h)
-        if dtq>(.06 if len(t)>4 and s>.5 else .012) or not can_xoa(t,s,che,cao): continue
+        if dtq>(.06 if len(t)>4 and s>.5 else .012) or not can_xoa(t,s,che,cao,max(np.linalg.norm(q[1]-q[0]),np.linalg.norm(q[3]-q[0]))/h,q[:,0].min()<w*.006 or q[:,0].max()>w*.994): continue
         if any(fx-fw*.35<cx<fx+fw*1.35 and fy-fh*.5<cy<fy+fh*1.25 for fx,fy,fw,fh in lon): continue
         xo.append(q)
     for q in xo: xoa(x,q)
