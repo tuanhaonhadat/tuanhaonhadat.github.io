@@ -1376,7 +1376,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-22';
+const BAN = '20270102-23';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -2244,9 +2244,13 @@ function dungKhach() {
   const dien = k => { E.loai.value = k.loai; doiDv(); E.duong.value = k.duong || ''; E.thong.value = k.thong ? '1' : ''; E.sec.value = k.sec === undefined ? '' : String(Math.min(3, k.sec)); ['gia_tu', 'gia_den', 'pn', 'tang', 'dt_tu', 'dt_den', 'ngang'].forEach(t => E[t].value = k[t] ? String(k[t]).replace('.', ',') : ''); q.querySelectorAll('input').forEach(c => c.checked = k.quan.includes(c.value)); if (k.sdt) E.sdt.value = k.sdt; hoi.replaceChildren(...k.hoi.map(t => el('span', t))); hoi.hidden = !k.hoi.length; };
   let tinCu = ''; const doc = () => { if (tin.value.trim() === tinCu) return; tinCu = tin.value.trim(); if (tinCu) { dien(docNhuCau(tinCu)); tim(); } };
   let henDoc; tin.oninput = () => { clearTimeout(henDoc); henDoc = setTimeout(doc, 700); };
+  const coChiaSe = !!navigator.share && matchMedia('(pointer:coarse)').matches; // dien thoai: mo bang chia se cua may (Zalo, Messenger...); may tinh: copy nhu cu
   const gui = nutBam('', () => { // chi dung chu va gia gan dung cua trang khach: khong lo so nha, gia le
-    const ds = [...chon.values()], t = `Chào anh/chị, theo nhu cầu của mình có ${ds.length === 1 ? 'căn này' : ds.length + ' căn này'}, anh/chị xem hình và thông tin giúp:\n\n` + ds.map((c, i) => `${ds.length > 1 ? i + 1 + '. ' : ''}${c.ten}\n${c.gia}\n${location.origin}/${c.loai}/${c.quan}/${c.slug}/?tu=zalo`).join('\n\n') + '\n\nAnh/chị ưng căn nào thì nhắn lại để hẹn giờ xem nhà.';
-    navigator.clipboard.writeText(t).then(() => bao('Đã copy tin, mở Zalo của khách rồi dán'), () => bao('Chưa copy được, thử lại'));
+    const ds = [...chon.values()], link = c => `${location.origin}/${c.loai}/${c.quan}/${c.slug}/?tu=zalo`, tin = (kem = true) => `Chào anh/chị, theo nhu cầu của mình có ${ds.length === 1 ? 'căn này' : ds.length + ' căn này'}, anh/chị xem hình và thông tin giúp:\n\n` + ds.map((c, i) => `${ds.length > 1 ? i + 1 + '. ' : ''}${c.ten}\n${c.gia}${kem ? '\n' + link(c) : ''}`).join('\n\n') + '\n\nAnh/chị ưng căn nào thì nhắn lại để hẹn giờ xem nhà.';
+    const chep = navigator.clipboard ? navigator.clipboard.writeText(tin()).then(() => true, () => false) : Promise.resolve(false);
+    if (!coChiaSe) return chep.then(k => bao(k ? 'Đã copy tin, mở Zalo của khách rồi dán' : 'Chưa copy được, thử lại'));
+    // mot can: dua link rieng de Messenger cung nhan va hien khung xem truoc; nhieu can: link nam trong tin. Luon copy san phong khi ung dung chi lay link
+    navigator.share(ds.length === 1 ? {text:tin(false), url:link(ds[0])} : {text:tin()}).then(() => chep).then(k => k && bao('Tin đã copy sẵn. Ứng dụng nào chỉ hiện link thì dán thêm vào', 7000), e => e.name !== 'AbortError' && chep.then(k => bao(k ? 'Máy chưa mở được bảng chia sẻ. Tin đã copy, bạn dán vào Zalo hoặc Messenger' : 'Chưa chia sẻ được, thử lại', 8000)));
   }, 'guikh');
   // Nguon ngoai: may chu doc cac trang rao tin cong khai, o day chi cham va xep nhu hang nha minh. De rieng, khong tron
   const ngoai = el('section', null, 'ngkh'); let luotNg = 0;
@@ -2289,7 +2293,7 @@ function dungKhach() {
     o.push(mo); ngoai.replaceChildren(...o);
   }
   const khoiMuc = (o, ds, ten, mo, the) => { if (!ds.length) return; const d = el('details'), than = el('div'); d.append(el('summary', `${ten} (${ds.length})`), than); let i = 0; const them = nutBam('Xem thêm', () => { than.append(...ds.slice(i, i += 10).map(the)); them.hidden = i >= ds.length; }); d.append(them); d.ontoggle = () => { if (d.open && !i) them.onclick(); }; d.open = mo; o.push(d); };
-  const demGui = () => { gui.hidden = !chon.size; gui.textContent = `Copy tin gửi khách (${chon.size} căn)`; };
+  const demGui = () => { gui.hidden = !chon.size; gui.textContent = `${coChiaSe ? 'Chia sẻ cho khách' : 'Copy tin gửi khách'} (${chon.size} căn)`; };
   const thuTheKh = x => {
     const n = x.n, d = el('div', null, 'can'), h = el('h3'), u = el('ul', null, 'ykh'), c = el('label', null, 'chkh'), i = el('input'); i.type = 'checkbox';
     h.append(nutBam(`${tenGon(n)}, ${giaChu(n)}`, () => toiCan(n), 'ten'));
