@@ -43,6 +43,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="map"></div>
 <button id="nhap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="kh">Nhập hàng</span><span class="us">Ký gửi bán, cho thuê, thẩm định giá, kiểm tra quy hoạch</span></button>
 <button id="cho" hidden></button>
 <button id="nhac" hidden></button>
+<button id="nutbl" hidden></button>
 <section id="bangcho" aria-label="Tin chờ duyệt" hidden></section>
 <form id="phieu" role="dialog" aria-labelledby="tieude" novalidate hidden>
   <header><h2 id="tieude">Nhập hàng</h2><button type="button" id="dongphieu" aria-label="Đóng">×</button></header>
@@ -400,7 +401,7 @@ function moThe(n) {
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
   them('Street View', `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.la},${n.ln}`); // Google tu lay anh duong gan ghim nhat
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
-  $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, ...khungHe(n), ...khungHot(n), ...khungKhoBan(n), khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
+  $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, ...khungHe(n), ...khungLink(n), ...khungHot(n), ...khungKhoBan(n), khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap; tuyen co s:1 la huong tuyen so do theo quy hoach 2050), lo gioi ----
@@ -754,6 +755,38 @@ function khungHe(n) {
   d.append(el('h2', `🤡 Nên đăng bài kéo khách, ưu tiên ${n.he}`));
   [n.hot.gia.chu.split('. ')[0], g <= 6.5 && `Giá tổng ${giaChu(n)}, nhiều người mua với tới`, xe === 'Xe hơi' && 'Xe hơi tới nhà' + (thong === 'Thông' ? ', đường thông' : ''), `Có ${soHinhNha(n)} hình nhà để dựng bài`, 'Chưa thấy ghi vướng quy hoạch, lộ giới'].filter(Boolean).forEach(t => u.append(el('li', t)));
   d.append(u, el('p', 'Trước khi đăng, gọi chủ xác nhận nhà còn bán và đúng giá, để khách gọi tới là có hàng thật.')); return [d];
+}
+// Link trang khach cua can, moi kenh mot duoi ?tu= de biet khach toi tu dau; kem so luot quan tam 30 ngay (web/do.js). Chi admin, agent
+let khoCan = null, khoDo = null;
+const layCan = () => khoCan ||= fetch('/.tu-dang/can.json').then(r => r.json()).then(d => new Map(d.can.map(c => [c.k, c]))).catch(() => { khoCan = null; return new Map(); });
+const layDo = () => khoDo ||= fetch('/web/do.js').then(r => r.text()).then(t => { const u = (t.match(/MAY_DO = '([^']+)'/) || [])[1]; return u ? fetch(u, {credentials:'omit'}).then(r => r.json()) : null; }).catch(() => { khoDo = null; return null; });
+// Trang khach giau ma can that, nen doi chieu bang ma tin, dien tich, so tang
+const cungTin = (c, n) => { const dc = soNhaGiau(n); return !!dc && c.matin === maTin(dc) && /chothue$/.test(c.loai) === laThue(n) && Math.abs(so(c.dt) - so(n.dien_tich_m2)) < 1.01 && (!c.tang || !so(n.so_tang) || +c.tang === so(n.so_tang)); };
+const layBl = () => fetch('/web/do.js').then(r => r.text()).then(t => { const u = (t.match(/MAY_DO = '([^']+)'/) || [])[1]; return u ? fetch(u + '?bl=1', {credentials:'omit'}).then(r => r.json()).then(g => g.bl || []) : []; }).catch(() => []);
+const dongBl = (b, them) => { const d = el('div', null, 'bl'); d.append(el('b', b.ten || 'Khách xem nhà'), el('span', [b.y, b.ngay.split('-').reverse().join('/')].filter(Boolean).join(', '))); if (b.nd) d.append(el('p', b.nd)); if (them) d.append(them); return d; };
+let binhLuan = null;
+async function xemBl() { // nut Binh luan o goc man hinh: tong so, co bao nhieu cai moi tu lan xem truoc
+  if (KHACH) return; binhLuan = await layBl(); const b = $('nutbl'); let cu = 0; try { cu = +localStorage.getItem('bl_da_xem') || 0; } catch (e) {}
+  const moi = Math.max(0, binhLuan.length - cu); b.hidden = !binhLuan.length; b.textContent = moi ? `Bình luận mới (${moi})` : `Bình luận (${binhLuan.length})`;
+  b.onclick = async () => {
+    try { localStorage.setItem('bl_da_xem', binhLuan.length); } catch (e) {} b.textContent = `Bình luận (${binhLuan.length})`;
+    const m = await layCan(), x = el('button', '×', 'dong'), k = el('section', null, 'klk'); x.setAttribute('aria-label', 'Đóng'); x.onclick = () => { dong(); ve(); };
+    k.append(...binhLuan.slice(0, 60).map(y => { const c = m.get(y.k), n = c && nha.find(n => cungTin(c, n)); return dongBl(y, n ? nutBam('Mở ' + String(n.dia_chi).split(',')[0], () => xemCan(n.ma_can)) : el('span', c ? c.ten : 'Căn đã gỡ khỏi trang')); }));
+    moCho(false); moBang(false); $('the').replaceChildren(x, el('h1', 'Bình luận của người xem'), k); $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true;
+  };
+}
+function khungLink(n) {
+  if (KHACH) return [];
+  const d = el('section', null, 'klk'), h = el('div', null, 'hn'), p = el('p', 'Đang tìm trang của căn này…'); d.append(el('h2', 'Link đăng bài kéo khách'), p, h);
+  (async () => {
+    const c = [...(await layCan()).values()].find(c => cungTin(c, n)), k = c?.k;
+    if (!c) { p.textContent = 'Căn này chưa có trên trang khách. Căn mới duyệt thường lên sau khoảng 15 đến 30 phút.'; return; }
+    p.textContent = 'Bấm đúng kênh bạn sắp đăng để chép link, sau này biết khách tới từ đâu.';
+    [['Facebook', 'facebook'], ['Zalo', 'zalo'], ['TikTok', 'tiktok'], ['YouTube', 'youtube']].forEach(([ten, tu]) => h.append(nutBam(ten, () => { const u = `https://tuanhaonhadat.github.io/${c.loai}/${c.quan}/${c.slug}/?tu=${tu}`; navigator.clipboard ? navigator.clipboard.writeText(u).then(() => bao('Đã chép link ' + ten + ', dán vào bài đăng'), () => bao('Chưa chép được: ' + u, 15000)) : bao(u, 15000); })));
+    const s = (await layDo())?.can?.[k]; if (s) d.append(el('p', `30 ngày qua: ${s[2]} lượt xem, ${s[3]} lần bấm xem giá, ${s[4]} lần gọi hoặc Zalo, trung bình ở lại ${s[2] ? Math.round(s[5] / s[2]) : 0} giây.`, 'so'));
+    (binhLuan ||= await layBl()).filter(y => y.k === k).forEach(y => d.append(dongBl(y)));
+  })();
+  return [d];
 }
 function danhGia(ds) {
   nhoSo = new WeakMap(); nhoNhac = new WeakMap();
@@ -1305,7 +1338,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-14';
+const BAN = '20270102-15';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1407,7 +1440,7 @@ function nhanGoi(g) { // {quyen, ten, ds: nha da duyet, cho: tin cho duyet hoac 
 }
 let daMo = false;
 function tai() {
-  return goi('layDuLieu', 1).then(g => { if (nhanGoi(g) && TRANG === 'admin') { if (!daMo) { daMo = true; moCho(true); } setTimeout(quetSo, 2500); } }, e => {
+  return goi('layDuLieu', 1).then(g => { const vao = nhanGoi(g); if (vao) xemBl(); if (vao && TRANG === 'admin') { if (!daMo) { daMo = true; moCho(true); } setTimeout(quetSo, 2500); } }, e => {
     if (KHACH) return bao('Chưa tải được tin bạn đã gửi: ' + e.message);
     if (!$('cong').hidden) { if ($('loima').hidden) { $('loima').textContent = 'Chưa vào được: ' + e.message; $('loima').hidden = false; } $('vao').disabled = false; $('vao').textContent = 'Vào'; }
     else bao('Không đọc được Sheet: ' + e.message);
