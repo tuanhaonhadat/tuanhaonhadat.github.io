@@ -33,6 +33,23 @@ def lam(x):
     except Exception as l: return x[0],'loi '+type(l).__name__
 KHONG=set((T/'khong-dang.txt').read_text(encoding='utf8').split()) # hinh con chu lo dia chi ma may khong xoa duoc: khong dang
 BAN=int(re.search(r'BAN=(\d+)',(T/'anh.py').read_text(encoding='utf8'))[1])
+# Diem khach quan tam 0-100 tu so lieu an danh 30 ngay (web/do.js, thong-ke.gs). 6 gio cham lai mot lan; loi thi giu diem cu
+def cham(can):
+    # them vao moi can mot it luot o muc trung binh cua ca trang, de can moi co vai luot khong vot len dau
+    S=[sum(a[i] for a in can.values()) for i in range(6)];tl=lambda t,m,mac:(S[t]/S[m]) if S[m]>=50 and S[t] else mac
+    tb=(tl(1,0,.04),tl(3,2,.08),tl(4,2,.04),tl(5,2,40.));ra={}
+    for k,(hien,bam,xem,gia,goi,giay) in can.items():
+        if xem<15: continue # chua du luot thi chua cham
+        r=((bam+20*tb[0])/(hien+20)/tb[0],(gia+10*tb[1])/(xem+10)/tb[1],(goi+10*tb[2])/(xem+10)/tb[2],(giay+10*tb[3])/(xem+10)/tb[3])
+        ra[k]=round(sum(w*min(x,2)/2 for w,x in zip((20,30,35,15),r))) # trung binh ca trang = 50
+    return ra
+def quan_tam(co):
+    f=T/'quan-tam.json';cu=json.loads(f.read_text(encoding='utf8')) if f.exists() else {'gio':0,'diem':{}}
+    u=re.search(r"MAY_DO = '([^']*)'",(K/'web/do.js').read_text(encoding='utf8'))[1]
+    if not u or time.time()-cu['gio']<6*3600: return
+    try: can=json.load(urllib.request.urlopen(u,timeout=60))['can'];d=cham({k:a for k,a in can.items() if k in co and len(a)==6})
+    except Exception as x: print('khong lay duoc so lieu quan tam:',type(x).__name__);return
+    if d!=cu['diem']: f.write_text(json.dumps({'gio':int(time.time()),'diem':d},indent=0),encoding='utf8',newline='\n');print('cham quan tam',len(d),'can')
 def chay():
     f=T/'can.json';cu=json.loads(f.read_text(encoding='utf8'));co={n['k']:n for n in cu['can']}
     with tempfile.TemporaryDirectory() as t:
@@ -103,6 +120,7 @@ def chay():
             if not (d/x['f']).exists(): raise Loi('thieu hinh')
     cu.update(can=ra,quan={**cu['quan'],**{n['quan']:n['tenquan'] for n in ra}},coDs=sorted([list(x) for x in {tuple(x) for x in cu['coDs']}|{(n['loai'],n['quan']) for n in ra}]))
     f.write_text(json.dumps(cu,ensure_ascii=False,indent=0),encoding='utf8',newline='\n')
+    quan_tam({n['k'] for n in ra})
     subprocess.run([sys.executable,str(T/'dung.py'),str(K)],check=True)
     print('dang',len(ra),'can, cho hinh',cho,', them',len(moi.keys()-co.keys()),', go',len(co.keys()-moi.keys()),', hinh',sum(len(n['h']) for n in ra))
 if __name__=='__main__':
