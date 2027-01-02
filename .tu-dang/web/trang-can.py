@@ -14,7 +14,8 @@ for n in NHA:
     b=vt(dg,(LOAI[n['loai']][0],f"/{n['loai']}/"),(n['tenquan'],f"/{n['loai']}/{n['quan']}/"),(e(', '.join(t for t in (hoa1(n['phuong']) if n['phuong'] else n['tenquan'],n['dt'] and n['dt']+'m²',n['tang'] and f"{n['tang']} tầng") if t)),dg))
     ma=f'<small>Khi gọi, bạn đọc giúp mã tin {e(n["matin"])}</small>' if n['matin'] else ''
     than=f'''{b}{anh}<div class="ncan k"><article><h1>{e(ten)}</h1><p class="giatren">{n['gia']}</p><p class="noi">{e(n['noi'])}</p><dl>{fact}</dl>
-{'<h2>'+('Mặt bằng có gì' if 'mặt bằng' in ten else 'Nhà có sẵn những gì')+'</h2><ul>'+''.join(f'<li>{cau(t)}</li>' for t in n['uu'])+'</ul>' if n['uu'] else ''}
+{'<h2>'+('Mặt bằng có sẵn những gì' if 'mặt bằng' in ten else 'Nhà có sẵn những gì')+'</h2><ul>'+''.join(f'<li>{cau(t)}</li>' for t in n['nt'])+'</ul><p><small>Kê theo hình và mô tả. Khi xem nhà, bạn hỏi lại món nào được để lại.</small></p>' if n.get('nt') else ''}
+{'<h2>Đặc điểm '+('mặt bằng' if 'mặt bằng' in ten else 'nhà')+'</h2><ul>'+''.join(f'<li>{cau(t)}</li>' for t in n['uu'])+'</ul>' if n['uu'] else ''}
 {'<h2>Đường và khu vực</h2>'+''.join(f'<p>{cau(t)}</p>' for t in n['loi']) if n['loi'] else ''}</article>
 <aside><div class="toi"><img src="/hinh/tuan-hao-nha-dat.jpg" width="480" height="480" alt="Tuấn Hào Nhà Đất, môi giới nhà phố TP.HCM"><div><b>Tuấn Hào<br>Nhà Đất</b><span>Tư vấn, dẫn xem nhà</span></div></div><p class="gia">{n['gia']}</p><p>Gọi để biết giá chính xác và hẹn giờ xem nhà.</p>{NHAC('tel:'+SDT,'d','Gọi '+SO)}{NHAC(ZL,'t','Nhắn Zalo')}{ma}</aside></div>
 {'<section class="phan k"><div class="dd"><h2>Căn khác '+('cho thuê' if thue else 'đang bán')+'</h2><a class="xt" href="/'+n['loai']+'/'+n['quan']+'/">Xem thêm ở '+n['tenquan']+'</a></div><div class="luoi">'+''.join(map(the,gan))+'</div></section>' if gan else ''}'''
