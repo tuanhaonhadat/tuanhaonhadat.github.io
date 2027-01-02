@@ -32,8 +32,10 @@ const bam = e => { const o = {bubbles: true, cancelable: true, view: window, but
 async function chon(e, ten) { // mo danh sach roi bam dung mot muc
   if (e.tagName === 'SELECT') { const m = [...e.options].find(x => ten.some(t => goc(x.textContent) === goc(t))); if (!m) return false; e.value = m.value; e.dispatchEvent(new Event('change', {bubbles: true})); return true; }
   if (ten.some(t => goc(e.value || '') === goc(t))) return true;
-  bam(e); const MUC = '[role=option],[role=menuitemradio],[role=menuitem],[role=radio],li,label';
-  const m = await doi(() => { const ds = [...document.querySelectorAll(MUC)].filter(x => thay(x) && !x.contains(e) && !x.closest('nav,header')); for (const t of ten) { const r = ds.filter(x => goc(x.textContent) === goc(t)); if (r.length) return r[r.length - 1]; } }, 3000);
+  const cu = new Set(document.querySelectorAll('body *')), trong = e.tagName === 'INPUT' ? e : e.querySelector('input'); // muc moi hien ra sau khi mo danh sach
+  if (trong) trong.focus(); bam(trong || e); const MUC = '[role=option],[role=menuitemradio],[role=menuitem],[role=radio],li,label';
+  const m = await doi(() => { const ds = [...document.querySelectorAll(MUC)].filter(x => thay(x) && !x.contains(e) && !x.closest('nav,header')); for (const t of ten) { const r = ds.filter(x => goc(x.textContent) === goc(t)); if (r.length) return r[r.length - 1]; }
+    const la = [...document.querySelectorAll('body *')].filter(x => !cu.has(x) && !x.childElementCount && thay(x)); for (const t of ten) { const r = la.filter(x => goc(x.textContent) === goc(t)); if (r.length === 1) return r[0]; } }, 3000);
   if (!m) { document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); return false; }
   bam(m); await cho(400); return true;
 }
