@@ -106,7 +106,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="map"></div>
     <section id="hotform" class="kh nh" aria-label="Đánh giá căn Hot"></section>
   </div>
   <footer><p id="loi" role="alert" hidden></p>
-    <label class="dy">Lời nhắn hoặc lý do từ chối (người gửi xem được)<input name="ly_do" autocomplete="off"></label>
+    <label class="dy">Lời nhắn hoặc lý do từ chối (người gửi xem được)<textarea name="ly_do" rows="4"></textarea></label>
     <div class="dy"><button type="button" id="capma">Cấp mã agent</button><button type="button" class="nho" id="traloi">Trả kết quả quy hoạch, không lên bản đồ</button><button type="button" class="nho" id="tuchoi">Từ chối</button></div>
     <button id="luu">Lưu vào Sheet</button></footer>
 </form>
@@ -1377,7 +1377,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-25';
+const BAN = '20270102-26';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1635,7 +1635,7 @@ function veBangCho() {
     k.append(el('b', n.dia_chi));
     if (!HOI.includes(n.yeu_cau) || n.gia_ty || n.gia_thue) dong([(n.gia_ty || n.gia_thue) && giaChu(n), n.dien_tich_m2 && n.dien_tich_m2 + ' m²', n.kich_thuoc, (n.anh || []).length + ' ảnh'].filter(Boolean).join(', '));
     if (ad) { dong(n.yeu_cau === 'Đăng ký làm agent' ? ['SĐT ' + n.sdt_dau_chu, 'sinh năm ' + n.nam_sinh, n.chung_chi ? 'chứng chỉ ' + n.chung_chi : 'chưa có chứng chỉ', n.cap_nhat].join(', ') : [n.yeu_cau, 'người gửi: ' + (n.yeu_cau ? [n.ten_chu_nha || n.ten_dau_chu || 'khách', n.sdt_chu_nha || n.sdt_dau_chu].filter(Boolean).join(' ') : [n.nguoi_nhap, n.sdt_nguoi_nhap].filter(Boolean).join(' - ')), n.cap_nhat].filter(Boolean).join(', ')); dong(n.trung_ma && 'Trùng số seri sổ với ' + n.trung_ma, 'tta'); }
-    else { dong([n.yeu_cau, n.ma_can].filter(Boolean).join(', ')); dong(n.kiem_duyet || 'Đã duyệt', 'tta'); if (n.kiem_duyet === 'Đã trả lời') dong(n.quy_hoach && 'Kết quả quy hoạch: ' + n.quy_hoach, 'ldo'); dong(n.ly_do && (n.kiem_duyet === 'Đã trả lời' ? 'Trả lời: ' : 'Lời nhắn: ') + n.ly_do, 'ldo'); }
+    else { dong([n.yeu_cau, n.ma_can].filter(Boolean).join(', ')); dong(n.kiem_duyet || 'Đã duyệt', 'tta'); if (n.kiem_duyet === 'Đã trả lời') dong(n.quy_hoach && 'Kết quả quy hoạch: ' + n.quy_hoach, 'ldo'); dong(n.ly_do && (n.kiem_duyet === 'Đã trả lời' ? 'Trả lời: ' : 'Lời nhắn: ') + n.ly_do, 'ldo'); k.querySelectorAll('.ldo').forEach(noiLink); }
     o.push(k);
     if (ad) { const [t, sd] = n.yeu_cau ? [n.ten_chu_nha || n.ten_dau_chu, n.sdt_chu_nha || n.sdt_dau_chu] : [n.nguoi_nhap, n.sdt_nguoi_nhap], z = nutZalo(sd, t, 'Zalo ' + (t || 'người gửi')); if (z) { const d = el('div', null, 'zd'); d.append(z); o.push(d); } }
   });
@@ -1675,9 +1675,20 @@ function moDuyet(n) {
   [O.quy_hoach.value, O.xn_hot.value] = TACH_XN(n.quy_hoach); chuKyHot = '';
   O.u_xe.value = O.u_thong.value = ''; goiYDuong();
   O.ly_do.value = ''; O.toado.value = n.la > 0 ? n.la.toFixed(7) + ', ' + n.ln.toFixed(7) : '';
-  $('tieude').textContent = 'Duyệt ' + n.ma_can; $('luu').textContent = 'Duyệt, đưa lên bản đồ'; $('traloi').hidden = !n.yeu_cau || /^(?:Ký gửi|Đăng ký)/.test(n.yeu_cau); $('traloi').textContent = n.yeu_cau === 'Kiểm tra quy hoạch' ? 'Trả kết quả quy hoạch, không lên bản đồ' : 'Trả lời người gửi, không lên bản đồ';
+  $('tieude').textContent = 'Duyệt ' + n.ma_can; $('luu').textContent = 'Duyệt, đưa lên bản đồ'; $('traloi').hidden = !n.yeu_cau || /^(?:Ký gửi|Đăng ký)/.test(n.yeu_cau); $('traloi').textContent = n.yeu_cau === 'Kiểm tra quy hoạch' ? 'Trả kết quả quy hoạch, không lên bản đồ' : 'Trả lời và chia sẻ cho người gửi'; tuSoan(true);
   loiO(); trung = ''; baoSo(''); veAnhForm(); moPhieu(true); P.querySelector('.than').scrollTop = 0;
 }
+// Khach tim nha: tu soan cau tra loi tu hang dang co. Ban da sua chu thi khong ghi de
+let soanCu = '', henSoan;
+const noiLink = e => e.replaceChildren(...e.textContent.split(/(https:\/\/tuanhaonhadat\.github\.io\/[^\s]*)/).map((t, i) => { if (i % 2 === 0) return t; const a = el('a', 'Xem nhà'); a.href = t; a.target = '_blank'; a.rel = 'noopener'; return a; })); // chi noi link cua chinh trang nay
+async function tuSoan(moi) {
+  const n = dangDuyet; if (moi) soanCu = ''; if (!n || !/^Tìm (?:mua|thuê) nhà$/.test(n.yeu_cau || '')) return;
+  try {
+    const m = await import('/web/tra-loi.js?v=' + BAN), t = await m.soanTu(BAN, {yeu_cau:n.yeu_cau, mo_ta:O.mo_ta.value, dia_chi:O.dia_chi.value, gia:so(laThue(n) ? O.gia_thue.value : O.gia_ty.value), pn:so(n.so_phong_ngu)});
+    if (dangDuyet === n && ['', soanCu.trim()].includes(O.ly_do.value.trim())) O.ly_do.value = soanCu = t;
+  } catch (e) { console.error(e); if (moi && dangDuyet === n) bao('Chưa tự soạn được câu trả lời, bạn tự ghi giúp nhé', 6000); }
+}
+['mo_ta', 'dia_chi', 'gia_ty', 'gia_thue'].forEach(k => O[k].addEventListener('input', () => { if (dangDuyet) { clearTimeout(henSoan); henSoan = setTimeout(tuSoan, 500); } }));
 function ketDuyet() {
   dangDuyet = null; dangSua = false; document.body.classList.remove('duyet', 'sua'); if (nhapDo) { O.loai_tin.value = nhapDo.find(x => x[0] === O.loai_tin)[1]; capLoai(); nhapDo.forEach(([e, v]) => e.value = v); } nhapDo = null; capLoai();
   $('tieude').textContent = 'Nhập hàng'; $('luu').textContent = CHU_LUU; loiO(); trung = ''; veAnhForm();
@@ -1687,13 +1698,16 @@ function xuLy(viec) {
   if (viec === 'tu_choi') { if (!n.ly_do) return loiO('ly_do', 'Ghi lý do để người gửi biết cần sửa gì.'); }
   else if (viec !== 'cap_ma') { n = layForm(viec === 'duyet', viec === 'duyet'); if (!n) return; n.ly_do = O.ly_do.value.trim(); if (viec === 'tra_loi') { if (d.yeu_cau === 'Kiểm tra quy hoạch' ? !n.quy_hoach : !n.ly_do) return d.yeu_cau === 'Kiểm tra quy hoạch' ? loiO('quy_hoach', 'Ghi kết quả vào ô Quy hoạch trước.') : loiO('ly_do', 'Ghi câu trả lời vào ô Lời nhắn trước.'); } }
   const nut = [$('luu'), $('traloi'), $('tuchoi'), $('capma')], mo = k => nut.forEach(b => b.disabled = k); mo(true); bao('Đang lưu…', 30000);
+  // tra loi: mo bang chia se ngay, luu chay ngam phia sau
+  const cs = viec === 'tra_loi' ? import('/web/tra-loi.js?v=' + BAN).then(m => m.chiaSe({el, ten:d.ten_dau_chu, sdt:n.sdt_dau_chu || d.sdt_dau_chu || d.sdt_chu_nha, chu:[d.yeu_cau === 'Kiểm tra quy hoạch' && n.quy_hoach && 'Kết quả kiểm tra quy hoạch: ' + n.quy_hoach, n.ly_do].filter(Boolean).join('\n')})).catch(() => () => {}) : Promise.resolve(() => {});
   goi('duyetNha', d.ma_can, viec, n).then(g => {
     mo(false); moPhieu(false); nhanGoi(g); taoTrang();
     if (g.maCap) { mucCho = 'nguoi'; maMoi = {ten:d.ten_dau_chu, ma:g.maCap, quyen:'agent', sdt:d.sdt_dau_chu}; }
     moCho(true);
     if (viec === 'duyet') { const m = nha.find(x => x.ma_can === g.ma); if (m) map.setView([m.la, m.ln], 17, {animate:false}); }
     bao({duyet:`Đã duyệt ${g.ma}, đã lên bản đồ`, tra_loi:'Đã trả lời người gửi', tu_choi:'Đã từ chối tin này', cap_ma:'Đã tạo mã, bạn gửi link và mã cho người đăng ký'}[viec], 5000);
-  }, e => { mo(false); $('bao').hidden = true; loiO(null, 'Chưa lưu được: ' + e.message); });
+    cs.then(f => f());
+  }, e => { mo(false); $('bao').hidden = true; loiO(null, 'Chưa lưu được: ' + e.message); cs.then(f => f(e.message)); });
 }
 $('traloi').onclick = () => xuLy('tra_loi'); $('tuchoi').onclick = () => xuLy('tu_choi'); $('capma').onclick = () => xuLy('cap_ma');
 function seriTin(t) { // so seri so trong mo ta: 2 chu + 6 hoac 8 so; viet roi thi phai in hoa
@@ -2099,7 +2113,7 @@ function noiKhach() {
   O.u_loai.addEventListener('change', () => { const x = O.u_loai.value === 'moi' && tachPhuong(O.u_phuong.value + ', ' + O.u_quan.value); if (x?.cu?.moi.length === 1) O.u_phuong.value = x.cu.moi[0]; goi1(); });
   goi1(); }
 capLoai();
-if (KHACH) { import('/web/khach-nha.js?v=' + BAN).then(m => m.mo({map, L, el, bao, moQH, moPhieu, ban:BAN})).catch(e => { console.error(e); bao('Chưa tải được nguồn nhà, bạn tải lại trang giúp nhé', 6000); });
+if (KHACH) { import('/web/khach-nha.js?v=' + BAN).then(m => m.mo({map, L, el, bao, moQH, moPhieu, ban:BAN, hinh:HINH})).catch(e => { console.error(e); bao('Chưa tải được nguồn nhà, bạn tải lại trang giúp nhé', 6000); });
   $('tieude').textContent = 'Gửi yêu cầu'; $('cong').hidden = true; if (innerWidth >= 700) moQH(true); if (maVao) tai();
   // Dang ky agent la form rieng: muc nay chi co trong o chon khi vao bang nut Dang ky, va o chon bi an di
   const DK = new Option('Đăng ký làm agent'); let dvCu = O.u_yeucau.value;

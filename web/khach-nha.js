@@ -6,7 +6,7 @@ const nho = (k, v) => { try { if (v === undefined) return localStorage.getItem(k
 const gonGia = n => n.g.replace(/^Nhỉnh (\d+)\s*(.*)$/, '$1 $2+').replace(/^Khoảng /, '').replace('triệu/tháng', 'tr');
 const nap = u => new Promise((k, h) => { const s = document.createElement('script'); s.src = u; s.onload = k; s.onerror = h; document.head.append(s); });
 
-export async function mo({map, L, el, bao, moQH, moPhieu, ban}) {
+export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh}) {
   const lop = L.layerGroup(), nut = el('button'), nhan = el('span'), dong = el('div', null, 'khdong'); let hien = nho('kh_an_nha') !== '1', loc = null, ds = [];
   nut.id = 'annha'; nut.type = 'button'; nut.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/><path class="gach" d="M3 3l18 18"/></svg>'; nut.append(nhan);
   dong.setAttribute('role', 'status'); dong.hidden = true;
@@ -15,6 +15,9 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban}) {
   if (!ds.length) return;
   const ghim = new Map(ds.map(n => {
     const a = el('a', gonGia(n), 'gia kg' + (n.thue ? ' thue' : n.h ? ' hot' : '')); a.href = n.u; a.target = '_blank'; a.rel = 'noopener'; a.dataset.k = n.k; a.title = n.t + '. ' + n.g; a.setAttribute('aria-label', a.title + ', mở trang nhà');
+    const xe = n.c ?? (n.x ? 'Xe hơi' : ''), tt = el('div', null, 'tt'); tt.setAttribute('aria-hidden', 'true');
+    [[xe], [n.r], [n.p && 'ngu', n.p]].forEach(([t, so]) => { if (!hinh[t]) return; const s = el('span'); s.innerHTML = '<svg viewBox="0 0 24 24">' + hinh[t] + '</svg>'; if (so) s.append(String(so)); tt.append(s); });
+    if (tt.childNodes.length) { a.classList.add('co'); a.append(tt); a.title += '. ' + [xe, n.r && 'đường ' + n.r.toLowerCase(), n.p && n.p + ' phòng ngủ'].filter(Boolean).join(', '); a.setAttribute('aria-label', a.title + ', mở trang nhà'); }
     return [n.k, L.marker(n.v, {icon:L.divIcon({className:'o', html:a, iconSize:null}), keyboard:false, riseOnHover:true, zIndexOffset:n.h ? 300 : 0})];
   }));
   const ve = () => {
@@ -32,18 +35,18 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban}) {
   const bat = x => { hien = x; nho('kh_an_nha', x ? '0' : '1'); ve(); };
   nut.onclick = () => bat(!hien);
   lop.addTo(map); map.on('zoomend', ve); document.querySelector('#nut').append(nut); document.body.append(dong); ve();
-  if (hien) bao(`${ds.length} căn, màu xanh là cho thuê, màu đỏ là căn Hot. Vị trí gần đúng, bấm vào giá để xem nhà.`, 7000);
+  const chao = () => hien && bao(`${ds.length} căn, màu xanh là cho thuê, màu đỏ là căn Hot. Vị trí gần đúng, bấm vào giá để xem nhà.`, 7000);
 
   // ---- robot: khach go nhu nhan tin, loc ngay tren ban do. Chi khi khach ghi so dien thoai roi bam nut thi so va nhu cau moi gui ve (Cho duyet, Telegram)
   await nap('/web/de-xuat.js?v=' + ban); const T = window.TimNha, theoK = new Set(ds.map(n => n.k));
   const h = el('dialog'), tren = el('header'), td = el('h2', 'Robot tìm nhà'), x = el('button', '×'), o = el('textarea'), goiY = el('div', null, 'chip'), hieu = el('p'), kqD = el('div', null, 'kq'), xem = el('button', '', 'xem'), duoi = el('footer'), gs = el('button', '', 'nt gs'), gb = el('p', null, 'gb');
-  h.id = 'robot'; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = gs.type = 'button'; gs.hidden = true; gb.setAttribute('role', 'status'); x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; o.placeholder = 'Ví dụ: mua nhà Tân Phú dưới 5 tỷ, 3 phòng ngủ, hẻm xe hơi'; o.setAttribute('aria-label', 'Nhu cầu tìm nhà'); hieu.setAttribute('role', 'status');
+  h.id = 'robot'; h.tabIndex = -1; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = gs.type = 'button'; gs.hidden = true; gb.setAttribute('role', 'status'); x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; o.placeholder = 'Ví dụ: mua nhà Tân Phú dưới 5 tỷ, 3 phòng ngủ, hẻm xe hơi'; o.setAttribute('aria-label', 'Nhu cầu tìm nhà'); hieu.setAttribute('role', 'status');
   ['Nhà dưới 3 tỷ', 'Tân Bình dưới 6 tỷ', 'Hẻm xe hơi dưới 8 tỷ', 'Thuê nhà dưới 15 triệu'].forEach(t => { const b = el('button', t); b.type = 'button'; b.onclick = () => { o.value = t; tim(); }; goiY.append(b); });
   tren.append(td, x); duoi.append(xem); h.append(tren, o, el('p', 'Muốn được gọi lại thì ghi kèm số điện thoại. Tuấn Hào Nhà Đất sẽ nhận số và nhu cầu này khi bạn bấm nút. Không ghi số thì trang không gửi gì.', 'rieng'), gs, gb, goiY, hieu, kqD, duoi); document.body.append(h);
   const the = n => {
     const a = el('a', null, 'cn'), c = el('div'); a.href = n.u; a.target = '_blank'; a.rel = 'noopener';
     if (n.i) { const i = el('img'); i.src = n.u + 'hinh/' + n.i; i.loading = 'lazy'; i.alt = ''; i.width = 96; i.height = 84; a.append(i); } else a.append(el('span', 'Chưa có hình', 'ko'));
-    c.append(el('b', n.g), el('span', n.t), el('small', [n.p && n.p + ' phòng ngủ', n.n].filter(Boolean).join(', '))); a.append(c); return a;
+    c.append(el('b', n.g), el('span', n.t), el('small', [n.p && n.p + ' phòng ngủ', n.n, n.r && 'đường ' + n.r.toLowerCase()].filter(Boolean).join(', '))); a.append(c); return a;
   };
   let tam = null, daGui = '', dangGui = '';
   const LOI_GUI = 'Chưa gửi được. Bạn bấm gửi lại, hoặc nhắn Zalo 0899507868 giúp nhé.', DA_NHAN = 'Tuấn Hào đã nhận được số điện thoại và nhu cầu của bạn.';
@@ -76,6 +79,8 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban}) {
     clearTimeout(cho); tim(); if (o.value.trim() && !tam) return; gui().then(t => t && bao(t, 7000)); loc = tam; if (tam) nho('nhu_cau', JSON.stringify({nc:tam.nc})); h.close(); moQH(false);
     const p = ds.filter(n => !loc || loc.co.has(n.k)).map(n => n.v); map.fitBounds(p, {padding:[60, 130], maxZoom:GAN - 2, animate:false}); bat(true);
   };
-  window.moNhuCau = moi => { if (moi && !loc) { o.value = ''; try { o.value = JSON.parse(nho('nhu_cau'))?.nc || ''; } catch (e) {} } tim(); h.showModal(); h.scrollTop = 0; if (matchMedia('(hover:hover)').matches) { o.focus(); o.select(); } };
+  window.moNhuCau = moi => { if (moi && !loc) { o.value = ''; try { o.value = JSON.parse(nho('nhu_cau'))?.nc || ''; } catch (e) {} } tim(); h.showModal(); h.scrollTop = 0; if (matchMedia('(hover:hover)').matches) { o.focus(); o.select(); } else h.focus(); };
   document.body.append(el('div', null, 'noi2')); await nap('/web/bot.js?v=' + ban);
+  // khach vua vao la mo robot luon; dang mo form (?dangky) thi khong chen vao
+  if (document.querySelector('#phieu').hidden && !document.querySelector('dialog[open]') && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) { h.addEventListener('close', chao, {once:true}); window.moNhuCau(true); } else chao();
 }

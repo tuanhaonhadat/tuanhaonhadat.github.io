@@ -92,7 +92,7 @@ const guiKhach = async (k, tin, nc) => {
   const a = { yeu_cau: k.thue ? 'Tìm thuê nhà' : 'Tìm mua nhà', dia_chi: k.tenq.join(', ') || nc.slice(0, 80), mo_ta: tin, sdt_dau_chu: k.sdt, [k.thue ? 'gia_thue' : 'gia_ty']: k.gia ? +(k.gia / (k.thue ? 1e6 : 1e9)).toFixed(3) : '', so_phong_ngu: k.pn || '' };
   const r = await (await fetch(MAY, { method: 'POST', credentials: 'omit', keepalive: true, body: JSON.stringify({ ten: 'themNha', ma, a: [a] }) })).json(); if (r.loi) throw Error(r.loi);
 };
-window.TimNha = { doc, yNghia, coY, tra, noi, guiKhach }; // ban do cua khach (khach-nha.js) dung chung
+window.TimNha = { doc, yNghia, coY, loc, tra, noi, guiKhach }; // ban do cua khach (khach-nha.js) dung chung
 const muc = $('#dexuat'), h = $('#nhucau');
 if (muc && h?.showModal && h.querySelector('form')?.nc) {
   const f = h.querySelector('form'), xong = h.querySelector('[data-xong]'), khung = muc.querySelector('[data-ds]'), loi = f.querySelector('[role=alert]'), hieu = f.querySelector('[data-hieu]'), ZALO = xong.querySelector('[data-zalo]').href;
