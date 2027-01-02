@@ -60,7 +60,7 @@ def chay():
         hong=0
         with ProcessPoolExecutor(int(DAT.get('luong',4))) as ex:
             for dem,n in enumerate(viec):
-                if time.time()-BD>PHUT*60: print('het gio, lan sau lam tiep');break
+                if time.time()-BD>PHUT*60: print('het gio, lan sau lam tiep');os.environ.get('GITHUB_OUTPUT') and open(os.environ['GITHUB_OUTPUT'],'a').write('con=1\n');break
                 while n['_ids'] and len(n['h'])<HINH:
                     lo=n['_ids'][:max(1,HINH-len(n['h']))];n['_ids']=n['_ids'][len(lo):]
                     try: du=lay_anh(lo)
