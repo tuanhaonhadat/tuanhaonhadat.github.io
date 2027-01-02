@@ -20,13 +20,13 @@ duoi=hoi([('Kết quả này tính thế nào?','Công cụ lấy giá rao của
 cc('tinhvay','Tính lãi vay mua nhà','Nhập giá nhà, số tiền vay và lãi suất. Các số điền sẵn chỉ là ví dụ, bạn thay bằng mức ngân hàng báo.',
 f'''<div class="may"><form data-may="vay">{chon('cach','Cách trả nợ',[('deu','Trả đều hằng tháng','Mỗi tháng một số tiền như nhau'),('giam','Trả giảm dần','Gốc chia đều, lãi giảm dần')])}{otien('gia','Giá nhà','5000000000')}
 <div>{otien('vay','Số tiền vay','3000000000')}<input type="range" name="keo" min="0" max="100" step="5" value="60" aria-label="Tỷ lệ vay trên giá nhà"><small id="tyle"></small></div>
-<div class="hai">{oso('nam','Thời hạn vay','20','năm')}{oso('uudai','Thời gian ưu đãi','12','tháng','Điền 0 nếu không có')}</div><div class="hai">{oso('lai1','Lãi lúc ưu đãi','7','%/năm')}{oso('lai2','Lãi sau ưu đãi','11','%/năm')}</div></form>{ket('Trả tháng đầu tiên','','<a class="bt t" href="/congcu/laisuat/">Xem bảng lãi suất</a>')}</div>
+<div class="hai">{oso('nam','Thời hạn vay','20','năm')}{oso('uudai','Thời gian ưu đãi','12','tháng','Điền 0 nếu không có')}</div><div class="hai">{oso('lai1','Lãi lúc ưu đãi','7','%/năm')}{oso('lai2','Lãi sau ưu đãi','13','%/năm')}</div></form>{ket('Trả tháng đầu tiên','','<a class="bt t" href="/congcu/laisuat/">Xem bảng lãi suất</a>')}</div>
 <h2 style="margin-top:48px">Lịch trả theo năm</h2><div class="bang"><table><thead><tr><th>Năm</th><th class="s">Trả gốc</th><th class="s">Trả lãi</th><th class="s">Còn nợ</th></tr></thead><tbody id="lich"></tbody></table></div>''',
 'Tính lãi vay mua nhà','Tính tiền trả ngân hàng mỗi tháng khi vay mua nhà, có tách lãi ưu đãi và lãi sau ưu đãi, kèm lịch trả từng năm.')
 # mua phu hop
 cc('muanhaphuhop','Bạn nên tìm nhà giá bao nhiêu?','Nhập tiền đang có, thu nhập và chi tiêu của cả nhà mỗi tháng.',
 f'''<div class="may"><form data-may="mua">{otien('co','Số tiền đang có','2000000000')}<div class="hai">{otien('thu','Thu nhập mỗi tháng','60000000')}{otien('chi','Chi tiêu mỗi tháng','25000000')}</div>
-{osel('tyle','Phần thu nhập dùng để trả nợ',[('0.4','Tối đa 40% (an toàn)'),('0.3','Tối đa 30% (thoải mái)'),('0.5','Tối đa 50% (căng)')])}<div class="hai">{oso('lai','Lãi suất vay','11','%/năm','Nên lấy mức sau ưu đãi')}{oso('nam','Thời hạn vay','20','năm')}</div></form>{ket('Giá nhà phù hợp','','<a class="bt t" href="/nhapho/">Xem nhà đang bán</a>')}</div>''',
+{osel('tyle','Phần thu nhập dùng để trả nợ',[('0.4','Tối đa 40% (an toàn)'),('0.3','Tối đa 30% (thoải mái)'),('0.5','Tối đa 50% (căng)')])}<div class="hai">{oso('lai','Lãi suất vay','13','%/năm','Nên lấy mức sau ưu đãi')}{oso('nam','Thời hạn vay','20','năm')}</div></form>{ket('Giá nhà phù hợp','','<a class="bt t" href="/nhapho/">Xem nhà đang bán</a>')}</div>''',
 'Mua nhà giá bao nhiêu là phù hợp','Tính mức giá nhà vừa sức từ số tiền đang có, thu nhập, chi tiêu và lãi suất vay.')
 # thue phi
 cc('thuephi','Tính thuế, phí khi mua nhà','Dành cho nhà, đất, căn hộ đã có sổ, mua lại từ chủ nhà.',

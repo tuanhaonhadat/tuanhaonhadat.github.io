@@ -57,7 +57,7 @@ if (hop) {
 // ---- trang chu: popup nhu cau
 const muc = $('#dexuat'), h = $('#nhucau');
 if (muc && h?.showModal) {
-  const f = h.querySelector('form'), khung = muc.querySelector('[data-ds]'), LAI = 11, NAM = 25;
+  const f = h.querySelector('form'), khung = muc.querySelector('[data-ds]'), LAI = 13, NAM = 25;
   const so = o => +String(o.value).replace(/\D/g, '') || 0;
   ['co', 'thu'].forEach(k => f[k].addEventListener('input', () => { const n = so(f[k]); f[k].value = n ? n.toLocaleString('vi-VN') : ''; const s = f[k].closest('label').querySelector('small'); s.textContent = n >= 1e9 ? ty(n) : n >= 1e6 ? (n / 1e6).toLocaleString('vi-VN') + ' triệu' : s.dataset.goc; }));
   const mo = () => { const n = nho('nhu_cau'); if (n) { f.quan.value = n.quan || ''; f.xe.checked = !!n.xe; f.pn.value = n.pn || ''; ['co', 'thu'].forEach(k => { f[k].value = n[k] || ''; f[k].dispatchEvent(new Event('input')); }); } if (!h.open) h.showModal(); };
