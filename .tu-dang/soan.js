@@ -39,7 +39,7 @@ const noiThat = (mota, hinh) => {
   return kq.length ? kq : day ? ['Đầy đủ nội thất'] : [];
 };
 // Uu diem con lai: bo chuyen duong vao (da co o muc Duong), cho hep, thop hau, can sua, va noi that (da co o muc tren)
-const gonUu = a => a.map(t => t.replace(/^(?:chỗ hẹp(?:[^,;]|,(?=\d))*|xe (?:ba gác|máy|hơi|tải)(?:,? (?:và )?xe (?:ba gác|máy|hơi|tải))*(?: đều)?(?: (?:vào|tới|đến)[^,;]*)?)(?:,\s*|$)/iu, '').replace(/,\s*xe (?:ba gác|máy|hơi|tải)[^;]*$/iu, '')).filter(t => t && !/cho hep|thop|top hau|\bxe (?:ba gac|may|hoi|tai)\b.*(?:vao|toi|den)|^hem |^di ra |^thong ra|cai tao|son lai|sua lai|can sua|^noi that|noi that (?:san|moi)|^co may|^day du|^giuong|^bep va|toi thieu/.test(thuong(t)) ).map(hoa);
+const gonUu = a => a.map(t => t.replace(/^(?:chỗ hẹp(?:[^,;]|,(?=\d))*|xe (?:ba gác|máy|hơi|tải)(?:,? (?:và )?xe (?:ba gác|máy|hơi|tải))*(?: đều)?(?: (?:vào|tới|đến)[^,;]*)?)(?:,\s*|$)/iu, '').replace(/,\s*xe (?:ba gác|máy|hơi|tải)[^;]*$/iu, '')).filter(t => t && !/cho hep|hep nhat|^ba gac|thop|top hau|\bxe (?:ba gac|may|hoi|tai)\b.*(?:vao|toi|den)|^hem |^di ra |^thong ra|cai tao|son lai|sua lai|can sua|^noi that|noi that (?:san|moi)|^co may|^day du|^giuong|^bep va|toi thieu/.test(thuong(t)) ).map(hoa);
 let HINH_NT = {}; try { HINH_NT = JSON.parse(fs.readFileSync(path.join(kho, '.tu-dang', 'noi-that.json'), 'utf8')); } catch {}
 const kq = [];
 for (const n of ds) {
