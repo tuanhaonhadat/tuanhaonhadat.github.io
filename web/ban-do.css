@@ -95,7 +95,7 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 #cong{position:fixed;inset:0;z-index:1190;background:#f3f6f6;display:grid;place-items:center;padding:16px}
 #cong>div{width:min(380px,100%);background:#fff;border-radius:22px;padding:24px;box-shadow:0 8px 40px #0003}
 #cong h2{margin:0 0 16px;font-size:24px}#cong label{display:grid;gap:6px;font-size:15px}
-#cong input{width:100%;height:52px;border:1px solid #aab2b6;border-radius:12px;padding:0 14px;font:inherit;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#111;background:#fff}
+#cong input{width:100%;height:52px;border:1px solid #aab2b6;border-radius:12px;padding:0 14px;font:inherit;font-size:20px;color:#111;background:#fff}
 #cong button{width:100%;height:52px;margin-top:14px;border:0;border-radius:99px;background:#e5322d;color:#fff;font:inherit;cursor:pointer}
 #cong button:disabled{background:#6b7276}
 #cong p{margin:14px 0 0;font-size:14px;font-weight:500;color:#5b6367}#cong #loima{margin-top:8px;color:#b51a16}

@@ -3,7 +3,8 @@
 if (window.THLK) return;
 const MAY_CHU = 'https://script.google.com/macros/s/AKfycbx8nNGugU1TfGqV950tcdXf5IOvLRKz_SXYqwRYAQe4rEV7IIZFBK3o4tzA3ZUWFN4/exec';
 const ma = () => { try { return (localStorage.getItem('ma_vao') || '').replace(/[\s-]/g, '').toUpperCase(); } catch (e) { return ''; } };
-const khoa = async () => { const m = ma(); if (m.length < 8 || /^KHACH/.test(m)) return ''; const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('chu_tin:' + m))); return 'k' + [...b.slice(0, 10)].map(x => x.toString(16).padStart(2, '0')).join(''); }; // giong khoa_ trong Code.gs
+// Dang nhap bang mat khau (ma MK...): may chu da cho biet khoa, trang giu o ma_khoa
+const khoa = async () => { const m = ma(); if (m.length < 8 || /^KHACH/.test(m)) return ''; if (/^MK[0-9A-F]{32}$/.test(m)) { let k = ''; try { k = localStorage.getItem('ma_khoa') || ''; } catch (e) {} return /^k[0-9a-f]{20}$/.test(k) ? k : ''; } const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('chu_tin:' + m))); return 'k' + [...b.slice(0, 10)].map(x => x.toString(16).padStart(2, '0')).join(''); }; // giong khoa_ trong Code.gs
 const len = (viec, dl) => postMessage({thbh: 'len', viec, dl}, location.origin);
 let ban = false, nua = false; const hoi = async () => { const k = await khoa(); if (k) len('hoiLink', {khoa: k}); };
 window.THLK = {khoa};

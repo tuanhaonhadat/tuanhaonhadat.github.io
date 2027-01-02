@@ -114,7 +114,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="map"></div>
 <div id="ghim" hidden><p>Kéo bản đồ để mũi ghim chỉ đúng căn nhà</p><div><button id="thoi">Quay lại</button><button id="datday">Đặt ở đây</button></div></div>
 <form id="cong" novalidate hidden>
   <div><h2>Kiểm Tra Quy Hoạch</h2>
-  <label>Mã của bạn<input id="ma" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="loima"></label>
+  <label>Mã hoặc mật khẩu<input id="ma" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="loima"></label>
   <p id="loima" role="alert" hidden></p>
   <button id="vao">Vào</button>
   <p>Trang này dành cho agent và admin. Chưa có mã thì <a href="./?dangky">đăng ký làm agent</a>. <a href="./">Về trang chính</a></p></div>
@@ -1181,11 +1181,12 @@ function hoiThem(loai, gui) {
       b.textContent = 'Đang lưu…'; await gui(D.ham, s, ...(D.dai ? [ds.map(x => daGui.get(x))] : [])); xong(); duoc(); } catch (x) { if (/MA_SAI|hết hạn sử dụng|máy khác/.test(x.message)) { xong(); return hong(x); } l.textContent = 'Chưa gửi được: ' + x.message + '.'; } b.disabled = t.disabled = false; b.textContent = D.nut; };
   });
 }
-const goiHoi = (ten, a) => hoiMay(ten, a).catch(e => { const d = !KHACH && doiGi(e); if (!d) throw e; return hoiThem(d, (h, ...s) => hoiMay(h, s)).then(() => goiHoi(ten, a)); });
+const hoiMk = (h, ...s) => hoiMay(h, s), giuMa = k => { maVao = k.ma; try { localStorage.setItem(KHOA_MA, maVao); } catch (e) {} };
+const goiHoi = (ten, a) => hoiMay(ten, a).catch(e => { if (!KHACH && /CAN_MK/.test(e.message)) return MK.then(m => m.caiMatKhau(hoiMk)).then(k => { giuMa(k); return goiHoi(ten, a); }, e => { maVao = ''; throw e; }); const d = !KHACH && doiGi(e); if (!d) throw e; return hoiThem(d, (h, ...s) => hoiMay(h, s)).then(() => goiHoi(ten, a)); });
 const goi = (ten, ...a) => (KHACH && maKhach(), goiHoi(ten, a)).catch(e => {
   if (!KHACH && /hết hạn sử dụng|gắn với một máy khác/.test(e.message)) { const m = maVao; khoaTrang(e.message + '.'); try { localStorage.setItem(KHOA_MA, m); } catch (x) {} } // giu ma: gia han xong mo lai la vao duoc
   if (!/MA_SAI/.test(e.message)) throw e;
-  if (!KHACH) khoaTrang(maVao ? 'Mã không đúng hoặc đã bị khóa.' : '');
+  if (!KHACH) khoaTrang(maVao ? 'Mã không đúng hoặc đã bị khóa. Nếu bạn vừa đổi mật khẩu ở máy khác thì nhập mật khẩu mới.' : '');
   throw new Error('mã không đúng hoặc đã bị khóa');
 });
 function khongQuyen() { // ma dung nhung khong du quyen cho trang nay: giu ma, chi duong sang trang khac
@@ -1373,7 +1374,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-18';
+const BAN = '20270102-19';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1473,6 +1474,7 @@ function nhanGoi(g) { // {quyen, ten, ds: nha da duyet, cho: tin cho duyet hoac 
   cho = cho.map(n => theoSo({...n, la:so(n.lat), ln:so(n.lng), ...kichThuoc(n)}));
   $('cong').hidden = true; if (!KHACH) nhan(g.ds); veCho(); return true;
 }
+const MK = KHACH ? null : import('/web/mat-khau.js?v=1'); MK?.then(m => m.hienAn($('ma')), () => {});
 let daMo = false;
 function tai() {
   return goi('layDuLieu', 1).then(g => { const vao = nhanGoi(g); if (vao) xemBl(); if (vao && TRANG === 'admin') { if (!daMo) { daMo = true; moCho(true); } setTimeout(quetSo, 2500); } }, e => {
@@ -1482,10 +1484,11 @@ function tai() {
   });
 }
 $('cong').onsubmit = e => {
-  e.preventDefault(); const v = $('ma').value.replace(/[\s-]/g, '').toUpperCase(); $('loima').hidden = true;
-  if (!v) { $('loima').textContent = 'Bạn chưa nhập mã.'; $('loima').hidden = false; return $('ma').focus(); }
-  maVao = v; $('vao').disabled = true; $('vao').textContent = 'Đang kiểm tra…';
-  tai().then(() => { if (!$('cong').hidden) return; $('ma').value = ''; try { localStorage.setItem(KHOA_MA, v); navigator.storage?.persist?.(); } catch (e) {} });
+  e.preventDefault(); const v = $('ma').value.trim(); $('loima').hidden = true;
+  if (!v) { $('loima').textContent = 'Bạn chưa nhập mã hoặc mật khẩu.'; $('loima').hidden = false; return $('ma').focus(); }
+  $('vao').disabled = true; $('vao').textContent = 'Đang kiểm tra…'; maVao = '';
+  hoiMay('ndVao', [v]).then(k => k.ve ? MK.then(m => m.xacMinh(hoiMk, k.ve)) : k).then(k => { maVao = k.ma; MK.then(m => m.giuKhoa(k)); return tai().then(() => { if (!$('cong').hidden) return; $('ma').value = ''; try { localStorage.setItem(KHOA_MA, maVao); navigator.storage?.persist?.(); } catch (e) {} }); },
+    e => khoaTrang(/MA_SAI/.test(e.message) ? 'Mã hoặc mật khẩu không đúng, hoặc bạn chưa xác minh xong.' : 'Chưa vào được: ' + e.message + '.'));
 };
 $('thoat').onclick = () => dangGui ? bao('Đang gửi ảnh, chờ xong rồi thoát') : khoaTrang('');
 $('tim').oninput = () => { ve(true); clearTimeout(henTim); henTim = setTimeout(denKetQua, 600); };
