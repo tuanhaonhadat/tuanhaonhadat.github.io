@@ -1,4 +1,4 @@
-// Khung dien tin tren Facebook, Cho Tot, Batdongsan, Zalo. Chi dien san; khong bao gio tu bam Dang hay Gui.
+// Khung dien tin tren Facebook, Cho Tot, Batdongsan, Zalo. Chi Marketplace nha ban tu bam Dang theo yeu cau nguoi dung; noi khac chi dien san.
 (async () => {
 const may = location.hostname, NOI = /facebook/.test(may) ? (/\/groups\//.test(location.pathname) ? 'nhom' : 'fb') : /chotot|nhatot/.test(may) ? 'chotot' : /batdongsan/.test(may) ? 'bds' : 'zalo';
 const TEN = {fb: 'Facebook Marketplace', nhom: 'Nhóm Facebook', chotot: 'Chợ Tốt', bds: 'Batdongsan', zalo: 'Gửi khách qua Zalo'};
@@ -82,7 +82,8 @@ function moKhung(v) {
       if (v.anh.length) { const d = new DataTransfer(); tep(v.anh).forEach(f => d.items.add(f)); o.focus(); const nhan = !o.dispatchEvent(new ClipboardEvent('paste', {clipboardData: d, bubbles: true, cancelable: true})); dong(`${v.anh.length} hình`, nhan); }
       bao((ten ? `Đang soạn cho: ${ten}. ` : '') + 'Kiểm tra đúng người rồi tự bấm Gửi.');
     }, 1);
-  } else {
+  } else if (NOI === 'fb' && !t.thue) chayFb(B, v, t, {ds, dong, bao, luu});
+  else {
     B.nut('Điền vào trang', async () => {
       ds.replaceChildren(); let duoc = 0; const kh = keHoach(t).filter(x => x[2]);
       for (const [ten, o, gt, kieu] of kh) { let ok = false; try { ok = await lam(o, gt, kieu); } catch (e) {} if (ok === 0) continue; duoc += ok; dong(ten, ok, kieu && kieu !== 'dt' ? '' : String(gt)); }
@@ -96,6 +97,85 @@ function moKhung(v) {
   }
   B.k.append(ds, tb);
   B.nut('Xong, đóng khung này', async () => { await chrome.storage.local.remove('viec'); B.g.remove(); khung = null; });
+}
+// ---- Facebook Marketplace: dien het form, bam Tiep, chon nhom, bam Dang. Nguoi dung bam nut tren ban do la da dong y dang; moi lan bam chi dang mot lan ----
+const gon = x => goc(x).replace(/[^a-z0-9]/g, '');
+function theTin(t) { // the san pham: duong, loai nha, quan, muc gia, dac diem
+  const q = gon(t.quan), chu = goc(t.tieuDe + ' ' + t.moTa), ty = Math.floor(t.gia / 1e9), co = r => r.test(chu);
+  return [...new Set([gon(t.duong), 'nhapho', q, ty && `nha${ty}ty`, 'bannha' + q, gon(t.phuong.replace(/^(?:phường|xã)\s+(?=\D)/i, '')), co(/mat tien/) ? 'mattien' : co(/hem xe hoi|xe hoi/) ? 'hemxehoi' : '', t.tang && `nha${t.tang}tang`, t.pn && `${t.pn}phongngu`, co(/so hong rieng/) ? 'sohongrieng' : '', co(/lo goc/) ? 'nhalogoc' : '', co(/kinh doanh/) ? 'nhakinhdoanh' : '', 'nhadat' + (q || 'tphcm')].filter(x => x && x.length > 2 && x.length < 30))].slice(0, 20);
+}
+const oChon = ten => [...document.querySelectorAll('[role=combobox]')].find(x => thay(x) && ten.includes(goc([...x.querySelectorAll('span')].find(s => !s.childElementCount && s.textContent.trim())?.textContent)));
+const nutTen = ten => [...document.querySelectorAll('[role=button]')].filter(x => thay(x) && ten.includes(goc(x.getAttribute('aria-label') || x.textContent)) && !x.closest('[role=dialog],[role=banner]')).pop();
+const tat = x => x.getAttribute('aria-disabled') === 'true', bat = x => x.getAttribute('aria-checked') === 'true' || x.checked === true;
+async function dienThe(ds) {
+  const e = timO(['the san pham', 'product tags', 'tags']); if (!e) return 0; let n = 0; const kh = e.closest('label')?.parentElement || e.parentElement.parentElement.parentElement;
+  const co = new Set([...document.querySelectorAll('[role=button][aria-label]')].map(x => goc(x.getAttribute('aria-label')).replace(/^(?:go|xoa|remove) /, '')));
+  for (const x of ds) { if (co.has(x)) { n++; continue; } await dien(e, x); for (const k of ['keydown', 'keypress', 'keyup']) e.dispatchEvent(new KeyboardEvent(k, {key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true})); if (await doi(() => !e.value, 1500)) n++; else break; }
+  return n;
+}
+async function dienViTri(t) { // thu ten duong truoc; Facebook khong co thi ghim quan
+  const o = () => [...document.querySelectorAll('input[role=combobox]')].find(x => thay(x) && /^(vi tri|location)$/.test(goc(x.getAttribute('aria-label')))); if (!o()) return '';
+  const q = goc(t.quan), lan = [t.duong && [t.duong + (t.quan ? ', ' + t.quan : ''), goc(t.duong)], t.duong && [t.duong, goc(t.duong)], q && [(/^(quan|tp)/.test(q) ? '' : /binh chanh|hoc mon|nha be|cu chi|can gio/.test(q) ? 'Huyện ' : q === 'thu duc' ? '' : 'Quận ') + t.quan, q], ['Ho Chi Minh City', 'ho chi minh']].filter(Boolean);
+  for (const [go, khop] of lan) {
+    const e = o(); e.focus(); bamTH(e); await dien(e, go); await cho(700); const re = new RegExp(`(?:^|[^a-z0-9])${khop.replace(/[^a-z0-9 ]/g, '.')}(?![a-z0-9])`);
+    const m = await doi(() => { const r = [...document.querySelectorAll('[role=option]')].filter(x => !x.querySelector('[role=option]') && thay(x)).filter(x => { const c = [...x.querySelectorAll('span')].filter(s => !s.childElementCount).map(s => goc(s.textContent)), d = c[0] || ''; return re.test(d) && /ho chi minh/.test(c.join(' ')) && !/paris/.test(d); }); return r.find(x => /^(quan|huyen|thanh pho)/.test(goc(x.textContent))) || r[0]; }, 2600);
+    if (m) { m.click(); if (await doi(() => o()?.getAttribute('aria-expanded') !== 'true', 2500)) { await cho(300); return o().value; } }
+  }
+  return '';
+}
+const bamTH = TH.bam;
+function ganHinhFb(v) { const so = goc(document.body.innerText).match(/(\d+) ?\/ ?(\d+) ?- ?(?:ban co the|you can)/); if (so && +so[1] > 0) return true; return ganHinh(v.anh.slice(0, +so?.[2] || 10)); } // da co hinh thi khong them lan nua
+function chayFb(B, v, t, {ds, dong, bao, luu}) {
+  const l = B.t('label', `Tình trạng (${t.ttVi || 'bạn tự chọn'})`), s = B.t('select'); for (const [k, c] of Object.entries(NH.TT)) { const o = B.t('option', c); o.value = k; s.append(o); } s.value = t.tt || 'tot'; s.onchange = () => { t.tt = s.value; luu(); }; l.append(s); B.k.append(l);
+  let dung = false, dangChay = false;
+  const chay = async tuDang => {
+    if (dangChay) return; dangChay = true; dung = false; nDung.hidden = false; ds.replaceChildren(); const thieu = [];
+    const ghi = (ten, ok, can = true, val) => { dong(ten, ok, val); if (!ok && can) thieu.push(ten); }, song = () => { if (dung) throw 'dung'; };
+    try {
+      bao('Đang điền. Bạn đừng bấm vào trang cho tới khi xong.');
+      if (!/step=audience/.test(location.search)) {
+        if (!await doi(() => timO(['tieu de', 'title']), 20000)) { bao('Chưa thấy form đăng. Bạn đăng nhập Facebook rồi bấm Điền và đăng.', 1); return; }
+        await cho(600); ghi(`${Math.min(v.anh.length, 10)} hình`, v.anh.length > 0 && ganHinhFb(v)); song();
+        ghi('Tiêu đề', await lam(['tieu de', 'title'], t.tieuDe.slice(0, 99)), true, t.tieuDe); ghi('Giá', t.gia ? await lam(['gia', 'price'], t.gia > 999999999 ? Math.round(t.gia / 1000) : t.gia) : false); song();
+        const hm = oChon(['hang muc', 'category']); ghi('Hạng mục: Hỗn hợp', !!hm && (/hon hop|miscellaneous/.test(goc(hm.textContent)) || await chon(hm, ['Hỗn hợp', 'Miscellaneous']) && !!await doi(() => /hon hop|miscellaneous/.test(goc(oChon(['hang muc', 'category'])?.textContent)), 2500))); song();
+        const ten = NH.TT[s.value], EN = {moi: 'New', nhumoi: 'Used - Like New', tot: 'Used - Good', khatot: 'Used - Fair'}[s.value], tt = oChon(['tinh trang', 'condition']);
+        ghi('Tình trạng: ' + ten.replace('Đã qua sử dụng - ', ''), !!tt && await chon(tt, [ten, EN]) && !!await doi(() => [ten, EN].some(x => goc(oChon(['tinh trang', 'condition'])?.textContent).endsWith(goc(x))), 2500)); song();
+        await lam(['xem them chi tiet', 'them chi tiet', 'more details', 'see more details'], 1, 'mo'); ghi('Mô tả', await lam(['mo ta', 'description'], t.moTa), true, t.moTa); song();
+        const the = theTin(t), sn = await dienThe(the); ghi(`${sn}/${the.length} thẻ sản phẩm`, sn > 0, false); song();
+        const vt = await dienViTri(t); ghi('Vị trí' + (vt ? ': ' + vt : ''), !!vt); song();
+        const gm = [...document.querySelectorAll('[role=checkbox]')].find(x => thay(x) && /^(gap mat o noi cong cong|public meetup)/.test(goc(x.textContent))); if (gm && !bat(gm)) { gm.click(); await cho(400); } ghi('Gặp mặt ở nơi công cộng', !!gm && bat(gm), false);
+        const ai = [...document.querySelectorAll('input[role=switch]')].find(x => /nhan ai|ai label/.test(goc(x.getAttribute('aria-label')))); if (ai && !bat(ai)) { ai.click(); await cho(600); } ghi('Nhãn AI', !!ai && bat(ai), false); song();
+        if (thieu.length) { bao(`Chưa điền được: ${thieu.join(', ')}. Bạn điền tay rồi bấm Điền và đăng lần nữa.`, 1); return; }
+        bao('Đang chờ Facebook nhận hình…'); const tiep = await doi(() => { const x = nutTen(['tiep', 'next']); return x && !tat(x) && x; }, 30000); song();
+        if (!tiep) { bao('Nút Tiếp chưa bấm được. Bạn xem ô nào Facebook còn báo đỏ.', 1); return; } tiep.click();
+      }
+      if (!await doi(() => nutTen(['dang', 'publish', 'post']), 20000)) { bao('Chưa sang được bước chọn nhóm.', 1); return; } song();
+      const nhom = await chonNhom(t); ghi(`${nhom.length} nhóm`, nhom.length > 0, false); nhom.forEach(x => ds.append(B.t('li', x.ten))); song();
+      if (!tuDang) { bao('Đã điền xong. Bạn xem lại rồi tự bấm Đăng.'); return; }
+      if (t.hinhGoc) { bao('Hình căn này chưa xóa số nhà, biển số nên tiện ích dừng lại. Bạn xem kỹ hình rồi tự bấm Đăng.', 1); return; }
+      for (let i = 5; i > 0; i--) { bao(`Tự bấm Đăng sau ${i} giây.`); await cho(1000); song(); }
+      const dg = nutTen(['dang', 'publish', 'post']); if (!dg || tat(dg)) { bao('Nút Đăng chưa bấm được. Bạn xem Facebook đang báo gì.', 1); return; }
+      dg.click(); bao('Đã bấm Đăng, chờ Facebook xác nhận…');
+      if (await doi(() => !/\/marketplace\/create/.test(location.pathname), 40000)) { await ghiNhom(nhom, t.ma); await chrome.storage.local.remove('viec'); bao(`Đã đăng lên Marketplace và ${nhom.length} nhóm. Nhóm có kiểm duyệt thì chờ quản trị viên.`); }
+      else bao('Facebook chưa xác nhận đã đăng. Bạn xem trang đang báo gì, đừng bấm đăng lại vội.', 1);
+    } catch (e) { bao(e === 'dung' ? 'Đã dừng, chưa đăng.' : 'Bị lỗi: ' + (e.message || e), 1); } finally { dangChay = false; nDung.hidden = true; }
+  };
+  B.nut('Điền và đăng', () => { chay(true); }, 1); B.nut('Chỉ điền, không đăng', () => { chay(false); }); const nDung = B.nut('Dừng lại', () => { dung = true; }); nDung.hidden = true;
+  if (v.tuChay && Date.now() - v.luc < 6e5) { delete v.tuChay; chrome.storage.local.set({viec: {...v, tin: t}}).then(() => chay(true)); } // bo co truoc khi chay: tai lai trang khong dang lan nua
+}
+async function chonNhom(t) { // tick nhom hop trong buoc "Niem yet o nhung noi khac", tra ve nhom da tick
+  await cho(1200); const o = () => [...document.querySelectorAll('[role=checkbox]')].filter(x => thay(x) && /thanh vien|members/.test(goc(x.textContent)) && !tat(x)), ten = x => [...x.querySelectorAll('span')].find(s => !s.childElementCount && s.textContent.trim())?.textContent.trim() || '';
+  const g = [...document.querySelectorAll('span')].map(x => goc(x.textContent)).find(x => x.length < 90 && /(toi da|up to) \d+ (nhom|groups)/.test(x)), toi = +(g?.match(/(?:toi da|up to) (\d+)/) || [])[1] || 20;
+  const {dsNhom = {}, nhatKy = {}} = await chrome.storage.local.get(['dsNhom', 'nhatKy']), sua = {}; Object.entries(dsNhom).forEach(([id, n]) => { const k = goc(n.ten); sua[k] = {id: [...(sua[k]?.id || []), id], dat: n.dat || sua[k]?.dat}; });
+  const r = o(), ung = {}, nk = {}; r.forEach((x, i) => { const n = ten(x), k = goc(n); ung['n' + i] = {ten: n, ...(sua[k]?.dat ? {dat: sua[k].dat} : {})}; nk['n' + i] = nhatKy['ten:' + k] || {}; });
+  const ch = NH.chon(ung, t, nk, toi, true).filter(n => n.chon), ra = [];
+  for (const n of ch) { const x = o()[+n.id.slice(1)]; if (!x || ten(x) !== n.ten) continue; if (!bat(x)) { x.click(); await cho(250); } if (bat(o()[+n.id.slice(1)])) ra.push({ten: n.ten, id: sua[goc(n.ten)]?.id || []}); }
+  return ra;
+}
+async function ghiNhom(nhom, ma) {
+  const {nhatKy = {}} = await chrome.storage.local.get('nhatKy'), bay = Date.now();
+  for (const n of nhom) for (const id of ['ten:' + goc(n.ten), ...n.id]) { const k = nhatKy[id] || {}, can = Object.fromEntries(Object.entries(k.can || {}).filter(([, x]) => bay - x < 7 * 864e5)); if (ma) can[ma] = bay; nhatKy[id] = {luc: bay, can}; }
+  await chrome.storage.local.set({nhatKy});
 }
 // ---- Nhom Facebook: danh sach da chon, ghi lai nhom da dang, quet nhom ----
 const nhomNay = ds => { const k = (location.pathname.match(/\/groups\/([\w.-]+)/) || [])[1]; return ds.findIndex(n => n.id === k); };

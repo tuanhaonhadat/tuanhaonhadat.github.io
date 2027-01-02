@@ -8,7 +8,7 @@ async function moTab(url, khop) { // dung lai tab Zalo, tab ban do dang mo; con 
 }
 const viec = {
   async dang({noi, tin, anh}) {
-    let mo = '', them = {};
+    let mo = '', them = noi === 'fb' && !tin.thue ? {tuChay: 1} : {};
     if (noi === 'nhom') { // danh sach con moi thi chon luon, chua co hoac qua 7 ngay thi quet truoc
       const {dsNhom = {}, quetLuc = 0, nhatKy = {}, toiNhom} = await chrome.storage.local.get(['dsNhom', 'quetLuc', 'nhatKy', 'toiNhom']);
       if (Date.now() - quetLuc > NH.CU) { mo = NH.QUET; them = {choQuet: 1}; }
