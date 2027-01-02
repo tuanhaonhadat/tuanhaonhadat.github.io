@@ -57,13 +57,13 @@ function moKhung(v) {
   if (NOI === 'nhom') {
     B.nut('Điền vào bài viết', async () => {
       ds.replaceChildren(); let o = oTin();
-      if (!o) { const m = await doi(() => [...document.querySelectorAll('[role=button]')].find(x => thay(x) && !x.closest('[role=article]') && /^(ban viet gi di|viet gi do|write something|ban dang nghi gi|tao bai viet)/.test(goc(x.textContent))), 5000); if (m) { m.click(); o = await doi(oTin, 6000); } }
+      if (!o) { const m = await doi(() => [...document.querySelectorAll('[role=button]')].find(x => thay(x) && !x.closest('[role=article]') && /^(ban viet gi di|viet gi do|write something|ban dang nghi gi|tao bai viet|bat dau thao luan|start a discussion|create a public post)/.test(goc(x.textContent))), 5000); if (m) { m.click(); o = await doi(oTin, 6000); } }
       if (!o) return bao('Chưa thấy khung soạn bài. Bạn bấm vào ô "Bạn viết gì đi…" của nhóm rồi bấm lại nút này.', 1);
       dong('Nội dung', await dien(o.e, toanVan()), toanVan());
       if (v.anh.length && !ganHinh(v.anh, o.d)) { const a = [...o.d.querySelectorAll('[role=button]')].find(x => /^(anh\/video|photo\/video)/.test(goc(x.getAttribute('aria-label') || ''))); if (a) { a.click(); await cho(900); } dong(`${v.anh.length} hình`, ganHinh(v.anh, o.d)); } else if (v.anh.length) dong(`${v.anh.length} hình`, 1);
       bao('Xem lại bài rồi tự bấm Đăng.');
     }, 1);
-    chrome.storage.local.get('nhom').then(({nhom = []}) => { const i = nhom.findIndex(u => location.href.startsWith(u.replace(/\/$/, ''))), kt = nhom[i + 1]; B.p(i < 0 ? `${nhom.length} nhóm đã lưu.` : `Nhóm ${i + 1}/${nhom.length}.`); if (kt) { const b = B.nut('Sang nhóm tiếp theo', () => { location.href = kt; }); B.k.insertBefore(b, ds); } });
+    khungNhom(B, v);
   } else if (NOI === 'zalo') {
     if (t.link) t.moTa.includes(t.link) || (t.coLink = 1);
     chrome.storage.local.get('khach').then(({khach = []}) => {
@@ -97,8 +97,41 @@ function moKhung(v) {
   B.k.append(ds, tb);
   B.nut('Xong, đóng khung này', async () => { await chrome.storage.local.remove('viec'); B.g.remove(); khung = null; });
 }
-let duong = location.pathname;
-const xem = async () => { const v = await layViec(); if (v && !khung) moKhung(v); };
+// ---- Nhom Facebook: danh sach da chon, ghi lai nhom da dang, quet nhom ----
+const nhomNay = ds => { const k = (location.pathname.match(/\/groups\/([\w.-]+)/) || [])[1]; return ds.findIndex(n => n.id === k); };
+function khungNhom(B, v) {
+  const ds = v.ds || []; if (!ds.length) return;
+  const dau = B.p(''), tiep = B.nut('Sang nhóm tiếp theo', () => { const k = sau(); if (k) location.href = NH.url(k.id); }), g = B.t('details'), s = B.t('summary'), o = B.t('div'); g.append(s, o); B.k.append(g);
+  const sau = () => { const i = nhomNay(ds), con = n => n.chon && !n.xong && n !== ds[i]; return ds.slice(i + 1).find(con) || ds.find(con); };
+  const ghi = () => chrome.storage.local.set({viec: {...v, ds}});
+  const ve = () => {
+    const i = nhomNay(ds), ch = ds.filter(n => n.chon), x = ch.filter(n => n.xong).length, n = ds[i], c = ch.indexOf(n), k = sau();
+    dau.textContent = (n ? (c >= 0 ? `Nhóm ${c + 1}/${ch.length}: ` : 'Nhóm ngoài danh sách chọn: ') + n.ten : 'Trang này không nằm trong các nhóm đã chọn.') + (x ? `\nĐã đăng ${x}/${ch.length} nhóm.` : '');
+    tiep.disabled = !k; tiep.textContent = k ? 'Sang nhóm tiếp theo' : 'Hết nhóm đã chọn'; s.textContent = `Các nhóm cho ${v.tin.quan || 'căn này'} (chọn ${ch.length}/${ds.length})`;
+  };
+  ds.forEach(n => { const l = B.t('label'), i = B.t('input'), c = B.t('span', n.ten), p = B.t('small', n.xong ? 'vừa đăng' : n.can ? 'căn này đã đăng ' + new Date(n.can).toLocaleDateString('vi-VN') : NH.NHAN[n.muc]); l.className = 'cn'; i.type = 'checkbox'; i.checked = n.chon; i.onchange = () => { n.chon = i.checked; ghi(); ve(); }; c.append(p); l.append(i, c); o.append(l); n._p = () => p.textContent = 'vừa đăng'; Object.defineProperty(n, '_p', {enumerable: false}); });
+  ve(); B.daDang = async () => { const n = ds[nhomNay(ds)]; if (!n || n.xong) return; n.xong = 1; n._p(); await ghi(); const {nhatKy = {}} = await chrome.storage.local.get('nhatKy'), k = nhatKy[n.id] || {}, bay = Date.now(), can = Object.fromEntries(Object.entries(k.can || {}).filter(([, t]) => bay - t < 7 * 864e5)); if (v.tin.ma) can[v.tin.ma] = bay; nhatKy[n.id] = {luc: bay, can}; await chrome.storage.local.set({nhatKy}); ve(); };
+}
+// nguoi dung tu bam Dang trong khung soan bai thi ghi lai, de lan sau khong chon trung nhom
+if (NOI === 'nhom') document.addEventListener('click', e => { const b = e.target.closest?.('[role=button]'); if (b && khung?.daDang && b.closest('[role=dialog]') && /^(dang|post)$/.test(goc(b.getAttribute('aria-label') || b.textContent)) && b.getAttribute('aria-disabled') !== 'true' && oTin()) khung.daDang(); }, true);
+async function chayQuet(v) { // v: viec dang cho chon nhom, hoac null khi quet tu bieu tuong tien ich
+  khung?.g.remove(); const B = TH.bang('Quét nhóm đã tham gia'); khung = B; let dung = false;
+  const p = B.p('Đang mở danh sách nhóm…'); p.setAttribute('role', 'status'); const nd = B.nut('Dừng', () => { dung = true; });
+  const r = await QN.quet((n, t) => { p.textContent = `Đã đọc ${n}${t ? '/' + t : ''} nhóm. Bạn để trang này hiện trên màn hình cho tới khi xong.`; }, () => dung); nd.remove();
+  const lai = () => B.nut('Quét lại', () => chayQuet(v));
+  if (!r.m.size) { p.textContent = 'Chưa đọc được nhóm nào. Bạn đăng nhập Facebook, chờ hiện danh sách nhóm rồi bấm Quét lại.'; p.className = 'l'; lai(); }
+  const dsNhom = r.m.size ? await QN.luu(r) : (await chrome.storage.local.get('dsNhom')).dsNhom || {};
+  await chrome.storage.local.remove('quetTay');
+  if (r.m.size) { const bds = Object.values(dsNhom).filter(n => NH.doc(n.ten).loai === 'bds').length; p.textContent = `Đã đọc ${r.m.size}${r.t ? '/' + r.t : ''} nhóm, có ${bds} nhóm nhà đất.` + (r.du ? '' : ' Danh sách chưa đủ, lần sau tiện ích sẽ quét tiếp.'); if (!r.du) lai(); }
+  if (!v) { B.nut('Đóng', () => { B.g.remove(); khung = null; }, 1); return; }
+  const {nhatKy = {}, toiNhom} = await chrome.storage.local.get(['nhatKy', 'toiNhom']), ds = NH.chon(dsNhom, v.tin, nhatKy, toiNhom), dau = ds.find(n => n.chon);
+  if (!dau) { B.p(Object.keys(dsNhom).length ? 'Không có nhóm nào hợp với căn này, hoặc căn này đã đăng hết các nhóm đó trong 7 ngày qua.' : '', 1); return; }
+  const {choQuet, ...con} = v; await chrome.storage.local.set({viec: {...con, ds}});
+  const so = ds.filter(n => n.chon).length; B.p(`Đã chọn ${so} nhóm cho ${v.tin.quan || 'căn này'}.`); B.nut('Tới nhóm đầu tiên', () => { location.href = NH.url(dau.id); }, 1);
+  if (r.du) setTimeout(() => { location.href = NH.url(dau.id); }, 2500);
+}
+const trangQuet = /^\/groups\/joins/.test(location.pathname);
+const xem = async () => { if (khung) return; const v = await layViec(); if (trangQuet) { const {quetTay = 0} = await chrome.storage.local.get('quetTay'); if (v?.choQuet) return chayQuet(v); if (Date.now() - quetTay < 12e4) return chayQuet(null); } if (v && !v.choQuet) moKhung(v); };
 await xem();
-chrome.storage.onChanged.addListener((d, v) => { const m = d.viec?.newValue; if (v === 'local' && m?.noi === NOI && m.luc !== d.viec.oldValue?.luc) moKhung(m); });
+chrome.storage.onChanged.addListener((d, v) => { const m = d.viec?.newValue; if (v === 'local' && m?.noi === NOI && m.luc !== d.viec.oldValue?.luc && !m.choQuet && !trangQuet) moKhung(m); });
 })();

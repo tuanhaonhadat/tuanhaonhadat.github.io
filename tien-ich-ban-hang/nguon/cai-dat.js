@@ -1,9 +1,8 @@
 const $ = i => document.getElementById(i);
-chrome.storage.local.get(['nhom', 'trang']).then(({nhom = [], trang = 'agent'}) => { $('nhom').value = nhom.join('\n'); $('bd').href = 'https://tuanhaonhadat.github.io/' + trang; });
+chrome.storage.local.get(['dsNhom', 'quetLuc', 'trang']).then(({dsNhom = {}, quetLuc, trang = 'agent'}) => {
+  const ds = Object.values(dsNhom), bds = ds.filter(n => n.dat ? n.dat !== 'khong' : NH.doc(n.ten).loai === 'bds').length;
+  $('tt').textContent = quetLuc ? `${ds.length} nhóm, trong đó ${bds} nhóm nhà đất. Quét ngày ${new Date(quetLuc).toLocaleDateString('vi-VN')}.` : 'Chưa quét. Tiện ích đọc tên các nhóm bạn đã tham gia, rồi tự chọn nhóm theo quận của từng căn.';
+  $('bd').href = 'https://tuanhaonhadat.github.io/' + trang;
+});
 $('ban').textContent = 'Bản ' + chrome.runtime.getManifest().version;
-$('luu').onclick = async () => {
-  const d = $('nhom').value.split(/\s+/).filter(Boolean), ok = [], hong = [];
-  d.forEach(u => { const m = u.match(/facebook\.com\/groups\/([\w.-]+)/); m ? ok.push('https://www.facebook.com/groups/' + m[1] + '/') : hong.push(u); });
-  const nhom = [...new Set(ok)]; await chrome.storage.local.set({nhom}); $('nhom').value = [...nhom, ...hong].join('\n');
-  $('tb').textContent = `Đã lưu ${nhom.length} nhóm.` + (hong.length ? ` ${hong.length} dòng không phải link nhóm Facebook, bạn xem lại.` : '');
-};
+$('quet').onclick = async () => { await chrome.runtime.sendMessage({viec: 'quet'}); close(); };
