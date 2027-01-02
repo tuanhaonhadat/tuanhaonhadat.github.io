@@ -6,8 +6,8 @@ addEventListener('message', e => {
   if (e.source !== window || e.data?.thbh !== 'len') return; const {viec, dl} = e.data;
   if (viec === 'dang') hoi({viec: 'dang', ...dl}, r => r?.loi && xuong('loi', r.loi));
   else if (viec === 'hang') { chrome.storage.local.set({nghi: [dl.a, dl.b]}); hoi({viec: 'hang', ...dl}, r => xuong(r?.loi ? 'loi' : 'hangOk', r?.loi || '')); } // dang lan luot nhieu can
-  else if (viec === 'hoiDang') chrome.storage.local.get(['daDang', 'nghi', 'theNguoi', 'theIG']).then(({daDang = {}, nghi, theNguoi = '', theIG = ''}) => xuong('daDang', {daDang, nghi, the: {theNguoi, theIG}}));
-  else if (viec === 'the') { if (dl.k === 'theNguoi' || dl.k === 'theIG') chrome.storage.local.set({[dl.k]: String(dl.v || '').trim().slice(0, 80)}); } // nguoi duoc gan the
+  else if (viec === 'hoiDang') chrome.storage.local.get(['daDang', 'nghi', 'theNguoi', 'theIG', 'cdThreads']).then(({daDang = {}, nghi, theNguoi = '', theIG = '', cdThreads = 'quan'}) => xuong('daDang', {daDang, nghi, the: {theNguoi, theIG, cdThreads}}));
+  else if (viec === 'the') { if (['theNguoi', 'theIG', 'cdThreads'].includes(dl.k)) chrome.storage.local.set({[dl.k]: String(dl.v || '').trim().slice(0, 80)}); } // nguoi duoc gan the
   else if (viec === 'sanSang') { chrome.storage.local.set({trang: location.pathname.includes('admin') ? 'admin' : 'agent'}); layNguon(); }
   else if (viec === 'daNhan') chrome.storage.local.remove('nguon');
 });

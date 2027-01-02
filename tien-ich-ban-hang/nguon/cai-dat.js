@@ -16,7 +16,7 @@ const TEN = {fb: 'Facebook Marketplace', nhom: 'nhóm Facebook', chotot: 'Chợ 
 const ve = async () => {
   const {hang: h, hangCu: c} = await chrome.storage.local.get(['hang', 'hangCu']), kq = (h || c)?.kq || [], hong = kq.filter(x => !x.ok), cu = !h && c && Date.now() - c.luc < 3 * 864e5; $('hang').hidden = !h && !cu; $('dung').hidden = !h; if (!h && !cu) return;
   document.querySelector('#hang h2').textContent = h ? 'Loạt bài đang đăng' : 'Loạt bài gần nhất'; const loi = hong.length ? '\nChưa đăng được: ' + hong.slice(-3).map(x => `${x.ten} (${x.lyDo || 'không rõ'})`).join('; ') : '';
-  $('hangtt').textContent = h ? `${TEN[h.noi]}: đã đăng ${kq.length - hong.length}/${h.ds.length} căn.\n` + (h.cho === 'xong' ? `Đang đăng: ${h.ds[h.i].ten}.` : `Kế tiếp: ${h.ds[h.i].ten}, lúc ${new Date(h.luc).toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', second: '2-digit'})}.`) + loi : `${TEN[c.noi]}: đã đăng ${kq.length - hong.length}/${c.tong} căn` + (c.dung ? ', dừng vì hỏng liên tiếp.' : '.') + loi;
+  $('hangtt').textContent = h ? `${TEN[h.noi]}: đã đăng ${kq.length - hong.length}/${h.ds.length} căn.\n` + (h.cho === 'xong' ? `Đang đăng: ${h.ds[h.i].ten}.` : `Kế tiếp: ${h.ds[h.i].ten}, lúc ${new Date(h.luc).toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', second: '2-digit', ...(new Date(h.luc).toDateString() === new Date().toDateString() ? {} : {day: '2-digit', month: '2-digit'})})}.`) + loi : `${TEN[c.noi]}: đã đăng ${kq.length - hong.length}/${c.tong} căn` + (c.dung ? ', dừng vì hỏng liên tiếp.' : '.') + loi;
 };
 ve(); chrome.storage.onChanged.addListener(ve); $('dung').onclick = () => chrome.runtime.sendMessage({viec: 'dungHang'});
 // Khoang nghi giua hai bai, dung chung cho nhom va loat nhieu can

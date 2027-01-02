@@ -28,7 +28,7 @@ const tai64 = async u => { const r = await fetch(u); if (!r.ok) throw new Error(
 async function keHang(h, ok, lyDo, nhe) { // qua can tiep theo; nhe: loi rieng cua can nay, khong tinh vao hai lan hong lien tiep
   h.hong = ok ? 0 : (h.hong || 0) + (nhe ? 0 : 1); h.kq = [...(h.kq || []), {ten: h.ds[h.i].ten, ok: !!ok, lyDo: ok ? '' : lyDo || ''}].slice(-60); h.i++;
   if (h.i >= h.ds.length || h.hong >= 2) { await chrome.alarms.clear('hang'); await kho.set({hangCu: {noi: h.noi, kq: h.kq, tong: h.ds.length, dung: h.hong >= 2 && h.i < h.ds.length, luc: Date.now()}}); await kho.remove('hang'); return {het: 1, dung: h.hong >= 2 && h.i < h.ds.length}; }
-  await hen(h, Date.now() + (TUTAY.includes(h.noi) ? 1500 : nghi(h)));
+  await hen(h, Math.max(Date.now() + (TUTAY.includes(h.noi) ? 1500 : nghi(h)), h.ds[h.i].tu || 0)); // tu: gio bat dau cua mot lan lap
   return {ke: h.luc, ten: h.ds[h.i].ten};
 }
 let dangChayHang = false;

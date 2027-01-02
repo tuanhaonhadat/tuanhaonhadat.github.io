@@ -5,7 +5,7 @@ const TEN = {fb: 'Facebook Marketplace', nhom: 'Nhóm Facebook', chotot: 'Chợ 
 const {cho, doi, timO, dien, chon, thay, goc, ganHinh, tep} = TH; let khung = null;
 const layViec = async () => { const {viec} = await chrome.storage.local.get('viec'); return viec && viec.noi === NOI && Date.now() - viec.luc < 6 * 36e5 ? viec : null; };
 const nhan = m => new Promise(k => { try { chrome.runtime.sendMessage(m, r => { void chrome.runtime.lastError; k(r || {}); }); } catch (e) { k({}); } });
-const gio = l => new Date(l).toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+const gio = l => new Date(l).toLocaleString('vi-VN', {hour: '2-digit', minute: '2-digit', second: '2-digit', ...(new Date(l).toDateString() === new Date().toDateString() ? {} : {day: '2-digit', month: '2-digit'})});
 async function baoCan(t, ok, lyDo, chan) { // bao ket qua cho lich dang nhieu can, tra ve cau noi ve can ke tiep
   const r = await nhan({viec: 'xongCan', noi: NOI, ma: t.ma, ok, lyDo, chan}); return r.ke > Date.now() + 2000 ? `\nCăn kế tiếp: ${r.ten}, lúc ${gio(r.ke)}.` : r.ke ? '\nĐang mở căn kế tiếp.' : r.dung ? '\nĐã dừng cả loạt vì đăng hỏng liên tiếp.' : r.het ? '\nĐã hết loạt bài.' : '';
 }
@@ -113,7 +113,7 @@ function nutKe(B, v, t, bao) { if (v.hang) B.nut('Tôi đã đăng, sang căn k�
 // ---- Guland, Moso, Cho Tot tu dang; Alonhadat dien het roi cho nguoi dung go ma ----
 function chayTrang(B, v, t, {ds, dong, bao, luu}) {
   const S = TD[NOI]; let dung = false, dangChay = false; const o = (c, k, vt) => { const i = B.o(c, t[k] ?? '', false); i.oninput = () => { t[k] = vt ? +i.value.replace(',', '.') || '' : i.value.trim(); luu(); }; };
-  let the = null; if (XH) { the = B.o('Gắn thẻ (tên người dùng trên ' + TEN[NOI] + ')', ''); chrome.storage.local.get('theIG').then(({theIG = ''}) => { the.value = theIG; }); the.onchange = () => chrome.storage.local.set({theIG: the.value.trim()}); } else o('Tên đường', 'duong'); if (NOI === 'guland') o('Số năm đã xây (Guland hỏi)', 'namXay', 1); if (NOI === 'guland' || NOI === 'moso') { o('Chiều ngang (m, sẽ hiện trên tin)', 'ngang', 1); if (NOI === 'moso') o('Chiều dài (m, sẽ hiện trên tin)', 'dai', 1); }
+  let the = null; if (XH) { the = B.o('Gắn thẻ (tên người dùng trên ' + TEN[NOI] + ')', ''); chrome.storage.local.get('theIG').then(({theIG = ''}) => { the.value = theIG; }); the.onchange = () => chrome.storage.local.set({theIG: the.value.trim()}); if (NOI === 'threads') o('Cộng đồng hoặc chủ đề', 'chuDe'); } else o('Tên đường', 'duong'); if (NOI === 'guland') o('Số năm đã xây (Guland hỏi)', 'namXay', 1); if (NOI === 'guland' || NOI === 'moso') { o('Chiều ngang (m, sẽ hiện trên tin)', 'ngang', 1); if (NOI === 'moso') o('Chiều dài (m, sẽ hiện trên tin)', 'dai', 1); }
   const chay = async tuDang => {
     if (dangChay) return; dangChay = true; dung = false; nDung.hidden = false; ds.replaceChildren(); const thieu = []; let daBam = false;
     const ghi = (ten, ok, can = true, val) => { ok = !!ok; dong(ten, ok, val && String(val)); if (!ok && can) thieu.push(ten); }, song = () => { if (dung) throw 'dung'; }, hong = async c => { bao(c + (tuDang ? await baoCan(t, false, c) : ''), 1); };

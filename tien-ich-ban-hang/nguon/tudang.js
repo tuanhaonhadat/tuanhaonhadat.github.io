@@ -154,10 +154,19 @@ const ig = {
   xong: () => /da (duoc )?chia se bai viet|bai viet cua ban da duoc chia se|post has been shared|post shared/.test(goc(hop()?.innerText))
 };
 let hetHop = 0;
+async function chuDe(ten) { // o "Cong dong hoac chu de" canh ten tai khoan: go ten roi chon dung muc trung ten; chua co thi Threads tao chu de moi
+  const o = () => [...(hop()?.querySelectorAll('input[type=search]') || [])].find(x => /cong dong|chu de|communit|topic/.test(goc(x.placeholder || x.getAttribute('aria-label')))) || hop()?.querySelector('input[type=search]'), muc = () => [...document.querySelectorAll('[role=option]')].filter(thay), e = o(); if (!e) return false;
+  if (goc(e.value) === goc(ten) && !muc().length) return true;
+  e.focus(); await cho(300); await dien(e, ten); const dong = () => muc().flatMap(x => [...x.querySelectorAll('span')]).find(y => !y.childElementCount && goc(y.textContent) === goc(ten));
+  const m = await doi(dong, 6000); if (m) { await cho(300); (dong() || m).click(); // bam vao dong chu: bam the li thi Threads khong nhan
+    if (await doi(() => !muc().length && goc(o()?.value) === goc(ten), 3000)) return true; }
+  if (o()) { await dien(o(), ''); o().blur(); } return false; // khong chon duoc thi de trong, bai van dang
+}
 const threads = {
   form: () => { if (oSoan() && hop().querySelector('input[type=file]')) { hetHop = 0; return hop(); } if (!hop()) moNut(/^(thread moi|new thread)$/); return null; },
   async dien(v, t, {ghi, song}) {
     const d = hop(), tag = ganTen(t, ghi), chu = rutGon(t, 490, tag); ghi('Nội dung (Threads tối đa 500 chữ)', await dien(oSoan(), chu), true, chu); song();
+    if (t.chuDe) { ghi('Chủ đề: ' + t.chuDe, await chuDe(t.chuDe), false); song(); }
     if (v.anh.length) { const n = Math.min(v.anh.length, 10), co = d.dataset.thHinh || ganHinh(v.anh.slice(0, 10), d) && await doi(() => d.querySelectorAll('img[src^=blob],img[src^=data]').length || d.querySelectorAll('img').length > 2, 15000); if (co) d.dataset.thHinh = 1; ghi(`${n} hình`, co); await cho(2500); }
     if ([...d.querySelectorAll('span,div')].some(x => !x.childElementCount && /^-\d+$/.test(x.textContent.trim()))) ghi('Nội dung dài quá 500 chữ', false);
   },
