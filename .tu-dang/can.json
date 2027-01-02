@@ -19,6 +19,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tivi",
+"Bàn ghế gỗ phòng khách",
+"Quạt hơi nước",
+"Rèm cửa"
+],
 "uu": [
 "Sổ hồng riêng"
 ],
@@ -103,14 +109,19 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Tủ quần áo"
+],
 "uu": [
 "Nở hậu đẹp",
 "Có thể nâng thêm 1 tầng thoải mái",
 "Vị trí đẹp",
 "Sổ hồng riêng",
 "Pháp lý chuẩn",
-"Mua bán nhanh",
-"Xe máy vào tận nhà"
+"Mua bán nhanh"
 ],
 "loi": [
 "Xe máy ghé tận cửa",
@@ -193,6 +204,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Sân thượng thoáng mát",
 "Vị trí đẹp"
@@ -278,6 +296,7 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Có sân để xe",
 "Phòng khách rộng",
@@ -342,11 +361,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Tủ bếp",
+"Sofa",
+"Bàn trà"
+],
 "uu": [
 "Nhà mới",
 "Phòng khách ở tầng lửng",
 "Ban công ở các phòng ngủ",
-"Bếp và tủ làm sẵn",
 "Sân thượng rộng"
 ],
 "loi": [
@@ -430,6 +453,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Tủ bếp",
+"Rèm cửa"
+],
 "uu": [
 "Trước nhà có sân để xe",
 "Cầu thang có giếng trời lấy sáng",
@@ -518,11 +545,15 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "",
+"nt": [
+"Tủ bếp",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà mới đẹp",
 "Nhiều phòng ngủ",
 "Nhiều toilet",
-"Bếp và tủ làm sẵn",
 "Cửa sổ lớn và ban công",
 "Sân thượng có hồ cá và phòng thờ"
 ],
@@ -607,13 +638,19 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Máy nước nóng năng lượng mặt trời",
+"Tủ bếp",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Phòng ngủ rộng có ban công và toilet riêng",
 "Bếp dài đủ tủ",
 "Sân sau có giếng trời",
 "Phòng thờ riêng",
 "Sân thượng trước sau",
-"Có máy nước nóng năng lượng mặt trời",
 "Sổ hồng riêng",
 "Hoàn công đủ"
 ],
@@ -692,6 +729,10 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Tủ bếp",
+"Rèm cửa"
+],
 "uu": [
 "Phòng khách để được xe, bếp chữ L làm sẵn",
 "Cửa sổ ở các phòng ngủ",
@@ -781,6 +822,10 @@
 "xe": "",
 "thong": "",
 "so": "",
+"nt": [
+"Máy lạnh",
+"Tủ bếp"
+],
 "uu": [
 "Nhiều phòng",
 "Trên lầu có ban công phía trước",
@@ -853,12 +898,21 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà mới đẹp",
-"Đầy đủ nội thất",
-"Có máy lạnh",
-"Giường tủ",
-"Bếp và bàn ăn làm sẵn",
 "Có ban công",
 "Sân thượng rộng",
 "Xe máy để gọn trong nhà"
@@ -944,9 +998,18 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm"
+],
 "uu": [
-"Đầy đủ nội thất",
-"Có máy lạnh",
 "Lầu 2 có 2 phòng ngủ",
 "Giếng trời lấy sáng",
 "Sân thượng và ban công rộng",
@@ -1040,6 +1103,7 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Bán nhà mặt tiền kinh doanh",
 "3 phòng (có 1 phòng lớn)",
@@ -1129,12 +1193,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "5 phòng",
 "Mỗi tầng đều có ban công",
 "Phòng mạch",
 "Văn phòng công ty",
-"Nhà đang được sửa lại cho mới hơn",
 "Sổ hồng riêng"
 ],
 "loi": [
@@ -1218,6 +1282,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Quạt trần"
+],
 "uu": [
 "Nhà mặt tiền kinh doanh",
 "Có lề 2 m",
@@ -1306,6 +1376,14 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Tivi",
+"Tủ bếp",
+"Bàn ghế phòng khách",
+"Tủ quần áo",
+"Quạt hơi nước",
+"Rèm cửa"
+],
 "uu": [
 "1 phòng thờ",
 "Ban công thêm 1 m",
@@ -1386,6 +1464,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tủ bếp",
+"Quạt trần"
+],
 "uu": [
 "Nở hậu",
 "Sổ hồng riêng"
@@ -1471,6 +1553,11 @@
 "xe": "",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Tủ bếp",
+"Quạt trần",
+"Quạt treo tường"
+],
 "uu": [
 "2 phòng",
 "Trần cao 3 m"
@@ -1555,6 +1642,10 @@
 "xe": "Xe máy",
 "thong": "",
 "so": "Có sổ",
+"nt": [
+"Tủ bếp",
+"Quạt treo tường"
+],
 "uu": [
 "Nở hậu",
 "Có ban công",
@@ -1642,13 +1733,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Nhà đẹp 2 tầng",
 "Sửa mới",
 "Lô góc 2 mặt hẻm",
-"Chỗ hẹp nhất 5m",
-"Xe ba gác",
-"Xe máy đều vào tận nhà",
 "Để trống suốt",
 "2 WC",
 "Có ban công rộng hết mặt tiền ở lầu 1",
@@ -1734,13 +1823,17 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Máy giặt",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 5 tầng",
 "Xây dưới 5 năm",
-"Nội thất đẹp",
-"Chỗ hẹp nhất 5m",
-"Xe ba gác, xe máy vào tận nhà",
-"Hẻm C-D ra Lạc Long Quân",
 "2 ban công"
 ],
 "loi": [
@@ -1824,10 +1917,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Quạt trần"
+],
 "uu": [
 "Chắc chắn",
 "Vỉa hè 3m",
-"Xe ba gác, xe máy đều tới cửa",
 "Cầu thang cuối nhà nên phía trước trống suốt",
 "Có ban công và sân thượng",
 "Đất nở hậu",
@@ -1915,11 +2010,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Máy lạnh",
+"Máy hút mùi",
+"Tủ bếp"
+],
 "uu": [
 "Xây dưới 5 năm",
 "Đang trống",
 "Vỉa hè 2m",
-"Xe ba gác, xe máy đều tới cửa",
 "Vài bước ra đường 3 Tháng 2",
 "Phía sau là bếp",
 "Có 3 ban công và sân thượng trước sau",
@@ -2007,11 +2106,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Nhà cấp 4 có lầu",
 "Sàn gỗ",
 "Mái tôn",
-"Hợp mua sửa lại hoặc xây mới, xe ba gác, xe máy vào tận nhà",
 "Có ban công phía trước",
 "Đất vuông vức"
 ],
@@ -2072,10 +2171,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Tủ lạnh",
+"Tủ đông",
+"Bàn làm việc",
+"Quạt trần"
+],
 "uu": [
 "Lô góc 2 mặt thoáng",
-"Chỗ hẹp nhất 3m",
-"Xe ba gác, xe máy vào tận nhà",
 "1 phòng làm việc",
 "2 ban công",
 "Vài bước ra đường lớn"
@@ -2160,11 +2263,22 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "",
+"nt": [
+"Thang máy",
+"Máy lạnh",
+"Tủ lạnh",
+"Bếp từ",
+"Lò vi sóng",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 6 tầng có thang máy",
 "Xây năm 2022",
-"Nội thất cao cấp",
-"Xe ba gác, xe máy vào tận nhà",
 "Sân thượng",
 "5 ban công",
 "Hợp vừa ở vừa làm văn phòng"
@@ -2250,11 +2364,17 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "",
+"nt": [
+"Thang máy",
+"Máy lạnh",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 6 tầng có thang máy",
 "Xây dưới 5 năm",
-"Nội thất cơ bản",
-"Xe ba gác, xe máy vào tận nhà",
 "Sân thượng",
 "Có ban công",
 "Có giếng trời",
@@ -2341,11 +2461,22 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Máy hút mùi",
+"Tủ bếp",
+"Sofa",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 6 tầng",
 "Đúc bê tông cốt thép",
 "Xây 5-10 năm",
-"Xe ba gác, xe máy vào tận nhà, phòng khách, bếp riêng",
+"Phòng khách, bếp riêng",
 "Có ban công",
 "Sân thượng trước và sau",
 "Có giếng trời"
@@ -2431,12 +2562,16 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Thang máy",
+"Sofa",
+"Tủ quần áo"
+],
 "uu": [
 "Nhà đẹp 6 tầng bê tông cốt thép",
 "Có thang máy",
 "Xây 5-10 năm",
-"Chỗ hẹp nhất 4m",
-"Xe ba gác, xe máy vào tận nhà, phòng khách, bếp",
+"Phòng khách, bếp",
 "Có ban công và sân thượng",
 "Sổ hồng riêng"
 ],
@@ -2521,14 +2656,21 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Khung cột bê tông",
 "Còn mới",
 "Thoáng trước sau",
 "Sau nhà có hẻm 3m",
-"Chỗ hẹp nhất 6m",
-"Xe ba gác, xe máy vào tận nhà",
 "Sân thượng trước và sau",
 "Phòng khách, bếp",
 "Có ban công",
@@ -2615,13 +2757,16 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy hút mùi",
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Đúc bê tông cốt thép",
 "Xây dưới 5 năm",
-"Chỗ hẹp nhất 6m",
-"Xe ba gác, xe máy vào tận nhà",
-"Hẻm kinh doanh",
 "Sân thượng",
 "Phòng khách, bếp có sẵn tủ",
 "Có ban công",
@@ -2710,14 +2855,18 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Giường",
+"Bàn làm việc",
+"Rèm cửa",
+"Kệ trưng bày"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Khung cột bê tông",
 "Xây 5-10 năm",
 "Thiết kế hiện đại",
-"Đất thóp hậu nhẹ",
-"Chỗ hẹp nhất 3m",
-"Xe ba gác, xe máy vào tận nhà",
 "Sân thượng trước và sau",
 "Phòng khách, bếp",
 "Có ban công",
@@ -2804,13 +2953,17 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Bàn ghế",
+"Bàn làm việc"
+],
 "uu": [
 "Nhà mặt tiền 4 tầng",
 "Lô góc 2 mặt thoáng",
 "Bên trong sạch đẹp",
-"Nên sơn lại",
 "Vỉa hè 3m",
-"Xe ba gác, xe máy tới cửa, thông ra Ba Tháng Hai",
 "Có sân thượng phía trước lầu 1",
 "Diện tích sử dụng đất thực tế 63m²"
 ],
@@ -2895,11 +3048,14 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tivi",
+"Máy giặt",
+"Kệ tivi"
+],
 "uu": [
 "Nhà đẹp 4 tầng bê tông cốt thép",
 "Xây dưới 5 năm",
-"Chỗ hẹp nhất 2m",
-"Xe máy vào tận nhà",
 "Sân thượng",
 "Phòng khách",
 "Có ban công",
@@ -2955,11 +3111,20 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Tủ bếp",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Xây 5-10 năm",
-"Nội thất cao cấp",
-"Xe ba gác, xe máy vào tận nhà, phòng khách, bếp, phòng thờ",
+"Phòng khách, bếp, phòng thờ",
 "3 ban công",
 "Có sân thượng",
 "Sổ hồng riêng"
@@ -3045,9 +3210,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
-"Kết cấu: sân trước, phòng khách, bếp, sân sau, may mặc, làm kho, văn phòng",
-"Thuê tối thiểu 1 năm"
+"Kết cấu: sân trước, phòng khách, bếp, sân sau, may mặc, làm kho, văn phòng"
 ],
 "loi": [
 "Đường 5m xe hơi tới nhà",
@@ -3106,13 +3271,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Quạt trần"
+],
 "uu": [
 "Nhà trống dọn vào được",
 "Có ban công",
 "Có sân thượng",
 "Văn phòng công ty",
-"Kinh doanh online",
-"Thuê tối thiểu 2 năm"
+"Kinh doanh online"
 ],
 "loi": [
 "Nhà nằm trên đường 7m, xe hơi, xe tải đi lại thoải mái",
@@ -3177,12 +3344,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Máy lạnh",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm"
+],
 "uu": [
 "Nhà đẹp",
-"Nội thất mới",
-"Có ban công rộng",
-"Nội thất sẵn: máy lạnh, giường, kệ, văn phòng, kinh doanh online",
-"Thuê tối thiểu 1 năm"
+"Có ban công rộng"
 ],
 "loi": [
 "Xe hơi tới tận nhà, đường rộng 5m, đường thông suốt, kết nối nhiều hướng",
@@ -3247,6 +3417,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Quạt trần"
+],
 "uu": [
 "Nhà trống sạch sẽ",
 "Lát gạch mới",
@@ -3333,6 +3506,7 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Nhà cấp 4 sạch đẹp",
 "Trống suốt",
@@ -3414,6 +3588,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Sofa",
+"Bàn ghế"
+],
 "uu": [
 "Nhà mới xây sạch đẹp",
 "Bệnh viện",
@@ -3423,7 +3601,6 @@
 "Phía sau là sân trống",
 "Được dựng nhà tiền chế",
 "Kinh doanh, mở xưởng may, gia công, làm kho",
-"Thuê tối thiểu 1 năm",
 "Sổ hồng riêng"
 ],
 "loi": [
@@ -3500,12 +3677,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Quạt treo tường"
+],
 "uu": [
 "Nhà cấp 4 mặt tiền kinh doanh",
 "Trống suốt",
-"Có sẵn 7 trụ võng kinh doanh cà phê, ăn uống",
-"Cải tạo kinh doanh nhiều ngành",
-"Thuê tối thiểu 1 năm"
+"Có sẵn 7 trụ võng kinh doanh cà phê, ăn uống"
 ],
 "loi": [
 "Trước nhà là đường 10m, xe hơi vào tận nơi, đường thông các ngả, di chuyển nhanh gọn, dân cư hiền hòa, đường phố sạch, an ninh tốt",
@@ -3569,6 +3747,7 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Nhà cấp 4 mặt tiền kinh doanh",
 "Có vỉa hè",
@@ -3579,8 +3758,7 @@
 "Showroom",
 "Văn phòng",
 "Spa",
-"Quán ăn",
-"Thuê tối thiểu 1 năm"
+"Quán ăn"
 ],
 "loi": [
 "Đường trên 11m xe hơi, xe tải tới nhà",
@@ -3651,6 +3829,7 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Nhà cấp 4 mặt tiền kinh doanh",
 "Có vỉa hè",
@@ -3659,8 +3838,7 @@
 "Cửa cuốn",
 "Văn phòng",
 "Spa",
-"Quán ăn",
-"Thuê tối thiểu 1 năm"
+"Quán ăn"
 ],
 "loi": [
 "Đường vào nhà rộng trên 11m, xe hơi, xe tải tới trước cửa",
@@ -3713,14 +3891,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Nguyên căn trong cư xá Đài Ra Đa Phú Lâm",
 "Công viên",
 "Có ban công",
 "Nhóm bạn",
 "Văn phòng",
-"Nhận nhà từ 01/01/2027",
-"Thuê tối thiểu 2 năm"
+"Nhận nhà từ 01/01/2027"
 ],
 "loi": [
 "Mặt đường rộng 7m, xe hơi ghé tận cửa, thông bốn hướng, đi làm đi chợ đều tiện, xóm giềng thân thiện, sạch sẽ, an ninh",
@@ -3760,14 +3938,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [],
 "uu": [
 "Nhà trống sạch sẽ",
 "Phòng khách, bếp",
 "Có ban công",
 "Có sân thượng rộng đã lợp mái",
 "Văn phòng",
-"Kinh doanh nhỏ",
-"Thuê tối thiểu 1 năm"
+"Kinh doanh nhỏ"
 ],
 "loi": [
 "Nhà nằm trên đường 7m, xe hơi đi lại thoải mái",
@@ -3844,13 +4022,21 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 5 tầng",
 "Mới xây",
 "Nở hậu",
 "Nhà cuối hẻm yên tĩnh",
-"Xe máy vào tận nhà",
-"Hẻm ra Hậu Giang",
 "Có sân thượng",
 "Sổ hồng riêng"
 ],
@@ -3935,10 +4121,19 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Sofa",
+"Giường",
+"Tủ quần áo",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Xây khoảng 2019 đến 2020",
-"Xe ba gác, xe máy vào tận nhà",
 "Có sân thượng",
 "Sàn 120,7m²",
 "Sổ hồng riêng"
@@ -4023,12 +4218,16 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tủ bếp",
+"Quạt trần",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Xây dưới 5 năm",
-"Nội thất cao cấp",
 "Nở hậu",
-"Xe ba gác, xe máy vào tận nhà",
 "Sát mặt đường",
 "1 phòng kho",
 "Có 3 ban công",
@@ -4116,11 +4315,18 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Điện năng lượng mặt trời",
+"Tủ bếp",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Xây dưới 5 năm",
 "Lô góc 3 mặt hẻm thoáng mát",
-"Xe ba gác, xe máy vào tận nhà",
 "Có 2 ban công",
 "Có sân thượng"
 ],
@@ -4129,7 +4335,7 @@
 "Đường thông tứ hướng, dân trí cao, sạch sẽ, an ninh"
 ],
 "matin": "246.6A25",
-"hot": 0.29,
+"hot": 0.27,
 "ngay": "2026-11-05",
 "h": [
 {
@@ -4204,14 +4410,20 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Sofa",
+"Giường",
+"Bàn làm việc",
+"Kệ sách",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Chủ tự xây dưới 5 năm",
 "Lô góc",
 "Thoáng 3 mặt hẻm",
-"Hẻm hông 1,5m",
-"Hẻm sau 1,2m",
-"Xe ba gác, xe máy vào tận nhà",
 "Trong đó 1 phòng ngủ tầng trệt",
 "Có phòng thờ",
 "Có sân thượng"
@@ -4296,11 +4508,21 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Máy giặt",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng khung cột",
 "Sửa mới và hoàn công năm 2023",
 "Nở hậu",
-"Xe máy vào tận nhà",
 "Có 3 ban công",
 "Tổng sàn 104,9m²"
 ],
@@ -4384,12 +4606,20 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tủ lạnh",
+"Bếp gas",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Bàn trang điểm",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng đúc bê tông",
 "Xây 5 đến 10 năm",
 "Vuông vức",
 "2 mặt hẻm trước và sau thoáng mát",
-"Xe máy vào tận nhà",
 "Có 2 ban công",
 "Có sân thượng trước và sau",
 "Sổ hồng riêng"
@@ -4474,12 +4704,16 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp mới tinh",
 "Hoàn công năm 2023",
 "2 mặt hẻm trước và sau thoáng mát",
-"Chỗ hẹp nhất 3m",
-"Xe ba gác, xe máy vào tận nhà",
 "Có ban công",
 "Có sân thượng"
 ],
@@ -4552,14 +4786,19 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Bàn ghế gỗ phòng khách",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 3 tầng",
 "Xây dưới 5 năm",
-"Nội thất liền tường",
 "Nở hậu",
 "Lô góc 2 mặt hẻm",
-"Chỗ hẹp nhất 4m",
-"Xe ba gác, xe máy vào tận nhà",
 "Có 2 ban công",
 "Sổ hồng riêng"
 ],
@@ -4643,10 +4882,17 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ quần áo",
+"Bàn làm việc",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng đúc bê tông",
 "Xây dưới 5 năm",
-"Xe máy vào tận nhà",
 "Kết cấu: phòng khách, bếp, phòng thờ",
 "Có ban công",
 "Có sân thượng"
@@ -4732,6 +4978,7 @@
 "xe": "",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Đúc bê tông",
 "Xây dựng 36m²",
@@ -4739,12 +4986,12 @@
 ],
 "loi": [],
 "matin": "35.8",
-"hot": 0.13,
+"hot": 0.12,
 "ngay": "2026-12-30",
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "b9b63a6d6481",
@@ -4765,6 +5012,7 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Nhà cấp 4 có sân trước để xe",
 "Cổng rào kín",
@@ -4783,7 +5031,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "5970d1f63e4b",
@@ -4804,9 +5052,9 @@
 "xe": "Xe máy",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "2 mặt hẻm trước và sau",
-"Chỗ hẹp 1,92m",
 "Tổng sàn 64,6m²",
 "Sổ hồng riêng"
 ],
@@ -4872,9 +5120,9 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Lô góc 2 mặt hẻm",
-"Hẻm ra Kha Vạn Cân",
 "Xây dựng 70m²"
 ],
 "loi": [
@@ -4921,6 +5169,7 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Có sân trước",
 "Cổng lớn",
@@ -4938,7 +5187,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "459debe8ef4e",
@@ -4959,6 +5208,7 @@
 "xe": "",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Đúc bê tông",
 "Xây dựng 20,7m²",
@@ -4973,7 +5223,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "f8dfd03db00e",
@@ -4994,9 +5244,9 @@
 "xe": "Xe máy",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Vuông vức",
-"Xe máy tới nhà",
 "Kết cấu: phòng khách, bếp, gác lửng",
 "Tổng sàn 57,7m²",
 "Sổ hồng riêng"
@@ -5011,7 +5261,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "445bfc2792c0",
@@ -5032,6 +5282,7 @@
 "xe": "",
 "thong": "",
 "so": "",
+"nt": [],
 "uu": [
 "Đất 81m²",
 "Tổng sàn 130m²"
@@ -5043,7 +5294,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "3644040b7631",
@@ -5064,6 +5315,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Bàn ăn",
+"Tủ quần áo"
+],
 "uu": [
 "Nhà mới"
 ],
@@ -5147,6 +5403,7 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Xây dựng 30,2m²",
 "Tổng sàn 60,4m²",
@@ -5163,7 +5420,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "ad85c06a2a8c",
@@ -5184,12 +5441,11 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Có sân trước",
-"Hẻm ra Công Chúa Ngọc Hân",
 "Xây dựng 38m²",
-"Tổng sàn 76m²",
-"Cần phải cải tạo nhiều, tương đương như xây mới"
+"Tổng sàn 76m²"
 ],
 "loi": [
 "Lối vào thuận tiện, xe máy tới trước nhà, đường thông suốt, kết nối nhiều hướng, không gian sống sạch sẽ, an ninh, dân trí cao"
@@ -5270,6 +5526,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Bàn ăn",
+"Quạt trần"
+],
 "uu": [
 "Nhà mặt tiền 3 tầng",
 "Còn mới",
@@ -5338,6 +5601,7 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Vuông vức",
 "Kết cấu: tường gạch, sàn gỗ, mái tôn",
@@ -5355,7 +5619,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "8e6762382782",
@@ -5376,8 +5640,10 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Tủ quần áo"
+],
 "uu": [
-"Đi ra hẻm xi măng tới đường Vạn Kiếp",
 "Kết cấu: sàn gỗ, mái tôn",
 "Xây dựng 18m²",
 "Tổng sàn 35,6m²",
@@ -5452,6 +5718,7 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "2 mặt hẻm",
 "Nở hậu",
@@ -5471,7 +5738,7 @@
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
-"ban": 4
+"ban": 5
 },
 {
 "k": "33e8553b985c",
@@ -5492,6 +5759,7 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Nở hậu",
 "Hợp xây mới",
@@ -5543,6 +5811,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [
+"Tivi",
+"Bếp gas",
+"Máy hút mùi",
+"Tủ bếp",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nở hậu",
 "Kết cấu: 4 phòng ngủ có cửa sổ và toilet riêng",
@@ -5559,7 +5835,7 @@
 "Thông nhiều hướng, ra vào linh hoạt, dân trí cao, sạch sẽ, an ninh"
 ],
 "matin": "474.49.47",
-"hot": 0.14,
+"hot": 0.13,
 "ngay": "2026-12-30",
 "h": [
 {
@@ -5634,13 +5910,16 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
+"nt": [
+"Tủ lạnh"
+],
 "uu": [
 "Bê tông cốt thép chắc chắn",
 "Mặt tiền đẹp",
 "Xây 5 đến 10 năm",
 "Nở hậu",
 "Nhà cuối hẻm yên tĩnh",
-"Xe ba gác, xe máy vào tận nhà, sân trước rộng để xe",
+"Sân trước rộng để xe",
 "Có 2 ban công",
 "Có sân thượng",
 "Sổ hồng riêng"
@@ -5708,11 +5987,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
+"nt": [
+"Máy giặt",
+"Tủ quần áo"
+],
 "uu": [
 "Đúc chắc chắn",
 "Xây 5 đến 10 năm",
-"Nội thất cơ bản",
-"Xe ba gác, xe máy vào tận nhà",
 "Vừa ở vừa kinh doanh nhỏ",
 "Có ban công",
 "Có sân thượng"
@@ -5721,7 +6002,7 @@
 "Đường vào nhà rộng 6m, xe hơi tới trước cửa, đường thông tứ hướng, nếp sống văn minh, sạch sẽ, an ninh"
 ],
 "matin": "316.30B21",
-"hot": 0.12,
+"hot": 0.1,
 "ngay": "2026-11-09",
 "h": [
 {
@@ -5778,6 +6059,5717 @@
 "ban": 4
 },
 {
+"k": "e4e2459b33f9",
+"loai": "nhapho",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Bán nhà hẻm xe hơi phường Bình Thới, Quận 11, 32m², 3 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "ban-nha-phuong-binh-thoi-32m2-3-tang-e4e24",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "32",
+"tang": 3,
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp 3 tầng",
+"Xây 5 đến 10 năm",
+"Vuông vức",
+"Lô góc 2 mặt hẻm thoáng mát",
+"Có ban công",
+"Có sân thượng"
+],
+"loi": [
+"Đường 5m sạch thoáng, xe hơi tới tận nhà, nếp sống văn minh, sạch sẽ, an ninh"
+],
+"matin": "318.22A",
+"hot": 0.17,
+"ngay": "2026-10-22",
+"h": [
+{
+"k": "3d8b467a89",
+"f": "nha-3d8b467a89.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "fdc21fa5fe",
+"f": "nha-fdc21fa5fe.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "af220c5ed3",
+"f": "nha-af220c5ed3.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "378eb8054d",
+"f": "nha-378eb8054d.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "7413db3012",
+"f": "nha-7413db3012.jpg",
+"w": 1200,
+"h": 1280
+},
+{
+"k": "c576033605",
+"f": "nha-c576033605.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "1f30193f3cb1",
+"loai": "nhapho",
+"quan": "quan6",
+"tenquan": "Quận 6",
+"ten": "Bán nhà hẻm xe hơi phường 14, Quận 6, 38m², 3 tầng",
+"phuong": "phường 14",
+"noi": "Phường 14 (nay là phường Phú Lâm), Quận 6, TP.HCM",
+"slug": "ban-nha-phuong-14-38m2-3-tang-1f301",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "38",
+"tang": 3,
+"pn": 2,
+"wc": 2,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp 3 tầng",
+"Xây 5 đến 10 năm",
+"Hơi lệch Tây",
+"Có 2 ban công",
+"Có sân thượng"
+],
+"loi": [
+"Đường 5m sạch thoáng, xe hơi tới tận nhà, thông nhiều hướng, ra vào linh hoạt",
+"Khu ở yên ổn, sạch đẹp, dân trí cao",
+"Nhà trống dọn vào ở ngay, xe hơi ngủ trong nhà"
+],
+"matin": "214.49F4",
+"hot": 0.17,
+"ngay": "2026-09-28",
+"h": [
+{
+"k": "1aee930f91",
+"f": "nha-1aee930f91.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "4f2069c5fe",
+"f": "nha-4f2069c5fe.jpg",
+"w": 959,
+"h": 1280
+},
+{
+"k": "db462d7af6",
+"f": "nha-db462d7af6.jpg",
+"w": 829,
+"h": 1133
+},
+{
+"k": "edcce5656b",
+"f": "nha-edcce5656b.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "d460309f59",
+"f": "nha-d460309f59.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "fa3fbc768169",
+"loai": "nhapho",
+"quan": "quan6",
+"tenquan": "Quận 6",
+"ten": "Bán nhà hẻm xe hơi phường 14, Quận 6, 46m², 3 tầng",
+"phuong": "phường 14",
+"noi": "Phường 14 (nay là phường Phú Lâm), Quận 6, TP.HCM",
+"slug": "ban-nha-phuong-14-46m2-3-tang-fa3fb",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "46",
+"tang": 3,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp 3 tầng bê tông cốt thép",
+"Có ban công",
+"Phía trên có sân lợp mái"
+],
+"loi": [
+"Dân trí cao, sạch sẽ, an ninh",
+"Trước nhà là đường 5m, xe hơi vào tận nơi, thông ra nhiều ngả, đi đâu cũng tiện",
+"Vào ở ngay, gần chợ Phú Lâm"
+],
+"matin": "35.7.21",
+"hot": 0.24,
+"ngay": "2026-07-15",
+"h": [
+{
+"k": "45d0d08f1a",
+"f": "nha-45d0d08f1a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "99d89fdb43",
+"f": "nha-99d89fdb43.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "e64e86fa83",
+"f": "nha-e64e86fa83.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "962ec6153f",
+"f": "nha-962ec6153f.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "072e9ff3cc",
+"f": "nha-072e9ff3cc.jpg",
+"w": 803,
+"h": 1280
+},
+{
+"k": "f96ba28644",
+"f": "nha-f96ba28644.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "68e5400883",
+"f": "nha-68e5400883.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "38b2b76f16",
+"f": "nha-38b2b76f16.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "2ec5a5ace953",
+"loai": "nhapho",
+"quan": "quan6",
+"tenquan": "Quận 6",
+"ten": "Bán nhà hẻm xe hơi phường 9, Quận 6, 46m², 4 tầng",
+"phuong": "phường 9",
+"noi": "Phường 9 (nay là phường Bình Tây), Quận 6, TP.HCM",
+"slug": "ban-nha-phuong-9-46m2-4-tang-2ec5a",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "46",
+"tang": 4,
+"pn": 5,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp 1 trệt 3 lầu bê tông cốt thép",
+"Xây 5 đến 10 năm",
+"Nhà trống mới sơn sạch sẽ",
+"Nở hậu",
+"Trước nhà rộng 4m đến 5m",
+"Nhà cuối hẻm yên tĩnh",
+"Có ban công tầng 3 và tầng 4",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường trước nhà rộng 5m, xe hơi tới tận cửa",
+"An ninh tốt, dân trí cao, môi trường sạch sẽ",
+"Vào ở ngay"
+],
+"matin": "452.5.2",
+"hot": 0.27,
+"ngay": "2026-12-22",
+"h": [
+{
+"k": "ecf9fef2c0",
+"f": "nha-ecf9fef2c0.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f08cbd3d75",
+"f": "nha-f08cbd3d75.jpg",
+"w": 721,
+"h": 1280
+},
+{
+"k": "eb46473190",
+"f": "nha-eb46473190.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "dbb565ae13",
+"f": "nha-dbb565ae13.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8e799f0188",
+"f": "nha-8e799f0188.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "5cccb0581c",
+"f": "nha-5cccb0581c.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "55eeac266d",
+"f": "nha-55eeac266d.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "b7fc278795",
+"f": "nha-b7fc278795.jpg",
+"w": 720,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "06a1407c3ff5",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông A, Bình Tân, 52m², 5 tầng",
+"phuong": "phường Bình Trị Đông A",
+"noi": "Phường Bình Trị Đông A, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-a-52m2-5-tang-06a14",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "52",
+"tang": 5,
+"pn": 6,
+"wc": 7,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Giường",
+"Tủ quần áo"
+],
+"uu": [
+"Nhà đẹp",
+"Có ban công",
+"Có sân thượng trước và sau",
+"Tặng 3 máy lạnh và 3 bộ giường tủ",
+"Đất vuông",
+"Đất ở toàn bộ",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường vào nhà rộng 6m, xe hơi tới trước cửa",
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Khu dân cư đồng bộ, gần Lê Đình Cẩn"
+],
+"matin": "539.54.9.3A",
+"hot": 0,
+"ngay": "2026-12-21",
+"h": [
+{
+"k": "5c5e3f1aa2",
+"f": "nha-5c5e3f1aa2.jpg",
+"w": 962,
+"h": 1280
+},
+{
+"k": "458d9a68e7",
+"f": "nha-458d9a68e7.jpg",
+"w": 961,
+"h": 1280
+},
+{
+"k": "a6a62a9942",
+"f": "nha-a6a62a9942.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "6164588ec7",
+"f": "nha-6164588ec7.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "2f7b6d349d",
+"f": "nha-2f7b6d349d.jpg",
+"w": 1280,
+"h": 961
+},
+{
+"k": "869f571068",
+"f": "nha-869f571068.jpg",
+"w": 1280,
+"h": 961
+},
+{
+"k": "3ed2a7d15a",
+"f": "nha-3ed2a7d15a.jpg",
+"w": 961,
+"h": 1280
+},
+{
+"k": "65ab4086f0",
+"f": "nha-65ab4086f0.jpg",
+"w": 1280,
+"h": 961
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "d55217e8e432",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 98m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-98m2-4-tang-d5521",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "98",
+"tang": 4,
+"pn": 5,
+"wc": 6,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Mới",
+"Đang để trống",
+"Lô góc",
+"2 mặt thoáng",
+"Có 4 ban công",
+"Có sân thượng",
+"Có sân trước để xe",
+"Đất nở hậu",
+"Sử dụng thực tế khoảng 110m²",
+"Sổ hồng riêng"
+],
+"loi": [
+"Mặt đường rộng 4m, xe hơi ghé tận cửa",
+"Hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt"
+],
+"matin": "31.24D",
+"hot": 0.47,
+"ngay": "2026-12-23",
+"h": [
+{
+"k": "0fd4496c47",
+"f": "nha-0fd4496c47.jpg",
+"w": 988,
+"h": 1280
+},
+{
+"k": "67dd041691",
+"f": "nha-67dd041691.jpg",
+"w": 987,
+"h": 1280
+},
+{
+"k": "b4980a8ee5",
+"f": "nha-b4980a8ee5.jpg",
+"w": 990,
+"h": 1280
+},
+{
+"k": "3b7aecd55a",
+"f": "nha-3b7aecd55a.jpg",
+"w": 989,
+"h": 1280
+},
+{
+"k": "9c70b45274",
+"f": "nha-9c70b45274.jpg",
+"w": 989,
+"h": 1280
+},
+{
+"k": "405607766e",
+"f": "nha-405607766e.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8cbd12acdc",
+"f": "nha-8cbd12acdc.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "b16cf6db7e",
+"f": "nha-b16cf6db7e.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "7e3575cd8337",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 52m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-52m2-4-tang-7e357",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "52",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Mới",
+"Có 2 ban công",
+"Có sân thượng",
+"Đất vuông",
+"Sổ hồng riêng"
+],
+"loi": [
+"Lối vào rộng 7m, xe hơi, xe tải tới nhà dễ dàng",
+"Đường thông suốt, kết nối nhiều hướng, dân cư hiền hòa, đường phố sạch, an ninh tốt"
+],
+"matin": "233.34A",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "169b49428b",
+"f": "nha-169b49428b.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "7da7e12499",
+"f": "nha-7da7e12499.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c546a2f584",
+"f": "nha-c546a2f584.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "616ba516b2",
+"f": "nha-616ba516b2.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f14ce59a3b",
+"f": "nha-f14ce59a3b.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "89b0c92f3a",
+"f": "nha-89b0c92f3a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "31e8e2bea9",
+"f": "nha-31e8e2bea9.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "ba9f270e3d75",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 61m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-61m2-4-tang-ba9f2",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "61",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"1 phòng thờ",
+"Có ban công",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường 4,73m xe hơi, xe tải tới nhà, đường thông các ngả, di chuyển nhanh gọn, dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Gần Lê Văn Quới, có dòng tiền cho thuê khoảng mười hai triệu mỗi tháng"
+],
+"matin": "466.22A",
+"hot": 0.11,
+"ngay": "2026-11-29",
+"h": [
+{
+"k": "44e750de8c",
+"f": "nha-44e750de8c.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f98045336a",
+"f": "nha-f98045336a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "93ccc45dc8",
+"f": "nha-93ccc45dc8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "5f5bd9d3cf",
+"f": "nha-5f5bd9d3cf.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "2f735aa526",
+"f": "nha-2f735aa526.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "538b05dc68",
+"f": "nha-538b05dc68.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "640185aae5",
+"f": "nha-640185aae5.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "3384dcbebb",
+"f": "nha-3384dcbebb.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "484521653d4b",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 36m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-36m2-4-tang-48452",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "36",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [
+"Đầy đủ nội thất"
+],
+"uu": [
+"Nhà đẹp",
+"Xây mới hoàn toàn",
+"Tặng full nội thất",
+"Bếp trên lửng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Trước nhà là đường 3,35m, xe hơi vào tận nơi",
+"Xóm giềng thân thiện, sạch sẽ, an ninh"
+],
+"matin": "243.24.27.8.6",
+"hot": 0,
+"ngay": "2026-12-14",
+"h": [
+{
+"k": "bfaf59208b",
+"f": "nha-bfaf59208b.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8f78b76eae",
+"f": "nha-8f78b76eae.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c68007d58e",
+"f": "nha-c68007d58e.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "9d2b213946",
+"f": "nha-9d2b213946.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "a02826ac13",
+"f": "nha-a02826ac13.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "1bc36b90f1",
+"f": "nha-1bc36b90f1.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "7888cc76ab",
+"f": "nha-7888cc76ab.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "49d620c59c",
+"f": "nha-49d620c59c.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "963a13f99dcc",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 49m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-49m2-4-tang-963a1",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "49",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [
+"Đầy đủ nội thất"
+],
+"uu": [
+"Nhà đẹp",
+"Tặng full nội thất cao cấp",
+"Có ban công",
+"Có sân thượng",
+"Đất vuông",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường 6m xe hơi tới nhà, dân trí cao, sạch sẽ, an ninh",
+"Gần ngã tư Bốn Xã"
+],
+"matin": "580.56D",
+"hot": 0,
+"ngay": "2026-12-15",
+"h": [
+{
+"k": "9bd7fcedea",
+"f": "nha-9bd7fcedea.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "215c5d306b",
+"f": "nha-215c5d306b.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "e9efbb726e",
+"f": "nha-e9efbb726e.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "cb9bc9db4e",
+"f": "nha-cb9bc9db4e.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "7a0273010e",
+"f": "nha-7a0273010e.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "999d3b0108",
+"f": "nha-999d3b0108.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "8dc1804d90",
+"f": "nha-8dc1804d90.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "c258cfd3ea",
+"f": "nha-c258cfd3ea.jpg",
+"w": 1280,
+"h": 960
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "3afec90bbbea",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 49m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-49m2-4-tang-3afec",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "49",
+"tang": 4,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Kinh doanh được",
+"Đang để trống",
+"Có sân thượng rộng"
+],
+"loi": [
+"Khu ở yên ổn, sạch đẹp, dân trí cao",
+"Đường 7,83m sạch thoáng, xe hơi, xe tải tới tận nhà, đường thông tứ hướng",
+"Có thể cho thuê khoảng mười lăm triệu mỗi tháng"
+],
+"matin": "396.6A",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "ed4dd7fa90",
+"f": "nha-ed4dd7fa90.jpg",
+"w": 1280,
+"h": 674
+},
+{
+"k": "1941dd0e23",
+"f": "nha-1941dd0e23.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "6c856bf91b",
+"f": "nha-6c856bf91b.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "fb456f0a19",
+"f": "nha-fb456f0a19.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8310b1ee83",
+"f": "nha-8310b1ee83.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "63c4b4a5b3",
+"f": "nha-63c4b4a5b3.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "bc9b82e5bc",
+"f": "nha-bc9b82e5bc.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "123a74183a",
+"f": "nha-123a74183a.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "69fd20297944",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông A, Bình Tân, 49m², 4 tầng",
+"phuong": "phường Bình Trị Đông A",
+"noi": "Phường Bình Trị Đông A, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-a-49m2-4-tang-69fd2",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "49",
+"tang": 4,
+"pn": 5,
+"wc": 6,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Hoàn công năm 2019",
+"Có ban công",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Xe hơi tới tận nhà, đường rộng 6m",
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Vào ở ngay, gần ngã tư Bốn Xã"
+],
+"matin": "863.46",
+"hot": 0.02,
+"ngay": "2026-11-01",
+"h": [
+{
+"k": "b4b05005f8",
+"f": "nha-b4b05005f8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "775aff3927",
+"f": "nha-775aff3927.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "6bf6c44739",
+"f": "nha-6bf6c44739.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "74c2b9dfac",
+"f": "nha-74c2b9dfac.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "28a16ddf7a",
+"f": "nha-28a16ddf7a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "513ac2d36c",
+"f": "nha-513ac2d36c.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "00e00cede0",
+"f": "nha-00e00cede0.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "497e2e5e02",
+"f": "nha-497e2e5e02.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "8976b5e510b9",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 43m², 5 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-43m2-5-tang-8976b",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "43",
+"tang": 5,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Xây mới 100%",
+"Có nội thất",
+"Phòng thờ",
+"Bếp trên lửng",
+"Có sân thượng trước và sau",
+"Sổ hồng riêng"
+],
+"loi": [
+"Mặt đường rộng 5m, xe hơi ghé tận cửa, đường thông tứ hướng",
+"Dân trí cao, sạch sẽ, an ninh",
+"Vào ở ngay, khu giặt, gần ngã tư Bốn Xã"
+],
+"matin": "501.48.0",
+"hot": 0,
+"ngay": "2026-12-04",
+"h": [
+{
+"k": "97aade909e",
+"f": "nha-97aade909e.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "16d465f339",
+"f": "nha-16d465f339.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "b083eb1c7c",
+"f": "nha-b083eb1c7c.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "4d3f8e252b",
+"f": "nha-4d3f8e252b.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "9683cc08fe",
+"f": "nha-9683cc08fe.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "0bc43a37a3",
+"f": "nha-0bc43a37a3.jpg",
+"w": 963,
+"h": 1280
+},
+{
+"k": "8d3de0f312",
+"f": "nha-8d3de0f312.jpg",
+"w": 963,
+"h": 1280
+},
+{
+"k": "e14cad6f33",
+"f": "nha-e14cad6f33.jpg",
+"w": 963,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "b7b373c1e164",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông A, Bình Tân, 49m², 5 tầng",
+"phuong": "phường Bình Trị Đông A",
+"noi": "Phường Bình Trị Đông A, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-a-49m2-5-tang-b7b37",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "49",
+"tang": 5,
+"pn": 5,
+"wc": 5,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Có ban công",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường vào nhà rộng 6m, xe hơi tới trước cửa, nếp sống văn minh, sạch sẽ, an ninh",
+"Dọn vào ở ngay, gần ngã tư Bốn Xã"
+],
+"matin": "492.20.4",
+"hot": 0,
+"ngay": "2026-12-10",
+"h": [
+{
+"k": "bbead9daf7",
+"f": "nha-bbead9daf7.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "287d05eaac",
+"f": "nha-287d05eaac.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "074e03f33f",
+"f": "nha-074e03f33f.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "4ba00ce478",
+"f": "nha-4ba00ce478.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "e67b793f6f",
+"f": "nha-e67b793f6f.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c3ba1ebabc",
+"f": "nha-c3ba1ebabc.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "9b75d512ff",
+"f": "nha-9b75d512ff.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "849c99b7c4",
+"f": "nha-849c99b7c4.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "3144bfa7b016",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 56m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-56m2-4-tang-3144b",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "56",
+"tang": 4,
+"pn": 4,
+"wc": 5,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Có 2 ban công",
+"Có sân thượng trước và sau",
+"Sổ hồng riêng"
+],
+"loi": [
+"Mặt đường rộng 4,6m, xe hơi ghé tận cửa",
+"Đường thông thoáng bốn phía, xóm giềng thân thiện, sạch sẽ, an ninh",
+"Khu Gò Xoài, gần Aeon Mall Tân Phú, đang cho thuê căn hộ dịch vụ, thu nhập gần hai mươi triệu mỗi tháng"
+],
+"matin": "42.33",
+"hot": 0.22,
+"ngay": "2026-12-20",
+"h": [
+{
+"k": "546e148ef6",
+"f": "nha-546e148ef6.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c4a5d64f63",
+"f": "nha-c4a5d64f63.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "3dac8f68e3",
+"f": "nha-3dac8f68e3.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "6e32655e5d",
+"f": "nha-6e32655e5d.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "0dfaffad7f",
+"f": "nha-0dfaffad7f.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "f013f419a6",
+"f": "nha-f013f419a6.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "9c3ddfecd9",
+"f": "nha-9c3ddfecd9.jpg",
+"w": 1280,
+"h": 960
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "d9985330679e",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông, Bình Tân, 48m², 4 tầng",
+"phuong": "phường Bình Trị Đông",
+"noi": "Phường Bình Trị Đông, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-48m2-4-tang-d9985",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "48",
+"tang": 4,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Có 2 ban công",
+"Có sân thượng",
+"Đã có từ trước năm 2014",
+"Sổ hồng riêng"
+],
+"loi": [
+"Mặt đường rộng 5m, xe hơi ghé tận cửa",
+"Khu ở yên ổn, sạch đẹp, dân trí cao"
+],
+"matin": "815.58.3A",
+"hot": 0,
+"ngay": "2026-11-18",
+"h": [
+{
+"k": "dff2796a77",
+"f": "nha-dff2796a77.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "b297934af2",
+"f": "nha-b297934af2.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "da3c33f83e",
+"f": "nha-da3c33f83e.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "552d80594c",
+"f": "nha-552d80594c.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "6e4be7487e",
+"f": "nha-6e4be7487e.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "dde690d50c",
+"f": "nha-dde690d50c.jpg",
+"w": 958,
+"h": 1280
+},
+{
+"k": "9bff0d48bb",
+"f": "nha-9bff0d48bb.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "e46cf814e8",
+"f": "nha-e46cf814e8.jpg",
+"w": 1280,
+"h": 960
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "85fba80f5cf9",
+"loai": "nhapho",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Bán nhà hẻm xe hơi phường Bình Trị Đông A, Bình Tân, 45m², 4 tầng",
+"phuong": "phường Bình Trị Đông A",
+"noi": "Phường Bình Trị Đông A, quận Bình Tân, TP.HCM",
+"slug": "ban-nha-phuong-binh-tri-dong-a-45m2-4-tang-85fba",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "45",
+"tang": 4,
+"pn": 4,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Khung cột kiên cố",
+"Trần đèn trang trí",
+"Có ban công",
+"Có 2 sân thượng trước và sau",
+"Đã có từ năm 2015",
+"Sổ hồng riêng"
+],
+"loi": [
+"Khu dân trí cao, an ninh và sạch sẽ",
+"Nhà nằm trên đường 4,2m, xe hơi đi lại thoải mái, thông bốn hướng, đi làm đi chợ đều tiện",
+"Dọn vào ở ngay, hẻm thông ra Hương Lộ 2"
+],
+"matin": "441.98",
+"hot": 0,
+"ngay": "2026-10-16",
+"h": [
+{
+"k": "9d56615e09",
+"f": "nha-9d56615e09.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "d0529013ad",
+"f": "nha-d0529013ad.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "11021ca8c9",
+"f": "nha-11021ca8c9.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "e96b391bbb",
+"f": "nha-e96b391bbb.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "1cfb89da32",
+"f": "nha-1cfb89da32.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "325bce1b10",
+"f": "nha-325bce1b10.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "30afa51cf4",
+"f": "nha-30afa51cf4.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "72e69d1110",
+"f": "nha-72e69d1110.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "1f622cb64819",
+"loai": "nhapho",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Bán nhà hẻm xe máy phường Bình Thới, Quận 11, 27m², 4 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "ban-nha-phuong-binh-thoi-27m2-4-tang-1f622",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "27",
+"tang": 4,
+"pn": 2,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Sàn bê tông cốt thép kiên cố",
+"Sáng thoáng",
+"Lô góc",
+"2 mặt hẻm",
+"Có 2 ban công",
+"Có sân thượng",
+"Diện tích thực tế sử dụng khoảng 44m²",
+"Sổ hồng riêng"
+],
+"loi": [
+"Hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt",
+"Mặt đường rộng 3m, xe máy ghé tận cửa, đường thông tứ hướng"
+],
+"matin": "95.9",
+"hot": 0.09,
+"ngay": "2026-10-22",
+"h": [
+{
+"k": "7479436a55",
+"f": "nha-7479436a55.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "713adc5efa",
+"f": "nha-713adc5efa.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "5fc1048378",
+"f": "nha-5fc1048378.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f2f051f804",
+"f": "nha-f2f051f804.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "83c0cf336d",
+"f": "nha-83c0cf336d.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "b43d48e121",
+"f": "nha-b43d48e121.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "ce5c5b6261",
+"f": "nha-ce5c5b6261.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "5decba1cbd",
+"f": "nha-5decba1cbd.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "5e6fa096fb27",
+"loai": "nhapho",
+"quan": "quan6",
+"tenquan": "Quận 6",
+"ten": "Bán nhà hẻm xe máy phường 9, Quận 6, 51m², 3 tầng",
+"phuong": "phường 9",
+"noi": "Phường 9 (nay là phường Bình Tây), Quận 6, TP.HCM",
+"slug": "ban-nha-phuong-9-51m2-3-tang-5e6fa",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "51",
+"tang": 3,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Đúc bê tông cốt thép kiên cố",
+"Thoáng trước sau",
+"Có ban công",
+"Có sân thượng",
+"Bề rộng hẻm chỉ khoảng 2,3 đến 2,8m",
+"Sổ hồng riêng"
+],
+"loi": [
+"Hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt",
+"Nhà nằm trên đường 4m, xe máy đi lại thoải mái, đường thông thoáng bốn phía",
+"Gần vòng xoay Phú Lâm"
+],
+"matin": "036.2",
+"hot": 0.39,
+"ngay": "2026-07-22",
+"h": [
+{
+"k": "91e071a392",
+"f": "nha-91e071a392.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "41382d2ecf",
+"f": "nha-41382d2ecf.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8337b51af2",
+"f": "nha-8337b51af2.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "330954cc33",
+"f": "nha-330954cc33.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "13db262109",
+"f": "nha-13db262109.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "364b7498c6",
+"f": "nha-364b7498c6.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "cfe9b3e561",
+"f": "nha-cfe9b3e561.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "652e0c9474",
+"f": "nha-652e0c9474.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "d8837d8f4947",
+"loai": "nhapho",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Bán nhà hẻm xe máy phường Minh Phụng, Quận 11, 49m², 4 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "ban-nha-phuong-minh-phung-49m2-4-tang-d8837",
+"gia": "Nhỉnh 7 tỷ",
+"ty": 7.5,
+"dt": "49",
+"tang": 4,
+"pn": 5,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Có ban công",
+"Có sân thượng trước và sau",
+"Có giếng trời",
+"Đất vuông vức",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường rộng 3m, xe máy ra vào thuận tiện, đường thông suốt, kết nối nhiều hướng, cư dân văn minh, đường sá sạch đẹp, sống an tâm",
+"Cách 1 căn là tới chỗ đậu được xe hơi"
+],
+"matin": "548.69.4",
+"hot": 0.1,
+"ngay": "2026-11-20",
+"h": [
+{
+"k": "8aeeb20183",
+"f": "nha-8aeeb20183.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "e968a6a296",
+"f": "nha-e968a6a296.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "79a8601ccf",
+"f": "nha-79a8601ccf.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "c3e5688753",
+"f": "nha-c3e5688753.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "c7b47b26da",
+"f": "nha-c7b47b26da.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "01cc2eac58",
+"f": "nha-01cc2eac58.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "ce6b5576da",
+"f": "nha-ce6b5576da.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "0bcea83de9",
+"f": "nha-0bcea83de9.jpg",
+"w": 1280,
+"h": 960
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "fb306260a156",
+"loai": "nhapho",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Bán nhà hẻm xe hơi phường Bình Thới, Quận 11, 56m², 4 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "ban-nha-phuong-binh-thoi-56m2-4-tang-fb306",
+"gia": "Nhỉnh 9 tỷ",
+"ty": 9.5,
+"dt": "56",
+"tang": 4,
+"pn": 4,
+"wc": 0,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [
+"Tủ lạnh"
+],
+"uu": [
+"Sàn và mái bê tông cốt thép kiên cố",
+"Lô góc",
+"2 mặt hẻm",
+"Có thể làm thêm phòng ở tầng trệt",
+"Có ban công trước và bên hông",
+"Có sân thượng"
+],
+"loi": [
+"Khu dân trí cao, an ninh và sạch sẽ",
+"Mặt đường rộng 5m, xe hơi, xe tải ghé tận cửa, đường thông tứ hướng",
+"Đang cho thuê nguyên căn mười lăm triệu mỗi tháng"
+],
+"matin": "284.22C",
+"hot": 0.06,
+"ngay": "2026-12-16",
+"h": [
+{
+"k": "eaa0de8983",
+"f": "nha-eaa0de8983.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "4f77d305b6",
+"f": "nha-4f77d305b6.jpg",
+"w": 838,
+"h": 1280
+},
+{
+"k": "8636413cba",
+"f": "nha-8636413cba.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "36183601d5",
+"f": "nha-36183601d5.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "558c8407d3",
+"f": "nha-558c8407d3.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "b992b3aff8",
+"f": "nha-b992b3aff8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "d078bc28b5",
+"f": "nha-d078bc28b5.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "80be968a637b",
+"loai": "nhapho",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Bán nhà hẻm xe hơi phường Minh Phụng, Quận 11, 42m², 4 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "ban-nha-phuong-minh-phung-42m2-4-tang-80be9",
+"gia": "Nhỉnh 8 tỷ",
+"ty": 8.5,
+"dt": "42",
+"tang": 4,
+"pn": 6,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Mái bê tông cốt thép chắc chắn",
+"Trong nhà sáng",
+"Có ban công",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Lối vào rộng 6m, xe hơi tới nhà dễ dàng, đường thông tứ hướng",
+"Hẻm thông ra Hàn Hải Nguyên"
+],
+"matin": "434.35.4",
+"hot": 0,
+"ngay": "2026-10-27",
+"h": [
+{
+"k": "3b6df221d4",
+"f": "nha-3b6df221d4.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "704e346a1c",
+"f": "nha-704e346a1c.jpg",
+"w": 982,
+"h": 1280
+},
+{
+"k": "fc0e8f1162",
+"f": "nha-fc0e8f1162.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "dd0fad593b",
+"f": "nha-dd0fad593b.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f696f05f0d",
+"f": "nha-f696f05f0d.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8763d9a64c",
+"f": "nha-8763d9a64c.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "e3e15f77bd",
+"f": "nha-e3e15f77bd.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "e0703838af4c",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Hòa Thạnh, Tân Phú, 41m², 3 tầng",
+"phuong": "phường Hòa Thạnh",
+"noi": "Phường Hòa Thạnh (nay là phường Tân Phú), quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-hoa-thanh-41m2-3-tang-e0703",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "41",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [
+"Tủ bếp"
+],
+"uu": [
+"Nhà mới đẹp",
+"Sàn và mái bê tông cốt thép",
+"Xây năm 2022",
+"Có ban công",
+"Có sân thượng nhỏ ở lầu 2",
+"Có giếng trời",
+"Có sân trước",
+"Sổ hồng riêng đã hoàn công"
+],
+"loi": [
+"Đường 3m xe hơi tới nhà, đường thông suốt, kết nối nhiều hướng, hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt"
+],
+"matin": "436.5.6C",
+"hot": 0.08,
+"ngay": "2026-11-16",
+"h": [
+{
+"k": "e7cab2989c",
+"f": "nha-e7cab2989c.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "a3c7b3dbc2",
+"f": "nha-a3c7b3dbc2.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "7ce1354716",
+"f": "nha-7ce1354716.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "601db0e0ce",
+"f": "nha-601db0e0ce.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "08274fc132",
+"f": "nha-08274fc132.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "a18f06bfce",
+"f": "nha-a18f06bfce.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "4bff854dd1",
+"f": "nha-4bff854dd1.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "56d058e1b8",
+"f": "nha-56d058e1b8.jpg",
+"w": 720,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "dd94ffe34747",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Tân Phú, Tân Phú, 28m², 3 tầng",
+"phuong": "phường Tân Phú",
+"noi": "Phường Tân Phú, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-tan-phu-28m2-3-tang-dd94f",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "28",
+"tang": 3,
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Mới làm lại toàn bộ, đúc bê tông cốt thép",
+"Có ban công",
+"Đất vuông vức",
+"Sổ hồng riêng"
+],
+"loi": [
+"Không gian sống sạch sẽ, an ninh, dân trí cao",
+"Mặt đường rộng 4m, xe hơi ghé tận cửa, thông bốn hướng, đi làm đi chợ đều tiện",
+"Gần Kênh Tân Hóa và Lũy Bán Bích, vào ở ngay"
+],
+"matin": "229.53.45",
+"hot": 0,
+"ngay": "2026-12-29",
+"h": [
+{
+"k": "b444ee601f",
+"f": "nha-b444ee601f.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "09bffd4319",
+"f": "nha-09bffd4319.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "6a100e0dc8",
+"f": "nha-6a100e0dc8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c289762a95",
+"f": "nha-c289762a95.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8e1e5e596e",
+"f": "nha-8e1e5e596e.jpg",
+"w": 1080,
+"h": 810
+},
+{
+"k": "5ff004b6b9",
+"f": "nha-5ff004b6b9.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "cb2f0f8168",
+"f": "nha-cb2f0f8168.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "1008b7efa9",
+"f": "nha-1008b7efa9.jpg",
+"w": 591,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "f928256bd80f",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thạnh, Tân Phú, 63m², 3 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-63m2-3-tang-f9282",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "63",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Mới",
+"Sàn và mái bê tông cốt thép",
+"Có ban công",
+"Có sân thượng",
+"Đất vuông vức",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường 3,4m xe hơi tới nhà, xóm giềng thân thiện, sạch sẽ, an ninh",
+"Nội thất đẹp vào ở ngay, gần Thạch Lam và Bình Long"
+],
+"matin": "276.2",
+"hot": 0.22,
+"ngay": "2026-11-30",
+"h": [
+{
+"k": "ec4c8dacb3",
+"f": "nha-ec4c8dacb3.jpg",
+"w": 913,
+"h": 1280
+},
+{
+"k": "7deaf211a9",
+"f": "nha-7deaf211a9.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "90fb8c3bd5",
+"f": "nha-90fb8c3bd5.jpg",
+"w": 985,
+"h": 1280
+},
+{
+"k": "b723a85e80",
+"f": "nha-b723a85e80.jpg",
+"w": 994,
+"h": 1280
+},
+{
+"k": "54a2bb1b34",
+"f": "nha-54a2bb1b34.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "dfe16c58c8",
+"f": "nha-dfe16c58c8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "0cdbc39f4a",
+"f": "nha-0cdbc39f4a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "3e529d036b",
+"f": "nha-3e529d036b.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "fbe4c98c4f7f",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Tân Phú, Tân Phú, 36m², 4 tầng",
+"phuong": "phường Tân Phú",
+"noi": "Phường Tân Phú, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-tan-phu-36m2-4-tang-fbe4c",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "36",
+"tang": 4,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Trong nhà sáng",
+"Có phòng thờ",
+"Có ban công",
+"Có sân thượng rộng",
+"Nở hậu",
+"Trước nhà có chỗ để xe máy",
+"Sổ hồng riêng"
+],
+"loi": [
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Mặt đường rộng 3m, xe máy ghé tận cửa",
+"Cách 50m ra đường ô tô thông Âu Cơ và Thoại Ngọc Hầu, gần Bàu Cát và Đầm Sen"
+],
+"matin": "36.0.7",
+"hot": 0.07,
+"ngay": "2026-11-13",
+"h": [
+{
+"k": "2403ce57bc",
+"f": "nha-2403ce57bc.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "a87e65042e",
+"f": "nha-a87e65042e.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "2f13c3e176",
+"f": "nha-2f13c3e176.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "516fb4cbad",
+"f": "nha-516fb4cbad.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "9a6ca0c635",
+"f": "nha-9a6ca0c635.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "54ffef3c68",
+"f": "nha-54ffef3c68.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "2a277c5736",
+"f": "nha-2a277c5736.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "d448725f6c",
+"f": "nha-d448725f6c.jpg",
+"w": 1280,
+"h": 960
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "d6dafe2c2443",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Trung, Tân Phú, 41m², 4 tầng",
+"phuong": "phường Phú Trung",
+"noi": "Phường Phú Trung (nay là phường Tân Phú), quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-trung-41m2-4-tang-d6daf",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "41",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Đúc bê tông cốt thép kiên cố",
+"Trong nhà sạch thoáng",
+"Có phòng thờ",
+"Có ban công",
+"Có sân thượng",
+"Nở hậu nhẹ",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường rộng 3m, xe hơi ra vào thuận tiện, khu ở yên ổn, sạch đẹp, dân trí cao"
+],
+"matin": "396.7",
+"hot": 0.07,
+"ngay": "2026-10-16",
+"h": [
+{
+"k": "dbecac5f77",
+"f": "nha-dbecac5f77.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "0e335f2480",
+"f": "nha-0e335f2480.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "67b2e86086",
+"f": "nha-67b2e86086.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "e3d400cf86",
+"f": "nha-e3d400cf86.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "0a4c5fb145",
+"f": "nha-0a4c5fb145.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "5124d70213",
+"f": "nha-5124d70213.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "912d4a04f5",
+"f": "nha-912d4a04f5.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "ebd6fadc17",
+"f": "nha-ebd6fadc17.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "bb1d3f217281",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Hòa Thạnh, Tân Phú, 30m², 3 tầng",
+"phuong": "phường Hòa Thạnh",
+"noi": "Phường Hòa Thạnh (nay là phường Tân Phú), quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-hoa-thanh-30m2-3-tang-bb1d3",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "30",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà kiên cố",
+"Sàn bê tông cốt thép",
+"Trong nhà sáng",
+"Có ban công",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Trước nhà là đường 4m, xe hơi vào tận nơi, đường thông tứ phía, tiện đi lại",
+"Cư dân văn minh, đường sá sạch đẹp, sống an tâm",
+"Gần Kênh Tân Hóa và Lũy Bán Bích, sát trường tiểu học"
+],
+"matin": "234.8.5",
+"hot": 0,
+"ngay": "2026-12-20",
+"h": [
+{
+"k": "0dc3367062",
+"f": "nha-0dc3367062.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "d76cf936c8",
+"f": "nha-d76cf936c8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "b012c8eeb2",
+"f": "nha-b012c8eeb2.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "9ce5c973e7",
+"f": "nha-9ce5c973e7.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "706caa285e",
+"f": "nha-706caa285e.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c3642756ff",
+"f": "nha-c3642756ff.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "851d9e2eb8",
+"f": "nha-851d9e2eb8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f020c79ef9",
+"f": "nha-f020c79ef9.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "2da1b9bebcc8",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thạnh, Tân Phú, 36m², 5 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-36m2-5-tang-2da1b",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "36",
+"tang": 5,
+"pn": 5,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Bê tông cốt thép kiên cố",
+"Trong nhà còn tốt",
+"Có ban công",
+"Có sân thượng trước và sau",
+"Đất vuông vức",
+"Sổ hồng riêng"
+],
+"loi": [
+"Lối vào rộng 2,9m, xe máy tới nhà dễ dàng, nếp sống văn minh, sạch sẽ, an ninh",
+"Gần Tô Hiệu và Hòa Bình và Lũy Bán Bích, khu dân cư an ninh"
+],
+"matin": "85.9L",
+"hot": 0.14,
+"ngay": "2026-11-30",
+"h": [
+{
+"k": "1a248eac7e",
+"f": "nha-1a248eac7e.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "64cf9bdd9a",
+"f": "nha-64cf9bdd9a.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "2a464db7ab",
+"f": "nha-2a464db7ab.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "089b527cdb",
+"f": "nha-089b527cdb.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "7943164c04",
+"f": "nha-7943164c04.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "b7ea762303",
+"f": "nha-b7ea762303.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "0887dd256f",
+"f": "nha-0887dd256f.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "5c26da6114",
+"f": "nha-5c26da6114.jpg",
+"w": 591,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "5f598f53fde2",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thạnh, Tân Phú, 42m², 3 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-42m2-3-tang-5f598",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "42",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Trong nhà sáng và sạch",
+"Sát hẻm xe tải",
+"Có ban công",
+"Đất vuông vức",
+"Sổ hồng riêng"
+],
+"loi": [
+"Cư dân văn minh, đường sá sạch đẹp, sống an tâm",
+"Xe máy tới tận nhà, đường rộng 3m"
+],
+"matin": "290.3.4A",
+"hot": 0,
+"ngay": "2026-10-23",
+"h": [
+{
+"k": "3bb463b073",
+"f": "nha-3bb463b073.jpg",
+"w": 962,
+"h": 1280
+},
+{
+"k": "0de218c148",
+"f": "nha-0de218c148.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "7e272f124f",
+"f": "nha-7e272f124f.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "20ca52a58a",
+"f": "nha-20ca52a58a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "8d2d432a26",
+"f": "nha-8d2d432a26.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "007ed5dd99",
+"f": "nha-007ed5dd99.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "0bd4d91f71",
+"f": "nha-0bd4d91f71.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "55a74b5679d9",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Tân Phú, Tân Phú, 32m², 4 tầng",
+"phuong": "phường Tân Phú",
+"noi": "Phường Tân Phú, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-tan-phu-32m2-4-tang-55a74",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "32",
+"tang": 4,
+"pn": 2,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà kiên cố",
+"Trong nhà còn tốt",
+"Lô góc",
+"2 mặt hẻm",
+"Có phòng thờ",
+"Có ban công",
+"Có sân thượng",
+"Nở hậu nhẹ",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường 6m xe hơi, xe tải tới nhà",
+"Đường thông suốt, kết nối nhiều hướng, không gian sống sạch sẽ, an ninh, dân trí cao",
+"Khu phân lô có công viên, đang cho thuê mười lăm triệu mỗi tháng"
+],
+"matin": "91.2.28A",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "593560fbfa",
+"f": "nha-593560fbfa.jpg",
+"w": 577,
+"h": 1024
+},
+{
+"k": "1d59923cc7",
+"f": "nha-1d59923cc7.jpg",
+"w": 577,
+"h": 1024
+},
+{
+"k": "326fbf629b",
+"f": "nha-326fbf629b.jpg",
+"w": 577,
+"h": 1024
+},
+{
+"k": "42a90350f0",
+"f": "nha-42a90350f0.jpg",
+"w": 577,
+"h": 1024
+},
+{
+"k": "ba50150a19",
+"f": "nha-ba50150a19.jpg",
+"w": 577,
+"h": 1024
+},
+{
+"k": "269c2acf84",
+"f": "nha-269c2acf84.jpg",
+"w": 577,
+"h": 1024
+},
+{
+"k": "aabba15e62",
+"f": "nha-aabba15e62.jpg",
+"w": 577,
+"h": 1024
+},
+{
+"k": "0412a4cf74",
+"f": "nha-0412a4cf74.jpg",
+"w": 577,
+"h": 1024
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "6830c19b800f",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thạnh, Tân Phú, 51m², 3 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-51m2-3-tang-6830c",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "51",
+"tang": 3,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Trong nhà sáng",
+"Có ban công trồng cây",
+"Nở hậu nhẹ"
+],
+"loi": [
+"Nếp sống văn minh, sạch sẽ, an ninh",
+"Xe hơi tới tận nhà, đường rộng 4m, thông ra nhiều ngả, đi đâu cũng tiện"
+],
+"matin": "88.2.9A",
+"hot": 0.1,
+"ngay": "2026-08-21",
+"h": [
+{
+"k": "2edc8c0a07",
+"f": "nha-2edc8c0a07.jpg",
+"w": 854,
+"h": 1280
+},
+{
+"k": "da3a9e8d82",
+"f": "nha-da3a9e8d82.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "1651d064d4",
+"f": "nha-1651d064d4.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "6b4ce5137f",
+"f": "nha-6b4ce5137f.jpg",
+"w": 920,
+"h": 1280
+},
+{
+"k": "e54ffecea0",
+"f": "nha-e54ffecea0.jpg",
+"w": 820,
+"h": 1280
+},
+{
+"k": "7772ec42e2",
+"f": "nha-7772ec42e2.jpg",
+"w": 822,
+"h": 1280
+},
+{
+"k": "4e1058dd74",
+"f": "nha-4e1058dd74.jpg",
+"w": 854,
+"h": 1280
+},
+{
+"k": "a60510006c",
+"f": "nha-a60510006c.jpg",
+"w": 842,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "e17552fa2535",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thạnh, Tân Phú, 31m², 3 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-31m2-3-tang-e1755",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "31",
+"tang": 3,
+"pn": 2,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Trong nhà sáng",
+"Lô góc",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Đường 2,2m xe máy tới nhà, đường thông tứ phía, tiện đi lại",
+"Ở được ngay"
+],
+"matin": "48.5",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "1032130e27",
+"f": "nha-1032130e27.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "5c8f88f638",
+"f": "nha-5c8f88f638.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "d373dce64d",
+"f": "nha-d373dce64d.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "33b4af7e09",
+"f": "nha-33b4af7e09.jpg",
+"w": 634,
+"h": 1280
+},
+{
+"k": "e0f27ac475",
+"f": "nha-e0f27ac475.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "ad75a00c10",
+"f": "nha-ad75a00c10.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "fa12edcc14",
+"f": "nha-fa12edcc14.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "1581b5400e",
+"f": "nha-1581b5400e.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "08541e6f63cf",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Tân Thới Hòa, Tân Phú, 58m², 4 tầng",
+"phuong": "phường Tân Thới Hòa",
+"noi": "Phường Tân Thới Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-tan-thoi-hoa-58m2-4-tang-08541",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "58",
+"tang": 4,
+"pn": 0,
+"wc": 0,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Sàn bê tông cốt thép kiên cố",
+"Trong nhà rộng và sáng",
+"Nhà cuối hẻm",
+"Diện tích sàn 185m²",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường vào nhà rộng 3m, xe máy tới trước cửa",
+"Khu ở yên ổn, sạch đẹp, dân trí cao",
+"Đang cho thuê"
+],
+"matin": "48.8.24",
+"hot": 0.38,
+"ngay": "2026-07-01",
+"h": [
+{
+"k": "b38650f06d",
+"f": "nha-b38650f06d.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "7fdc2cfa11",
+"f": "nha-7fdc2cfa11.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "5760affda9",
+"f": "nha-5760affda9.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "46a4ef5f56",
+"f": "nha-46a4ef5f56.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "00f61c14c8",
+"f": "nha-00f61c14c8.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "1545b1b29d",
+"f": "nha-1545b1b29d.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "2c78af26cc",
+"f": "nha-2c78af26cc.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "b01ed6492d",
+"f": "nha-b01ed6492d.jpg",
+"w": 720,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "f8032eebedce",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà mặt tiền phường Phú Thạnh, Tân Phú, 49m², 3 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-49m2-3-tang-f8032",
+"gia": "Khoảng 5 tỷ",
+"ty": 5.5,
+"dt": "49",
+"tang": 3,
+"pn": 2,
+"wc": 2,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Còn mới dưới 5 năm",
+"Trong nhà sáng",
+"Có phòng giặt",
+"Có sân thượng rộng",
+"Có sân trước"
+],
+"loi": [
+"Lối vào rộng 5m, xe hơi tới nhà dễ dàng",
+"Đường thông thoáng bốn phía, dân cư hiền hòa, đường phố sạch, an ninh tốt"
+],
+"matin": "478",
+"hot": 0.26,
+"ngay": "2026-12-04",
+"h": [
+{
+"k": "e2454bb24b",
+"f": "nha-e2454bb24b.jpg",
+"w": 1067,
+"h": 800
+},
+{
+"k": "89b1b8517a",
+"f": "nha-89b1b8517a.jpg",
+"w": 1067,
+"h": 800
+},
+{
+"k": "ac1f9611a4",
+"f": "nha-ac1f9611a4.jpg",
+"w": 1067,
+"h": 800
+},
+{
+"k": "58498684c7",
+"f": "nha-58498684c7.jpg",
+"w": 1067,
+"h": 800
+},
+{
+"k": "28df8f08f6",
+"f": "nha-28df8f08f6.jpg",
+"w": 1067,
+"h": 800
+},
+{
+"k": "7952286dcd",
+"f": "nha-7952286dcd.jpg",
+"w": 800,
+"h": 1067
+},
+{
+"k": "4f4f5a8a30",
+"f": "nha-4f4f5a8a30.jpg",
+"w": 1067,
+"h": 800
+},
+{
+"k": "83749f9127",
+"f": "nha-83749f9127.jpg",
+"w": 1067,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "8c014e4273af",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thạnh, Tân Phú, 49m², 3 tầng",
+"phuong": "phường Phú Thạnh",
+"noi": "Phường Phú Thạnh, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-thanh-49m2-3-tang-8c014",
+"gia": "Khoảng 5 tỷ",
+"ty": 5.5,
+"dt": "49",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Nhà kiên cố",
+"Trong nhà sáng",
+"Có sân phơi phía sau",
+"Có ban công",
+"Có sân thượng mái che",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường rộng 2,25m, xe máy ra vào thuận tiện, an ninh tốt, dân trí cao, môi trường sạch sẽ"
+],
+"matin": "86.43.26.28A",
+"hot": 0.34,
+"ngay": "2026-08-28",
+"h": [
+{
+"k": "d9f9ed7d12",
+"f": "nha-d9f9ed7d12.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "bfeaa8e91e",
+"f": "nha-bfeaa8e91e.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "1355956429",
+"f": "nha-1355956429.jpg",
+"w": 576,
+"h": 1024
+},
+{
+"k": "90449ca851",
+"f": "nha-90449ca851.jpg",
+"w": 660,
+"h": 1024
+},
+{
+"k": "7d923988ad",
+"f": "nha-7d923988ad.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "cfa2fabe7d",
+"f": "nha-cfa2fabe7d.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "57b00e2c52",
+"f": "nha-57b00e2c52.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "3da77bcf4b",
+"f": "nha-3da77bcf4b.jpg",
+"w": 768,
+"h": 1024
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "5f33413d3b5b",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 61m², 3 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-61m2-3-tang-5f334",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "61",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Còn mới dưới 5 năm",
+"Trong nhà sáng",
+"Có sân thượng trước trồng cây",
+"Nở hậu nhẹ"
+],
+"loi": [
+"Khu dân trí cao, an ninh và sạch sẽ",
+"Đường trước nhà rộng 4m, xe hơi tới tận cửa, thông bốn hướng, đi làm đi chợ đều tiện"
+],
+"matin": "03.7.8",
+"hot": 0.4,
+"ngay": "2026-11-23",
+"h": [
+{
+"k": "a79975243b",
+"f": "nha-a79975243b.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "ef68de5d6a",
+"f": "nha-ef68de5d6a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "48552ed5c3",
+"f": "nha-48552ed5c3.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "a2155a1e1a",
+"f": "nha-a2155a1e1a.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f58ddd6f14",
+"f": "nha-f58ddd6f14.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "26e452f229",
+"f": "nha-26e452f229.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "2b8dede7e2",
+"f": "nha-2b8dede7e2.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "ccb454d79a",
+"f": "nha-ccb454d79a.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "3ddf2b664df1",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 32m², 3 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-32m2-3-tang-3ddf2",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "32",
+"tang": 3,
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Sàn gỗ",
+"Trong nhà sáng",
+"Có ban công"
+],
+"loi": [
+"Đường 4m sạch thoáng, xe hơi tới tận nhà",
+"Cư dân văn minh, đường sá sạch đẹp, sống an tâm",
+"Dọn vào ở ngay"
+],
+"matin": "577.21.0",
+"hot": 0,
+"ngay": "2026-12-07",
+"h": [
+{
+"k": "331821a2a8",
+"f": "nha-331821a2a8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "5adb295884",
+"f": "nha-5adb295884.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "e80eadfb2a",
+"f": "nha-e80eadfb2a.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "dac6b82a20",
+"f": "nha-dac6b82a20.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "0729666178",
+"f": "nha-0729666178.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "84baebd627",
+"f": "nha-84baebd627.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "91157052d9",
+"f": "nha-91157052d9.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "9572514482",
+"f": "nha-9572514482.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "9a19be73ee63",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 54m², 5 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-54m2-5-tang-9a19b",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "54",
+"tang": 5,
+"pn": 4,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Mới xây xong",
+"Trong nhà rất sáng",
+"Lô góc 2 mặt hẻm",
+"Có 3 ban công",
+"Có sân thượng rộng"
+],
+"loi": [
+"Xe hơi tới tận nhà, đường rộng 3,5m, không gian sống sạch sẽ, an ninh, dân trí cao"
+],
+"matin": "267.03",
+"hot": 0.15,
+"ngay": "2026-12-24",
+"h": [
+{
+"k": "fc3f5ddd4b",
+"f": "nha-fc3f5ddd4b.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "28bc994700",
+"f": "nha-28bc994700.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "de02901bde",
+"f": "nha-de02901bde.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "be55a7672d",
+"f": "nha-be55a7672d.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "65ae7759d2",
+"f": "nha-65ae7759d2.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "a4d1f7f6d1",
+"f": "nha-a4d1f7f6d1.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "eb20951d1a",
+"f": "nha-eb20951d1a.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "b3d09beaac",
+"f": "nha-b3d09beaac.jpg",
+"w": 720,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "8e28cdac8adb",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thọ Hòa, Tân Phú, 28m², 3 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-28m2-3-tang-8e28c",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "28",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Còn mới",
+"Trong nhà sáng",
+"Lô góc 2 mặt hẻm",
+"Có ban công",
+"Có sân thượng trồng cây",
+"Sổ hồng riêng"
+],
+"loi": [
+"Đường rộng 2,5m, xe máy ra vào thuận tiện, dân trí cao, sạch sẽ, an ninh"
+],
+"matin": "230.3",
+"hot": 0,
+"ngay": "2026-12-10",
+"h": [
+{
+"k": "d7ced460fc",
+"f": "nha-d7ced460fc.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c13c04e81d",
+"f": "nha-c13c04e81d.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "f4f1d1fd94",
+"f": "nha-f4f1d1fd94.jpg",
+"w": 962,
+"h": 1280
+},
+{
+"k": "3c9b192da8",
+"f": "nha-3c9b192da8.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "24f1de8b22",
+"f": "nha-24f1de8b22.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "daa783ee07",
+"f": "nha-daa783ee07.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "7faa3ddc01",
+"f": "nha-7faa3ddc01.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "a619b3d6a4",
+"f": "nha-a619b3d6a4.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "c72532c519ec",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 39m², 4 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-39m2-4-tang-c7253",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "39",
+"tang": 4,
+"pn": 4,
+"wc": 5,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Xây năm 2021",
+"Trong nhà sáng",
+"Có phòng thờ",
+"Có 3 ban công",
+"Có sân thượng trước và sau",
+"Sổ hồng riêng"
+],
+"loi": [
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Xe hơi tới tận nhà, đường rộng 6m",
+"Đang cho thuê"
+],
+"matin": "230.4.5",
+"hot": 0,
+"ngay": "2026-09-06",
+"h": [
+{
+"k": "9b1c3f60e7",
+"f": "nha-9b1c3f60e7.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "8ae96b8af8",
+"f": "nha-8ae96b8af8.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "516a4ed4ec",
+"f": "nha-516a4ed4ec.jpg",
+"w": 1280,
+"h": 959
+},
+{
+"k": "461da2e71b",
+"f": "nha-461da2e71b.jpg",
+"w": 1280,
+"h": 959
+},
+{
+"k": "dc343df151",
+"f": "nha-dc343df151.jpg",
+"w": 591,
+"h": 1280
+},
+{
+"k": "667c1012c2",
+"f": "nha-667c1012c2.jpg",
+"w": 1280,
+"h": 959
+},
+{
+"k": "28ae038de4",
+"f": "nha-28ae038de4.jpg",
+"w": 1280,
+"h": 959
+},
+{
+"k": "8f0c714ffc",
+"f": "nha-8f0c714ffc.jpg",
+"w": 1280,
+"h": 959
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "97228033df5d",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thọ Hòa, Tân Phú, 56m², 3 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-56m2-3-tang-97228",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "56",
+"tang": 3,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Khung cột chắc chắn",
+"Phòng rộng và sáng",
+"Nhà cuối hẻm",
+"Có 2 ban công",
+"Có sân trước",
+"Nở hậu",
+"Sổ hồng riêng"
+],
+"loi": [
+"Mặt đường rộng 2,5m, xe máy ghé tận cửa, khu ở yên ổn, sạch đẹp, dân trí cao"
+],
+"matin": "225.3.8",
+"hot": 0.25,
+"ngay": "2026-07-28",
+"h": [
+{
+"k": "324753c625",
+"f": "nha-324753c625.jpg",
+"w": 598,
+"h": 1280
+},
+{
+"k": "239d98c52f",
+"f": "nha-239d98c52f.jpg",
+"w": 418,
+"h": 1280
+},
+{
+"k": "ae04c1436f",
+"f": "nha-ae04c1436f.jpg",
+"w": 1280,
+"h": 598
+},
+{
+"k": "f388035aa2",
+"f": "nha-f388035aa2.jpg",
+"w": 598,
+"h": 1280
+},
+{
+"k": "e2d33edab6",
+"f": "nha-e2d33edab6.jpg",
+"w": 1280,
+"h": 598
+},
+{
+"k": "84521f72a6",
+"f": "nha-84521f72a6.jpg",
+"w": 598,
+"h": 1280
+},
+{
+"k": "b54e5e6a68",
+"f": "nha-b54e5e6a68.jpg",
+"w": 598,
+"h": 1280
+},
+{
+"k": "7ce7482c3b",
+"f": "nha-7ce7482c3b.jpg",
+"w": 598,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "3a591e1ebad5",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thọ Hòa, Tân Phú, 33m², 4 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-33m2-4-tang-3a591",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "33",
+"tang": 4,
+"pn": 0,
+"wc": 0,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Đúc bê tông cốt thép kiên cố",
+"Có sân thượng trồng cây",
+"Sổ hồng riêng"
+],
+"loi": [
+"Khu ở yên ổn, sạch đẹp, dân trí cao",
+"Nhà nằm trên đường 3m, xe máy đi lại thoải mái",
+"Cách 20m ra mặt tiền đường Nguyễn Sơn, trong khu chợ"
+],
+"matin": "29.30.0",
+"hot": 0,
+"ngay": "2026-12-08",
+"h": [
+{
+"k": "692318da69",
+"f": "nha-692318da69.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "71fb258f17",
+"f": "nha-71fb258f17.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "30757f2f6a",
+"f": "nha-30757f2f6a.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "57228e9b6a",
+"f": "nha-57228e9b6a.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "65d7e358eb",
+"f": "nha-65d7e358eb.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "c66880c997",
+"f": "nha-c66880c997.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "e73147ac2a",
+"f": "nha-e73147ac2a.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "b05e636e14",
+"f": "nha-b05e636e14.jpg",
+"w": 720,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "8f1318134277",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thọ Hòa, Tân Phú, 32m², 3 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-32m2-3-tang-8f131",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "32",
+"tang": 3,
+"pn": 3,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [
+"Đầy đủ nội thất"
+],
+"uu": [
+"Nhà đẹp",
+"Mới xây năm 2026",
+"Bê tông cốt thép kiên cố",
+"Trong nhà sáng",
+"Để lại toàn bộ nội thất",
+"Sổ hồng riêng"
+],
+"loi": [
+"Xóm giềng thân thiện, sạch sẽ, an ninh",
+"Đường trước nhà rộng 4m, xe máy tới tận cửa"
+],
+"matin": "225.3.6",
+"hot": 0,
+"ngay": "2026-11-02",
+"h": [
+{
+"k": "63280d34db",
+"f": "nha-63280d34db.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "c5baaa7692",
+"f": "nha-c5baaa7692.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "10c6f8f4c4",
+"f": "nha-10c6f8f4c4.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "a7d46d4b33",
+"f": "nha-a7d46d4b33.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "6967828476",
+"f": "nha-6967828476.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "76012cc184",
+"f": "nha-76012cc184.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "bbc74abbed",
+"f": "nha-bbc74abbed.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "e176b70bcb",
+"f": "nha-e176b70bcb.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "bb817c452eac",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 51m², 4 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-51m2-4-tang-bb817",
+"gia": "Khoảng 6 tỷ",
+"ty": 6.5,
+"dt": "51",
+"tang": 4,
+"pn": 5,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Trong nhà rất sáng",
+"Thoáng trước sau",
+"Có giếng trời",
+"Có ban công",
+"Có sân thượng",
+"Sổ hồng riêng"
+],
+"loi": [
+"Trước nhà là đường 7m, xe hơi vào tận nơi",
+"Đường thông thoáng bốn phía, không gian sống sạch sẽ, an ninh, dân trí cao",
+"Nhà trống dọn vào ở ngay"
+],
+"matin": "82.32.25H",
+"hot": 0.17,
+"ngay": "2026-12-24",
+"h": [
+{
+"k": "1eb5fbe8ea",
+"f": "nha-1eb5fbe8ea.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "82f81989a7",
+"f": "nha-82f81989a7.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "97d69f3249",
+"f": "nha-97d69f3249.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "1d088b2194",
+"f": "nha-1d088b2194.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "59b8b975f8",
+"f": "nha-59b8b975f8.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "65f3a9602c",
+"f": "nha-65f3a9602c.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "26b11d2527",
+"f": "nha-26b11d2527.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "1f35d42daa",
+"f": "nha-1f35d42daa.jpg",
+"w": 720,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "00d22efde458",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Phú Thọ Hòa, Tân Phú, 38m², 4 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-38m2-4-tang-00d22",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "38",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Trong nhà sáng",
+"Có 2 ban công",
+"Có sân thượng",
+"Vuông vức",
+"Sổ hồng riêng"
+],
+"loi": [
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Xe máy tới tận nhà, đường rộng 2,5m"
+],
+"matin": "7.31",
+"hot": 0,
+"ngay": "2026-06-30",
+"h": [
+{
+"k": "873ebb4300",
+"f": "nha-873ebb4300.jpg",
+"w": 1280,
+"h": 960
+},
+{
+"k": "274af682b8",
+"f": "nha-274af682b8.jpg",
+"w": 1280,
+"h": 958
+},
+{
+"k": "e49f7d6719",
+"f": "nha-e49f7d6719.jpg",
+"w": 958,
+"h": 1280
+},
+{
+"k": "cc053c1d70",
+"f": "nha-cc053c1d70.jpg",
+"w": 1280,
+"h": 958
+},
+{
+"k": "e5f29a15f9",
+"f": "nha-e5f29a15f9.jpg",
+"w": 958,
+"h": 1280
+},
+{
+"k": "1841d422f6",
+"f": "nha-1841d422f6.jpg",
+"w": 1280,
+"h": 958
+},
+{
+"k": "1dfb87e411",
+"f": "nha-1dfb87e411.jpg",
+"w": 960,
+"h": 1280
+},
+{
+"k": "d748302cdc",
+"f": "nha-d748302cdc.jpg",
+"w": 960,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "95923a4f09ca",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Phú Thọ Hòa, Tân Phú, 32m², 4 tầng",
+"phuong": "phường Phú Thọ Hòa",
+"noi": "Phường Phú Thọ Hòa, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-phu-tho-hoa-32m2-4-tang-95923",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "32",
+"tang": 4,
+"pn": 2,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "Có sổ",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Mới xây",
+"Trong nhà rất sáng",
+"Có ban công",
+"Có sân thượng mái che",
+"Vuông vức",
+"Sổ hồng riêng"
+],
+"loi": [
+"Xe hơi tới tận nhà, đường rộng 7m, đường thông suốt, kết nối nhiều hướng",
+"Hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt"
+],
+"matin": "276.55",
+"hot": 0,
+"ngay": "2026-07-15",
+"h": [
+{
+"k": "c9a7a63da8",
+"f": "nha-c9a7a63da8.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "5a5b74d562",
+"f": "nha-5a5b74d562.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "fe40992452",
+"f": "nha-fe40992452.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "aaa584e405",
+"f": "nha-aaa584e405.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "58e23d1fd1",
+"f": "nha-58e23d1fd1.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "8233ae706a",
+"f": "nha-8233ae706a.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "6adc6321a9",
+"f": "nha-6adc6321a9.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "68ec2ba756",
+"f": "nha-68ec2ba756.jpg",
+"w": 768,
+"h": 1024
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "9727684fdab7",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe máy phường Tân Phú, Tân Phú, 49m², 4 tầng",
+"phuong": "phường Tân Phú",
+"noi": "Phường Tân Phú, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-tan-phu-49m2-4-tang-97276",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "49",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Cụt",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Phòng rộng",
+"Trong nhà sáng",
+"Có ban công",
+"Có sân thượng mái tôn",
+"Nở hậu"
+],
+"loi": [
+"Đường rộng 2,5m, xe máy ra vào thuận tiện",
+"An ninh tốt, dân trí cao, môi trường sạch sẽ",
+"Cách 20m ra đường ô tô"
+],
+"matin": "21.42.5",
+"hot": 0.34,
+"ngay": "2026-12-23",
+"h": [
+{
+"k": "56f5324006",
+"f": "nha-56f5324006.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "cafbcdc40e",
+"f": "nha-cafbcdc40e.jpg",
+"w": 768,
+"h": 737
+},
+{
+"k": "5a4fa94b73",
+"f": "nha-5a4fa94b73.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "c8ad5df1a4",
+"f": "nha-c8ad5df1a4.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "ada6075a5c",
+"f": "nha-ada6075a5c.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "d021fbf4e7",
+"f": "nha-d021fbf4e7.jpg",
+"w": 768,
+"h": 1024
+},
+{
+"k": "ca20c65667",
+"f": "nha-ca20c65667.jpg",
+"w": 768,
+"h": 1024
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "9cf925d5a2f3",
+"loai": "nhapho",
+"quan": "tanphu",
+"tenquan": "Tân Phú",
+"ten": "Bán nhà hẻm xe hơi phường Tân Phú, Tân Phú, 63m², 3 tầng",
+"phuong": "phường Tân Phú",
+"noi": "Phường Tân Phú, quận Tân Phú, TP.HCM",
+"slug": "ban-nha-phuong-tan-phu-63m2-3-tang-9cf92",
+"gia": "Nhỉnh 6 tỷ",
+"ty": 6.5,
+"dt": "63",
+"tang": 3,
+"pn": 5,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà đẹp",
+"Bê tông cốt thép kiên cố",
+"Mặt tiền ốp gạch",
+"Có 3 ban công"
+],
+"loi": [
+"Nhà nằm trên đường 4m, xe hơi đi lại thoải mái, khu ở yên ổn, sạch đẹp, dân trí cao"
+],
+"matin": "620.68",
+"hot": 0.35,
+"ngay": "2026-10-31",
+"h": [
+{
+"k": "0d7ece3d4c",
+"f": "nha-0d7ece3d4c.jpg",
+"w": 648,
+"h": 1280
+},
+{
+"k": "19a024a9a7",
+"f": "nha-19a024a9a7.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "ee17dc3475",
+"f": "nha-ee17dc3475.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "2e7f42a8ba",
+"f": "nha-2e7f42a8ba.jpg",
+"w": 720,
+"h": 1280
+},
+{
+"k": "96549867dd",
+"f": "nha-96549867dd.jpg",
+"w": 720,
+"h": 1280
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "ab3857563147",
+"loai": "nhaphochothue",
+"quan": "binhtan",
+"tenquan": "Bình Tân",
+"ten": "Cho thuê nhà hẻm xe máy phường An Lạc, Bình Tân, 25m², 1 tầng",
+"phuong": "phường An Lạc",
+"noi": "Phường An Lạc, quận Bình Tân, TP.HCM",
+"slug": "cho-thue-nha-phuong-an-lac-25m2-1-tang-ab385",
+"gia": "Nhỉnh 6 triệu/tháng",
+"ty": 6.5,
+"dt": "25",
+"tang": 1,
+"pn": 0,
+"wc": 1,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "",
+"so": "",
+"nt": [],
+"uu": [
+"Kiốt kinh doanh tầng trệt, gạch và sơn còn mới",
+"Trong nhà sáng",
+"Cửa kính mở rộng ra hẻm",
+"Có quầy kệ sẵn"
+],
+"loi": [
+"Khu ở yên ổn, sạch đẹp, dân trí cao",
+"Xe máy ghé tận cửa"
+],
+"matin": "8.21",
+"hot": 0,
+"ngay": "2026-12-29",
+"h": [
+{
+"k": "345fb770b0",
+"f": "nha-345fb770b0.jpg",
+"w": 853,
+"h": 816
+},
+{
+"k": "0acac9b8ac",
+"f": "nha-0acac9b8ac.jpg",
+"w": 345,
+"h": 590
+},
+{
+"k": "771943eac0",
+"f": "nha-771943eac0.jpg",
+"w": 686,
+"h": 600
+},
+{
+"k": "15940e599a",
+"f": "nha-15940e599a.jpg",
+"w": 564,
+"h": 816
+},
+{
+"k": "6f25b23025",
+"f": "nha-6f25b23025.jpg",
+"w": 403,
+"h": 816
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "5265dab3fa0e",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Bình Thới, Quận 11, 43m², 4 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-binh-thoi-43m2-4-tang-5265d",
+"gia": "Khoảng 22 triệu/tháng",
+"ty": 22.5,
+"dt": "43",
+"tang": 4,
+"pn": 3,
+"wc": 0,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"Bê tông cốt thép",
+"Trong nhà sáng",
+"3 phòng",
+"Có sân thượng",
+"Đang làm cửa hàng",
+"Hợp kinh doanh"
+],
+"loi": [
+"Đường vào nhà rộng trên 11m, xe hơi tới trước cửa",
+"Thông bốn hướng, đi làm đi chợ đều tiện, dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Gần vòng xoay Hòa Bình và Đầm Sen"
+],
+"matin": "72",
+"hot": 0,
+"ngay": "2026-12-28",
+"h": [
+{
+"k": "ce586ce5c2",
+"f": "nha-ce586ce5c2.jpg",
+"w": 535,
+"h": 440
+},
+{
+"k": "a7c79c9bc1",
+"f": "nha-a7c79c9bc1.jpg",
+"w": 598,
+"h": 800
+},
+{
+"k": "38cb2118d0",
+"f": "nha-38cb2118d0.jpg",
+"w": 598,
+"h": 800
+},
+{
+"k": "1734196a1c",
+"f": "nha-1734196a1c.jpg",
+"w": 598,
+"h": 740
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "be667cf436c3",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 99m², 6 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-99m2-6-tang-be667",
+"gia": "Khoảng 70 triệu/tháng",
+"ty": 70.5,
+"dt": "99",
+"tang": 6,
+"pn": 10,
+"wc": 0,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"10 phòng lớn nhỏ",
+"Có ban công"
+],
+"loi": [
+"Đường rộng trên 11m, xe hơi ra vào thuận tiện",
+"Đường thông thoáng bốn phía, không gian sống sạch sẽ, an ninh, dân trí cao",
+"Dọn vào ở ngay"
+],
+"matin": "621",
+"hot": 0,
+"ngay": "2026-12-28",
+"h": [
+{
+"k": "fdd0f89fe8",
+"f": "nha-fdd0f89fe8.jpg",
+"w": 572,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "a6fbb77824a2",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà hẻm xe hơi phường Bình Thới, Quận 11, 49m², 2 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-binh-thoi-49m2-2-tang-a6fbb",
+"gia": "Nhỉnh 11 triệu/tháng",
+"ty": 11.5,
+"dt": "49",
+"tang": 2,
+"pn": 2,
+"wc": 2,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [
+"Máy lạnh"
+],
+"uu": [
+"Nhà đẹp",
+"Trần thạch cao",
+"Phòng sáng thoáng",
+"Có bếp sẵn",
+"Có ban công",
+"Có sẵn 2 máy lạnh",
+"Hợp ở hoặc bán hàng online, nail, làm tóc"
+],
+"loi": [
+"Cư dân văn minh, đường sá sạch đẹp, sống an tâm",
+"Nhà nằm trên đường 5m, xe hơi đi lại thoải mái, đường thông thoáng bốn phía",
+"Gần chợ và trường học các cấp"
+],
+"matin": "210.2A",
+"hot": 0,
+"ngay": "2026-12-27",
+"h": [
+{
+"k": "22446b694a",
+"f": "nha-22446b694a.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "27deabe76b",
+"f": "nha-27deabe76b.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "9206c5b358",
+"f": "nha-9206c5b358.jpg",
+"w": 1044,
+"h": 800
+},
+{
+"k": "e3df8a39e2",
+"f": "nha-e3df8a39e2.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "8af157e809",
+"f": "nha-8af157e809.jpg",
+"w": 1066,
+"h": 650
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "beb6712f288c",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 66m², 4 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-66m2-4-tang-beb67",
+"gia": "Khoảng 30 triệu/tháng",
+"ty": 30.5,
+"dt": "66",
+"tang": 4,
+"pn": 7,
+"wc": 4,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"Trong nhà sáng",
+"Trống suốt có kệ tủ sẵn",
+"Có ban công và sân thượng",
+"Hợp gia đình đông người, văn phòng, cửa hàng"
+],
+"loi": [
+"Đường trên 11m xe hơi tới nhà",
+"Đường thông các ngả, di chuyển nhanh gọn, khu dân trí cao, an ninh và sạch sẽ"
+],
+"matin": "2566",
+"hot": 0,
+"ngay": "2026-12-23",
+"h": [
+{
+"k": "82f68b1f4c",
+"f": "nha-82f68b1f4c.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "7711b6d21e",
+"f": "nha-7711b6d21e.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "77161627e1",
+"f": "nha-77161627e1.jpg",
+"w": 600,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "2b75bf991f3c",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà hẻm xe hơi phường Phú Thọ, Quận 11, 43m², 4 tầng",
+"phuong": "phường Phú Thọ",
+"noi": "Phường Phú Thọ, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-phu-tho-43m2-4-tang-2b75b",
+"gia": "Nhỉnh 12 triệu/tháng",
+"ty": 12.5,
+"dt": "43",
+"tang": 4,
+"pn": 4,
+"wc": 4,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà nguyên căn",
+"Trống",
+"1 bếp",
+"1 phòng khách",
+"Có 2 ban công và sân thượng"
+],
+"loi": [
+"Đường 5m xe hơi tới nhà",
+"Thông nhiều hướng, ra vào linh hoạt, hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt",
+"Dọn vào ở ngay, gần chợ Minh Phụng, chợ Xóm Đất, bệnh viện Lãnh Binh Thăng và trường học các cấp"
+],
+"matin": "285.6.24",
+"hot": 0,
+"ngay": "2026-12-23",
+"h": [
+{
+"k": "e95fb88192",
+"f": "nha-e95fb88192.jpg",
+"w": 596,
+"h": 600
+},
+{
+"k": "32a9ea4818",
+"f": "nha-32a9ea4818.jpg",
+"w": 596,
+"h": 760
+},
+{
+"k": "c012eaf48b",
+"f": "nha-c012eaf48b.jpg",
+"w": 596,
+"h": 800
+},
+{
+"k": "88c8c10e7e",
+"f": "nha-88c8c10e7e.jpg",
+"w": 596,
+"h": 800
+},
+{
+"k": "bb48879384",
+"f": "nha-bb48879384.jpg",
+"w": 596,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "5759c384d877",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 48m², 3 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-48m2-3-tang-5759c",
+"gia": "Khoảng 26 triệu/tháng",
+"ty": 26.5,
+"dt": "48",
+"tang": 3,
+"pn": 0,
+"wc": 2,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"Bếp sẵn",
+"Diện tích sử dụng khoảng 90 đến 100m²",
+"Hợp shop, spa, salon, văn phòng"
+],
+"loi": [
+"Mặt đường rộng 7m, xe hơi ghé tận cửa",
+"Thông nhiều hướng, ra vào linh hoạt, dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Gần ngã tư Hồng Bàng"
+],
+"matin": "228",
+"hot": 0,
+"ngay": "2026-12-22",
+"h": [
+{
+"k": "57e12a05d5",
+"f": "nha-57e12a05d5.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "f96ea1d1b6",
+"f": "nha-f96ea1d1b6.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "cb4978339a",
+"f": "nha-cb4978339a.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "4832ebbd15",
+"f": "nha-4832ebbd15.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "052e0e48e6",
+"f": "nha-052e0e48e6.jpg",
+"w": 600,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "d1b61285297d",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Hòa Bình, Quận 11, 90m², 5 tầng",
+"phuong": "phường Hòa Bình",
+"noi": "Phường Hòa Bình, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-hoa-binh-90m2-5-tang-d1b61",
+"gia": "Khoảng 50 triệu/tháng",
+"ty": 50.5,
+"dt": "90",
+"tang": 5,
+"pn": 0,
+"wc": 5,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"4 ban công",
+"Tổng diện tích sàn khoảng 360m²",
+"Hợp văn phòng, showroom, phòng khám, đào tạo"
+],
+"loi": [
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Đường rộng trên 11m, xe hơi ra vào thuận tiện, thông bốn hướng, đi làm đi chợ đều tiện"
+],
+"matin": "91",
+"hot": 0,
+"ngay": "2026-12-18",
+"h": [
+{
+"k": "e73ee2ab4f",
+"f": "nha-e73ee2ab4f.jpg",
+"w": 325,
+"h": 468
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "06d981c57c95",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà hẻm xe hơi phường Hòa Bình, Quận 11, 99m², 2 tầng",
+"phuong": "phường Hòa Bình",
+"noi": "Phường Hòa Bình, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-hoa-binh-99m2-2-tang-06d98",
+"gia": "Khoảng 16 triệu/tháng",
+"ty": 16.5,
+"dt": "99",
+"tang": 2,
+"pn": 0,
+"wc": 1,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Mặt bằng kinh doanh trệt và lửng",
+"Nhà đẹp",
+"Còn mới",
+"Tòa nhà nhiều tầng",
+"Tổng diện tích sử dụng khoảng 99m²",
+"Có lối đi riêng",
+"1 ban công",
+"Chỗ đậu 6 xe máy"
+],
+"loi": [
+"Đường trước nhà rộng 6m, xe hơi tới tận cửa, thông bốn hướng, đi làm đi chợ đều tiện, hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt",
+"Chỉ cho thuê trệt và lửng"
+],
+"matin": "221.24",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "b06a249446",
+"f": "nha-b06a249446.jpg",
+"w": 450,
+"h": 800
+},
+{
+"k": "9408936397",
+"f": "nha-9408936397.jpg",
+"w": 450,
+"h": 480
+},
+{
+"k": "40fe3c0230",
+"f": "nha-40fe3c0230.jpg",
+"w": 1190,
+"h": 720
+},
+{
+"k": "15b5f1bbb3",
+"f": "nha-15b5f1bbb3.jpg",
+"w": 1280,
+"h": 720
+},
+{
+"k": "320cc61861",
+"f": "nha-320cc61861.jpg",
+"w": 890,
+"h": 720
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "a5124409a9bc",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Hòa Bình, Quận 11, 59m², 4 tầng",
+"phuong": "phường Hòa Bình",
+"noi": "Phường Hòa Bình, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-hoa-binh-59m2-4-tang-a5124",
+"gia": "Khoảng 23 triệu/tháng",
+"ty": 23.5,
+"dt": "59",
+"tang": 4,
+"pn": 3,
+"wc": 2,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"Nhà trống",
+"Có 2 ban công và sân thượng phía sau",
+"Trống suốt",
+"Hợp kinh doanh"
+],
+"loi": [
+"Nhà nằm trên đường trên 11m, xe hơi đi lại thoải mái",
+"Đường thông tứ phía, tiện đi lại, nếp sống văn minh, sạch sẽ, an ninh"
+],
+"matin": "403",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "56861a3da3",
+"f": "nha-56861a3da3.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "5fcad60552",
+"f": "nha-5fcad60552.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "6a211dffcd",
+"f": "nha-6a211dffcd.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "8587fb10ea",
+"f": "nha-8587fb10ea.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "db9c3e540b",
+"f": "nha-db9c3e540b.jpg",
+"w": 598,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "42718643ec96",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 33m², 4 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-33m2-4-tang-42718",
+"gia": "Khoảng 20 triệu/tháng",
+"ty": 20.5,
+"dt": "33",
+"tang": 4,
+"pn": 5,
+"wc": 4,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"Nhà cao tầng",
+"Mặt ngoài còn đẹp",
+"5 phòng",
+"Có ban công và sân thượng lợp tôn",
+"Hợp vừa ở vừa kinh doanh"
+],
+"loi": [
+"Đường trên 11m sạch thoáng, xe hơi tới tận nhà, đường thông suốt, kết nối nhiều hướng, an ninh tốt, dân trí cao, môi trường sạch sẽ"
+],
+"matin": "2644",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "3712956a6b",
+"f": "nha-3712956a6b.jpg",
+"w": 444,
+"h": 385
+},
+{
+"k": "2d997a8b87",
+"f": "nha-2d997a8b87.jpg",
+"w": 450,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "d3dbcb7143d7",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 126m², 4 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-126m2-4-tang-d3dbc",
+"gia": "Khoảng 50 triệu/tháng",
+"ty": 50.5,
+"dt": "126",
+"tang": 4,
+"pn": 0,
+"wc": 3,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Trống suốt",
+"Kết cấu: các tầng trống suốt",
+"Có ban công",
+"Hợp showroom, văn phòng, trung tâm đào tạo",
+"Trả tiền theo quý hoặc theo năm"
+],
+"loi": [
+"Trước nhà là đường trên 11m, xe hơi vào tận nơi, đường thông thoáng bốn phía",
+"Khu ở yên ổn, sạch đẹp, dân trí cao"
+],
+"matin": "543.545",
+"hot": 0,
+"ngay": "2026-12-17",
+"h": [
+{
+"k": "acd23ad54f",
+"f": "nha-acd23ad54f.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "557b212769",
+"f": "nha-557b212769.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "489504dabf",
+"f": "nha-489504dabf.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "85e964c1d0",
+"f": "nha-85e964c1d0.jpg",
+"w": 1066,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "a89b5ac30f12",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà hẻm xe hơi phường Phú Thọ, Quận 11, 199m², 4 tầng",
+"phuong": "phường Phú Thọ",
+"noi": "Phường Phú Thọ, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-phu-tho-199m2-4-tang-a89b5",
+"gia": "Khoảng 100 triệu/tháng",
+"ty": 100.5,
+"dt": "199",
+"tang": 4,
+"pn": 0,
+"wc": 0,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà lô góc 2 mặt tiền đường",
+"Diện tích lớn",
+"Đường nhựa lớn trước nhà",
+"Kết cấu: 1 tòa trệt lửng 3 lầu, sân có mái che",
+"1 tòa trệt 2 lầu",
+"Có ban công",
+"Văn phòng",
+"Trung tâm đào tạo",
+"Có thể thuê một nửa"
+],
+"loi": [
+"Đường xe hơi tới nhà",
+"Đường thông thoáng bốn phía, hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt",
+"Đang làm trường mầm non, hợp trường học"
+],
+"matin": "462.25",
+"hot": 0,
+"ngay": "2026-12-16",
+"h": [
+{
+"k": "41b9d9bdfb",
+"f": "nha-41b9d9bdfb.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "94d5816b4b",
+"f": "nha-94d5816b4b.jpg",
+"w": 550,
+"h": 660
+},
+{
+"k": "f93e353341",
+"f": "nha-f93e353341.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "e2635be8ce",
+"f": "nha-e2635be8ce.jpg",
+"w": 1066,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "d56b7ee297d6",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Bình Thới, Quận 11, 59m², 5 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-binh-thoi-59m2-5-tang-d56b7",
+"gia": "Khoảng 28 triệu/tháng",
+"ty": 28.5,
+"dt": "59",
+"tang": 5,
+"pn": 5,
+"wc": 6,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [
+"Máy lạnh"
+],
+"uu": [
+"Nguyên căn",
+"Bếp gỗ sẵn",
+"Có ban công và sân thượng",
+"Có sẵn 5 máy lạnh",
+"Hợp vừa ở vừa kinh doanh, văn phòng"
+],
+"loi": [
+"Nhà nằm trên đường trên 11m, xe hơi đi lại thoải mái, đường thông tứ phía, tiện đi lại, an ninh tốt, dân trí cao, môi trường sạch sẽ"
+],
+"matin": "345",
+"hot": 0,
+"ngay": "2026-12-15",
+"h": [
+{
+"k": "3b47074d81",
+"f": "nha-3b47074d81.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "446b581ece",
+"f": "nha-446b581ece.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "3f42b72540",
+"f": "nha-3f42b72540.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "0805fbbc9f",
+"f": "nha-0805fbbc9f.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "275aa8fc8d",
+"f": "nha-275aa8fc8d.jpg",
+"w": 515,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "4f1f8006840e",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà hẻm xe máy phường Minh Phụng, Quận 11, 18m², 4 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-18m2-4-tang-4f1f8",
+"gia": "Khoảng 8 triệu/tháng",
+"ty": 8.5,
+"dt": "18",
+"tang": 4,
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà nguyên căn",
+"Có phòng giặt"
+],
+"loi": [
+"Đường trước nhà rộng 2,5m, xe máy tới tận cửa, thông ra nhiều ngả, đi đâu cũng tiện, cư dân văn minh, đường sá sạch đẹp, sống an tâm",
+"Gần tiểu học Đề Thám và bệnh viện Chợ Rẫy"
+],
+"matin": "55.4",
+"hot": 0,
+"ngay": "2026-12-15",
+"h": [
+{
+"k": "b112e0050a",
+"f": "nha-b112e0050a.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "5609e23f7c",
+"f": "nha-5609e23f7c.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "0c6f706c2c",
+"f": "nha-0c6f706c2c.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "62a9876f4e",
+"f": "nha-62a9876f4e.jpg",
+"w": 600,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "eca717194f04",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 196m², 2 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-196m2-2-tang-eca71",
+"gia": "Khoảng 105 triệu/tháng",
+"ty": 105.5,
+"dt": "196",
+"tang": 2,
+"pn": 0,
+"wc": 2,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Trống suốt",
+"Còn mới",
+"Sáng",
+"Diện tích đất khoảng 194m²",
+"Hợp showroom",
+"Nhà hàng",
+"Ngân hàng"
+],
+"loi": [
+"Trước nhà là đường trên 11m, xe hơi vào tận nơi, đường thông tứ phía, tiện đi lại",
+"Không gian sống sạch sẽ, an ninh, dân trí cao",
+"Siêu thị mini"
+],
+"matin": "2622.2624",
+"hot": 0,
+"ngay": "2026-12-15",
+"h": [
+{
+"k": "e5f1bcd0b5",
+"f": "nha-e5f1bcd0b5.jpg",
+"w": 600,
+"h": 790
+},
+{
+"k": "1888b92114",
+"f": "nha-1888b92114.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "5d5dd42f1e",
+"f": "nha-5d5dd42f1e.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "56a4b1c2c2",
+"f": "nha-56a4b1c2c2.jpg",
+"w": 1066,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "a9f67dfd84ec",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 108m²",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-108m2-a9f67",
+"gia": "Khoảng 27 triệu/tháng",
+"ty": 27.5,
+"dt": "108",
+"tang": 0,
+"pn": 0,
+"wc": 0,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Có ban công"
+],
+"loi": [
+"Xe hơi tới tận nhà",
+"Đường thông các ngả, di chuyển nhanh gọn, không gian sống sạch sẽ, an ninh, dân trí cao",
+"Khu bán đồ thờ cúng"
+],
+"matin": "803",
+"hot": 0,
+"ngay": "2026-12-14",
+"h": [
+{
+"k": "226069f842",
+"f": "nha-226069f842.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "dfc835a2f0",
+"f": "nha-dfc835a2f0.jpg",
+"w": 395,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "c73ea6c9f89a",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 59m², 4 tầng",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-59m2-4-tang-c73ea",
+"gia": "Khoảng 25 triệu/tháng",
+"ty": 25.5,
+"dt": "59",
+"tang": 4,
+"pn": 4,
+"wc": 5,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nguyên căn",
+"Bê tông cốt thép",
+"Trong nhà sáng",
+"Đang trống",
+"Vài bước ra đường Ba Tháng Hai",
+"3 ban công",
+"Có sân thượng trước và sau"
+],
+"loi": [
+"Mặt đường rộng 11m, xe hơi ghé tận cửa",
+"Đường thông suốt, kết nối nhiều hướng, an ninh tốt, dân trí cao, môi trường sạch sẽ"
+],
+"matin": "89",
+"hot": 0,
+"ngay": "2026-12-14",
+"h": [
+{
+"k": "0729dc9ad5",
+"f": "nha-0729dc9ad5.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "9431bbfd9d",
+"f": "nha-9431bbfd9d.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "33d6b9a559",
+"f": "nha-33d6b9a559.jpg",
+"w": 385,
+"h": 800
+},
+{
+"k": "6412ace4bf",
+"f": "nha-6412ace4bf.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "caf1b7cc27",
+"f": "nha-caf1b7cc27.jpg",
+"w": 600,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "7326eab12767",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Phú Thọ, Quận 11, 49m²",
+"phuong": "phường Phú Thọ",
+"noi": "Phường Phú Thọ, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-phu-tho-49m2-7326e",
+"gia": "Khoảng 40 triệu/tháng",
+"ty": 40.5,
+"dt": "49",
+"tang": 0,
+"pn": 0,
+"wc": 0,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Trống suốt",
+"Hợp cà phê, cửa hàng"
+],
+"loi": [
+"Đường 11m sạch thoáng, xe hơi tới tận nhà, đường thông tứ hướng, hàng xóm văn minh, lối xóm sạch sẽ, an ninh tốt"
+],
+"matin": "79",
+"hot": 0,
+"ngay": "2026-12-13",
+"h": [
+{
+"k": "fd4f699d88",
+"f": "nha-fd4f699d88.jpg",
+"w": 600,
+"h": 570
+},
+{
+"k": "5394755e0a",
+"f": "nha-5394755e0a.jpg",
+"w": 900,
+"h": 555
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "29523b05f4d0",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà hẻm xe hơi phường Bình Thới, Quận 11, 63m², 4 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-binh-thoi-63m2-4-tang-29523",
+"gia": "Nhỉnh 16 triệu/tháng",
+"ty": 16.5,
+"dt": "63",
+"tang": 4,
+"pn": 4,
+"wc": 3,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà nguyên căn 4 tầng",
+"Trong nhà sáng",
+"Sạch",
+"1 ban công",
+"Có sân thượng",
+"Hợp ở gia đình hoặc văn phòng"
+],
+"loi": [
+"Lối vào rộng 7m, xe hơi tới nhà dễ dàng",
+"Xóm giềng thân thiện, sạch sẽ, an ninh"
+],
+"matin": "640A.21",
+"hot": 0,
+"ngay": "2026-12-13",
+"h": [
+{
+"k": "26a2d3f2e9",
+"f": "nha-26a2d3f2e9.jpg",
+"w": 485,
+"h": 630
+},
+{
+"k": "471206ff21",
+"f": "nha-471206ff21.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "0073051fe0",
+"f": "nha-0073051fe0.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "a473773771",
+"f": "nha-a473773771.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "349baf6230",
+"f": "nha-349baf6230.jpg",
+"w": 600,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "9a8e66883591",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Bình Thới, Quận 11, 72m², 2 tầng",
+"phuong": "phường Bình Thới",
+"noi": "Phường Bình Thới, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-binh-thoi-72m2-2-tang-9a8e6",
+"gia": "Nhỉnh 29 triệu/tháng",
+"ty": 29.5,
+"dt": "72",
+"tang": 2,
+"pn": 0,
+"wc": 2,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Nhà mới sạch",
+"Trong nhà sáng",
+"Bếp gỗ sẵn",
+"1 ban công",
+"Hợp vừa ở vừa kinh doanh"
+],
+"loi": [
+"Nếp sống văn minh, sạch sẽ, an ninh",
+"Đường vào nhà rộng 11m, xe hơi tới trước cửa, đường thông tứ phía, tiện đi lại"
+],
+"matin": "534",
+"hot": 0,
+"ngay": "2026-12-11",
+"h": [
+{
+"k": "31ab018d73",
+"f": "nha-31ab018d73.jpg",
+"w": 600,
+"h": 620
+},
+{
+"k": "872b156cb0",
+"f": "nha-872b156cb0.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "1e3356a275",
+"f": "nha-1e3356a275.jpg",
+"w": 1066,
+"h": 800
+},
+{
+"k": "84d88c0fe6",
+"f": "nha-84d88c0fe6.jpg",
+"w": 1066,
+"h": 800
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "a19542f29de2",
+"loai": "nhaphochothue",
+"quan": "quan11",
+"tenquan": "Quận 11",
+"ten": "Cho thuê nhà mặt tiền phường Minh Phụng, Quận 11, 76m²",
+"phuong": "phường Minh Phụng",
+"noi": "Phường Minh Phụng, Quận 11, TP.HCM",
+"slug": "cho-thue-nha-phuong-minh-phung-76m2-a1954",
+"gia": "Khoảng 16 triệu/tháng",
+"ty": 16.5,
+"dt": "76",
+"tang": 0,
+"pn": 0,
+"wc": 0,
+"nhan": "Mặt tiền",
+"xe": "Xe hơi",
+"thong": "Thông",
+"so": "",
+"nt": [],
+"uu": [
+"Sạch đẹp",
+"Trống suốt",
+"Sáng"
+],
+"loi": [
+"Đường sạch thoáng, xe hơi vào tận nơi",
+"Đường thông suốt, kết nối nhiều hướng, xóm giềng thân thiện, sạch sẽ, an ninh",
+"Gần chợ Thiếc"
+],
+"matin": "203",
+"hot": 0,
+"ngay": "2026-12-09",
+"h": [
+{
+"k": "3241ef6d8b",
+"f": "nha-3241ef6d8b.jpg",
+"w": 550,
+"h": 782
+},
+{
+"k": "f24440e8a3",
+"f": "nha-f24440e8a3.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "736c32d7d4",
+"f": "nha-736c32d7d4.jpg",
+"w": 600,
+"h": 800
+},
+{
+"k": "32e42f65a2",
+"f": "nha-32e42f65a2.jpg",
+"w": 600,
+"h": 335
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
 "k": "fe3ec12442c9",
 "loai": "nhapho",
 "quan": "quan11",
@@ -5796,6 +11788,7 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
+"nt": [],
 "uu": [
 "Nhà đẹp",
 "Nhà đúc kiên cố",
@@ -5811,7 +11804,7 @@
 ],
 "matin": "38",
 "hot": 0,
-"ngay": "2027-01-02",
+"ngay": "2026-10-21",
 "h": [],
 "bo": [],
 "sua": "2027-01-02",
@@ -5869,6 +11862,10 @@
 [
 "nhaphochothue",
 "binhtan"
+],
+[
+"nhaphochothue",
+"quan11"
 ],
 [
 "nhaphochothue",
