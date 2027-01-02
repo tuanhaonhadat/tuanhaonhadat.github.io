@@ -1377,7 +1377,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-27';
+const BAN = '20270102-28';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -2113,7 +2113,7 @@ function noiKhach() {
   O.u_loai.addEventListener('change', () => { const x = O.u_loai.value === 'moi' && tachPhuong(O.u_phuong.value + ', ' + O.u_quan.value); if (x?.cu?.moi.length === 1) O.u_phuong.value = x.cu.moi[0]; goi1(); });
   goi1(); }
 capLoai();
-if (KHACH) { import('/web/khach-nha.js?v=' + BAN).then(m => m.mo({map, L, el, bao, moQH, moPhieu, ban:BAN, hinh:HINH, thuong, khoang:KHOANG, khoangThue:KHOANG_THUE})).catch(e => { console.error(e); bao('Chưa tải được nguồn nhà, bạn tải lại trang giúp nhé', 6000); });
+if (KHACH) { import('/web/khach-nha.js?v=' + BAN).then(m => m.mo({map, L, el, bao, moQH, moPhieu, ban:BAN, hinh:HINH, thuong, khoang:KHOANG, khoangThue:KHOANG_THUE, DS_CU, DS_MOI})).catch(e => { console.error(e); bao('Chưa tải được nguồn nhà, bạn tải lại trang giúp nhé', 6000); });
   $('tieude').textContent = 'Gửi yêu cầu'; $('cong').hidden = true; if (innerWidth >= 700) moQH(true); if (maVao) tai();
   // Dang ky agent la form rieng: muc nay chi co trong o chon khi vao bang nut Dang ky, va o chon bi an di
   const DK = new Option('Đăng ký làm agent'); let dvCu = O.u_yeucau.value;

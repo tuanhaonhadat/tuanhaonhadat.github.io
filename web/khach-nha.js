@@ -6,7 +6,7 @@ const nho = (k, v) => { try { if (v === undefined) return localStorage.getItem(k
 const gonGia = n => n.g.replace(/^Nhỉnh (\d+)\s*(.*)$/, '$1 $2+').replace(/^Khoảng /, '').replace('triệu/tháng', 'tr');
 const nap = u => new Promise((k, h) => { const s = document.createElement('script'); s.src = u; s.onload = k; s.onerror = h; document.head.append(s); });
 
-export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, khoang, khoangThue}) {
+export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, khoang, khoangThue, DS_CU, DS_MOI}) {
   const lop = L.layerGroup(), nut = el('button'), nhan = el('span'), dong = el('div', null, 'khdong'); let hien = nho('kh_an_nha') !== '1', loc = null, ds = [];
   nut.id = 'annha'; nut.type = 'button'; nut.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/><path class="gach" d="M3 3l18 18"/></svg>'; nut.append(nhan);
   dong.setAttribute('role', 'status'); dong.hidden = true;
@@ -26,7 +26,7 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
   const bl = taoLoc({el, thuong, map, ds, khoang, khoangThue, xem:xemHet, doi:() => { loc = null; if (!hien) bat(true); else ve(); }});
   const mau = el('details', null, 'maukg'), ul = el('ul'); mau.open = nho('kh_mau') !== '0'; mau.ontoggle = () => nho('kh_mau', mau.open ? '1' : '0'); [['#e5322d', 'Căn Hot'], ['', 'Bình thường'], ['#1557b0', 'Cho thuê']].forEach(([m, t]) => { const l = el('li'), i = el('i'); if (m) i.style.background = m; l.append(i, t); ul.append(l); }); mau.append(el('summary', 'Màu khung giá'), ul);
   const ve = () => {
-    document.body.classList.toggle('xa', map.getZoom() < 14);
+    document.body.classList.toggle('xa', map.getZoom() < 14); document.body.classList.toggle('ganqh', map.getZoom() >= GAN); // phong gan la chi xem quy hoach: css an o tim, bang mau, nut ky gui, nut agent
     const gan = map.getZoom() >= GAN, kq = ds.filter(hop), chu = loc ? loc.chu : bl.chu(), co = new Set(hien && !gan ? kq.map(n => n.k) : []);
     ghim.forEach((m, k) => { if (co.has(k) !== lop.hasLayer(m)) co.has(k) ? lop.addLayer(m) : lop.removeLayer(m); });
     nhan.textContent = hien ? 'Ẩn nhà' : 'Hiện nhà'; nut.classList.toggle('tat', !hien); nut.title = hien ? 'Ẩn nguồn nhà, chỉ xem quy hoạch' : 'Hiện nguồn nhà';
@@ -40,14 +40,15 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
   const bat = x => { hien = x; nho('kh_an_nha', x ? '0' : '1'); ve(); };
   nut.onclick = () => bat(!hien);
   lop.addTo(map); map.on('zoomend', ve); document.querySelector('#nut').append(nut); bl.khung.append(dong, mau); document.body.append(bl.khung); ve();
-  const chao = () => hien && bao(`${ds.length} căn đang bán và cho thuê. Vị trí gần đúng, bấm vào giá để xem nhà.`, 7000);
+  const chao = () => hien && map.getZoom() < GAN && bao(`${ds.length} căn đang bán và cho thuê. Vị trí gần đúng, bấm vào giá để xem nhà.`, 7000);
 
   // ---- robot: khach go nhu nhan tin, loc ngay tren ban do. Chi khi khach ghi so dien thoai roi bam nut thi so va nhu cau moi gui ve (Cho duyet, Telegram)
   await nap('/web/de-xuat.js?v=' + ban); const T = window.TimNha, theoK = new Set(ds.map(n => n.k));
-  const h = el('dialog'), tren = el('header'), td = el('h2', 'Robot tìm nhà'), x = el('button', '×'), o = el('textarea'), goiY = el('div', null, 'chip'), hieu = el('p'), kqD = el('div', null, 'kq'), xem = el('button', '', 'xem'), duoi = el('footer'), gs = el('button', '', 'nt gs'), gb = el('p', null, 'gb');
-  h.id = 'robot'; h.tabIndex = -1; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = gs.type = 'button'; gs.hidden = true; gb.setAttribute('role', 'status'); x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; o.placeholder = 'Ví dụ: mua nhà Tân Phú dưới 5 tỷ, 3 phòng ngủ, hẻm xe hơi'; o.setAttribute('aria-label', 'Nhu cầu tìm nhà'); hieu.setAttribute('role', 'status');
+  const h = el('dialog'), tren = el('header'), td = el('h2', 'Robot Tuấn Hào'), x = el('button', '×'), o = el('textarea'), goiY = el('div', null, 'chip'), hieu = el('p'), kqD = el('div', null, 'kq'), xem = el('button', '', 'xem'), duoi = el('footer'), gs = el('button', '', 'nt gs'), gb = el('p', null, 'gb'), hoiD = el('div', null, 'hoi'), goD = el('div', null, 'go'), nutGui = el('button', 'Gửi');
+  h.id = 'robot'; h.tabIndex = -1; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = gs.type = 'button'; gs.hidden = true; gb.setAttribute('role', 'status'); x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; nutGui.type = 'button'; hoiD.hidden = true; hoiD.setAttribute('role', 'log'); const VD = 'Tìm nhà hoặc hỏi tôi, ví dụ: Tân Phú dưới 5 tỷ'; o.placeholder = VD; o.setAttribute('aria-label', 'Nhu cầu tìm nhà hoặc câu hỏi về metro'); hieu.setAttribute('role', 'status');
+  { const b = el('button', 'Nhà tôi có dính metro không?'); b.type = 'button'; b.onclick = () => { o.value = b.textContent; guiCau(); }; goiY.append(b); }
   ['Nhà dưới 3 tỷ', 'Tân Bình dưới 6 tỷ', 'Hẻm xe hơi dưới 8 tỷ', 'Thuê nhà dưới 15 triệu'].forEach(t => { const b = el('button', t); b.type = 'button'; b.onclick = () => { o.value = t; tim(); }; goiY.append(b); });
-  tren.append(td, x); duoi.append(xem); h.append(tren, o, el('p', 'Muốn được gọi lại thì ghi kèm số điện thoại. Tuấn Hào Nhà Đất sẽ nhận số và nhu cầu này khi bạn bấm nút. Không ghi số thì trang không gửi gì.', 'rieng'), gs, gb, goiY, hieu, kqD, duoi); document.body.append(h);
+  tren.append(td, x); duoi.append(xem); goD.append(o, nutGui); h.append(tren, hoiD, goD, el('p', 'Muốn được gọi lại thì ghi kèm số điện thoại rồi bấm nút gửi số. Câu hỏi khác do Gemini của Google trả lời giúp, trang bỏ số điện thoại ra trước khi chuyển đi.', 'rieng'), gs, gb, goiY, hieu, kqD, duoi); document.body.append(h);
   const the = n => {
     const a = el('a', null, 'cn'), c = el('div'); a.href = n.u; a.target = '_blank'; a.rel = 'noopener';
     if (n.i) { const i = el('img'); i.src = n.u + 'hinh/' + n.i; i.loading = 'lazy'; i.alt = ''; i.width = 96; i.height = 84; a.append(i); } else a.append(el('span', 'Chưa có hình', 'ko'));
@@ -67,21 +68,69 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
     dangGui = ''; veGui(T.doc(o.value)); gb.textContent = o.value.trim() === c ? bt : ''; return bt;
   };
   gs.onclick = gui;
+  // ---- hoi nha co dinh metro khong: robot hoi dia chi, tinh tren may khach (hoi-metro.js), moi nhan Zalo
+  const {taoHoi} = await import('/web/hoi-metro.js?v=' + ban), hoi = taoHoi({thuong, DS_CU, DS_MOI}), lopHoi = L.layerGroup().addTo(map); let dang = false, luot = 0;
+  const cuon = b => requestAnimationFrame(() => { h.scrollTop = Math.max(0, b.offsetTop - tren.offsetHeight - 8); });
+  const veDuong = v => {
+    lopHoi.clearLayers(); const q = {pane:'markerPane', interactive:false};
+    L.polyline(v.duong, {...q, color:'#fff', weight:11, opacity:.9}).addTo(lopHoi); L.polyline(v.duong, {...q, color:'#7a1fd1', weight:6}).addTo(lopHoi); L.polyline([v.tu, v.den], {...q, color:'#111', weight:3, dashArray:'4 6'}).addTo(lopHoi);
+    const n = el('button', `${v.ten}: gần nhất ${v.cach} ×`, 'nhanhoi'); n.type = 'button'; n.setAttribute('aria-label', 'Bỏ đường đang xem'); n.onclick = () => lopHoi.clearLayers();
+    L.marker([v.tu[0], L.latLngBounds(v.duong.flat()).extend(v.den).getCenter().lng], {icon:L.divIcon({className:'o', html:n, iconSize:null}), keyboard:false, zIndexOffset:2000}).addTo(lopHoi);
+    h.close(); moQH(false); map.fitBounds(L.latLngBounds(v.duong.flat()).extend(v.den), {paddingTopLeft:[40, 130], paddingBottomRight:[70, 150], maxZoom:GAN, animate:false});
+  };
+  const dap = (r, cau) => {
+    const b = el('div', null, 'bb'); r.chu.forEach(c => b.append(c.b ? el('b', c.b) : c.nho ? el('small', c.nho) : el('p', c)));
+    const sdt = T.doc(cau).sdt, day = el('div', null, 'nb'), nut1 = (t, f, c) => { const x = el('button', t, c); x.type = 'button'; x.onclick = f; return x; };
+    if (sdt) { const g = nut1('Gửi số ' + sdt + ' và câu hỏi cho Tuấn Hào', async () => { g.disabled = true; g.textContent = 'Đang gửi…'; try { await T.guiKhach({...T.doc(cau), gia:0, pn:0, thue:false, yeuCau:'Kiểm tra quy hoạch', diaChi:cau.replace(/(?:\+?84|0)(?:[ .-]?\d){9}/, '').trim().slice(0, 120)}, ['Khách hỏi robot trên bản đồ quy hoạch.', 'Câu hỏi: ' + cau, 'Số điện thoại: ' + sdt, 'Robot đã trả lời: ' + r.chu.map(c => c.b || c.nho || c).join(' ')].join('\n'), cau); g.textContent = 'Tuấn Hào đã nhận được'; } catch (e) { g.disabled = false; g.textContent = 'Chưa gửi được, bấm gửi lại'; } }, 'do'); day.append(g); }
+    if (!r.nut.some(n => n.zalo)) r.nut.push({zalo:1}); // cau nao cung moi khach ve Zalo
+    r.nut.forEach(n => {
+      if (n.zalo) { const a = el('a', 'Nhắn Zalo Tuấn Hào', 'zl'); a.href = 'https://zalo.me/0899507868'; a.target = '_blank'; a.rel = 'noopener'; day.append(a);
+        if (r.xong || r.ai) a.onclick = () => { navigator.clipboard?.writeText(r.ai ? `Chào Tuấn Hào Nhà Đất, tôi muốn hỏi: ${cau}` : `Chào Tuấn Hào Nhà Đất, nhờ kiểm tra chuyên sâu quy hoạch metro cho nhà: ${cau}`).then(() => bao('Đã chép sẵn câu hỏi. Vào Zalo bạn dán vào ô tin nhắn rồi gửi.', 7000)).catch(() => {}); }; }
+      else if (n.ve) day.append(nut1('Xem trên bản đồ', () => veDuong(n.ve)));
+      else if (n.lai) day.append(nut1('Hỏi địa chỉ khác', () => { o.value = ''; o.focus(); }));
+      else day.append(nut1(n.chon, () => n.lay ? noi(n.chon, async () => n.lay(), cau) : noi(n.hoi)));
+    });
+    if (day.childNodes.length) b.append(day); return b;
+  };
+  const truoc = []; let soLieu = ''; // may luot vua noi va ket qua metro gan nhat, de Gemini hieu cau hoi tiep
+  const traLoi = async c => {
+    let r = hoi.la(c, dang) ? await hoi.tra(c) : {mo:1};
+    if (r.mo) {
+      const k = T.doc(c), sl = [`Nguồn nhà trên trang: ${d.can.length} căn bán, ${d.thue.length} căn cho thuê.`];
+      if (T.coY(k)) { const x = T.tra(d, k).kq.ds.slice(0, 6); sl.push(x.length ? 'Căn gần với nhu cầu:\n' + x.map(n => `${n.t}. Giá: ${n.g}`).join('\n') : 'Chưa có căn nào hợp nhu cầu này.'); }
+      if (soLieu) sl.push('Kết quả đo metro vừa báo cho khách: ' + soLieu); if (hoi.hoiMetro(c)) sl.push(await hoi.tomTat());
+      try { r = {chu:(await T.hoiAI({cau:c, truoc:truoc.slice(-4), soLieu:sl.join('\n\n')})).split(/\n+/).filter(Boolean), nut:[{zalo:1}], ai:1}; }
+      catch (e) { r = {chu:['Câu này để Tuấn Hào Nhà Đất trả lời trực tiếp cho chính xác. Bạn nhắn Zalo giúp nhé.', 'Tôi cũng kiểm tra được nhà có gần metro không, bạn chỉ cần gửi số nhà, tên đường, phường, quận.'], nut:[{zalo:1}], ai:1}; }
+    }
+    return r;
+  };
+  const noi = async (cau, f, goc) => {
+    const l = ++luot, k = el('div', cau, 'kb'), cho = el('div', 'Đang kiểm tra…', 'bb'); hoiD.hidden = false; hoiD.append(k, cho); dang = true; o.value = ''; o.placeholder = 'Ví dụ: 272 Tôn Thất Hiệp, phường 12, quận 11'; tim(); cuon(k);
+    let b; try { const r = await (f ? f() : traLoi(cau)), chu = r.chu.map(c => c.b || c.nho || c).join(' '); truoc.push([goc || cau, chu]); if (r.xong) soLieu = chu; b = dap(r, goc || cau); } catch (e) { console.error(e); b = dap({chu:['Chưa tải được dữ liệu metro. Bạn kiểm tra mạng rồi gửi lại, hoặc nhắn Tuấn Hào giúp nhé.'], nut:[{zalo:1}]}, goc || cau); }
+    cho.replaceWith(b); if (l === luot) cuon(k); if (matchMedia('(hover:hover)').matches && h.open) o.focus({preventScroll:true});
+  };
+  const laNha = c => { // cau tim nha thi loc nha ngay, con lai robot tra loi
+    const k = T.doc(c), t = thuong(c); if (hoi.la(c, dang)) return false; if (/\b(vay|lai suat|tra gop|thu tuc|giay to|le phi|dong thue|cong chung|sang ten|phap ly|hoa hong|dat coc)\b/.test(t)) return false;
+    return T.coY(k) ? !!(k.gia || k.pn || !hoi.cauHoi(c)) : !!k.sdt && !/[a-z]{3}/.test(t);
+  };
+  const guiCau = () => { clearTimeout(cho); const c = o.value.trim(); if (c && !laNha(c)) { noi(c); return; } if (c) { dang = false; o.placeholder = VD; } tim(); o.blur(); };
+  nutGui.onclick = guiCau;
   const tim = () => {
-    const nc = o.value.trim(), k = T.doc(nc); kqD.replaceChildren(); tam = null; duoi.hidden = false; goiY.hidden = !!nc; veGui(k);
-    if (!nc) { hieu.textContent = 'Bạn cứ gõ như nhắn tin: khu vực, giá, số phòng ngủ. Nhà được lọc ngay khi bạn gõ.'; xem.textContent = `Xem tất cả ${ds.length} căn`; return; }
+    const nc = o.value.trim(), k = T.doc(nc); kqD.replaceChildren(); tam = null; duoi.hidden = false; goiY.hidden = !!nc; veGui(k); hieu.hidden = false; const nhaDay = nc && laNha(nc); hoiD.hidden = nhaDay || !hoiD.childNodes.length;
+    if (nc ? !nhaDay : dang) { gs.hidden = duoi.hidden = true; goiY.hidden = true; hieu.hidden = !nc; hieu.textContent = 'Bấm Gửi để robot trả lời.'; if (nc && hoi.la(nc, dang)) hoi.tai().catch(() => {}); return; }
+    if (!nc) { hieu.textContent = 'Bạn cứ gõ như nhắn tin: khu vực, giá, số phòng ngủ. Nhà được lọc ngay khi bạn gõ. Muốn biết nhà mình có dính metro không thì hỏi luôn ở đây.'; xem.textContent = `Xem tất cả ${ds.length} căn`; return; }
     if (!T.coY(k)) { hieu.textContent = k.sdt ? 'Bạn ghi thêm khu vực hoặc giá để robot lọc nhà luôn.' : 'Robot chưa hiểu. Bạn ghi thêm khu vực hoặc giá, ví dụ: Tân Bình dưới 6 tỷ.'; duoi.hidden = true; return; }
     const {kq} = T.tra(d, k), chu = T.yNghia(k).join(', ');
     hieu.textContent = chu + '. ' + (!kq.ds.length ? 'Chưa có căn nào hợp.' : k.gia ? T.noi(kq, k.gia, k.thue) : kq.khac ? `Ở ${kq.khac} chưa có căn hợp, đây là các căn ở khu khác.` : `Có ${kq.ds.length} căn.`);
     if (!kq.ds.length) { const z = el('a', 'Nhắn Zalo nhờ tìm', 'nt'), g = el('button', 'Gửi yêu cầu tìm nhà', 'nt v'); z.href = 'https://zalo.me/0899507868'; z.target = '_blank'; z.rel = 'noopener'; g.type = 'button'; g.onclick = () => { h.close(); document.querySelector('#nhap').click(); }; kqD.append(z, g); duoi.hidden = true; return; }
-    let i = 0; const them = el('button', 'Xem thêm', 'nt v'); them.type = 'button'; them.onclick = () => { const c = kq.ds.slice(i, i += 10).map(the); them.before(...c); if (i > 10) c[0]?.focus(); them.hidden = i >= kq.ds.length; }; kqD.append(them); them.onclick();
+    let i = 0; const them = el('button', 'Xem thêm', 'nt v'); them.type = 'button'; them.onclick = () => { const c = kq.ds.slice(i, i += 10).map(the); them.before(...c); if (i > 10) c[0]?.focus(); them.hidden = i >= kq.ds.length; }; const zl = el('a', 'Nhắn Zalo Tuấn Hào tư vấn căn phù hợp', 'nt'); zl.href = 'https://zalo.me/0899507868'; zl.target = '_blank'; zl.rel = 'noopener'; kqD.append(them, zl); them.onclick();
     tam = {co:new Set(kq.ds.map(n => n.k).filter(y => theoK.has(y))), chu, nc:nc.replace(/(?:\+?84|0)(?:[ .-]?\d){9}/, '').trim()}; duoi.hidden = !tam.co.size; xem.textContent = `Xem ${tam.co.size} căn trên bản đồ`;
   };
   let cho; o.oninput = () => { clearTimeout(cho); cho = setTimeout(tim, 250); };
-  o.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); clearTimeout(cho); tim(); o.blur(); } };
+  o.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); guiCau(); } };
   x.onclick = () => h.close(); h.onclick = e => { if (e.target === h) h.close(); };
   xem.onclick = () => {
-    clearTimeout(cho); tim(); if (o.value.trim() && !tam) return; gui().then(t => t && bao(t, 7000)); bl.xoa(); loc = tam; if (tam) nho('nhu_cau', JSON.stringify({nc:tam.nc})); h.close(); moQH(false); xemHet();
+    clearTimeout(cho); dang = false; tim(); if (o.value.trim() && !tam) return; gui().then(t => t && bao(t, 7000)); bl.xoa(); loc = tam; if (tam) nho('nhu_cau', JSON.stringify({nc:tam.nc})); h.close(); moQH(false); xemHet();
   };
   window.moNhuCau = moi => { if (moi && !loc) { o.value = ''; try { o.value = JSON.parse(nho('nhu_cau'))?.nc || ''; } catch (e) {} } tim(); h.showModal(); h.scrollTop = 0; if (matchMedia('(hover:hover)').matches) { o.focus(); o.select(); } else h.focus(); };
   document.body.append(el('div', null, 'noi2')); await nap('/web/bot.js?v=' + ban);

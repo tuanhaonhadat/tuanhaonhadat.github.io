@@ -89,10 +89,15 @@ const MAY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.orig
 const guiKhach = async (k, tin, nc) => {
   let ma = ''; try { ma = localStorage.getItem('ma_khach') || ''; } catch (e) {}
   if (!ma) { ma = 'KHACH' + [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase(); try { localStorage.setItem('ma_khach', ma); } catch (e) {} }
-  const a = { yeu_cau: k.thue ? 'Tìm thuê nhà' : 'Tìm mua nhà', dia_chi: k.tenq.join(', ') || nc.slice(0, 80), mo_ta: tin, sdt_dau_chu: k.sdt, [k.thue ? 'gia_thue' : 'gia_ty']: k.gia ? +(k.gia / (k.thue ? 1e6 : 1e9)).toFixed(3) : '', so_phong_ngu: k.pn || '' };
+  const a = { yeu_cau: k.yeuCau || (k.thue ? 'Tìm thuê nhà' : 'Tìm mua nhà'), dia_chi: k.diaChi || k.tenq.join(', ') || nc.slice(0, 80), mo_ta: tin, sdt_dau_chu: k.sdt, [k.thue ? 'gia_thue' : 'gia_ty']: k.gia ? +(k.gia / (k.thue ? 1e6 : 1e9)).toFixed(3) : '', so_phong_ngu: k.pn || '' };
   const r = await (await fetch(MAY, { method: 'POST', credentials: 'omit', keepalive: true, body: JSON.stringify({ ten: 'themNha', ma, a: [a] }) })).json(); if (r.loi) throw Error(r.loi);
 };
-window.TimNha = { doc, yNghia, coY, loc, tra, noi, guiKhach }; // ban do cua khach (khach-nha.js) dung chung
+// Hoi Gemini qua may chu (ham hoiRobot trong Code.gs). Khoa nam tren may chu, khong bao gio de o trang
+const hoiAI = async o => {
+  let ma = ''; try { ma = sessionStorage.getItem('ma_hoi') || ''; if (!ma) sessionStorage.setItem('ma_hoi', ma = crypto.randomUUID().replace(/-/g, '')); } catch (e) {}
+  const r = await (await fetch(MAY, { method: 'POST', credentials: 'omit', signal: AbortSignal.timeout ? AbortSignal.timeout(35000) : undefined, body: JSON.stringify({ ten: 'hoiRobot', ma, a: [o] }) })).json(); if (r.loi || !r.ok?.chu) throw Error(r.loi || 'rong'); return r.ok.chu;
+};
+window.TimNha = { doc, yNghia, coY, loc, tra, noi, guiKhach, hoiAI }; // ban do cua khach (khach-nha.js) dung chung
 const muc = $('#dexuat'), h = $('#nhucau');
 if (muc && h?.showModal && h.querySelector('form')?.nc) {
   const f = h.querySelector('form'), xong = h.querySelector('[data-xong]'), khung = muc.querySelector('[data-ds]'), loi = f.querySelector('[role=alert]'), hieu = f.querySelector('[data-hieu]'), ZALO = xong.querySelector('[data-zalo]').href;
