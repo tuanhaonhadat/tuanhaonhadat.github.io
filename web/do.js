@@ -1,7 +1,7 @@
 // Do muc khach quan tam tren trang cong khai: an danh, khong luu ten, so dien thoai, dia chi mang. Dia chi nhan so lieu: MAY_DO (de trong thi khong gui gi)
 // Moi dong gui: [ma can, the hien tren man hinh, bam vao the, xem trang can, bam xem gia, bam goi hoac Zalo, so giay o lai]. Moi nguoi moi can chi tinh 1 lan mot ngay (tru so giay)
 (() => {
-const MAY_DO = '';
+const MAY_DO = 'https://script.google.com/macros/s/AKfycbwcoTARU8x9L-eAONOQAyhTvhoRJKf0ujtdj9NB5Aihv7d93uwe185fNFhplrKxzbbE/exec';
 const kho = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
 const phien = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; };
 // khach tu dau toi: link dang bai co ?tu=facebook; khong co thi doan theo trang gioi thieu
