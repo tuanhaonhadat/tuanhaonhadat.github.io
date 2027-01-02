@@ -98,7 +98,9 @@ exec((W/'trang-chinh.py').read_text(encoding='utf8'))
 exec((W/'trang-can.py').read_text(encoding='utf8'))
 (K/'web/bieu-tuong.svg').write_text(LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#c91f2b'),encoding='utf8')
 # danh sach gon cho de-xuat.js: chi nhung gi da hien tren the nha, gia la khoang
-(K/'web/nha.json').write_text(json.dumps({'quan':{q:QUAN[q] for q in QUAN if any(n['quan']==q and LOAI[n['loai']][2]=='bán' for n in NHA)},'can':[{'k':n['k'],'u':f"/{n['loai']}/{n['quan']}/{n['slug']}/",'t':n['ten'],'o':n['noi'],'q':n['quan'],'y':n['ty'],'g':n['gia'],'d':n['dt'],'a':n['tang'],'p':int(n['pn'] or 0),'x':int(str(n['xe']).startswith('Xe hơi') or 'mặt tiền' in str(n['nhan']).lower()),'n':n['nhan'],'h':int(n['hot']>0),'i':n['h'][0]['f'] if n['h'] else ''} for n in NHA if LOAI[n['loai']][2]=='bán']},ensure_ascii=False,separators=(',',':')),encoding='utf8',newline='\n')
+gon=lambda n:{'k':n['k'],'u':f"/{n['loai']}/{n['quan']}/{n['slug']}/",'t':n['ten'],'o':n['noi'],'q':n['quan'],'y':n['ty'],'g':n['gia'],'d':n['dt'],'a':n['tang'],'p':int(n['pn'] or 0),'x':int(str(n['xe']).startswith('Xe hơi') or 'mặt tiền' in str(n['nhan']).lower()),'n':n['nhan'],'h':int(n['hot']>0),'i':n['h'][0]['f'] if n['h'] else ''}
+nhom=lambda c:[n for n in NHA if LOAI[n['loai']][2]==c];khu=lambda ds:{q:QUAN[q] for q in QUAN if any(n['quan']==q for n in ds)}
+(K/'web/nha.json').write_text(json.dumps({'quan':khu(nhom('bán')),'can':[gon(n) for n in nhom('bán')],'quanthue':khu(nhom('cho thuê')),'thue':[gon(n) for n in nhom('cho thuê')]},ensure_ascii=False,separators=(',',':')),encoding='utf8',newline='\n')
 MAP.sort(key=lambda u:(u[0]!='/trangchu/',u))
 (K/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{G+u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in MAP)+'</urlset>\n',encoding='utf8',newline='\n')
 print(len(MAP),'trang trong sitemap')
