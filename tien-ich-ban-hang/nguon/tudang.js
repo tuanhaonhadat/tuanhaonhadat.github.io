@@ -102,8 +102,9 @@ const chotot = {
     ghi('Tiêu đề', await dat(timO(['tieu de tin dang', 'tieu de']), ngan(t.tieuDe, 50)), true, t.tieuDe); ghi('Giá', await dat(timO([t.thue ? 'gia thue' : 'gia ban', 'gia']), t.gia)); ghi('Mô tả', await dat(timO(['mo ta'], x => x.tagName === 'TEXTAREA'), chu(t.moTa).slice(0, 1500)), true, t.moTa); await cho(4000);
   },
   async diaChi(t) {
-    if (!t.duong || !t.quan || !t.phuong) return false; const g = [...document.querySelectorAll('textarea,input')].find(x => thay(x) && /^chon dia chi$/.test(goc(x.placeholder))) || [...document.querySelectorAll('div,span,p')].filter(x => thay(x) && goc(x.textContent) === 'dia chi').pop(); if (!g) return false;
-    if (g.value) return true; g.click(); const co = await doi(() => [...document.querySelectorAll('[role=combobox]')].some(x => goc(x.textContent).startsWith('tinh, thanh pho')), 5000); if (!co) return false;
+    if (!t.duong || !t.quan || !t.phuong) return false; const g = await doi(() => [...document.querySelectorAll('textarea,input')].find(x => thay(x) && /^chon dia chi$/.test(goc(x.placeholder))), 6000); if (!g) return false;
+    if (g.value) return true; const mo0 = () => [...document.querySelectorAll('[role=combobox]')].some(x => thay(x) && goc(x.textContent).startsWith('tinh, thanh pho'));
+    for (let i = 0; i < 4 && !mo0(); i++) { const k = [...document.querySelectorAll('div,span,p,label')].filter(x => thay(x) && /^dia chi$/.test(goc(x.textContent))).pop(); (i % 2 ? g : k || g).click(); await doi(mo0, 2500); } if (!mo0()) return false; // form vua hien thi bam lan dau co khi chua an
     const mo = async (ten, khop, go) => {
       const e = await doi(() => [...document.querySelectorAll('[role=combobox]')].filter(x => thay(x) && goc(x.textContent).startsWith(ten)).pop(), 4000); if (!e) return false; const cu = new Set(document.querySelectorAll('body *')), i = e.querySelector('input'); (i || e).focus(); bam(e); await cho(500); if (go && i) await dien(i, go);
       const m = await doi(() => [...document.querySelectorAll(go ? '[role=menuitem],li' : 'body *')].filter(x => !cu.has(x) && thay(x) && (go || !x.childElementCount) && khop((x.innerText || '').trim())).sort((a, b) => goc(a.innerText).includes(goc(t.phuong) + ',') - goc(b.innerText).includes(goc(t.phuong) + ',')).pop(), 6000); if (!m) return false; bam(m); await cho(900); return true;
