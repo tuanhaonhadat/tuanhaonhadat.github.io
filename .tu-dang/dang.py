@@ -40,20 +40,20 @@ vet=lambda h:hashlib.sha256(repr(CHE[h]).encode()).hexdigest()[:8] if h in CHE e
 BAN=int(re.search(r'BAN=(\d+)',(T/'anh.py').read_text(encoding='utf8'))[1])
 LAI=5 # can lam hinh tu ban nay tro di thi giu nguyen hinh cu; cach xu ly moi chi ap dung cho can, hinh nhap sau (chu trang yeu cau 02/01/2027)
 # Diem khach quan tam 0-100 tu so lieu an danh 30 ngay (web/do.js, thong-ke.gs). 6 gio cham lai mot lan; loi thi giu diem cu
-def cham(can):
+def cham(can,them={}):
     # them vao moi can mot it luot o muc trung binh cua ca trang, de can moi co vai luot khong vot len dau
     S=[sum(a[i] for a in can.values()) for i in range(6)];tl=lambda t,m,mac:(S[t]/S[m]) if S[m]>=50 and S[t] else mac
-    tb=(tl(1,0,.04),tl(3,2,.08),tl(4,2,.04),tl(5,2,40.));ra={}
+    tb=(tl(1,0,.04),tl(3,2,.08),tl(4,2,.04),tl(5,2,40.));CS=sum(a[0] for a in them.values());tc=CS/S[2] if S[2]>=50 and CS else .02;ra={}
     for k,(hien,bam,xem,gia,goi,giay) in can.items():
         if xem<15: continue # chua du luot thi chua cham
-        r=((bam+20*tb[0])/(hien+20)/tb[0],(gia+10*tb[1])/(xem+10)/tb[1],(goi+10*tb[2])/(xem+10)/tb[2],(giay+10*tb[3])/(xem+10)/tb[3])
-        ra[k]=round(sum(w*min(x,2)/2 for w,x in zip((20,30,35,15),r))) # trung binh ca trang = 50
+        r=((bam+20*tb[0])/(hien+20)/tb[0],(gia+10*tb[1])/(xem+10)/tb[1],(goi+10*tb[2])/(xem+10)/tb[2],(giay+10*tb[3])/(xem+10)/tb[3],(them.get(k,[0])[0]+10*tc)/(xem+10)/tc)
+        ra[k]=round(sum(w*min(x,2)/2 for w,x in zip((15,26,32,12,15),r))) # trung binh ca trang = 50
     return ra
 def quan_tam(co):
     f=T/'quan-tam.json';cu=json.loads(f.read_text(encoding='utf8')) if f.exists() else {'gio':0,'diem':{}}
     u=re.search(r"MAY_DO = '([^']*)'",(K/'web/do.js').read_text(encoding='utf8'))[1]
     if not u or time.time()-cu['gio']<6*3600: return
-    try: can=json.load(urllib.request.urlopen(u,timeout=60))['can'];d=cham({k:a for k,a in can.items() if k in co and len(a)==6})
+    try: g=json.load(urllib.request.urlopen(u,timeout=60));can=g['can'];d=cham({k:a for k,a in can.items() if k in co and len(a)==6},{k:a for k,a in g.get('them',{}).items() if k in co})
     except Exception as x: print('khong lay duoc so lieu quan tam:',type(x).__name__);return
     if d!=cu['diem']: f.write_text(json.dumps({'gio':int(time.time()),'diem':d},indent=0),encoding='utf8',newline='\n');print('cham quan tam',len(d),'can')
 def chay():

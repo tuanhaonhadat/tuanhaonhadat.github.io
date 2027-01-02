@@ -768,6 +768,25 @@ const cungTin = (c, n) => { const dc = soNhaGiau(n); return !!dc && c.matin === 
 // Can vua nhap chua co trang: 30 giay hoi lai mot lan, toi da 45 phut, co trang thi hien ngay khong can tai lai admin
 const timTrang = async (n, moi) => [...(await layCan(moi)).values()].find(c => cungTin(c, n));
 const choTrang = (n, o, xong) => { let lan = 0; const hoi = () => setTimeout(async () => { if (!o.isConnected || ++lan > 90) return; const c = document.hidden ? null : await timTrang(n, true); c ? xong(c) : hoi(); }, 30000); hoi(); };
+// Muc khach quan tam mot can trong 30 ngay: viec nao cho thay khach that long hon thi nhieu diem hon
+const quanTam = (g, k, bl) => {
+  const s = g?.can?.[k] || [0, 0, 0, 0, 0, 0], t = g?.them?.[k] || [0, 0, 0, 0], b = bl.filter(y => y.k === k).length, diem = s[2] + t[1] + 3 * t[2] + 3 * b + 4 * s[3] + 5 * t[0] + 8 * s[4];
+  const chu = [[s[2], 'lượt xem'], [t[1], 'xem hình lớn'], [t[2], 'tính vay'], [s[3], 'hỏi giá'], [t[0], 'chia sẻ cho người thân'], [s[4], 'gọi hoặc Zalo'], [b, 'bình luận']].filter(x => x[0]).map(x => x.join(' ')).join(', ');
+  return {diem, muc: diem >= 30 ? 'Rất quan tâm' : diem >= 10 ? 'Quan tâm' : 'Mới xem qua', chu: chu + (s[2] ? `. Mỗi lượt ở lại trung bình ${Math.round(s[5] / s[2])} giây` : '') + (t[3] ? `. Tổng cộng ${t[3]} lần bấm` : '') + '.'};
+};
+function bangQuan() { // admin: xep can theo muc khach quan tam
+  const o = el('div', null, 'klq'), p = el('p', 'Đang lấy số liệu…'); o.append(p);
+  (async () => {
+    khoDo = null; const [g, m, bl] = await Promise.all([layDo(), layCan(), layBl()]); binhLuan = bl; if (!g) { p.textContent = 'Chưa lấy được số liệu, bạn mở lại mục này sau ít phút.'; return; }
+    const ds = nha.map(n => { const c = [...m.values()].find(c => cungTin(c, n)); return c && {n, ...quanTam(g, c.k, bl)}; }).filter(x => x && x.diem).sort((a, b) => b.diem - a.diem), q = g.nguon || {};
+    p.textContent = ds.length ? `30 ngày qua có ${ds.length} căn được khách mở xem. Căn khách quan tâm nhiều nằm trên.` : 'Chưa có khách nào mở xem trong 30 ngày qua.';
+    const ten = {facebook:'Facebook', zalo:'Zalo', tiktok:'TikTok', youtube:'YouTube', google:'Google', chiase:'Người thân chia sẻ', khac:'Vào thẳng hoặc nơi khác'}, ng = Object.entries(q).filter(x => x[1][0]).sort((a, b) => b[1][0] - a[1][0]).map(([k, v]) => `${ten[k] || k} ${v[0]}`).join(', ');
+    if (ng) o.append(el('p', 'Lượt xem đến từ: ' + ng + '.'));
+    ds.slice(0, 60).forEach(x => { const d = el('div', null, 'can'); d.append(nutBam(tenGon(x.n), () => toiCan(x.n), 'ten'), el('b', `${x.muc}, ${x.diem} điểm`), el('p', x.chu)); o.append(d); });
+    o.append(el('p', 'Cách tính điểm: mỗi lượt xem và xem hình lớn 1 điểm, tính vay và bình luận 3, hỏi giá 4, chia sẻ 5, gọi hoặc Zalo 8. Một khách làm cùng một việc nhiều lần trong ngày chỉ tính một lần. Máy của admin và agent không tính.'));
+  })();
+  return [o];
+}
 const layBl = () => fetch('/web/do.js').then(r => r.text()).then(t => { const u = (t.match(/MAY_DO = '([^']+)'/) || [])[1]; return u ? fetch(u + '?bl=1', {credentials:'omit'}).then(r => r.json()).then(g => g.bl || []) : []; }).catch(() => []);
 const dongBl = (b, them) => { const d = el('div', null, 'bl'); d.append(el('b', b.ten || 'Khách xem nhà'), el('span', [b.y, b.ngay.split('-').reverse().join('/')].filter(Boolean).join(', '))); if (b.nd) d.append(el('p', b.nd)); if (them) d.append(them); return d; };
 let binhLuan = null;
@@ -788,7 +807,7 @@ function khungLink(n) {
     const c = await timTrang(n) || (p.textContent = 'Đang chờ tạo trang cho khách, thường vài phút, chậm nhất khoảng 30 phút. Có trang là link tự hiện ở đây.', await new Promise(r => choTrang(n, p, r))), k = c.k;
     p.textContent = 'Bấm đúng kênh bạn sắp đăng để chép link, sau này biết khách tới từ đâu.';
     [['Facebook', 'facebook'], ['Zalo', 'zalo'], ['TikTok', 'tiktok'], ['YouTube', 'youtube']].forEach(([ten, tu]) => h.append(nutBam(ten, () => { const u = `https://tuanhaonhadat.github.io/${c.loai}/${c.quan}/${c.slug}/?tu=${tu}`; navigator.clipboard ? navigator.clipboard.writeText(u).then(() => bao('Đã chép link ' + ten + ', dán vào bài đăng'), () => bao('Chưa chép được: ' + u, 15000)) : bao(u, 15000); })));
-    const s = (await layDo())?.can?.[k]; if (s) d.append(el('p', `30 ngày qua: ${s[2]} lượt xem, ${s[3]} lần bấm xem giá, ${s[4]} lần gọi hoặc Zalo, trung bình ở lại ${s[2] ? Math.round(s[5] / s[2]) : 0} giây.`, 'so'));
+    const g = await layDo(), qt = g && quanTam(g, k, binhLuan ||= await layBl()); if (qt?.diem) d.append(el('p', `30 ngày qua, ${qt.muc.toLowerCase()} (${qt.diem} điểm): ${qt.chu}`, 'so'));
     (binhLuan ||= await layBl()).filter(y => y.k === k).forEach(y => d.append(dongBl(y)));
   })();
   return [d];
@@ -1377,7 +1396,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-30';
+const BAN = '20270103-31';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1624,12 +1643,13 @@ function veBangCho() {
   h.append(el('h2', ad ? 'Quản trị' : KHACH ? 'Tin của tôi' : mucCho === 'khach' ? 'Tìm nhà cho khách' : mucCho === 'nhac' ? 'Nhắc gọi chủ nhà' : 'Hàng chờ duyệt của tôi'), x); const o = [h];
   if (ad) {
     const t = el('div', null, 'tab');
-    [['tin', `Chờ duyệt (${cho.length})`], ['khach', 'Tìm cho khách'], ['nhac', `Gọi chủ (${soCanGoi()})`], ['phuong', 'Phường'], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); ndTai(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
+    [['tin', `Chờ duyệt (${cho.length})`], ['khach', 'Tìm cho khách'], ['nhac', `Gọi chủ (${soCanGoi()})`], ['quan', 'Khách quan tâm'], ['phuong', 'Phường'], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); ndTai(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
     o.push(t);
   }
   if (mucCho === 'khach' && !KHACH) o.push(...bangKhach());
   else if (mucCho === 'nhac') o.push(...bangNhac());
   else if (ad && mucCho === 'nguoi') o.push(...bangNguoi());
+  else if (ad && mucCho === 'quan') o.push(...bangQuan());
   else if (ad && mucCho === 'phuong') o.push(...bangPhuong());
   else if (!cho.length) o.push(el('p', ad ? 'Không có tin nào chờ duyệt.' : KHACH ? 'Bạn chưa gửi tin nào.' : quyen === 'admin' ? 'Bạn không có hàng nào chờ duyệt. Hàng nhập bằng mã admin lên bản đồ ngay.' : 'Bạn không có hàng nào chờ duyệt.'));
   else cho.slice().reverse().forEach(n => {

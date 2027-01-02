@@ -214,6 +214,7 @@ body[data-trang=user] #cho{bottom:190px}
 .anh label{background:#fff!important;border:2px dashed #8b9297!important}
 .anh label:focus-within{outline:3px solid #1a73e8}
 .anh input{position:absolute;width:1px;height:1px;opacity:0}
+.klq .can b{display:block;margin:2px 0}
 #xemanh{position:fixed;inset:0;z-index:1300;background:#000e;display:grid;place-items:center;overflow:auto}
 #xemanh img{max-width:100vw;max-height:100vh;cursor:zoom-in}
 #xemanh:not(.to){touch-action:pan-y pinch-zoom;overflow-x:hidden}#xemanh img{user-select:none;-webkit-user-drag:none}#xemanh .so{position:fixed;top:22px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:99px;background:#000a;color:#fff;font-weight:700;font-size:15px;pointer-events:none}#xemanh.to{place-items:start}#xemanh.to img{max-width:none;max-height:none;width:max(180vw,1400px);cursor:zoom-out}
