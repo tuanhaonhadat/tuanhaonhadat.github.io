@@ -19,10 +19,10 @@ function timO(ten, loc = () => true, goc0 = document) { // ten: danh sach ten co
 async function dien(e, v) {
   v = String(v); e.focus(); await cho(60);
   if (e.isContentEditable) {
-    const s = getSelection(); s.selectAllChildren(e); await cho(30);
+    const s = getSelection(); s.selectAllChildren(e); await cho(150);
     const d = new DataTransfer(); d.setData('text/plain', v);
-    if (!document.execCommand('insertText', false, v)) e.dispatchEvent(new ClipboardEvent('paste', {clipboardData: d, bubbles: true, cancelable: true}));
-    await cho(250); return goc(e.innerText).slice(0, 20) === goc(v).slice(0, 20) || goc(e.innerText).includes(goc(v.split('\n')[0]).slice(0, 20));
+    if (e.dispatchEvent(new ClipboardEvent('paste', {clipboardData: d, bubbles: true, cancelable: true}))) document.execCommand('insertText', false, v); // dan truoc: chen thang thi Facebook mat xuong dong
+    await cho(600); return goc(e.innerText).slice(0, 20) === goc(v).slice(0, 20) || goc(e.innerText).includes(goc(v.split('\n')[0]).slice(0, 20));
   }
   const dat = Object.getOwnPropertyDescriptor(e.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set;
   dat.call(e, v); e.dispatchEvent(new InputEvent('input', {bubbles: true, inputType: 'insertText', data: v})); e.dispatchEvent(new Event('change', {bubbles: true})); await cho(200);

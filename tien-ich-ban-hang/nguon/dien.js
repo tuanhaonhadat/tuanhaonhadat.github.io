@@ -19,7 +19,8 @@ function keHoach(t) { // [ten viec, cac ten o co the gap, gia tri, 'chon' neu la
     ['Số tầng', ['tong so tang'], t.tang && so(t.tang)], ['Tiêu đề', ['tieu de tin dang', 'tieu de'], t.tieuDe.slice(0, 50)], ['Giá', ['gia ban', 'gia thue', 'gia'], t.gia], ['Mô tả', ['mo ta'], t.moTa.slice(0, 1500)]];
   return [
     [t.thue ? 'Cho thuê' : 'Bán', [`#lcp-listing-type-block [data-tracking-label="type=${t.thue ? 'Rent' : 'Sell'}"]`], 1, 'bam'],
-    ['Diện tích', ['#lcp-acreage-input', 'dien tich'], t.dt && so(t.dt)], ['Giá', ['#lcp-price-input', 'muc gia', 'gia'], t.gia], ['Phòng ngủ', ['#lcp-bedroom-input'], t.pn, 'dem'], ['Phòng tắm', ['#lcp-bathroom-input'], t.wc, 'dem'],
+    ['Loại BĐS: Nhà riêng (đổi nếu là nhà mặt phố)', ['#lcp-category-input'], ['Nhà riêng'], 'chon'],
+    ['Diện tích', ['#lcp-acreage-input', 'dien tich'], t.dt && so(t.dt)], ['Giá', ['#lcp-price-input', 'muc gia', 'gia'], t.gia], ['Phòng ngủ', ['#lcp-bedroom-input'], t.pn, 'dem'], ['Phòng tắm', ['#lcp-bathroom-input'], t.wc, 'dem'], ['Số tầng', ['#lcp-floor-input'], t.tang, 'dem'],
     ['Tiêu đề', ['#lcp-title-input textarea', 'tieu de'], t.tieuDe.slice(0, 99)], ['Mô tả', ['#lcp-description-input textarea', 'mo ta'], t.moTa]];
 }
 const daMo = () => NOI === 'bds' ? !!document.querySelector('#lcp-acreage-input') : NOI === 'chotot' && !!timO(['dien tich dat']); // form da hien: khong bam lai Ban/Cho thue keo mat phan da nhap
@@ -35,7 +36,7 @@ async function lam(o, gt, kieu) { // tra ve true khi da dien, 0 khi khong can nh
     const n = [...e.querySelectorAll('button')].filter(thay); if (n.length !== 2) return false; const h = n[1].previousElementSibling, doc = () => +(h?.querySelector?.('input')?.value ?? h?.textContent ?? NaN);
     for (let i = 0; i < 20 && doc() < gt; i++) { n[1].click(); await cho(120); } return doc() === +gt;
   }
-  if (kieu === 'chon') return chon(e, gt);
+  if (kieu === 'chon') { if (e.id === 'lcp-category-input' && e.value) return true; const r = await chon(e, gt); if (e.id === 'lcp-category-input') await doi(() => document.querySelector('#lcp-title-input'), 4000); return r; }
   if (kieu === 'dt') return dien(e, Math.round(gt * (TH.nhan(e).some(x => /foot|feet/.test(x)) ? 10.7639 : 1))); // Facebook tinh theo foot vuong
   return dien(e, gt);
 }
@@ -56,7 +57,7 @@ function moKhung(v) {
   if (NOI === 'nhom') {
     B.nut('Điền vào bài viết', async () => {
       ds.replaceChildren(); let o = oTin();
-      if (!o) { const m = [...document.querySelectorAll('[role=button]')].find(x => thay(x) && !x.closest('[role=article]') && /^(ban viet gi di|viet gi do|write something|ban dang nghi gi|tao bai viet)/.test(goc(x.textContent))); if (m) { m.click(); o = await doi(oTin, 6000); } }
+      if (!o) { const m = await doi(() => [...document.querySelectorAll('[role=button]')].find(x => thay(x) && !x.closest('[role=article]') && /^(ban viet gi di|viet gi do|write something|ban dang nghi gi|tao bai viet)/.test(goc(x.textContent))), 5000); if (m) { m.click(); o = await doi(oTin, 6000); } }
       if (!o) return bao('Chưa thấy khung soạn bài. Bạn bấm vào ô "Bạn viết gì đi…" của nhóm rồi bấm lại nút này.', 1);
       dong('Nội dung', await dien(o.e, toanVan()), toanVan());
       if (v.anh.length && !ganHinh(v.anh, o.d)) { const a = [...o.d.querySelectorAll('[role=button]')].find(x => /^(anh\/video|photo\/video)/.test(goc(x.getAttribute('aria-label') || ''))); if (a) { a.click(); await cho(900); } dong(`${v.anh.length} hình`, ganHinh(v.anh, o.d)); } else if (v.anh.length) dong(`${v.anh.length} hình`, 1);
@@ -87,7 +88,7 @@ function moKhung(v) {
       for (const [ten, o, gt, kieu] of kh) { let ok = false; try { ok = await lam(o, gt, kieu); } catch (e) {} if (ok === 0) continue; duoc += ok; dong(ten, ok, kieu && kieu !== 'dt' ? '' : String(gt)); }
       if (NOI === 'fb' && !t.thue) dong('Hạng mục và Tình trạng (bạn tự chọn)', false);
       if (NOI === 'chotot') dong('Loại hình (bạn tự chọn)', false);
-      if (NOI === 'bds' && !daMo()) { ds.replaceChildren(); return bao('Bạn chọn Địa chỉ và Loại BĐS để trang hiện tiếp các ô, rồi bấm lại nút này.' + (t.phuong ? ` Khu vực: ${[t.phuong, t.quan].filter(Boolean).join(', ')}.` : '')); }
+      if (NOI === 'bds' && !daMo() && document.querySelector('#lcp-listing-type-block')) { ds.replaceChildren(); return bao('Bạn chọn Địa chỉ để trang hiện tiếp các ô, rồi bấm lại nút này.' + (t.phuong ? ` Khu vực: ${[t.phuong, t.quan].filter(Boolean).join(', ')}.` : '')); }
       await hinh();
       const noi = [t.phuong, t.quan].filter(Boolean).join(', '); if (noi) dong('Khu vực: ' + noi + ' (bạn tự chọn)', false, noi);
       bao(duoc ? 'Mục có dấu ✓ đã điền. Mục còn lại bạn bấm Chép rồi dán. Xem lại tất cả rồi tự bấm Đăng.' : NOI === 'fb' ? 'Chưa thấy ô nào. Mở trang Tạo bài niêm yết nhà, chờ hiện form rồi bấm lại.' : 'Chưa thấy ô nào. Đăng nhập, chọn danh mục Nhà ở để hiện form rồi bấm lại. Trang chia nhiều bước thì mỗi bước bấm một lần.', !duoc);
