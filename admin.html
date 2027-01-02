@@ -372,7 +372,7 @@ const NHAN = {ma_can:'Mã căn', loai_tin:'Loại', tt:'Trạng thái', don_gia:
 // Loc gia cho thue, tinh bang trieu moi thang
 const KHOANG_THUE = [['Tất cả', 0, 1e9], ['Dưới 5 triệu', 0, 5], ['5–10 triệu', 5, 10], ['10–15 triệu', 10, 15], ['15–20 triệu', 15, 20], ['20–30 triệu', 20, 30], ['30–50 triệu', 30, 50], ['50–100 triệu', 50, 100], ['Từ 100 triệu', 100, 1e9]];
 const laThue = n => String(n.loai_tin || '').normalize('NFC').trim() === 'Cho thuê';
-let loaiXem = ''; const dsKhoang = () => loaiXem === 'Cho thuê' ? KHOANG_THUE : KHOANG;
+let loaiXem = ''; const dungLoai = n => !loaiXem || (loaiXem === 'Hot' ? n.tt === 'Hot' : laThue(n) === (loaiXem === 'Cho thuê')); const dsKhoang = () => loaiXem === 'Cho thuê' ? KHOANG_THUE : KHOANG;
 const LOAI = [['so', 'Hình sổ'], ['nha', 'Hình nhà'], ['quy_hoach', 'Hình quy hoạch']];
 const BAN_KINH = 1700; // met
 // Loc tu - den: [cot trong Sheet, nhan]
@@ -428,7 +428,7 @@ function el(ten, chu, cls) { const e = document.createElement(ten); if (chu != n
 const giaChu = n => n.gia_hien_thi || (laThue(n) ? String(n.gia_thue).replace('.', ',') + ' triệu/tháng' : String(n.gia_ty).replace('.', ',') + ' tỷ');
 
 function veLoc() {
-  const lx = el('select'); lx.setAttribute('aria-label', 'Loại hàng'); [['', 'Bán và cho thuê'], ['Bán', 'Nhà bán'], ['Cho thuê', 'Cho thuê']].forEach(([v, t]) => lx.add(new Option(t, v))); lx.value = loaiXem;
+  const lx = el('select'); lx.setAttribute('aria-label', 'Loại hàng'); [['', 'Bán và cho thuê'], ['Bán', 'Nhà bán'], ['Cho thuê', 'Cho thuê'], ['Hot', 'Căn Hot']].forEach(([v, t]) => lx.add(new Option(t, v))); lx.value = loaiXem;
   lx.onchange = () => { loaiXem = lx.value; khoang = 0; trangThai = ''; if (dangChon) dong(); veLoc(); $('loc').scrollLeft = 0; ve(); xemHet(); };
   $('loc').replaceChildren(lx, ...dsKhoang().map((k, i) => {
     const b = el('button', k[0]); b.setAttribute('aria-pressed', i === khoang);
@@ -440,7 +440,7 @@ function veLoc() {
     return b;
   }));
   const s = $('tt'); s.replaceChildren(new Option('Mọi trạng thái', ''));
-  [...new Set(nha.filter(n => !loaiXem || laThue(n) === (loaiXem === 'Cho thuê')).map(n => n.tt).filter(Boolean))].forEach(t => s.add(new Option(t, t)));
+  [...new Set(nha.filter(dungLoai).map(n => n.tt).filter(Boolean))].forEach(t => s.add(new Option(t, t)));
   s.value = trangThai; if (s.selectedIndex < 0) s.value = trangThai = '';
   mui();
 }
@@ -459,7 +459,7 @@ function hien() {
   const [, a, b] = dsKhoang()[khoang], loc = dangLoc(), tim = timNha($('tim').value);
   const ds = tim.ds.filter(n => {
     const g = so(loaiXem === 'Cho thuê' ? n.gia_thue : n.gia_ty);
-    return (!loaiXem || laThue(n) === (loaiXem === 'Cho thuê')) && (!khoang || (g >= a && g < b)) && (!trangThai || n.tt === trangThai);
+    return dungLoai(n) && (!khoang || (g >= a && g < b)) && (!trangThai || n.tt === trangThai);
   });
   const kq = ds.filter(n => loc.every(([k, tu, den]) => { const v = so(n[k]); return v >= tu && v <= den; }));
   const thieu = ds.filter(n => loc.some(([k]) => isNaN(so(n[k])))).length;
@@ -1432,7 +1432,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-6';
+const BAN = '20270102-7';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
