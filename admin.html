@@ -915,7 +915,7 @@ function tieuChiHot(n) { // [{ten, kq, chu: cau lam bang chung, xau, tot, tay}];
       const tot = /(?:^|[^g]) ?phù hợp quy hoạch|đất ở|nhà ở|khu dân cư|khu (?:vực )?quy hoạch/.test(t) && !/không phù hợp/.test(t), mo = /chưa xác minh|chưa rõ|dự kiến|kiểm tra/.test(t), dinh = /dính|vướng|bị|cắt|nằm trong|thuộc|phạm|không phù hợp/.test(t);
       if (/quyết định thu hồi|(?:bị|sắp|diện|lệnh) (?:thu hồi|giải t(?:ỏa|oả))/.test(t)) return mo ? 'chua' : 'loai';
       if (!/quy hoạch|lộ giới/.test(t)) return '';
-      if (dinh && !tot && /100 ?%|toàn bộ|hết (?:nhà|đất|căn)|nhà chính/.test(t)) return mo ? 'chua' : 'loai';
+      if (dinh && !tot && /100 ?%|toàn bộ|nhà chính/.test(t)) return mo ? 'chua' : 'loai';
       return mo || (dinh && !tot) || /ranh quy hoạch|tháo dỡ/.test(t) ? 'chua' : '';
     }),
     xet('Cách nghĩa trang không quá 100 m', 'gần nghĩa trang', 'không gần nghĩa trang', /nghĩa (?:trang|địa)|khu mộ/, t => {
@@ -1513,7 +1513,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-8';
+const BAN = '20270102-9';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
