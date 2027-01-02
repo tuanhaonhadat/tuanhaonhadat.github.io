@@ -111,7 +111,8 @@ const MAC_DINH_LAY_GOI_TUOI = true;
 
 const mode = M.dataset.may;
 const laCongCuVay = mode === 'mua' || mode === 'vay';
-const oLai = mode === 'vay' ? M.lai1 : M.lai;
+// Trang Mua nha tinh theo lai sau uu dai (o lai, mac dinh 13%), uu dai ngan hang chi de tham khao nen khong ghi vao o do
+const oLai = mode === 'vay' ? M.lai1 : null;
 const oUuDai = mode === 'vay' ? M.uudai : null;
 const namMacDinh = laCongCuVay
   ? Math.min(45, Math.max(1, Math.round(parseFloat(String(M.nam?.defaultValue || M.nam?.value || 25).replace(',', '.')) || 25)))
@@ -130,7 +131,7 @@ const capNhatLinkThuePhi = () => {
 };
 
 // Gan toan bo so lieu da tinh tu trang Mua nha phu hop sang nut "Tinh tiep khoan vay"
-const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai, goi }) => {
+const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai, goi }) => { // lai: muc sau uu dai
   const linkVay = document.querySelector('.kq a[href^="/congcu/tinhvay/"]');
   if (!linkVay) return;
   const u = new URL('/congcu/tinhvay/', location.origin);
@@ -139,7 +140,7 @@ const capNhatLinkTinhVay = ({ gia, vay, tuoi, nam, lai, goi }) => {
   if (vay > 0) q.set('vay', String(Math.round(vay)));
   if (tuoi) q.set('tuoi', String(tuoi));
   if (nam > 0) q.set('nam', String(nam));
-  if (lai !== '' && lai != null && Number.isFinite(+lai) && +lai >= 0) q.set('lai1', String(lai));
+  if (lai !== '' && lai != null && Number.isFinite(+lai) && +lai >= 0) q.set('lai2', String(lai));
   if (goi) q.set('goi', khoaGoi(goi));
   linkVay.href = u.pathname + (q.toString() ? '?' + q.toString() : '');
 };
@@ -268,7 +269,8 @@ const MAY = {
     document.dispatchEvent(new Event('gia-phu-hop'));
 
     ra(chu(giaTron) || '0 đ', [
-      uuDaiHienTai && ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm${tuDongNam ? '' : ' • hạn tự chỉnh'})`],
+      ['Lãi dùng để tính', `${p1(laiSo, 2)}%/năm`],
+      uuDaiHienTai && ['Ưu đãi thời gian đầu', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm)`],
       ['Số tiền cần vay', vnd(vay)],
       ['Trả ngân hàng mỗi tháng', vnd(tt)],
       ['Phần trả nợ trên thu nhập', thu ? p1(tt / thu * 100, 0) + '%' : '0%'],
@@ -392,9 +394,9 @@ const datThamSoUrl = () => {
     if (q.get('goi')) {
       khoaGoiTuUrl = q.get('goi');
       tuDongLai = true;
-    } else if (datSo(M.lai, q.get('lai'), 0, 30)) {
-      tuDongLai = false;
     }
+    // link chia se cu ghi muc uu dai vao lai: bo qua, tinh theo muc sau uu dai
+    if (!q.get('goi') || +q.get('lai') !== +q.get('goi').split('|')[1]) datSo(M.lai, q.get('lai'), 0, 30);
     if (datSo(M.nam, q.get('nam'), 1, 45)) tuDongNam = false;
   } else if (mode === 'thue') {
     datTien(M.gia, q.get('gia'));
@@ -623,8 +625,8 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
 
   const namApDung = goiDeXuat.maxNam || namMacDinh;
   if (capNhatSo) {
-    if (tuDongLai && oLai) {
-      oLai.value = dinhDangSoNhap(oLai, goiDeXuat.rate);
+    if (tuDongLai) {
+      if (oLai) oLai.value = dinhDangSoNhap(oLai, goiDeXuat.rate);
       uuDaiHienTai = goiDeXuat;
     } else if (!tuDongLai) {
       uuDaiHienTai = null;
@@ -723,6 +725,7 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
     ct.append(sp);
   };
 
+  if (mode === 'mua') themGhiChu('Ưu đãi chỉ kéo dài thời gian đầu, nên mức giá nhà được tính theo lãi sau ưu đãi ở ô bên dưới.');
   if (tuDongLai) {
     const namVay = sole(M.nam), cung = bangLai.filter(g => g.bank === goiDeXuat.bank && hopTuoi(g, tuoi));
     if (mode === 'vay' && nganHang && cung.length > 1 && goiHopHan(nganHang) === goiDeXuat) {
