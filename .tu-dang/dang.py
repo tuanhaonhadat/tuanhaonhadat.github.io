@@ -3,7 +3,7 @@
 # Nhat ky chay la cong khai: chi in so luong, KHONG in du lieu can nha.
 import sys,os,json,re,time,base64,hashlib,pathlib,subprocess,shutil,tempfile,datetime,urllib.request
 T=pathlib.Path(__file__).resolve().parent;K=T.parent;BD=time.time()
-URL=re.search(r"https://script\.google\.com/macros/s/[\w-]+/exec",(K/'index.html').read_text(encoding='utf8'))[0]
+URL=re.search(r"https://script\.google\.com/macros/s/[\w-]+/exec",(K/'web/ban-do.js').read_text(encoding='utf8'))[0]
 DAT=dict(a.split('=',1) for a in sys.argv[1:]);PHUT=float(DAT.get('phut',25));TOI=int(DAT.get('toi_da',9999));HINH=8
 NAY=(datetime.datetime.now(datetime.UTC)+datetime.timedelta(hours=7)).strftime('%Y-%m-%d')
 bam=lambda s:hashlib.sha256(('anh:'+s).encode()).hexdigest()[:10]

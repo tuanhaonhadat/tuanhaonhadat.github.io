@@ -1,9 +1,9 @@
 // Doi du lieu nha (doc tu may chu, chi nam trong bo nho may chay) thanh ban dang cong khai: bo dia chi, gia le, kich thuoc, chu nha.
-// Dung lai dung cac ham soan mo ta cua trang ban do (index.html) nen sua o do thi trang tin tu theo.
+// Dung lai dung cac ham soan mo ta cua trang ban do (web/ban-do.js) nen sua o do thi trang tin tu theo.
 // Chay: node soan.js <nha.json> <ra.json> <thu muc kho>
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const [vao, ra, kho] = process.argv.slice(2);
-const js = [...fs.readFileSync(path.join(kho, 'index.html'), 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+const js = fs.readFileSync(path.join(kho, 'web/ban-do.js'), 'utf8');
 const L = js.split(/\r?\n/), tim = re => { const i = L.findIndex(x => re.test(x)); if (i < 0) throw new Error('Khong thay ' + re); return i; };
 const lay = re => { const i = tim(re); if (!/^(async )?function/.test(L[i]) || /}\s*(\/\/.*)?$/.test(L[i]) && !/{\s*(\/\/.*)?$/.test(L[i])) return L[i]; let j = i; while (L[++j] !== '}'); return L.slice(i, j + 1).join('\n'); };
 const phuong = JSON.parse(fs.readFileSync(path.join(kho, 'phuong.json'), 'utf8'));
