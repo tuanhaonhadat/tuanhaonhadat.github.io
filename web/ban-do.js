@@ -22,7 +22,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="map"></div>
 <details id="chumau" class="kh" open><summary>Màu khung giá</summary><ul>
   <li><i style="background:#e5322d"></i>Căn Hot</li>
   <li><i style="background:#e5322d;color:#ffe14d;font:700 11px/1 sans-serif;display:grid;place-items:center">★</i>Căn Hot đạt đủ 100% tiêu chí</li>
-  <li class="adm"><i style="background:none;box-shadow:none;font:12px/1 sans-serif;display:grid;place-items:center">🤡</i>Nên đăng bài kéo khách</li>
+  <li class="kh"><i style="background:none;box-shadow:none;font:12px/1 sans-serif;display:grid;place-items:center">🤡</i>Nên đăng bài kéo khách</li>
   <li><i style="background:linear-gradient(90deg,#e0c8f5,#7920b6)"></i>Sắp tới hạn 60 ngày chưa bán được, bấm vào xem lý do</li>
   <li><i style="background:#ffb300"></i>Có căn tương tự rẻ hơn, nên gọi chủ</li>
   <li><i style="background:#fff;box-shadow:inset 0 0 0 1px #8b9297"></i>Bình thường</li>
@@ -193,7 +193,7 @@ function el(ten, chu, cls) { const e = document.createElement(ten); if (chu != n
 const giaChu = n => n.gia_hien_thi || (laThue(n) ? String(n.gia_thue).replace('.', ',') + ' triệu/tháng' : String(n.gia_ty).replace('.', ',') + ' tỷ');
 
 function veLoc() {
-  const lx = el('select'); lx.setAttribute('aria-label', 'Loại hàng'); [['', 'Bán và cho thuê'], ['Bán', 'Nhà bán'], ['Cho thuê', 'Cho thuê'], ['Hot', 'Căn Hot'], ...(TRANG === 'admin' ? [['He', '🤡 Nên đăng bài']] : [])].forEach(([v, t]) => lx.add(new Option(t, v))); lx.value = loaiXem;
+  const lx = el('select'); lx.setAttribute('aria-label', 'Loại hàng'); [['', 'Bán và cho thuê'], ['Bán', 'Nhà bán'], ['Cho thuê', 'Cho thuê'], ['Hot', 'Căn Hot'], ...(!KHACH ? [['He', '🤡 Nên đăng bài']] : [])].forEach(([v, t]) => lx.add(new Option(t, v))); lx.value = loaiXem;
   lx.onchange = () => { loaiXem = lx.value; khoang = 0; trangThai = ''; if (dangChon) dong(); veLoc(); $('loc').scrollLeft = 0; ve(); xemHet(); };
   $('loc').replaceChildren(lx, ...dsKhoang().map((k, i) => {
     const b = el('button', k[0]); b.setAttribute('aria-pressed', i === khoang);
@@ -737,10 +737,10 @@ function veHotForm() {
   k.replaceChildren(h, el('p', 'Máy tự chấm theo thông tin bạn nhập. Biết chắc điểm nào thì bấm Không hoặc Có, bấm lần nữa để bỏ chọn.', 'phu'), u);
 }
 if (!KHACH) setInterval(veHotForm, 600); // o duoc may tu dien khong phat su kien nen xem lai deu dan, chi ve khi co thay doi
-// Can nen dang bai keo khach (chi admin thay, hinh chu he): gia re ro so voi cum giong, gia tong nhieu nguoi mua duoc, xe hoi, du hinh, khong vuong quy hoach. Lay 20 can diem cao nhat, moi quan toi da 6 can cho bai da dang
+// Can nen dang bai keo khach (admin va agent thay, hinh chu he): gia re ro so voi cum giong, gia tong nhieu nguoi mua duoc, xe hoi, du hinh, khong vuong quy hoach. Lay 20 can diem cao nhat, moi quan toi da 6 can cho bai da dang
 const SO_HE = 20, HE_MOI_QUAN = 6, soHinhNha = n => (n.anh || []).filter(a => a.loai === 'nha').length;
 function chonHe(ds) {
-  ds.forEach(n => n.he = 0); if (TRANG !== 'admin') return;
+  ds.forEach(n => n.he = 0); if (KHACH) return;
   const diem = n => {
     if (!n.muc || !n.hot.gia.dat || soHinhNha(n) < 5 || n.hot.tc.some(t => t.kq === 'chua' && t.chu && t.tot === 'không quy hoạch')) return 0;
     const g = so(n.gia_ty), {xe, thong} = xeThong(n), h = soHinhNha(n), re = (1 - soCua(n).dg / n.hot.gia.tb) * 100;
@@ -1338,7 +1338,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-15';
+const BAN = '20270102-16';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
