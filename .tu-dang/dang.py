@@ -29,10 +29,16 @@ def lay_anh(ids):
     return {i:base64.b64decode(b) for i,b in goi('anhDang',ids).items() if b}
 def lam(x):
     import anh,cv2;cv2.setNumThreads(1)
-    try: return x[0],anh.xu_ly(x[1],x[2])
+    try: return x[0],anh.xu_ly(x[1],x[2],CHE.get(bam(x[0]),()))
     except Exception as l: return x[0],'loi '+type(l).__name__
 KHONG=set((T/'khong-dang.txt').read_text(encoding='utf8').split()) # hinh con chu lo dia chi ma may khong xoa duoc: khong dang
+CHE={} # cho khoanh tay de xoa: moi dong 'ma hinh trai,tren,phai,duoi ...' (phan nghin). Doi dong nao thi chi hinh do lam lai
+for d in (T/'che-tay.txt').read_text(encoding='utf8').splitlines() if (T/'che-tay.txt').exists() else ():
+    d=d.split('#')[0].split()
+    if len(d)>1: CHE[d[0]]=[tuple(float(v) for v in o.split(',')) for o in d[1:]]
+vet=lambda h:hashlib.sha256(repr(CHE[h]).encode()).hexdigest()[:8] if h in CHE else None
 BAN=int(re.search(r'BAN=(\d+)',(T/'anh.py').read_text(encoding='utf8'))[1])
+LAI=5 # can lam hinh tu ban nay tro di thi giu nguyen hinh cu; cach xu ly moi chi ap dung cho can, hinh nhap sau (chu trang yeu cau 02/01/2027)
 # Diem khach quan tam 0-100 tu so lieu an danh 30 ngay (web/do.js, thong-ke.gs). 6 gio cham lai mot lan; loi thi giu diem cu
 def cham(can):
     # them vao moi can mot it luot o muc trung binh cua ca trang, de can moi co vai luot khong vot len dau
@@ -66,8 +72,8 @@ def chay():
         n.update(slug=c.get('slug') or TAY.get(n['matin'],{}).get('slug') or n['slug'],h=c.get('h',[]),bo=c.get('bo',[]),sua=c.get('sua',NAY))
         if n['matin'] in TAY and n['quan']==TAY[n['matin']]['quan'] and n['loai']==TAY[n['matin']]['loai']: n['h']=TAY[n['matin']]['h'];n['_ids']=[];continue
         n['ban']=c.get('ban',BAN)
-        if n['ban']!=BAN: n['_hcu']=(n['h'],n['bo'],n['ban']);n['h']=[];n['bo']=[];n['ban']=BAN # doi cach xu ly: lam lai hinh
-        b={bam(i):i for i in ids if bam(i) not in KHONG};n['h']=[x for x in n['h'] if x.get('k') in b];n['bo']=[x for x in n['bo'] if x in b]
+        if n['ban']<LAI: n['_hcu']=(n['h'],n['bo'],n['ban']);n['h']=[];n['bo']=[];n['ban']=BAN # doi cach xu ly: lam lai hinh
+        b={bam(i):i for i in ids if bam(i) not in KHONG};n['h']=[x for x in n['h'] if x.get('k') in b and x.get('c')==vet(x['k'])];n['bo']=[x for x in n['bo'] if x in b]
         xong={x['k'] for x in n['h']}|set(n['bo']);n['_ids']=[i for h,i in b.items() if h not in xong] if len(n['h'])<HINH else [];n['_tt']={h:j for j,h in enumerate(b)}
         if n['_ids']: viec.append(n)
     viec.sort(key=lambda n:bool(n['h'] or n.get('_hcu',([],))[0]));viec=viec[:TOI];print(len(ds),'can,',len(viec),'can can lam hinh',flush=True)
@@ -91,7 +97,7 @@ def chay():
                         h=bam(i)
                         if isinstance(r,str): print('hinh',r);n['bo'].append(h);continue
                         if not r: n['bo'].append(h);continue
-                        d=K/n['loai']/n['quan']/n['slug']/'hinh';d.mkdir(parents=True,exist_ok=True);ten=f"nha-{h}.jpg";(d/ten).write_bytes(r[0]);n['h'].append({'k':h,'f':ten,'w':r[1],'h':r[2]})
+                        d=K/n['loai']/n['quan']/n['slug']/'hinh';d.mkdir(parents=True,exist_ok=True);ten=f"nha-{h}.jpg";(d/ten).write_bytes(r[0]);n['h'].append({'k':h,'f':ten,'w':r[1],'h':r[2],**({'c':vet(h)} if h in CHE else {})})
                 n['h'].sort(key=lambda x:n['_tt'][x['k']]);n['_ids']=[]
                 if dem%20==19: print(dem+1,'can xong hinh',round(time.time()-BD),'giay',flush=True)
     ra=[];cho=0

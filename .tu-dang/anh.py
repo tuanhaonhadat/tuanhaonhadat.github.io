@@ -3,7 +3,7 @@
 import io,re,unicodedata,pathlib,difflib
 import numpy as np,cv2
 from PIL import Image,ImageOps,ImageFilter,ImageDraw,ImageFont
-D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=6 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
+D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=7 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
 _o=_m=None
 def may():
     global _o,_m
@@ -91,8 +91,8 @@ def la_bien(x,q):
         if xanh<3: continue
         return cv2.boxPoints(cv2.minAreaRect(ct))/f+a
     return None
-def xu_ly(du_lieu,che=()):
-    """che: chu can giau rieng cua can nay (ten duong). Tra ve (jpg, w, h, so cho da xoa) hoac None neu la hinh giay to, hinh hong."""
+def xu_ly(du_lieu,che=(),tay=()):
+    """che: chu can giau rieng cua can nay (ten duong). tay: cac o khoanh tay (trai, tren, phai, duoi; phan nghin cua hinh). Tra ve (jpg, w, h, so cho da xoa) hoac None neu la hinh giay to, hinh hong."""
     che=[c for c in (thuong(c).replace(' ','') for c in che) if len(c)>=5]
     a=ImageOps.exif_transpose(Image.open(io.BytesIO(du_lieu))).convert('RGB')
     if min(a.size)<240: return None
@@ -109,11 +109,20 @@ def xu_ly(du_lieu,che=()):
     if GIAY.search(chu) or giay>=22 or dt>w*h*.16: return None
     # do lai tren ban phong to, nhay hon: so nha nho, bien so o xa
     D=o.text_detector;pp=D.postprocess_op;cu=pp.box_thresh,pp.thresh;pp.box_thresh,pp.thresh=.35,.2
+    ngh=[] # bien so xe dung nghieng: xoay hinh moi doc duoc
     try:
         for dai in (2050,3000):
             f=dai/max(w,h);X=cv2.resize(x,None,fx=f,fy=f,interpolation=cv2.INTER_CUBIC);r=D(X)[0]
             if r is None or not len(r): continue
             doc=o.text_recognizer(o.get_crop_img_list(X,np.array(r,np.float32)))[0];o_chu+=[(np.array(q)/f,thuong(t),float(s)) for q,(t,s) in zip(r,doc)]
+        for goc in (-25,25):
+            f=2050/max(w,h);M=cv2.getRotationMatrix2D((w/2,h/2),goc,f);c,s=abs(M[0,0]),abs(M[0,1]);W,H=int(w*c+h*s),int(w*s+h*c);M[:,2]+=[W/2-w/2,H/2-h/2]
+            X=cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_CUBIC,borderValue=(127,127,127));r=D(X)[0]
+            if r is None or not len(r): continue
+            doc=o.text_recognizer(o.get_crop_img_list(X,np.array(r,np.float32)))[0];N=cv2.invertAffineTransform(M)
+            for q,(t,s) in zip(r,doc):
+                if len(re.findall(r'\d',t))>=2 and float(s)>=.4:
+                    q=np.array(q,np.float32);v=(q[3]-q[0]+q[2]-q[1])/2*.3;q=q+np.array([-v,-v,v,v]);ngh.append(q@N[:,:2].T+N[:,2])
     finally: pp.box_thresh,pp.thresh=cu
     mat=[];n=0
     for pg in (1,2) if max(w,h)<1100 else (1,): # hinh nho: phong to gap doi de thay ca nguoi o xa
@@ -135,6 +144,10 @@ def xu_ly(du_lieu,che=()):
         b=la_bien(x,q)
         if b is not None and not any(np.linalg.norm(b.mean(0)-c.mean(0))<h*.02 for c in bien): bien.append(b)
     if len(bien)<=3: xo+=bien # nhieu o giong nhau la hoa van gach, khong phai bien
+    for q in ngh:
+        cx,cy=q.mean(0)
+        if cv2.contourArea(q.astype(np.float32))<.012*w*h and not any(fx-fw*.35<cx<fx+fw*1.35 and fy-fh*.5<cy<fy+fh*1.25 for fx,fy,fw,fh in lon): xo.append(q)
+    xo+=[np.array([[a,b],[c,b],[c,d],[a,d]])*[w/1000,h/1000] for a,b,c,d in tay]
     for q in xo: xoa(x,q)
     x=lam_dep(x)
     for fx,fy,fw,fh in mat:
