@@ -6,6 +6,14 @@ const tien = o => +String(o?.value || '').replace(/\D/g, '') || 0;
 const sole = o => parseFloat(String(o?.value || '').replace(',', '.')) || 0;
 const dinhDangSoNhap = (el, n) => el?.type === 'number' ? String(n) : String(n).replace('.', ',');
 
+// Phi cong chung theo Thong tu 257/2016/TT-BTC: mua ban tinh tren gia nha, the chap tinh tren so tien vay
+const phiCongChung = g => {
+  const B = [[5e7, 0, 5e4, 0], [1e8, 0, 1e5, 0], [1e9, 0, 0, .001], [3e9, 1e9, 1e6, .0006], [5e9, 3e9, 22e5, .0005], [1e10, 5e9, 32e5, .0004], [1e11, 1e10, 52e5, .0003], [Infinity, 1e11, 322e5, .0002]].find(b => g <= b[0]);
+  return g ? Math.min(7e7, B[2] + (g - B[1]) * B[3]) : 0;
+};
+// Dang ky the chap nha va dat cua ca nhan o TP.HCM (Nghi quyet 01/2023/NQ-HDND): 800.000 mot ho so, 60.000 mot thua
+const DANG_KY_THE_CHAP = 860000;
+
 const ra = (to, ds, ghi) => {
   $('.kq .to').textContent = to;
   $('.kq dl').replaceChildren(...ds.filter(Boolean).map(([a, b]) => {
@@ -209,17 +217,21 @@ const MAY = {
         : deu ? '' : 'Trả giảm dần: tháng đầu cao nhất, sau đó giảm mỗi tháng.',
       k >= n ? 'Số năm trả hết sớm phải ngắn hơn thời hạn vay nên chưa tính vào.' : '',
       som && !phi ? 'Chưa gồm phí trả nợ trước hạn, thường 1 đến 3% số tiền trả trước.' : '',
-      uuDaiHienTai && n < 60 ? `Vay dưới 5 năm có thể không được hưởng ưu đãi, bạn hỏi lại ${uuDaiHienTai.bank}.` : ''
+      uuDaiHienTai && n < 60 ? `Vay dưới 5 năm có thể không được hưởng ưu đãi, bạn hỏi lại ${uuDaiHienTai.bank}.` : '',
+      'Phí hồ sơ gồm công chứng và đăng ký thế chấp tại TP.HCM, trả một lần khi vay. Chưa gồm phí định giá nhà và bảo hiểm vì mỗi ngân hàng thu một khác.'
     ].filter(Boolean).join(' ');
 
     ra(vnd(dau), [
-      uuDaiHienTai && ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm${tuDongNam ? '' : ' • hạn tự chỉnh'})`],
+      uuDaiHienTai && ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm)`],
+      ['Số tiền vay', vnd(vay)],
+      ['Thời hạn vay', `${p1(n / 12, 1)} năm (${n} tháng)`],
       n1 < het && n1 > 0 && [`Từ tháng ${n1 + 1}, hết ưu đãi`, vnd(sau)],
       gia > 0 && ['Vốn có sẵn', vnd(Math.max(0, gia - vay))],
       som && [`Trả một lần cuối tháng ${het}`, vnd(conNo)],
       som && phi > 0 && [`Phí trả trước hạn ${p1(phi, 2)}%`, vnd(tienPhi)],
       [som ? `Tổng lãi trong ${p1(het / 12, 1)} năm` : 'Tổng lãi phải trả', vnd(tong)],
-      [tienPhi ? 'Tổng gốc, lãi và phí' : 'Tổng gốc và lãi', vnd(vay + tong + tienPhi)]
+      [tienPhi ? 'Tổng gốc, lãi và phí' : 'Tổng gốc và lãi', vnd(vay + tong + tienPhi)],
+      ['Phí hồ sơ vay dự kiến', `khoảng ${p1((phiCongChung(vay) + DANG_KY_THE_CHAP) / 1e6, 1)} triệu`]
     ], luuY);
 
     const lich = $('#lich');
@@ -272,6 +284,7 @@ const MAY = {
       ['Lãi dùng để tính', `${p1(laiSo, 2)}%/năm`],
       uuDaiHienTai && ['Ưu đãi thời gian đầu', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm)`],
       ['Số tiền cần vay', vnd(vay)],
+      ['Thời hạn vay', `${p1(namSo, 1)} năm`],
       ['Trả ngân hàng mỗi tháng', vnd(tt)],
       ['Phần trả nợ trên thu nhập', thu ? p1(tt / thu * 100, 0) + '%' : '0%'],
       ['Còn lại mỗi tháng', vnd(du - tt)]
@@ -285,8 +298,7 @@ const MAY = {
     const hd = tien(M.gia), nn = tien(M.nhanuoc), g = Math.max(hd, nn);
     let tb = Math.min(g * .005, 5e8), giam = 0;
     if (M.dientu?.checked) { giam = Math.min(tb * .1, 12650000); tb -= giam; }
-    const B = [[5e7, 0, 5e4, 0], [1e8, 0, 1e5, 0], [1e9, 0, 0, .001], [3e9, 1e9, 1e6, .0006], [5e9, 3e9, 22e5, .0005], [1e10, 5e9, 32e5, .0004], [1e11, 1e10, 52e5, .0003], [Infinity, 1e11, 322e5, .0002]].find(b => g <= b[0]);
-    const cc = g ? Math.min(7e7, B[2] + (g - B[1]) * B[3]) : 0;
+    const cc = phiCongChung(g);
     const tn = M.mien?.checked ? 0 : g * .02;
     const trathay = !!M.trathay?.checked;
     const trathaycc = !!M.trathaycc?.checked;
