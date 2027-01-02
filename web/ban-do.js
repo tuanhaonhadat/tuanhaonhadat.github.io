@@ -1377,7 +1377,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-29';
+const BAN = '20270102-30';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1446,9 +1446,11 @@ function xemAnh(ds, i) {
   // Dau mo chi phu tren man hinh trang admin, chi cho hinh nha; file anh goc khong doi nen agent va khach khong thay. Luc admin tai ve thi dongDau() ve dau vao hinh
   let khung = im; if (TRANG === 'admin' && quyen === 'admin' && ds[i].loai === 'nha') { khung = el('div', null, 'dau'); khung.append(im); }
   h.replaceChildren(khung, nut('×', 'x', 'Đóng ảnh', dongAnh), ...(ds.length > 1 ? [nut('‹', 't', 'Ảnh trước', () => di(-1)), nut('›', 'p', 'Ảnh sau', () => di(1))] : []));
+  if (ds.length > 1) { const so = el('span', `${i + 1}/${ds.length}`, 'so'); so.setAttribute('role', 'status'); h.append(so); [1, -1].forEach(x => taiAnh(ds[(i + x + ds.length) % ds.length].id).catch(() => {})); } // tai truoc hinh ke ben de vuot khong phai cho
   h.di = ds.length > 1 ? di : null; h.querySelector('.x').focus();
   taiAnh(ds[i].id).then(u => im.src = u, e => bao('Không tải được ảnh: ' + e.message));
 }
+import('/web/vuot.js?v=1').then(m => m.vuot($('xemanh'), {hinh:() => $('xemanh').firstElementChild, di:x => $('xemanh').di?.(x), duoc:() => { const h = $('xemanh'); return !h.hidden && !!h.di && !h.classList.contains('to'); }})).catch(() => {}); // vuot trai phai doi hinh
 function dongAnh() { $('xemanh').hidden = true; $('xemanh').replaceChildren(); }
 addEventListener('paste', e => { // dan anh (Ctrl+V) vao can dang mo, dung muc vua bam
   const f = [...(e.clipboardData?.files || [])];
