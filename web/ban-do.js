@@ -760,11 +760,14 @@ function khungHe(n) {
   d.append(u, el('p', 'Trước khi đăng, gọi chủ xác nhận nhà còn bán và đúng giá, để khách gọi tới là có hàng thật.')); return [d];
 }
 // Link trang khach cua can, moi kenh mot duoi ?tu= de biet khach toi tu dau; kem so luot quan tam 30 ngay (web/do.js). Chi admin, agent
-let khoCan = null, khoDo = null;
-const layCan = () => khoCan ||= fetch('/.tu-dang/can.json').then(r => r.json()).then(d => new Map(d.can.map(c => [c.k, c]))).catch(() => { khoCan = null; return new Map(); });
+let khoCan = null, khoDo = null, lucCan = 0;
+const layCan = moi => { if (moi && Date.now() - lucCan > 25000) khoCan = null; return khoCan ||= (lucCan = Date.now(), fetch('/.tu-dang/can.json', {cache:'no-cache'})).then(r => r.json()).then(d => new Map(d.can.map(c => [c.k, c]))).catch(() => { khoCan = null; return new Map(); }); };
 const layDo = () => khoDo ||= fetch('/web/do.js').then(r => r.text()).then(t => { const u = (t.match(/MAY_DO = '([^']+)'/) || [])[1]; return u ? fetch(u, {credentials:'omit'}).then(r => r.json()) : null; }).catch(() => { khoDo = null; return null; });
 // Trang khach giau ma can that, nen doi chieu bang ma tin, dien tich, so tang
-const cungTin = (c, n) => { const dc = soNhaGiau(n); return !!dc && c.matin === maTin(dc) && /chothue$/.test(c.loai) === laThue(n) && Math.abs(so(c.dt) - so(n.dien_tich_m2)) < 1.01 && (!c.tang || !so(n.so_tang) || +c.tang === so(n.so_tang)); };
+const cungTin = (c, n) => { const dc = soNhaGiau(n); return !!dc && c.matin === maTin(dc) && /chothue$/.test(c.loai) === laThue(n) && (Math.abs(so(c.dt) - so(n.dien_tich_m2)) < 1.01 || Math.abs(so(c.dt) - so(dtDep(n.dien_tich_m2))) < .01) && (!c.tang || !so(n.so_tang) || +c.tang === so(n.so_tang)); };
+// Can vua nhap chua co trang: 30 giay hoi lai mot lan, toi da 45 phut, co trang thi hien ngay khong can tai lai admin
+const timTrang = async (n, moi) => [...(await layCan(moi)).values()].find(c => cungTin(c, n));
+const choTrang = (n, o, xong) => { let lan = 0; const hoi = () => setTimeout(async () => { if (!o.isConnected || ++lan > 90) return; const c = document.hidden ? null : await timTrang(n, true); c ? xong(c) : hoi(); }, 30000); hoi(); };
 const layBl = () => fetch('/web/do.js').then(r => r.text()).then(t => { const u = (t.match(/MAY_DO = '([^']+)'/) || [])[1]; return u ? fetch(u + '?bl=1', {credentials:'omit'}).then(r => r.json()).then(g => g.bl || []) : []; }).catch(() => []);
 const dongBl = (b, them) => { const d = el('div', null, 'bl'); d.append(el('b', b.ten || 'Khách xem nhà'), el('span', [b.y, b.ngay.split('-').reverse().join('/')].filter(Boolean).join(', '))); if (b.nd) d.append(el('p', b.nd)); if (them) d.append(them); return d; };
 let binhLuan = null;
@@ -782,8 +785,7 @@ function khungLink(n) {
   if (KHACH) return [];
   const d = el('section', null, 'klk'), h = el('div', null, 'hn'), p = el('p', 'Đang tìm trang của căn này…'); d.append(el('h2', 'Link đăng bài kéo khách'), p, h);
   (async () => {
-    const c = [...(await layCan()).values()].find(c => cungTin(c, n)), k = c?.k;
-    if (!c) { p.textContent = 'Căn này chưa có trên trang khách. Căn mới duyệt thường lên sau khoảng 15 đến 30 phút.'; return; }
+    const c = await timTrang(n) || (p.textContent = 'Đang chờ tạo trang cho khách, thường mất 15 đến 30 phút. Có trang là link tự hiện ở đây.', await new Promise(r => choTrang(n, p, r))), k = c.k;
     p.textContent = 'Bấm đúng kênh bạn sắp đăng để chép link, sau này biết khách tới từ đâu.';
     [['Facebook', 'facebook'], ['Zalo', 'zalo'], ['TikTok', 'tiktok'], ['YouTube', 'youtube']].forEach(([ten, tu]) => h.append(nutBam(ten, () => { const u = `https://tuanhaonhadat.github.io/${c.loai}/${c.quan}/${c.slug}/?tu=${tu}`; navigator.clipboard ? navigator.clipboard.writeText(u).then(() => bao('Đã chép link ' + ten + ', dán vào bài đăng'), () => bao('Chưa chép được: ' + u, 15000)) : bao(u, 15000); })));
     const s = (await layDo())?.can?.[k]; if (s) d.append(el('p', `30 ngày qua: ${s[2]} lượt xem, ${s[3]} lần bấm xem giá, ${s[4]} lần gọi hoặc Zalo, trung bình ở lại ${s[2] ? Math.round(s[5] / s[2]) : 0} giây.`, 'so'));
@@ -1374,7 +1376,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-20';
+const BAN = '20270102-21';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -2281,7 +2283,8 @@ function dungKhach() {
     h.append(nutBam(`${tenGon(n)}, ${giaChu(n)}`, () => toiCan(n), 'ten'));
     x.y.forEach(y => { const l = el('li', null, y.hoi || y.muc === 1 ? 'h' : y.muc ? 'x' : 'v'); l.append(el('i', y.hoi || y.muc === 1 ? '!' : y.muc ? '✗' : '✓'), el('span', y.chu)); u.append(l); });
     d.append(h, el('p', [n.dien_tich_m2 && n.dien_tich_m2 + ' m²', so(n.so_tang) > 0 && phay(so(n.so_tang), 1) + ' tầng', soPhong(n) && soPhong(n) + ' phòng ngủ', n.phuong && 'phường ' + boPX(n.phuong)].filter(Boolean).join(', ')), u);
-    layCan().then(m => { const t = [...m.values()].find(t => cungTin(t, n)); if (!t) return d.append(el('small', 'Căn này chưa có trang cho khách xem nên chưa chọn gửi được.')); i.checked = chon.has(t.k); i.onchange = () => { i.checked ? chon.set(t.k, t) : chon.delete(t.k); demGui(); }; c.append(i, 'Chọn gửi khách'); d.append(c); });
+    const coTrang = t => { i.checked = chon.has(t.k); i.onchange = () => { i.checked ? chon.set(t.k, t) : chon.delete(t.k); demGui(); }; c.append(i, 'Chọn gửi khách'); d.append(c); };
+    timTrang(n).then(t => { if (t) return coTrang(t); const ch = el('small', 'Đang chờ tạo trang cho khách, thường mất 15 đến 30 phút. Có trang là ô chọn gửi tự hiện ở đây.'); d.append(ch); choTrang(n, ch, t => { ch.remove(); coTrang(t); }); });
     return d;
   };
   const nhanNut = () => { $('timkh').textContent = locKh ? `Đang lọc ${locKh.size} căn cho khách` : 'Tìm cho khách'; $('timkh').classList.toggle('co', !!locKh); };
