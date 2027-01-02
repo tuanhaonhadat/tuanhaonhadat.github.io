@@ -862,7 +862,7 @@
 "loai": "nhapho",
 "quan": "binhthanh",
 "tenquan": "Bình Thạnh",
-"ten": "Bán nhà phường 12, Bình Thạnh, 42m², 2 tầng",
+"ten": "Bán nhà hẻm xe máy phường 12, Bình Thạnh, 42m², 2 tầng",
 "phuong": "phường 12",
 "noi": "Phường 12 (nay là phường Bình Thạnh), quận Bình Thạnh, TP.HCM",
 "slug": "ban-nha-phuong-12-42m2-2-tang-ca6be",
@@ -870,11 +870,11 @@
 "ty": 5.5,
 "dt": "42",
 "tang": 2,
-"pn": 0,
-"wc": 0,
-"nhan": "Đang bán",
-"xe": "",
-"thong": "",
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe máy",
+"xe": "Xe máy",
+"thong": "Thông",
 "so": "",
 "vt": [
 10.8129,
@@ -892,6 +892,8 @@
 "Để được 2 xe máy trong nhà"
 ],
 "loi": [
+"Đường sạch thoáng, xe máy vào tận nơi, thông nhiều hướng, ra vào linh hoạt",
+"Không gian sống sạch sẽ, an ninh, dân trí cao",
 "Khu dân cư ổn định, gần Đinh Bộ Lĩnh, Phan Chu Trinh, Bùi Đình Túy, Nơ Trang Long, có thể tự ở hoặc cho thuê"
 ],
 "matin": "430.0",
