@@ -22,6 +22,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="map"></div>
 <details id="chumau" class="kh" open><summary>Màu khung giá</summary><ul>
   <li><i style="background:#e5322d"></i>Căn Hot</li>
   <li><i style="background:#e5322d;color:#ffe14d;font:700 11px/1 sans-serif;display:grid;place-items:center">★</i>Căn Hot đạt đủ 100% tiêu chí</li>
+  <li class="adm"><i style="background:none;box-shadow:none;font:12px/1 sans-serif;display:grid;place-items:center">🤡</i>Nên đăng bài kéo khách</li>
   <li><i style="background:linear-gradient(90deg,#e0c8f5,#7920b6)"></i>Sắp tới hạn 60 ngày chưa bán được, bấm vào xem lý do</li>
   <li><i style="background:#ffb300"></i>Có căn tương tự rẻ hơn, nên gọi chủ</li>
   <li><i style="background:#fff;box-shadow:inset 0 0 0 1px #8b9297"></i>Bình thường</li>
@@ -135,7 +136,7 @@ const NHAN = {ma_can:'Mã căn', loai_tin:'Loại', tt:'Trạng thái', don_gia:
 // Loc gia cho thue, tinh bang trieu moi thang
 const KHOANG_THUE = [['Tất cả', 0, 1e9], ['Dưới 5 triệu', 0, 5], ['5–10 triệu', 5, 10], ['10–15 triệu', 10, 15], ['15–20 triệu', 15, 20], ['20–30 triệu', 20, 30], ['30–50 triệu', 30, 50], ['50–100 triệu', 50, 100], ['Từ 100 triệu', 100, 1e9]];
 const laThue = n => String(n.loai_tin || '').normalize('NFC').trim() === 'Cho thuê';
-let loaiXem = ''; const dungLoai = n => !loaiXem || (loaiXem === 'Hot' ? n.tt === 'Hot' : laThue(n) === (loaiXem === 'Cho thuê')); const dsKhoang = () => loaiXem === 'Cho thuê' ? KHOANG_THUE : KHOANG;
+let loaiXem = ''; const dungLoai = n => !loaiXem || (loaiXem === 'Hot' ? n.tt === 'Hot' : loaiXem === 'He' ? n.he > 0 : laThue(n) === (loaiXem === 'Cho thuê')); const dsKhoang = () => loaiXem === 'Cho thuê' ? KHOANG_THUE : KHOANG;
 const LOAI = [['so', 'Hình sổ'], ['nha', 'Hình nhà'], ['quy_hoach', 'Hình quy hoạch']];
 const BAN_KINH = 1700; // met
 // Loc tu - den: [cot trong Sheet, nhan]
@@ -191,7 +192,7 @@ function el(ten, chu, cls) { const e = document.createElement(ten); if (chu != n
 const giaChu = n => n.gia_hien_thi || (laThue(n) ? String(n.gia_thue).replace('.', ',') + ' triệu/tháng' : String(n.gia_ty).replace('.', ',') + ' tỷ');
 
 function veLoc() {
-  const lx = el('select'); lx.setAttribute('aria-label', 'Loại hàng'); [['', 'Bán và cho thuê'], ['Bán', 'Nhà bán'], ['Cho thuê', 'Cho thuê'], ['Hot', 'Căn Hot']].forEach(([v, t]) => lx.add(new Option(t, v))); lx.value = loaiXem;
+  const lx = el('select'); lx.setAttribute('aria-label', 'Loại hàng'); [['', 'Bán và cho thuê'], ['Bán', 'Nhà bán'], ['Cho thuê', 'Cho thuê'], ['Hot', 'Căn Hot'], ...(TRANG === 'admin' ? [['He', '🤡 Nên đăng bài']] : [])].forEach(([v, t]) => lx.add(new Option(t, v))); lx.value = loaiXem;
   lx.onchange = () => { loaiXem = lx.value; khoang = 0; trangThai = ''; if (dangChon) dong(); veLoc(); $('loc').scrollLeft = 0; ve(); xemHet(); };
   $('loc').replaceChildren(lx, ...dsKhoang().map((k, i) => {
     const b = el('button', k[0]); b.setAttribute('aria-pressed', i === khoang);
@@ -317,13 +318,13 @@ function hangHinh(n) {
 const nhoGhim = new WeakMap(); let dangVe = new Set();
 function ghimCua(n) {
   const tt = thuong(n.tt), v = mauNhac(n), gia = giaChu(n).replace('triệu/tháng', 'tr/tháng'), {xe, thong} = xeThong(n);
-  const cls = 'gia' + (laThue(n) ? ' thue' : '') + (n.muc ? ' hot' + (n.muc > 1 ? ' sao' : '') : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : '');
+  const cls = 'gia' + (laThue(n) ? ' thue' : '') + (n.muc ? ' hot' + (n.muc > 1 ? ' sao' : '') + (n.he ? ' he' : '') : tt === 'da ban' || tt === 'da cho thue' ? ' ban' : '');
   const khoa = JSON.stringify([n.la, n.ln, gia, cls, xe, thong, soPhong(n), n.dia_chi, v]), c = nhoGhim.get(n);
   if (c && c.khoa === khoa) return c;
   if (c) lop.removeLayer(c.m);
   const p = el('div', gia, cls), hh = hangHinh(n); if (hh) { p.classList.add('co'); p.append(hh); }
   if (v) n.muc ? p.style.boxShadow = `0 0 0 4px ${v.nen}, 0 3px 12px #0004` : (p.style.background = v.nen, p.style.color = v.chu); // can do sap toi han: giu nen do, them vien tim
-  const z = n.muc ? 300 + n.muc * 100 : v ? 300 : 0;
+  const z = n.he ? 600 : n.muc ? 300 + n.muc * 100 : v ? 300 : 0;
   const m = L.marker([n.la, n.ln], {icon:L.divIcon({className:'o', html:p, iconSize:null}), title:[n.dia_chi, chuTomTat(n)].filter(Boolean).join('\n'), riseOnHover:true, zIndexOffset:z});
   m.on('click', () => { moBang(false); dangChon = n; ve(); moThe(n); });
   const moi = {m, khoa, z, chon:false}; nhoGhim.set(n, moi); return moi;
@@ -399,7 +400,7 @@ function moThe(n) {
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
   them('Street View', `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.la},${n.ln}`); // Google tu lay anh duong gan ghim nhat
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
-  $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, ...khungHot(n), ...khungKhoBan(n), khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
+  $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, ...khungHe(n), ...khungHot(n), ...khungKhoBan(n), khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap; tuyen co s:1 la huong tuyen so do theo quy hoach 2050), lo gioi ----
@@ -735,6 +736,25 @@ function veHotForm() {
   k.replaceChildren(h, el('p', 'Máy tự chấm theo thông tin bạn nhập. Biết chắc điểm nào thì bấm Không hoặc Có, bấm lần nữa để bỏ chọn.', 'phu'), u);
 }
 if (!KHACH) setInterval(veHotForm, 600); // o duoc may tu dien khong phat su kien nen xem lai deu dan, chi ve khi co thay doi
+// Can nen dang bai keo khach (chi admin thay, hinh chu he): gia re ro so voi cum giong, gia tong nhieu nguoi mua duoc, xe hoi, du hinh, khong vuong quy hoach. Lay 20 can diem cao nhat, moi quan toi da 6 can cho bai da dang
+const SO_HE = 20, HE_MOI_QUAN = 6, soHinhNha = n => (n.anh || []).filter(a => a.loai === 'nha').length;
+function chonHe(ds) {
+  ds.forEach(n => n.he = 0); if (TRANG !== 'admin') return;
+  const diem = n => {
+    if (!n.muc || !n.hot.gia.dat || soHinhNha(n) < 5 || n.hot.tc.some(t => t.kq === 'chua' && t.chu && t.tot === 'không quy hoạch')) return 0;
+    const g = so(n.gia_ty), {xe, thong} = xeThong(n), h = soHinhNha(n), re = (1 - soCua(n).dg / n.hot.gia.tb) * 100;
+    return Math.min(re, 30) * 1.2 + (g <= 5 ? 22 : g <= 6.5 ? 18 : g <= 7.5 ? 11 : g <= 9 ? 4 : 0) + (xe === 'Xe hơi' ? 16 : 0) + (thong === 'Thông' ? 5 : 0) + (h >= 10 ? 8 : h >= 7 ? 6 : 3) + Math.min(soPhong(n), 4) * 1.5;
+  };
+  const quan = {}; let i = 0;
+  for (const [n] of ds.map(n => [n, diem(n)]).filter(x => x[1]).sort((a, b) => b[1] - a[1])) { const q = quanTin(String(n.dia_chi || '')) || '?'; if (i >= SO_HE || quan[q] >= HE_MOI_QUAN) continue; quan[q] = (quan[q] || 0) + 1; n.he = ++i; }
+}
+function khungHe(n) {
+  if (!n.he) return [];
+  const d = el('section', null, 'khe'), u = el('ul'), {xe, thong} = xeThong(n), g = so(n.gia_ty);
+  d.append(el('h2', `🤡 Nên đăng bài kéo khách, ưu tiên ${n.he}`));
+  [n.hot.gia.chu.split('. ')[0], g <= 6.5 && `Giá tổng ${giaChu(n)}, nhiều người mua với tới`, xe === 'Xe hơi' && 'Xe hơi tới nhà' + (thong === 'Thông' ? ', đường thông' : ''), `Có ${soHinhNha(n)} hình nhà để dựng bài`, 'Chưa thấy ghi vướng quy hoạch, lộ giới'].filter(Boolean).forEach(t => u.append(el('li', t)));
+  d.append(u, el('p', 'Trước khi đăng, gọi chủ xác nhận nhà còn bán và đúng giá, để khách gọi tới là có hàng thật.')); return [d];
+}
 function danhGia(ds) {
   nhoSo = new WeakMap(); nhoNhac = new WeakMap();
   const dg = n => soCua(n).dg, ban = ds.filter(x => !soCua(x).ban && soCua(x).coDg);
@@ -750,6 +770,7 @@ function danhGia(ds) {
     n.muc = mucHot(gia, n.hot.tc); if (n.muc) n.tt = 'Hot';
     n.so_sanh = gia.chu;
   });
+  chonHe(ds);
 }
 // ---- Nhac lien he chu nha de tu van lai gia: 60 ngay chua ban / chua cap nhat gia / chua lien he, hoac co can re hon cung dien tich, cung so tang trong 1,7 km ----
 const HAN_NHAC = 60, MUC_HOT = .07; // ngay; Hot: don gia thap hon trung binh cum tu 7%
@@ -1284,7 +1305,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-13';
+const BAN = '20270102-14';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
