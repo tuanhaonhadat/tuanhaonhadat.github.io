@@ -117,7 +117,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="map"></div>
   <label>Mã hoặc mật khẩu<input id="ma" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="loima"></label>
   <p id="loima" role="alert" hidden></p>
   <button id="vao">Vào</button>
-  <p>Trang này dành cho agent và admin. Chưa có mã thì <a href="./?dangky">đăng ký làm agent</a>. <a href="./">Về trang chính</a></p></div>
+  <p>Trang này dành cho người đã có mã: agent, user và admin. Chưa có mã thì <a href="./?dangky">đăng ký làm agent</a>. <a href="./">Về trang chính</a></p></div>
 </form>
 <section id="the" hidden aria-live="polite"></section>
 <div id="xemanh" role="dialog" aria-label="Xem ảnh" hidden></div>
@@ -1193,13 +1193,14 @@ const goi = (ten, ...a) => (KHACH && maKhach(), goiHoi(ten, a)).catch(e => {
 });
 function khongQuyen() { // ma dung nhung khong du quyen cho trang nay: giu ma, chi duong sang trang khac
   nha = []; cho = []; dong(); ve(true); veCho();
-  const a = el('a', quyen === 'user' ? 'Mở trang chính' : 'Mở trang agent'); a.href = quyen === 'user' ? './' : 'agent';
-  $('loima').replaceChildren(quyen === 'user' ? 'Mã này chưa được cấp quyền agent. ' : 'Mã này không phải mã admin. ', a);
+  const a = el('a', quyen === 'khach' ? 'Mở trang chính' : 'Mở trang xem nhà'); a.href = quyen === 'khach' ? './' : 'agent';
+  $('loima').replaceChildren(quyen === 'khach' ? 'Mã này chưa được cấp quyền xem nhà. ' : 'Mã này không phải mã admin. ', a);
   $('cong').hidden = $('loima').hidden = false; $('vao').disabled = false; $('vao').textContent = 'Vào';
 }
 function khoaTrang(t) {
   maVao = ''; try { localStorage.removeItem(KHOA_MA); } catch (e) {}
   nha = []; cho = []; khoAnh.clear(); if (dangDuyet) moPhieu(false); P.hidden = true; dong(); ve(true); veCho(); $('bangcho').hidden = true; dongAnh(); moBang(false);
+  $('bangcho').replaceChildren(); $('bangcho').classList.remove('nd');
   $('cong').hidden = false; $('loima').textContent = t; $('loima').hidden = !t; $('vao').disabled = false; $('vao').textContent = 'Vào'; $('ma').focus();
 }
 function taiAnh(id) {
@@ -1477,13 +1478,13 @@ function theoSo(n) { // co toa do tren so thi ghim theo so, tru khi lech qua xa 
 function nhan(ds) {
   const tong = ds.length;
   nha = ds.map(n => theoSo({...n, la:so(n.lat), ln:so(n.lng), ...kichThuoc(n)})).filter(n => Math.abs(n.la) <= 90 && Math.abs(n.ln) <= 180);
-  danhGia(nha); nha.forEach(n => n.mo_ta_day_du = moTa(n)); $('timkh').hidden = false; locKh = null; xepKh?.();
+  danhGia(nha); nha.forEach(n => n.mo_ta_day_du = moTa(n)); $('timkh').hidden = quyen === 'user'; locKh = null; xepKh?.();
   dong(); veLoc(); ve(); xemHet();
   bao(nha.length < tong ? `${tong - nha.length} căn bị sai tọa độ, chưa hiện được` : `Đã tải ${nha.length} căn`);
 }
 function nhanGoi(g) { // {quyen, ten, ds: nha da duyet, cho: tin cho duyet hoac tin cua minh}
   quyen = g.quyen; cho = TRANG === 'agent' ? g.cho.filter(n => n.cua_toi) : g.cho; // trang agent: chi hang cua chinh ma dang dung, ke ca ma admin
-  if (!KHACH && (quyen === 'user' || (TRANG === 'admin' && quyen !== 'admin'))) return khongQuyen();
+  if (!KHACH && (quyen === 'khach' || (TRANG === 'admin' && quyen !== 'admin'))) return khongQuyen();
   cho = cho.map(n => theoSo({...n, la:so(n.lat), ln:so(n.lng), ...kichThuoc(n)}));
   $('cong').hidden = true; if (!KHACH) nhan(g.ds); veCho(); return true;
 }
@@ -1567,7 +1568,9 @@ function veTang() { // moi tang mot o dien tich san, gop lai vao o an dt_san
 function gopTang() { O.dt_san.value = [...$('cactang').querySelectorAll('input')].filter(o => o.value.trim()).map(o => `Tầng ${o.dataset.tang}: ${o.value.trim()} m²`).join(', '); }
 O.loai_tin.onchange = () => { loaiTay = true; capLoai(); }; O.u_yeucau.onchange = capLoai; O.so_tang.addEventListener('input', veTang);
 // ---- O cho duyet (admin), Tin cua toi (agent, khach), quan ly nguoi dung (admin) ----
-let mucCho = 'tin', nguoi = null, maMoi = null;
+let mucCho = 'tin', maMoi = null, ndDoi = false;
+const ndTai = () => { if (ndDoi && ($('bangcho').hidden || mucCho !== 'nguoi')) { ndDoi = false; tai(); } }; // doi so nguoi dung xong thi nap lai the nha
+if (TRANG === 'admin') { addEventListener('message', e => { if (e.origin === location.origin && e.data === 'nd-doi') ndDoi = true; }); addEventListener('storage', e => { if (e.key === KHOA_MA && e.newValue && maVao) maVao = e.newValue; }); }
 const choDuyet = n => !n.kiem_duyet || n.kiem_duyet === 'Chờ duyệt';
 function veCho() {
   const sl = KHACH ? cho.length : cho.filter(choDuyet).length; $('cho').hidden = !quyen || (KHACH && !cho.length);
@@ -1577,7 +1580,7 @@ function veCho() {
   if (!$('bangcho').hidden) veBangCho();
 }
 function moCho(mo) {
-  $('bangcho').hidden = !mo; if (!mo) { maMoi = null; return; }
+  $('bangcho').hidden = !mo; if (!mo) { maMoi = null; ndTai(); return; }
   moBang(false); moQH(false); if (dangChon) { dong(); ve(); } veBangCho();
 }
 $('cho').onclick = () => { if (mucCho === 'nhac' || mucCho === 'khach') mucCho = 'tin'; moCho($('bangcho').hidden); };
@@ -1619,7 +1622,7 @@ function veBangCho() {
   h.append(el('h2', ad ? 'Quản trị' : KHACH ? 'Tin của tôi' : mucCho === 'khach' ? 'Tìm nhà cho khách' : mucCho === 'nhac' ? 'Nhắc gọi chủ nhà' : 'Hàng chờ duyệt của tôi'), x); const o = [h];
   if (ad) {
     const t = el('div', null, 'tab');
-    [['tin', `Chờ duyệt (${cho.length})`], ['khach', 'Tìm cho khách'], ['nhac', `Gọi chủ (${soCanGoi()})`], ['phuong', 'Phường'], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
+    [['tin', `Chờ duyệt (${cho.length})`], ['khach', 'Tìm cho khách'], ['nhac', `Gọi chủ (${soCanGoi()})`], ['phuong', 'Phường'], ['nguoi', 'Người dùng']].forEach(([k, ten]) => { const b = nutBam(ten, () => { mucCho = k; maMoi = null; veBangCho(); ndTai(); }); b.setAttribute('aria-pressed', mucCho === k); t.append(b); });
     o.push(t);
   }
   if (mucCho === 'khach' && !KHACH) o.push(...bangKhach());
@@ -1636,30 +1639,14 @@ function veBangCho() {
     o.push(k);
     if (ad) { const [t, sd] = n.yeu_cau ? [n.ten_chu_nha || n.ten_dau_chu, n.sdt_chu_nha || n.sdt_dau_chu] : [n.nguoi_nhap, n.sdt_nguoi_nhap], z = nutZalo(sd, t, 'Zalo ' + (t || 'người gửi')); if (z) { const d = el('div', null, 'zd'); d.append(z); o.push(d); } }
   });
-  $('bangcho').replaceChildren(...o);
+  const nd = ad && mucCho === 'nguoi', B = $('bangcho'); B.classList.toggle('nd', nd);
+  if (nd && !maMoi && B.querySelector('iframe') && !B.querySelector('.maoi')) return B.querySelector('.tab').replaceWith(o[1]); // giu nguyen ho so dang mo trong khung
+  B.replaceChildren(...o);
 }
-const chonQuyen = (v, ds) => { const s = el('select'); ds.forEach(q => s.add(new Option(q, q))); s.value = v; return s; };
-function bangNguoi() {
-  if (!nguoi) { goi('layNguoi').then(d => { nguoi = d; if (!$('bangcho').hidden) veBangCho(); }, e => bao('Chưa tải được danh sách: ' + e.message)); if (!maMoi) return [el('p', 'Đang tải…')]; }
-  const f = el('form'), ten = el('input'), q = chonQuyen('agent', ['agent', 'admin']), them = el('button', 'Thêm người và tạo mã');
-  ten.placeholder = 'Tên người mới'; ten.setAttribute('aria-label', 'Tên người mới'); q.setAttribute('aria-label', 'Quyền'); const st = el('input'); st.type = 'tel'; st.className = 'dai'; st.placeholder = 'Số điện thoại'; st.setAttribute('aria-label', 'Số điện thoại người mới'); f.append(ten, q, st, them);
-  f.onsubmit = e => { e.preventDefault(); if (!ten.value.trim()) return ten.focus(); them.disabled = true; them.textContent = 'Đang tạo…';
-    goi('themNguoi', ten.value, q.value, st.value).then(k => { nguoi = k.ds; maMoi = {ten:ten.value.trim(), ma:k.ma, quyen:q.value}; veBangCho(); }, e => { them.disabled = false; them.textContent = 'Thêm người và tạo mã'; bao('Chưa thêm được: ' + e.message, 8000); }); };
-  const o = [el('p', 'User dùng trang chính, không cần mã. Agent và admin cần mã riêng.'), f];
+function bangNguoi() { // dung chung trang /quanly/#nguoidung nen ho so, quyen, ma va du lieu luon khop
+  const o = [], f = el('iframe'); f.src = '/quanly/?nhung=1#nguoidung'; f.title = 'Quản lý người dùng'; f.allow = 'clipboard-write';
   if (maMoi) { const m = el('div', null, 'maoi'), link = new URL(maMoi.quyen, location.href).href; m.append(`Mã của ${maMoi.ten}${maMoi.sdt ? `, gửi tới số ${maMoi.sdt}` : ''}`, el('b', maMoi.ma), nutBam('Chép link và mã', () => { const t = `${link}\nMã: ${maMoi.ma}`; navigator.clipboard ? navigator.clipboard.writeText(t).then(() => bao('Đã chép link và mã'), () => bao('Chưa chép được, bạn ghi tay')) : bao('Chưa chép được, bạn ghi tay'); })); o.push(m); }
-  (nguoi || []).forEach(p => {
-    const d = el('div', null, 'ng'), s = chonQuyen(p.quyen, ['user', 'agent', 'admin']);
-    const doi = (qm, dung) => { d.querySelectorAll('button,select').forEach(x => x.disabled = true); goi('suaNguoi', p.khoa, qm, dung).then(k => { nguoi = k; veBangCho(); bao(`Đã cập nhật ${p.ten}`); }, e => { veBangCho(); bao('Chưa đổi được: ' + e.message, 8000); }); };
-    s.setAttribute('aria-label', 'Quyền của ' + p.ten); s.onchange = () => doi(s.value, p.dung);
-    const kh = nutBam(p.dung ? 'Khóa' : 'Mở', () => doi(p.quyen, !p.dung)); kh.setAttribute('aria-label', (p.dung ? 'Khóa ' : 'Mở khóa ') + p.ten);
-    if (p.toi) { s.disabled = kh.disabled = true; kh.textContent = 'Bạn'; }
-    const so1 = nutBam(p.sdt ? `${p.sdt}, sửa số` : 'Thêm số điện thoại', () => {
-      const fs = el('form'), i = el('input'), l = el('button', 'Lưu số'); i.type = 'tel'; i.value = p.sdt || ''; i.placeholder = 'Số điện thoại'; i.setAttribute('aria-label', 'Số điện thoại của ' + p.ten); fs.append(i, l); so1.parentNode.replaceWith(fs); i.focus();
-      fs.onsubmit = e => { e.preventDefault(); l.disabled = true; l.textContent = 'Đang lưu…'; goi('ghiSdtNguoi', p.khoa, i.value).then(k => { nguoi = k; veBangCho(); bao(`Đã lưu số của ${p.ten}`); tai(); }, e => { l.disabled = false; l.textContent = 'Lưu số'; bao('Chưa lưu được: ' + e.message, 8000); }); };
-    }); so1.setAttribute('aria-label', (p.sdt ? 'Sửa số điện thoại của ' : 'Thêm số điện thoại cho ') + p.ten);
-    const hs = el('div', null, 'sdt'); hs.append(so1, nutZalo(p.sdt, p.ten)); d.append(el('span', p.ten, p.dung ? '' : 'khoa'), s, kh, hs); o.push(d);
-  });
-  return o;
+  o.push(f); return o;
 }
 let dangSua = false; // dang sua can da len ban do, dung chung form voi luc duyet
 function moSua(n, o) {
@@ -1702,7 +1689,7 @@ function xuLy(viec) {
   const nut = [$('luu'), $('traloi'), $('tuchoi'), $('capma')], mo = k => nut.forEach(b => b.disabled = k); mo(true); bao('Đang lưu…', 30000);
   goi('duyetNha', d.ma_can, viec, n).then(g => {
     mo(false); moPhieu(false); nhanGoi(g); taoTrang();
-    if (g.maCap) { mucCho = 'nguoi'; nguoi = null; maMoi = {ten:d.ten_dau_chu, ma:g.maCap, quyen:'agent', sdt:d.sdt_dau_chu}; }
+    if (g.maCap) { mucCho = 'nguoi'; maMoi = {ten:d.ten_dau_chu, ma:g.maCap, quyen:'agent', sdt:d.sdt_dau_chu}; }
     moCho(true);
     if (viec === 'duyet') { const m = nha.find(x => x.ma_can === g.ma); if (m) map.setView([m.la, m.ln], 17, {animate:false}); }
     bao({duyet:`Đã duyệt ${g.ma}, đã lên bản đồ`, tra_loi:'Đã trả lời người gửi', tu_choi:'Đã từ chối tin này', cap_ma:'Đã tạo mã, bạn gửi link và mã cho người đăng ký'}[viec], 5000);
@@ -2120,7 +2107,7 @@ if (KHACH) { $('tieude').textContent = 'Gửi yêu cầu'; $('cong').hidden = tr
   if (/[?&]dangky/.test(location.search)) $('dangky').click(); }
 else { veLoc(); if (maVao) tai(); else khoaTrang(''); }
 if (!KHACH) { $('quanly').hidden = false; const c = location.hash.match(/^#can=(.+)/), h = c && setInterval(() => { if (!nha.length) return; clearInterval(h); xemCan(decodeURIComponent(c[1])); }, 300); } // mo thang mot can tu trang quan ly
-if (!KHACH) window.THBH = {bao, chuCopy, maTin, soNhaGiau, laThue, so, thuong, taiAnh, el, nutBam, moPhieu, quanTin, daBan, giaChu, xemCan, O, get nha() { return nha; }, get dangChon() { return dangChon; }}; // cua noi cho tien ich Tuan Hao Ban Hang
+if (!KHACH) window.THBH = {bao, chuCopy, maTin, soNhaGiau, laThue, so, thuong, taiAnh, el, nutBam, moPhieu, quanTin, daBan, giaChu, xemCan, O, get nha() { return nha; }, get dangChon() { return quyen === 'user' ? null : dangChon; }}; // cua noi cho tien ich Tuan Hao Ban Hang
 // ---- Tim cho khach: dan tin nhan cua khach, may tu dien nhu cau roi xep can khop nhat len dau. Chi agent va admin. Tin khach khong gui di dau, tru khi bam luu ----
 const QUAN_KH = [...Array.from({length:12}, (_, i) => 'Quận ' + (i + 1)), ...QUAN], maQ = q => thuong(q).replace(/^(?:quan|huyen|thanh pho)\s+/, '').trim();
 const TAT_Q = {'go vap':'go ?vap|gv', 'phu nhuan':'phu nhuan|p\\.? ?nhuan|pn', 'tan binh':'tan binh|t\\.? ?binh|tb', 'tan phu':'tan phu|t\\.? ?phu', 'binh tan':'binh tan|b\\.? ?tan', 'binh thanh':'binh thanh|b\\.? ?thanh', 'thu duc':'thu duc|t\\.? ?duc|td', 'binh chanh':'binh chanh|b\\.? ?chanh|bc', 'hoc mon':'hoc mon|hm', 'nha be':'nha be', 'cu chi':'cu chi', 'can gio':'can gio'};
