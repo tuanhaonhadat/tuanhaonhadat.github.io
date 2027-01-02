@@ -33,7 +33,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="map"></div>
 <div id="nut">
   <a id="vetc" class="kh" href="/trangchu/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10"/></svg>Trang chủ</a>
   <a id="quanly" class="kh" href="/quanly/" hidden>Quản lý</a>
-  <button id="timkh" class="kh">Tìm cho khách</button>
+  <button id="timkh" class="kh" hidden>Tìm cho khách</button>
   <button id="vitri" aria-label="Vị trí của tôi" title="Vị trí của tôi"><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg></button>
   <button id="tatca" aria-label="Xem tất cả nhà" title="Xem tất cả nhà"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="tailai" aria-label="Tải lại từ Google Sheet" title="Tải lại từ Google Sheet"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
@@ -1373,7 +1373,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-17';
+const BAN = '20270102-18';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1463,7 +1463,7 @@ function theoSo(n) { // co toa do tren so thi ghim theo so, tru khi lech qua xa 
 function nhan(ds) {
   const tong = ds.length;
   nha = ds.map(n => theoSo({...n, la:so(n.lat), ln:so(n.lng), ...kichThuoc(n)})).filter(n => Math.abs(n.la) <= 90 && Math.abs(n.ln) <= 180);
-  danhGia(nha); nha.forEach(n => n.mo_ta_day_du = moTa(n)); locKh = null; xepKh?.();
+  danhGia(nha); nha.forEach(n => n.mo_ta_day_du = moTa(n)); $('timkh').hidden = false; locKh = null; xepKh?.();
   dong(); veLoc(); ve(); xemHet();
   bao(nha.length < tong ? `${tong - nha.length} căn bị sai tọa độ, chưa hiện được` : `Đã tải ${nha.length} căn`);
 }
@@ -2227,7 +2227,7 @@ function dungKhach() {
   };
   async function timNgoai(k) {
     const luot = ++luotNg; if (!k.quan.length) return ngoai.replaceChildren(el('h2', 'Tìm ở trang ngoài'), el('p', 'Bạn chọn khu vực khách cần để tìm thêm trên các trang rao tin.'));
-    ngoai.replaceChildren(el('h2', 'Tìm ở trang ngoài'), el('p', 'Đang đọc Chợ Tốt, Batdongsan, Moso, Guland, Mua Bán…'));
+    ngoai.replaceChildren(el('h2', 'Tìm ở trang ngoài'), el('p', 'Đang đọc Chợ Tốt, Moso, Mua Bán…'));
     let r; try { r = await goi('ngTim', {loai:k.loai, quan:k.quan, gia_tu:k.gia_tu, gia_den:k.gia_den, pn:k.pn, duong:k.duong}); } catch (e) { if (luot === luotNg) ngoai.replaceChildren(el('h2', 'Tìm ở trang ngoài'), el('p', 'Chưa tìm được: ' + e.message), nutBam('Thử lại', () => timNgoai(k))); return; }
     if (luot !== luotNg) return; // khach da doi yeu cau
     const thay = new Map(), thue = k.loai === 'Thuê';
@@ -2238,8 +2238,9 @@ function dungKhach() {
     const ds = [[], [], []]; thay.forEach(n => { const x = xetKhach(n, k); if (x.nhom < 3) ds[x.nhom].push(x); }); ds.forEach(d => d.sort((a, b) => a.diem - b.diem));
     const o = [el('h2', ds[0].length + ds[1].length ? `${ds[0].length + ds[1].length} tin ở trang ngoài` : 'Trang ngoài chưa có tin phù hợp'), el('p', 'Tin người khác rao, chưa kiểm chứng. Gọi hỏi còn bán không và xem nhà trước khi báo khách.')];
     [[ds[0], 'Khớp hết', true], [ds[1], 'Gần đúng, cần hỏi thêm', !ds[0].length], [ds[2], 'Lệch một điều kiện', false]].forEach(m => khoiMuc(o, ...m, theNgoai));
-    const mo = el('details'), lk = el('div', null, 'mong'); mo.append(el('summary', 'Mở trang đã chọn sẵn khu vực'), lk); r.link.forEach(l => { const a = el('a', `${NOI_NG[l.noi]}, ${l.q}`); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; lk.append(a); });
-    if (r.hong.length) { mo.open = true; o.push(el('p', `${r.hong.map(t => NOI_NG[t]).join(', ')} hiện không đọc được, bạn mở trực tiếp ở dưới.`)); }
+    const ngoaiDoc = l => /^(?:bds|guland)$/.test(l.noi) || r.hong.includes(l.noi), dayLk = ds => { const d = el('div', null, 'mong'); ds.forEach(l => { const a = el('a', `${NOI_NG[l.noi]}, ${l.q}`); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; d.append(a); }); return d; };
+    o.splice(2, 0, el('p', `${[...new Set(r.link.filter(ngoaiDoc).map(l => NOI_NG[l.noi]))].join(', ')} không cho đọc tự động, bấm để mở trang đã lọc sẵn:`), dayLk(r.link.filter(ngoaiDoc)));
+    const mo = el('details'); mo.append(el('summary', 'Mở trang còn lại theo khu vực'), dayLk(r.link.filter(l => !ngoaiDoc(l))));
     o.push(mo); ngoai.replaceChildren(...o);
   }
   const khoiMuc = (o, ds, ten, mo, the) => { if (!ds.length) return; const d = el('details'), than = el('div'); d.append(el('summary', `${ten} (${ds.length})`), than); let i = 0; const them = nutBam('Xem thêm', () => { than.append(...ds.slice(i, i += 10).map(the)); them.hidden = i >= ds.length; }); d.append(them); d.ontoggle = () => { if (d.open && !i) them.onclick(); }; d.open = mo; o.push(d); };
