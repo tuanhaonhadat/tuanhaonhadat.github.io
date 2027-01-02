@@ -8,7 +8,7 @@ const so = v => String(v).replace('.', ',');
 function keHoach(t) { // [ten viec, cac ten o co the gap, gia tri, 'chon' neu la danh sach]
   const mo = ['Mô tả', ['mo ta ve tai san cho thue', 'property description', 'rental description', 'mo ta', 'description']];
   if (NOI === 'fb' && !t.thue) return [ // form nha cua Facebook tai Viet Nam chi danh cho thue, nha ban dang o form mat hang
-    ['Tiêu đề', ['tieu de', 'title'], t.tieuDe.slice(0, 99)], ['Giá', ['gia', 'price'], t.gia], ['Mở phần mô tả', ['xem them thong tin', 'them chi tiet', 'more details', 'chi tiet khac'], 1, 'mo'], [...mo, t.moTa]];
+    ['Tiêu đề', ['tieu de', 'title'], t.tieuDe.slice(0, 99)], ['Giá', ['gia', 'price'], t.gia > 999999999 ? Math.round(t.gia / 1000) : t.gia], ['Mở phần mô tả', ['xem them chi tiet', 'them chi tiet', 'more details', 'see more details'], 1, 'mo'], [...mo, t.moTa]];
   if (NOI === 'fb') return [
     ['Loại nhà', ['loai tai san cho thue', 'loai bat dong san cho thue', 'type of property for rent', 'property type'], ['Nhà', 'House'], 'chon'],
     ['Phòng ngủ', ['so phong ngu', 'number of bedrooms'], t.pn], ['Phòng tắm', ['so phong tam', 'number of bathrooms'], t.wc], ['Giá mỗi tháng', ['gia moi thang', 'price per month'], t.gia],
@@ -22,9 +22,11 @@ function keHoach(t) { // [ten viec, cac ten o co the gap, gia tri, 'chon' neu la
     ['Diện tích', ['#lcp-acreage-input', 'dien tich'], t.dt && so(t.dt)], ['Giá', ['#lcp-price-input', 'muc gia', 'gia'], t.gia], ['Phòng ngủ', ['#lcp-bedroom-input'], t.pn, 'dem'], ['Phòng tắm', ['#lcp-bathroom-input'], t.wc, 'dem'],
     ['Tiêu đề', ['#lcp-title-input textarea', 'tieu de'], t.tieuDe.slice(0, 99)], ['Mô tả', ['#lcp-description-input textarea', 'mo ta'], t.moTa]];
 }
+const daMo = () => NOI === 'bds' ? !!document.querySelector('#lcp-acreage-input') : NOI === 'chotot' && !!timO(['dien tich dat']); // form da hien: khong bam lai Ban/Cho thue keo mat phan da nhap
 async function lam(o, gt, kieu) { // tra ve true khi da dien, 0 khi khong can nhac nguoi dung
+  if (kieu === 'bam' && daMo()) return 0;
   if (kieu === 'bam' || kieu === 'mo') {
-    const e = o[0][0] === '#' ? document.querySelector(o[0]) : [...document.querySelectorAll('button,[role=button],label,li,div,span')].filter(x => thay(x) && !x.closest('nav,header,[id^=thbh]') && o.includes(goc(x.textContent))).pop();
+    const e = o[0][0] === '#' ? document.querySelector(o[0]) : [...document.querySelectorAll('button,[role=button],label,li,div,span')].filter(x => thay(x) && !x.closest('nav,header,[id^=thbh]') && (kieu === 'mo' ? x.matches('[role=button]') && o.some(k => goc(x.textContent).startsWith(k)) : o.includes(goc(x.textContent)))).pop();
     if (!e || kieu === 'mo' && document.querySelector('textarea') && thay(document.querySelector('textarea'))) return kieu === 'mo' ? 0 : false;
     e.click(); await cho(kieu === 'mo' ? 700 : 1500); return kieu === 'mo' ? 0 : true;
   }
@@ -45,7 +47,7 @@ function moKhung(v) {
   if (t.hinhGoc) B.p('Hình gốc chưa xóa số nhà, biển số. Xem kỹ từng hình trước khi đăng.', 1);
   buoc(B.o('Tiêu đề', t.tieuDe), '', 'tieuDe'); buoc(B.o('Nội dung', t.moTa, 1), '', 'moTa');
   if (NOI === 'fb' || NOI === 'chotot' || NOI === 'bds') {
-    const gia = B.o('Giá đăng (đồng)', t.gia ? t.gia.toLocaleString('vi-VN') : ''); buoc(gia, '', 'gia'); B.p('Giá này là giá trong hồ sơ. Sửa lại nếu bạn không muốn ghi đúng giá.');
+    const gia = B.o('Giá đăng (đồng)', t.gia ? t.gia.toLocaleString('vi-VN') : ''); buoc(gia, '', 'gia'); B.p(NOI === 'fb' && t.gia > 999999999 ? 'Facebook chỉ nhận giá dưới 1 tỷ, nên tiện ích điền theo nghìn đồng: 5,2 tỷ thành 5.200.000.' : 'Giá này là giá trong hồ sơ. Sửa lại nếu bạn không muốn ghi đúng giá.');
   }
   const ds = B.t('ul'), tb = B.t('p'); const bao = (c, loi) => { tb.textContent = c; tb.className = loi ? 'l' : ''; };
   const dong = (ten, xong, val) => { const l = B.t('li'); l.append(B.t('span', (xong ? '✓ ' : '• ') + ten)); if (!xong && val) { const b = B.t('button', 'Chép'); b.type = 'button'; b.onclick = () => chep(b, val); l.append(b); } ds.append(l); };
@@ -85,6 +87,7 @@ function moKhung(v) {
       for (const [ten, o, gt, kieu] of kh) { let ok = false; try { ok = await lam(o, gt, kieu); } catch (e) {} if (ok === 0) continue; duoc += ok; dong(ten, ok, kieu && kieu !== 'dt' ? '' : String(gt)); }
       if (NOI === 'fb' && !t.thue) dong('Hạng mục và Tình trạng (bạn tự chọn)', false);
       if (NOI === 'chotot') dong('Loại hình (bạn tự chọn)', false);
+      if (NOI === 'bds' && !daMo()) { ds.replaceChildren(); return bao('Bạn chọn Địa chỉ và Loại BĐS để trang hiện tiếp các ô, rồi bấm lại nút này.' + (t.phuong ? ` Khu vực: ${[t.phuong, t.quan].filter(Boolean).join(', ')}.` : '')); }
       await hinh();
       const noi = [t.phuong, t.quan].filter(Boolean).join(', '); if (noi) dong('Khu vực: ' + noi + ' (bạn tự chọn)', false, noi);
       bao(duoc ? 'Mục có dấu ✓ đã điền. Mục còn lại bạn bấm Chép rồi dán. Xem lại tất cả rồi tự bấm Đăng.' : NOI === 'fb' ? 'Chưa thấy ô nào. Mở trang Tạo bài niêm yết nhà, chờ hiện form rồi bấm lại.' : 'Chưa thấy ô nào. Đăng nhập, chọn danh mục Nhà ở để hiện form rồi bấm lại. Trang chia nhiều bước thì mỗi bước bấm một lần.', !duoc);

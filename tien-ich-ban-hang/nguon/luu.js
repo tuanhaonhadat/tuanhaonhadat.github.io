@@ -19,7 +19,7 @@ function docTin() {
   const d = (chu(ngan(/^(?:diện tích(?: đất| sử dụng)?\s*:?\s*)?\d+(?:[.,]\d+)?\s*m²/i)) + ' ' + t.tieu_de).match(/(\d+(?:[.,]\d+)?)\s*m(?:²|2)/i); t.dt = d ? d[1].replace(',', '.') : '';
   const dc = dau('.re__address-line-1', '.re__pr-short-description', '[itemprop=address]', '[class*=address i]'); t.dia_chi = chu(dc) || chu(ngan(/(?:phường|xã|quận|huyện).+(?:hồ chí minh|hcm|,)/i, 160)); t.dia_chi = t.dia_chi.split('\n')[0].replace(/\s*(?:xem bản đồ|Xem trên bản đồ).*$/i, '');
   const lh = dau('[class*=contact i]', '[class*=seller i]', '[class*=SellerInfo]'), so = [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href')).find(x => SDT.test(x)) || (chu(lh).match(SDT) || t.mo_ta.match(SDT) || [''])[0]; t.sdt = so ? sach(so) : '';
-  t.ten = chu(dau('.re__contact-name', '[class*=contact-name i]', '[class*=seller-name i]', '[class*=SellerName]')).split('\n')[0].slice(0, 60); t.moi_gioi = /moi gioi/.test(goc(chu(lh)).slice(0, 400)); return t;
+  t.ten = chu(dau('.re__contact-name', '[class*=contact-name i]', '[class*=seller-name i]', '[class*=SellerName]', '[class*=nameBounder]')).split('\n')[0].slice(0, 60); t.moi_gioi = /moi gioi/.test(goc(chu(lh)).slice(0, 400)); return t;
 }
 let B = null, url = '';
 function mo() {
