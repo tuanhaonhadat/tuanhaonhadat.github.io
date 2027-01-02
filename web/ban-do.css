@@ -244,3 +244,36 @@ body.sua .dy{display:none!important}
 #bangcho .ngkh{margin-top:20px;padding-top:16px;border-top:3px solid #111}#bangcho .ngkh:empty{display:none}#bangcho .ngkh small{color:#1557b0;font-weight:700;font-size:13px}#bangcho .ngkh .can h3{font-size:16px;line-height:1.35}#bangcho .tenng{color:#111;overflow-wrap:anywhere}#bangcho .ngkh .can p{margin:4px 0;font-size:15px;color:#3d4549}#bangcho .nutng{width:100%;min-height:48px;background:#111;color:#fff}
 #bangcho .mong{display:flex;flex-wrap:wrap;gap:8px}#bangcho .mong a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:#f0f2f3;color:#111;font-size:14px;font-weight:600;text-decoration:none}
 @media(max-width:699px){#nut #timkh{position:fixed;right:10px;bottom:290px;height:48px}#nutbl{bottom:348px}}
+/* thuoc do ti le, goc duoi ben trai */
+.leaflet-bottom.leaflet-left .leaflet-control-scale{margin:0 0 5px 12px}.leaflet-control-scale-line{background:#ffffffd9;border-color:#333;color:#111;font:600 11px/1.3 Quicksand,system-ui,sans-serif}
+/* ban do cua khach: nguon nha, nut an nha, robot (web/khach-nha.js) */
+#map a.kg{color:#111;text-decoration:none;font-size:14px;padding:5px 10px}#map a.kg:is(.hot,.thue){color:#fff}#map a.kg:hover{outline:2px solid #111}#map a.kg:focus-visible{outline:3px solid #1a73e8}
+#nut #annha{width:auto;border-radius:99px;display:flex;align-items:center;gap:7px;padding:0 15px 0 12px;font:inherit;font-size:15px;color:#111}#annha .gach{display:none}#annha.tat{background:#111;color:#fff}#annha.tat .gach{display:block}
+.khdong{position:fixed;z-index:890;top:72px;left:50%;transform:translateX(-50%);display:flex;max-width:calc(100vw - 24px);width:max-content;border-radius:22px;background:#111;color:#fff;box-shadow:0 3px 12px #0004;overflow:hidden}.khdong button{min-height:44px;padding:8px 18px;border:0;background:none;color:inherit;font:inherit;font-size:14.5px;line-height:1.3;cursor:pointer}.khdong .x{flex:none;padding:0 16px 0 6px;font-size:22px}
+body.xa #map a.kg{font-size:12px;padding:3px 7px;box-shadow:0 1px 5px #0005}
+@media(max-width:699px){.khdong{top:124px}}body:has(.khdong:not([hidden])) #bao{top:184px}
+.noi2{position:fixed;z-index:905;right:14px;bottom:186px}body:has(#cho:not([hidden])) .noi2{bottom:250px}body:has(#phieu:not([hidden])) :is(.noi2,.khdong),body:has(#bangcho:not([hidden])) .noi2{display:none}
+#robot{width:min(460px,calc(100vw - 20px));max-height:min(86dvh,760px);padding:0 18px 0;border:0;border-radius:22px;color:#111;box-shadow:0 8px 40px #0006;overflow:auto}#robot::backdrop{background:#0006}
+#robot header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;position:sticky;top:0;background:#fff;z-index:1}#robot h2{margin:0;font-size:20px}#robot header button{width:44px;height:44px;border:0;border-radius:50%;background:#f0f2f3;font:inherit;font-size:22px;color:#111;cursor:pointer}
+#robot textarea{display:block;width:100%;border:1px solid #8b9297;border-radius:14px;padding:11px 13px;font:inherit;font-size:16px;line-height:1.4;resize:none;color:#111;background:#fff}#robot p{margin:10px 2px;font-size:14.5px;font-weight:500;line-height:1.45}
+#robot .chip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#robot [hidden]{display:none!important}#robot .chip button{min-height:44px;padding:0 15px;border:0;border-radius:99px;background:#eaf2fd;color:#0b4a9e;font:inherit;font-size:14.5px;cursor:pointer}
+#robot .cn{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #e3e7e9;color:#111;text-decoration:none}#robot .cn :is(img,.ko){width:96px;height:84px;border-radius:12px;object-fit:cover;background:#f0f2f3}#robot .ko{display:grid;place-items:center;font-size:12px;color:#5b6367}#robot .cn div{display:grid;gap:2px;align-content:start}#robot .cn b{font-size:17px;color:#b51a16}#robot .cn span{font-size:14.5px;line-height:1.35}#robot small{font-size:13px;font-weight:500;color:#5b6367}
+#robot .nt{display:grid;place-items:center;width:100%;min-height:48px;margin:8px 0;border:0;border-radius:99px;background:#0b62d6;color:#fff;font:inherit;text-decoration:none;cursor:pointer}#robot .nt.v{background:#f0f2f3;color:#111}
+#robot footer{position:sticky;bottom:0;padding:10px 0 14px;background:#fff}#robot .xem{width:100%;min-height:50px;border:0;border-radius:99px;background:#e5322d;color:#fff;font:inherit;cursor:pointer}
+.bot{position:relative;width:64px;height:64px;margin:0 -4px}
+.bot .ro{width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#141a3c;cursor:pointer;box-shadow:0 6px 18px #10142b40;animation:bot-song 3s ease-out infinite}
+.noi2 .bot svg{display:block;width:64px;height:64px;overflow:visible}
+.bot .nguoi{animation:bot-nhun 2.4s ease-in-out infinite}
+.bot .mat{transform-origin:32px 25px;animation:bot-chop 4s infinite}
+.bot .tay{transform-origin:45px 47px;animation:bot-vay 2.4s ease-in-out infinite}
+.bot .den{animation:bot-den 1.2s ease-in-out infinite alternate}
+.bot .loi{position:absolute;right:74px;bottom:6px;width:min(250px,calc(100vw - 112px));display:grid;padding:12px 38px 12px 16px;border-radius:20px 20px 4px 20px;background:#fff;color:#111;font-size:15px;font-weight:500;line-height:1.45;box-shadow:0 8px 28px #10142b38;cursor:pointer;animation:bot-hien .25s ease-out}
+.bot .loi>span{grid-area:1/1}.bot .mau{visibility:hidden}.bot .go::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;background:#c91f2b;vertical-align:-2px;animation:bot-den .5s steps(2) infinite}
+.bot .dg{position:absolute;top:0;right:0;width:40px;height:40px;border:0;background:none;color:#5b6367;font-size:22px;line-height:1;cursor:pointer}
+@keyframes bot-nhun{50%{transform:translateY(-3px)}}
+@keyframes bot-chop{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bot-vay{0%,50%,100%{transform:rotate(0)}60%,80%{transform:rotate(-22deg)}70%,90%{transform:rotate(14deg)}}
+@keyframes bot-den{from{opacity:1}to{opacity:.25}}
+@keyframes bot-song{0%{box-shadow:0 6px 18px #10142b40,0 0 0 0 #c91f2b80}60%,100%{box-shadow:0 6px 18px #10142b40,0 0 0 16px #c91f2b00}}
+@keyframes bot-hien{from{opacity:0;transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){.bot,.bot *,.bot *::after{animation:none!important}}

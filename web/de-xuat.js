@@ -77,19 +77,21 @@ const docCau = chu => {
   if (/(?<![a-z])(?:xe hoi|hxh|o ?to)(?![a-z])/.test(t)) k.xe = true;
   return k;
 };
+const LAI = 13, NAM = 25;
+// chi noi von thi tinh gia nhu trang Mua nha phu hop: tra toi da 40% thu nhap, vay toi da 70% gia nha, chua 0,65% thue phi
+const giaMua = ({ co, thu }) => { const r = LAI / 1200, n = NAM * 12, vay = Math.min(thu * .4 * (1 - (1 + r) ** -n) / r, co * .7 / .3065); return Math.floor((co + vay) / 1.0065 / 1e7) * 1e7; };
+const doc = nc => { const k = docCau(nc); if (!k.gia && !k.thue && k.co) { k.theoVon = true; k.gia = giaMua(k); } return k; };
+const yNghia = k => [k.thue ? 'Thuê nhà' : 'Mua nhà', ...k.tenq, k.gia && (k.theoVon ? 'khoảng ' : 'tối đa ') + tien(k.gia, k.thue), k.pn && `từ ${k.pn} phòng ngủ`, k.xe && 'xe hơi vào tới nhà', k.dt && `khoảng ${k.dt} m²`].filter(Boolean);
+const coY = k => k.quan.length || k.gia || k.pn || k.xe || k.dt;
+const tra = (d, k) => { const kq = loc(d, k); if (kq.ds.length) return { kq, trung: !kq.hon }; const r = k.quan.length ? loc(d, { ...k, quan: [] }) : kq; return { kq: r.ds.length ? { ...r, khac: k.tenq.join(', ') } : kq, trung: false }; };
+window.TimNha = { doc, yNghia, coY, tra, noi }; // ban do cua khach (khach-nha.js) dung chung
 const muc = $('#dexuat'), h = $('#nhucau');
 if (muc && h?.showModal && h.querySelector('form')?.nc) {
-  const f = h.querySelector('form'), xong = h.querySelector('[data-xong]'), khung = muc.querySelector('[data-ds]'), loi = f.querySelector('[role=alert]'), hieu = f.querySelector('[data-hieu]'), LAI = 13, NAM = 25, ZALO = xong.querySelector('[data-zalo]').href;
+  const f = h.querySelector('form'), xong = h.querySelector('[data-xong]'), khung = muc.querySelector('[data-ds]'), loi = f.querySelector('[role=alert]'), hieu = f.querySelector('[data-hieu]'), ZALO = xong.querySelector('[data-zalo]').href;
   const MAY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin : 'https://script.google.com/macros/s/AKfycbx8nNGugU1TfGqV950tcdXf5IOvLRKz_SXYqwRYAQe4rEV7IIZFBK3o4tzA3ZUWFN4/exec';
-  // chi noi von thi tinh gia nhu trang Mua nha phu hop: tra toi da 40% thu nhap, vay toi da 70% gia nha, chua 0,65% thue phi
-  const giaMua = ({ co, thu }) => { const r = LAI / 1200, n = NAM * 12, vay = Math.min(thu * .4 * (1 - (1 + r) ** -n) / r, co * .7 / .3065); return Math.floor((co + vay) / 1.0065 / 1e7) * 1e7; };
-  const doc = nc => { const k = docCau(nc); if (!k.gia && !k.thue && k.co) { k.theoVon = true; k.gia = giaMua(k); } return k; };
-  const yNghia = k => [k.thue ? 'Thuê nhà' : 'Mua nhà', ...k.tenq, k.gia && (k.theoVon ? 'khoảng ' : 'tối đa ') + tien(k.gia, k.thue), k.pn && `từ ${k.pn} phòng ngủ`, k.xe && 'xe hơi vào tới nhà', k.dt && `khoảng ${k.dt} m²`].filter(Boolean);
-  const coY = k => k.quan.length || k.gia || k.pn || k.xe || k.dt;
   f.nc.addEventListener('input', () => { const k = doc(f.nc.value); loi.textContent = ''; if (f.nc.value) lai.hidden = true; hieu.replaceChildren(...(coY(k) || k.sdt ? [...yNghia(k), k.sdt && 'SĐT ' + k.sdt].filter(Boolean).map(x => el('span', '', x)) : [])); });
   const td = h.querySelector('h2'), tdGoc = td.textContent, lai = el('button', 'dunglai'); lai.type = 'button'; lai.hidden = true; hieu.before(lai);
   const mo = them => { them = them === true; const truoc = f.nc.value.trim() || nho('nhu_cau')?.nc || ''; lai.hidden = !(them && truoc); lai.textContent = 'Dùng lại và sửa: ' + truoc; lai.onclick = () => { lai.hidden = true; f.nc.value = truoc; f.nc.dispatchEvent(new Event('input')); f.nc.focus(); }; td.textContent = them && truoc ? 'Bạn muốn tìm thêm nhà thế nào?' : tdGoc; if (them) f.nc.value = ''; f.hidden = false; xong.hidden = true; loi.textContent = ''; if (!them && !f.nc.value) f.nc.value = nho('nhu_cau')?.nc || ''; f.nc.dispatchEvent(new Event('input')); tai().catch(() => {}); if (!h.open) h.showModal(); h.scrollTop = 0; };
-  const tra = (d, k) => { const kq = loc(d, k); if (kq.ds.length) return { kq, trung: !kq.hon }; const r = k.quan.length ? loc(d, { ...k, quan: [] }) : kq; return { kq: r.ds.length ? { ...r, khac: k.tenq.join(', ') } : kq, trung: false }; };
   const hien = (kq, k, cuon) => {
     muc.querySelector('h2').textContent = 'Nhà phù hợp với bạn'; muc.querySelector('[data-mo]').textContent = 'Sửa nhu cầu';
     ve(khung, kq, 'Bạn cần: ' + yNghia(k).join(', ') + '. ' + (k.gia ? noi(kq, k.gia, k.thue) : kq.ds.length ? (kq.khac ? `Ở ${kq.khac} chưa có căn hợp, đây là các căn ở khu khác.` : `Có ${kq.ds.length} căn hợp nhu cầu.`) : ''), 'Bạn nhắn Tuấn Hào để tìm căn phù hợp.');

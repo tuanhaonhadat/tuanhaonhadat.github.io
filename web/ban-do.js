@@ -147,7 +147,7 @@ let xepKh = null, locKh = null; // dang chi hien cac can hop mot khach (muc Tim 
 let nha = [], khoang = 0, trangThai = '', dangChon = null, hen;
 
 const map = L.map('map', {zoomControl:false}).setView([10.8, 106.65], 13);
-L.control.zoom({position:'bottomright'}).addTo(map);
+L.control.zoom({position:'bottomright'}).addTo(map); L.control.scale({position:'bottomleft', imperial:false, maxWidth:110}).addTo(map); // thuoc do ti le
 // DNS mot so nha mang tra sai dia chi tile.openstreetmap.org nen ban do trang: tu chuyen sang nguon khac cung du lieu, nho 1 ngay
 const NGUON = ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'https://tile.openstreetmap.de/{z}/{x}/{y}.png', 'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png'];
 let nguon = 0, lucDoi = 0, choDoi = 3000; try { const [i, luc] = (localStorage.getItem('nguon_bd') || '').split(' '); if (NGUON[i] && Date.now() - luc < 864e5) nguon = +i; } catch (e) {}
@@ -1377,7 +1377,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-23';
+const BAN = '20270102-24';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -2099,7 +2099,8 @@ function noiKhach() {
   O.u_loai.addEventListener('change', () => { const x = O.u_loai.value === 'moi' && tachPhuong(O.u_phuong.value + ', ' + O.u_quan.value); if (x?.cu?.moi.length === 1) O.u_phuong.value = x.cu.moi[0]; goi1(); });
   goi1(); }
 capLoai();
-if (KHACH) { $('tieude').textContent = 'Gửi yêu cầu'; $('cong').hidden = true; if (innerWidth >= 700) moQH(true); if (maVao) tai();
+if (KHACH) { import('/web/khach-nha.js?v=' + BAN).then(m => m.mo({map, L, el, bao, moQH, moPhieu, ban:BAN})).catch(e => { console.error(e); bao('Chưa tải được nguồn nhà, bạn tải lại trang giúp nhé', 6000); });
+  $('tieude').textContent = 'Gửi yêu cầu'; $('cong').hidden = true; if (innerWidth >= 700) moQH(true); if (maVao) tai();
   // Dang ky agent la form rieng: muc nay chi co trong o chon khi vao bang nut Dang ky, va o chon bi an di
   const DK = new Option('Đăng ký làm agent'); let dvCu = O.u_yeucau.value;
   $('dangky').onclick = () => { if (!DK.isConnected) { dvCu = O.u_yeucau.value; O.u_yeucau.add(DK); } DK.selected = true; capLoai(); loiO(); moPhieu(true); };

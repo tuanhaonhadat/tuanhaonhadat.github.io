@@ -107,7 +107,7 @@ def chay():
         if con and not n['h']: # hinh chua lam kip: doi lan sau, khong dang trang trong
             cho+=1
             if not c: continue
-        if {k:v for k,v in n.items() if k not in('sua','hot')}!={k:v for k,v in c.items() if k not in('sua','hot')}: n['sua']=NAY
+        if {k:v for k,v in n.items() if k not in('sua','hot','vt')}!={k:v for k,v in c.items() if k not in('sua','hot','vt')}: n['sua']=NAY
         ra.append(n)
     # chuyen quan, chuyen loai: doi thu muc hinh; can da go: xoa trang
     moi={n['k']:n for n in ra};noi=lambda n:K/n['loai']/n['quan']/n['slug']

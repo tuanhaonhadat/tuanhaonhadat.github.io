@@ -40,6 +40,9 @@ const noiThat = (mota, hinh) => {
 };
 // Uu diem con lai: bo chuyen duong vao (da co o muc Duong), cho hep, thop hau, can sua, va noi that (da co o muc tren)
 const gonUu = a => a.map(t => t.replace(/^(?:chỗ hẹp(?:[^,;]|,(?=\d))*|xe (?:ba gác|máy|hơi|tải)(?:,? (?:và )?xe (?:ba gác|máy|hơi|tải))*(?: đều)?(?: (?:vào|tới|đến)[^,;]*)?)(?:,\s*|$)/iu, '').replace(/,\s*xe (?:ba gác|máy|hơi|tải)[^;]*$/iu, '')).filter(t => t && !/cho hep|hep nhat|^ba gac|thop|top hau|\bxe (?:ba gac|may|hoi|tai)\b.*(?:vao|toi|den)|^hem |^di ra |^thong ra|cai tao|son lai|sua lai|can sua|^noi that|noi that (?:san|moi)|^co may|^day du|^giuong|^bep va|toi thieu/.test(thuong(t)) ).map(hoa);
+// Vi tri cho ban do cua khach: chi giu O 0,0027 do (khoang 300 m) chua can nha roi rai diem trong o theo ma cong khai cho khoi chong nhau.
+// Lam tron la mat han phan le nen khong ai tinh nguoc ra vi tri that duoc. KHONG ghi lat, lng that ra day.
+const O_VT = .0027, viTri = (n, k) => n.la > 8 && n.la < 24 && n.ln > 102 && n.ln < 110 ? [[n.la, 0], [n.ln, 4]].map(([x, i]) => +((Math.floor(x / O_VT) + .1 + .8 * parseInt(bam('vt:' + k, 8).slice(i, i + 4), 16) / 65536) * O_VT).toFixed(5)) : 0;
 let HINH_NT = {}; try { HINH_NT = JSON.parse(fs.readFileSync(path.join(kho, '.tu-dang', 'noi-that.json'), 'utf8')); } catch {}
 const kq = [];
 for (const n of ds) {
@@ -65,7 +68,7 @@ for (const n of ds) {
   const so1 = /so hong|so do|so rieng/.test(thuong(uu.join()) + thuong(n.phap_ly || '')) && !/giay tay|vi bang|so chung|chua (?:co )?so/.test(goc + thuong(n.phap_ly || '')) ? 'Có sổ' : '';
   const ma = n.k || bam(n.ma_can, 16); // k: ma bam co khoa rieng do may chu tinh, khong suy nguoc ra so seri so duoc
   kq.push({k: ma.slice(0, 12), loai, quan: maQ, tenquan: tenQ, ten, phuong: phg, noi: hoa([hoa(phg) + (nay ? ` (nay là phường ${nay})` : ''), /^Quận|TP/.test(tenQ) ? tenQ : (/^(?:Bình Chánh|Hóc Môn|Nhà Bè|Củ Chi|Cần Giờ)$/.test(tenQ) ? 'huyện ' : tenQ === 'Thủ Đức' ? 'TP ' : 'quận ') + tenQ, 'TP.HCM'].filter((t, i, a) => t && a.indexOf(t) === i).join(', ')),
-    slug: khong(`${thue ? 'cho thuê' : 'bán'} ${loaiNha} ${phg} ${dt ? dt + 'm2' : ''} ${tang ? tang + ' tầng' : ''}`) + '-' + ma.slice(0, 5), gia, ty: ng < 1 ? .5 : ng + .5, dt, tang, pn, wc, nhan, xe: xt.xe, thong: xt.thong, so: so1, nt: noiThat(n.mo_ta, HINH_NT[ma.slice(0, 12)]), uu: gonUu(uu), loi, matin: dc ? M.maTin(dc) : '', hot: Math.ceil(hot(n) * 100) / 100, ngay: (String(n.ngay_dang || n.cap_nhat).match(/^\d{4}-\d\d-\d\d/) || [String(n.ngay_dang || n.cap_nhat).replace(/^(\d\d?)\/(\d\d?)\/(\d{4}).*/, (_, a, b, c) => `${c}-${b.padStart(2, 0)}-${a.padStart(2, 0)}`)])[0],
+    slug: khong(`${thue ? 'cho thuê' : 'bán'} ${loaiNha} ${phg} ${dt ? dt + 'm2' : ''} ${tang ? tang + ' tầng' : ''}`) + '-' + ma.slice(0, 5), gia, ty: ng < 1 ? .5 : ng + .5, dt, tang, pn, wc, nhan, xe: xt.xe, thong: xt.thong, so: so1, vt: viTri(n, ma.slice(0, 12)), nt: noiThat(n.mo_ta, HINH_NT[ma.slice(0, 12)]), uu: gonUu(uu), loi, matin: dc ? M.maTin(dc) : '', hot: Math.ceil(hot(n) * 100) / 100, ngay: (String(n.ngay_dang || n.cap_nhat).match(/^\d{4}-\d\d-\d\d/) || [String(n.ngay_dang || n.cap_nhat).replace(/^(\d\d?)\/(\d\d?)\/(\d{4}).*/, (_, a, b, c) => `${c}-${b.padStart(2, 0)}-${a.padStart(2, 0)}`)])[0],
     // chi dung trong may chay de do chu trong hinh, dang.py khong ghi ra trang
     _che: [dc, tenDuong, String(n.ma_can).replace(/-[TB]$/, '')].filter(t => t && t.length > 1), _anh: (n.anh || []).filter(a => a.loai === 'nha').map(a => a.id)});
 }
