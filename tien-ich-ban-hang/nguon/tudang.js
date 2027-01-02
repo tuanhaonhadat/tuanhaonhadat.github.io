@@ -62,14 +62,17 @@ const moso = {
   },
   hinh(e, anh) { const d = new DataTransfer(); TH.tep(anh).slice(0, 20).forEach(x => d.items.add(x)); e.files = d.files; e.dispatchEvent(new Event('change', {bubbles: true})); return true; },
   async diaChi(t) {
-    if (!t.duong || !t.soNha || !t.quan || !t.phuong) return false; nutChu(/^dia chi/).click(); const d = await doi(() => [...document.querySelectorAll('[role=dialog]')].find(x => thay(x) && /ten duong/.test(goc(x.textContent))), 5000); if (!d) return false;
+    if (!t.duong || !t.quan || !t.phuong) return false; nutChu(/^dia chi/).click(); const d = await doi(() => [...document.querySelectorAll('[role=dialog]')].find(x => thay(x) && /ten duong/.test(goc(x.textContent))), 5000); if (!d) return false;
     for (const [nhan, khop] of [[/^tinh/, x => /ho chi minh/.test(goc(x))], [/^quan/, x => khopNoi(x, t.quan)], [/^phuong/, x => khopNoi(x, t.phuong)]]) {
       const b = await doi(() => [...d.querySelectorAll('button')].find(x => nhan.test(goc(x.textContent)) && !x.disabled), 5000); if (!b) return false; b.click();
       const m = await doi(() => [...document.querySelectorAll('li button')].find(x => thay(x) && khop(x.textContent.trim())), 6000); if (!m) { document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); return false; } m.click(); await cho(700);
     }
-    const ok = await dat(timO(['ten duong'], () => true, d), t.duong) & await dat(timO(['so nha'], () => true, d), t.soNha), s = d.querySelector('input[role=switch]'); // trang bat ghi so nha: luon tat cong khai
-    if (s?.checked) { s.click(); await cho(300); } if (!ok || !s || s.checked) return false;
-    nutChu(/^xac nhan$/, d).click(); return !!await doi(() => !thay(d) || !d.isConnected, 5000);
+    // Moso bat ghi so nha va thu 5 MP neu an so nha. Khong ghi so that, khong mua an: chi ghi "Hem" hoac "Mat tien"
+    const ok = await dat(timO(['ten duong'], () => true, d), t.duong) && await dat(timO(['so nha'], () => true, d), t.hem === 'mattien' ? 'Mặt tiền' : 'Hẻm'), s = d.querySelector('input[role=switch]');
+    if (!ok || !s) return false; if (!s.checked) { s.click(); await cho(500); } if (!s.checked || /an so nha.{0,20}\d+ ?mp/.test(goc(d.innerText))) return false;
+    nutChu(/^xac nhan$/, d).click(); const g = await doi(() => [...document.querySelectorAll('[role=dialog]')].find(x => thay(x) && /^goi y dia chi moi/.test(goc(x.innerText))) || !thay(d), 6000);
+    if (g && g !== true) { const ds = [...g.querySelectorAll('button,[role=button],label,[class*=Paper-root],[class*=card i]')].filter(x => thay(x) && /ho chi minh/.test(goc(x.textContent))); (ds.find(x => goc(x.textContent).includes(goc(t.phuong))) || ds[0] || [...g.querySelectorAll('*')].filter(x => /ho chi minh/.test(goc(x.textContent))).pop())?.click(); }
+    return !!await doi(() => !/nhan de nhap/.test(goc(nutChu(/^dia chi/)?.textContent || 'nhan de nhap')) && ![...document.querySelectorAll('[role=dialog]')].some(thay), 7000);
   },
   async truocDang({ghi}) { const b = nutChu(/^xem truoc khi dang/); if (!b) return false; b.click(); const r = await doi(() => moso.nut(), 15000); ghi('Trang xem trước', !!r); return !!r; },
   nut: () => { const b = nutChu(/^(dang tin|dang ngay|xac nhan dang|dang bai|dang tin ngay|xac nhan va dang)/); return b && !/\d|thanh toan|nap|vip|phi/.test(goc(b.textContent)) ? b : null; }, xong: () => thanhCong() || !/^\/dang-tin/.test(location.pathname)
