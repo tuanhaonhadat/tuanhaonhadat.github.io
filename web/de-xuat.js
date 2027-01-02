@@ -84,11 +84,18 @@ const doc = nc => { const k = docCau(nc); if (!k.gia && !k.thue && k.co) { k.the
 const yNghia = k => [k.thue ? 'Thuê nhà' : 'Mua nhà', ...k.tenq, k.gia && (k.theoVon ? 'khoảng ' : 'tối đa ') + tien(k.gia, k.thue), k.pn && `từ ${k.pn} phòng ngủ`, k.xe && 'xe hơi vào tới nhà', k.dt && `khoảng ${k.dt} m²`].filter(Boolean);
 const coY = k => k.quan.length || k.gia || k.pn || k.xe || k.dt;
 const tra = (d, k) => { const kq = loc(d, k); if (kq.ds.length) return { kq, trung: !kq.hon }; const r = k.quan.length ? loc(d, { ...k, quan: [] }) : kq; return { kq: r.ds.length ? { ...r, khac: k.tenq.join(', ') } : kq, trung: false }; };
-window.TimNha = { doc, yNghia, coY, tra, noi }; // ban do cua khach (khach-nha.js) dung chung
+const MAY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin : 'https://script.google.com/macros/s/AKfycbx8nNGugU1TfGqV950tcdXf5IOvLRKz_SXYqwRYAQe4rEV7IIZFBK3o4tzA3ZUWFN4/exec';
+// Nhu cau kem so dien thoai: vao o Cho duyet cua trang admin va bao Telegram, cung duong voi form Gui yeu cau. Loi thi nem ra
+const guiKhach = async (k, tin, nc) => {
+  let ma = ''; try { ma = localStorage.getItem('ma_khach') || ''; } catch (e) {}
+  if (!ma) { ma = 'KHACH' + [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase(); try { localStorage.setItem('ma_khach', ma); } catch (e) {} }
+  const a = { yeu_cau: k.thue ? 'Tìm thuê nhà' : 'Tìm mua nhà', dia_chi: k.tenq.join(', ') || nc.slice(0, 80), mo_ta: tin, sdt_dau_chu: k.sdt, [k.thue ? 'gia_thue' : 'gia_ty']: k.gia ? +(k.gia / (k.thue ? 1e6 : 1e9)).toFixed(3) : '', so_phong_ngu: k.pn || '' };
+  const r = await (await fetch(MAY, { method: 'POST', credentials: 'omit', keepalive: true, body: JSON.stringify({ ten: 'themNha', ma, a: [a] }) })).json(); if (r.loi) throw Error(r.loi);
+};
+window.TimNha = { doc, yNghia, coY, tra, noi, guiKhach }; // ban do cua khach (khach-nha.js) dung chung
 const muc = $('#dexuat'), h = $('#nhucau');
 if (muc && h?.showModal && h.querySelector('form')?.nc) {
   const f = h.querySelector('form'), xong = h.querySelector('[data-xong]'), khung = muc.querySelector('[data-ds]'), loi = f.querySelector('[role=alert]'), hieu = f.querySelector('[data-hieu]'), ZALO = xong.querySelector('[data-zalo]').href;
-  const MAY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin : 'https://script.google.com/macros/s/AKfycbx8nNGugU1TfGqV950tcdXf5IOvLRKz_SXYqwRYAQe4rEV7IIZFBK3o4tzA3ZUWFN4/exec';
   f.nc.addEventListener('input', () => { const k = doc(f.nc.value); loi.textContent = ''; if (f.nc.value) lai.hidden = true; hieu.replaceChildren(...(coY(k) || k.sdt ? [...yNghia(k), k.sdt && 'SĐT ' + k.sdt].filter(Boolean).map(x => el('span', '', x)) : [])); });
   const td = h.querySelector('h2'), tdGoc = td.textContent, lai = el('button', 'dunglai'); lai.type = 'button'; lai.hidden = true; hieu.before(lai);
   const mo = them => { them = them === true; const truoc = f.nc.value.trim() || nho('nhu_cau')?.nc || ''; lai.hidden = !(them && truoc); lai.textContent = 'Dùng lại và sửa: ' + truoc; lai.onclick = () => { lai.hidden = true; f.nc.value = truoc; f.nc.dispatchEvent(new Event('input')); f.nc.focus(); }; td.textContent = them && truoc ? 'Bạn muốn tìm thêm nhà thế nào?' : tdGoc; if (them) f.nc.value = ''; f.hidden = false; xong.hidden = true; loi.textContent = ''; if (!them && !f.nc.value) f.nc.value = nho('nhu_cau')?.nc || ''; f.nc.dispatchEvent(new Event('input')); tai().catch(() => {}); if (!h.open) h.showModal(); h.scrollTop = 0; };
@@ -108,11 +115,9 @@ if (muc && h?.showModal && h.querySelector('form')?.nc) {
   const chep = () => { tinO.focus({ preventScroll: true }); tinO.select(); tinO.setSelectionRange(0, tinO.value.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} if (!ok) window.saoChepNoiDung?.(tinO.value); };
   // Zalo khong cho trang web dien san chu vao khung chat, nen chep san roi mo dung khung chat cua Tuan Hao
   const sangZalo = () => { if (!h.open) h.showModal(); chep(); window.open(ZALO, '_blank', 'noopener'); };
-  const gui = async (k, tin, nc) => { // khach co ghi so dien thoai: vao o Cho duyet cua trang admin, cung duong voi form Gui yeu cau
-    if (daGui === tin) return; let ma = ''; try { ma = localStorage.getItem('ma_khach') || ''; } catch (e) {}
-    if (!ma) { ma = 'KHACH' + [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase(); try { localStorage.setItem('ma_khach', ma); } catch (e) {} }
-    const a = { yeu_cau: k.thue ? 'Tìm thuê nhà' : 'Tìm mua nhà', dia_chi: k.tenq.join(', ') || nc.slice(0, 80), mo_ta: tin, sdt_dau_chu: k.sdt, [k.thue ? 'gia_thue' : 'gia_ty']: k.gia ? +(k.gia / (k.thue ? 1e6 : 1e9)).toFixed(3) : '', so_phong_ngu: k.pn || '' };
-    try { const r = await (await fetch(MAY, { method: 'POST', credentials: 'omit', keepalive: true, body: JSON.stringify({ ten: 'themNha', ma, a: [a] }) })).json(); if (r.loi) throw 0; daGui = tin; bao.textContent = 'Tuấn Hào đã nhận được nhu cầu và số điện thoại của bạn.'; } catch (x) { bao.textContent = 'Trang chưa tự gửi được, bạn gửi qua Zalo giúp nhé.'; }
+  const gui = async (k, tin, nc) => { // khach co ghi so dien thoai
+    if (daGui === tin) return;
+    try { await guiKhach(k, tin, nc); daGui = tin; bao.textContent = 'Tuấn Hào đã nhận được nhu cầu và số điện thoại của bạn.'; } catch (x) { bao.textContent = 'Trang chưa tự gửi được, bạn gửi qua Zalo giúp nhé.'; }
   };
   f.onsubmit = async e => {
     e.preventDefault(); const nc = f.nc.value.trim(), k = doc(nc);

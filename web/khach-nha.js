@@ -34,22 +34,35 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban}) {
   lop.addTo(map); map.on('zoomend', ve); document.querySelector('#nut').append(nut); document.body.append(dong); ve();
   if (hien) bao(`${ds.length} căn, màu xanh là cho thuê, màu đỏ là căn Hot. Vị trí gần đúng, bấm vào giá để xem nhà.`, 7000);
 
-  // ---- robot: khach go nhu nhan tin, loc ngay tren ban do. Khong gui gi ve may chu
+  // ---- robot: khach go nhu nhan tin, loc ngay tren ban do. Chi khi khach ghi so dien thoai roi bam nut thi so va nhu cau moi gui ve (Cho duyet, Telegram)
   await nap('/web/de-xuat.js?v=' + ban); const T = window.TimNha, theoK = new Set(ds.map(n => n.k));
-  const h = el('dialog'), tren = el('header'), td = el('h2', 'Robot tìm nhà'), x = el('button', '×'), o = el('textarea'), goiY = el('div', null, 'chip'), hieu = el('p'), kqD = el('div', null, 'kq'), xem = el('button', '', 'xem'), duoi = el('footer');
-  h.id = 'robot'; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = 'button'; x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; o.placeholder = 'Ví dụ: mua nhà Tân Phú dưới 5 tỷ, 3 phòng ngủ, hẻm xe hơi'; o.setAttribute('aria-label', 'Nhu cầu tìm nhà'); hieu.setAttribute('role', 'status');
+  const h = el('dialog'), tren = el('header'), td = el('h2', 'Robot tìm nhà'), x = el('button', '×'), o = el('textarea'), goiY = el('div', null, 'chip'), hieu = el('p'), kqD = el('div', null, 'kq'), xem = el('button', '', 'xem'), duoi = el('footer'), gs = el('button', '', 'nt gs'), gb = el('p', null, 'gb');
+  h.id = 'robot'; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = gs.type = 'button'; gs.hidden = true; gb.setAttribute('role', 'status'); x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; o.placeholder = 'Ví dụ: mua nhà Tân Phú dưới 5 tỷ, 3 phòng ngủ, hẻm xe hơi'; o.setAttribute('aria-label', 'Nhu cầu tìm nhà'); hieu.setAttribute('role', 'status');
   ['Nhà dưới 3 tỷ', 'Tân Bình dưới 6 tỷ', 'Hẻm xe hơi dưới 8 tỷ', 'Thuê nhà dưới 15 triệu'].forEach(t => { const b = el('button', t); b.type = 'button'; b.onclick = () => { o.value = t; tim(); }; goiY.append(b); });
-  tren.append(td, x); duoi.append(xem); h.append(tren, o, goiY, hieu, kqD, duoi); document.body.append(h);
+  tren.append(td, x); duoi.append(xem); h.append(tren, o, el('p', 'Muốn được gọi lại thì ghi kèm số điện thoại. Tuấn Hào Nhà Đất sẽ nhận số và nhu cầu này khi bạn bấm nút. Không ghi số thì trang không gửi gì.', 'rieng'), gs, gb, goiY, hieu, kqD, duoi); document.body.append(h);
   const the = n => {
     const a = el('a', null, 'cn'), c = el('div'); a.href = n.u; a.target = '_blank'; a.rel = 'noopener';
     if (n.i) { const i = el('img'); i.src = n.u + 'hinh/' + n.i; i.loading = 'lazy'; i.alt = ''; i.width = 96; i.height = 84; a.append(i); } else a.append(el('span', 'Chưa có hình', 'ko'));
     c.append(el('b', n.g), el('span', n.t), el('small', [n.p && n.p + ' phòng ngủ', n.n].filter(Boolean).join(', '))); a.append(c); return a;
   };
-  let tam = null;
+  let tam = null, daGui = '', dangGui = '';
+  const LOI_GUI = 'Chưa gửi được. Bạn bấm gửi lại, hoặc nhắn Zalo 0899507868 giúp nhé.', DA_NHAN = 'Tuấn Hào đã nhận được số điện thoại và nhu cầu của bạn.';
+  const veGui = k => { const c = o.value.trim(); gs.hidden = !k.sdt || daGui === c; gs.disabled = !!dangGui; gs.textContent = dangGui ? 'Đang gửi…' : 'Gửi số ' + k.sdt + ' cho Tuấn Hào'; if (dangGui !== c) gb.textContent = daGui && daGui === c ? DA_NHAN : ''; };
+  const gui = async () => { // tra ve loi can bao cho khach, '' la khong co gi de gui
+    const c = o.value.trim(), k = T.doc(c); if (!k.sdt || daGui === c || dangGui) return '';
+    dangGui = c; gb.textContent = ''; veGui(k); let bt;
+    try {
+      const r = T.coY(k) ? T.tra(d, k) : null;
+      await T.guiKhach(k, ['Khách gõ ở robot trên bản đồ quy hoạch.', 'Nhu cầu: ' + c, T.coY(k) && 'Tóm tắt: ' + T.yNghia(k).join(', '), 'Số điện thoại: ' + k.sdt, ...(r?.trung ? ['Căn khách đang xem:', ...r.kq.ds.slice(0, 3).map(n => location.origin + n.u)] : ['Trên trang chưa có căn hợp hẳn.'])].filter(Boolean).join('\n'), c);
+      daGui = c; bt = DA_NHAN;
+    } catch (e) { bt = LOI_GUI; }
+    dangGui = ''; veGui(T.doc(o.value)); gb.textContent = o.value.trim() === c ? bt : ''; return bt;
+  };
+  gs.onclick = gui;
   const tim = () => {
-    const nc = o.value.trim(), k = T.doc(nc); kqD.replaceChildren(); tam = null; duoi.hidden = false; goiY.hidden = !!nc;
+    const nc = o.value.trim(), k = T.doc(nc); kqD.replaceChildren(); tam = null; duoi.hidden = false; goiY.hidden = !!nc; veGui(k);
     if (!nc) { hieu.textContent = 'Bạn cứ gõ như nhắn tin: khu vực, giá, số phòng ngủ. Nhà được lọc ngay khi bạn gõ.'; xem.textContent = `Xem tất cả ${ds.length} căn`; return; }
-    if (!T.coY(k)) { hieu.textContent = 'Robot chưa hiểu. Bạn ghi thêm khu vực hoặc giá, ví dụ: Tân Bình dưới 6 tỷ.'; duoi.hidden = true; return; }
+    if (!T.coY(k)) { hieu.textContent = k.sdt ? 'Bạn ghi thêm khu vực hoặc giá để robot lọc nhà luôn.' : 'Robot chưa hiểu. Bạn ghi thêm khu vực hoặc giá, ví dụ: Tân Bình dưới 6 tỷ.'; duoi.hidden = true; return; }
     const {kq} = T.tra(d, k), chu = T.yNghia(k).join(', ');
     hieu.textContent = chu + '. ' + (!kq.ds.length ? 'Chưa có căn nào hợp.' : k.gia ? T.noi(kq, k.gia, k.thue) : kq.khac ? `Ở ${kq.khac} chưa có căn hợp, đây là các căn ở khu khác.` : `Có ${kq.ds.length} căn.`);
     if (!kq.ds.length) { const z = el('a', 'Nhắn Zalo nhờ tìm', 'nt'), g = el('button', 'Gửi yêu cầu tìm nhà', 'nt v'); z.href = 'https://zalo.me/0899507868'; z.target = '_blank'; z.rel = 'noopener'; g.type = 'button'; g.onclick = () => { h.close(); document.querySelector('#nhap').click(); }; kqD.append(z, g); duoi.hidden = true; return; }
@@ -60,7 +73,7 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban}) {
   o.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); clearTimeout(cho); tim(); o.blur(); } };
   x.onclick = () => h.close(); h.onclick = e => { if (e.target === h) h.close(); };
   xem.onclick = () => {
-    clearTimeout(cho); tim(); if (o.value.trim() && !tam) return; loc = tam; if (tam) nho('nhu_cau', JSON.stringify({nc:tam.nc})); h.close(); moQH(false);
+    clearTimeout(cho); tim(); if (o.value.trim() && !tam) return; gui().then(t => t && bao(t, 7000)); loc = tam; if (tam) nho('nhu_cau', JSON.stringify({nc:tam.nc})); h.close(); moQH(false);
     const p = ds.filter(n => !loc || loc.co.has(n.k)).map(n => n.v); map.fitBounds(p, {padding:[60, 130], maxZoom:GAN - 2, animate:false}); bat(true);
   };
   window.moNhuCau = moi => { if (moi && !loc) { o.value = ''; try { o.value = JSON.parse(nho('nhu_cau'))?.nc || ''; } catch (e) {} } tim(); h.showModal(); h.scrollTop = 0; if (matchMedia('(hover:hover)').matches) { o.focus(); o.select(); } };
