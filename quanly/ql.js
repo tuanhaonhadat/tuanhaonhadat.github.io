@@ -158,6 +158,22 @@ async function xemTep(y, ten) {
   const u = khoTep.get(y.id), vd = /^video/.test(y.loai), e = el(vd ? 'video' : 'img'), a = el('a', 'Tải về máy', 'nut nho'); e.src = u; if (vd) { e.controls = true; e.playsInline = true; } else e.alt = 'Hình góp ý của ' + ten; e.style.cssText = 'display:block;max-width:100%;max-height:70vh;margin:0 auto;border-radius:10px'; a.href = u; a.download = 'gop-y.' + (vd ? y.loai === 'video/quicktime' ? 'mov' : y.loai.slice(6) : 'jpg');
   moHop('Góp ý của ' + ten, them(el('div'), e, them(el('div', null, 'chan'), a)));
 }
+// Lai suat vay: may tu doc moi ngay, muc la thi cho admin duyet
+const laiSuat = async o => {
+  o.replaceChildren(el('h2', 'Lãi suất vay mua nhà'), el('p', 'Đang xem…'));
+  let d; try { const r = await fetch('/congcu/laisuat/cho-duyet.json', {cache: 'no-cache'}); if (!r.ok) throw 0; d = await r.json(); } catch (e) { o.lastChild.textContent = 'Chưa có lần đọc nào. Bạn mở lại sau ít phút.'; return; }
+  const ngay = x => String(x || '').split('-').reverse().join('/'), cho = d.cho || [];
+  o.replaceChildren(el('h2', 'Lãi suất vay mua nhà'), el('p', `Máy tự đọc mỗi ngày. Lần cuối ${ngay(d.doc)}, số liệu tháng ${d.thang || '?'}.` + (d.doi ? ` Đổi gần nhất ${ngay(d.doi.ngay)}: ${d.doi.ds.join(', ')}.` : '')));
+  if (d.loi) o.append(el('p', 'Lần đọc này bị lỗi nên giữ số cũ: ' + d.loi + '.', 'loi'));
+  o.append(el('p', cho.length ? `${cho.length} mức chờ bạn duyệt. Chưa duyệt thì trang vẫn để số cũ.` : 'Không có mức nào chờ duyệt.'));
+  cho.forEach(c => {
+    const h = el('div'), n = el('div', null, 'chan'), a = el('a', 'Xem nguồn'); h.style.cssText = 'border-top:1px solid #dfe1ec;padding:12px 0'; a.href = c.nguon; a.target = '_blank'; a.rel = 'noopener';
+    const bam = (t, v, x) => nut(t, async () => { await goi('lsDuyet', c.khoa, v); n.replaceChildren(el('span', x)); }, 'nho');
+    them(n, bam('Dùng mức mới', 'dong_y', 'Đã duyệt. Trang đổi số sau khoảng 15 đến 30 phút.'), bam('Giữ như cũ', 'bo', 'Đã giữ số cũ, máy không hỏi lại mức này.'), a);
+    them(h, el('b', c.ten), el('p', `Nguồn mới: ${c.moi}. ` + (c.cu ? `Đang để: ${c.cu}. ` : '') + `Lý do hỏi: ${c.vi}.`), n); o.append(h);
+  });
+  o.append(them(el('div', null, 'chan'), noi('Mở bảng lãi suất', '/congcu/laisuat/', '')));
+};
 const MUC = {
   homnay: ['Hôm nay', () => G.viec.filter(v => quaHan(v) || homNay(v)).length, m => {
     const da = G.cong.find(c => c.ngay === G.hom_nay && (G.quyen !== 'admin' || c.chu === toi().khoa)), mo = G.viec.filter(v => quaHan(v) || homNay(v)), kt = G.khach.filter(k => ket(k) >= 7).sort((a, b) => ket(b) - ket(a)), cc = chuCu();
@@ -205,6 +221,7 @@ const MUC = {
   }],
   congcu: ['Công cụ', null, m => {
     m.append(dau('Công cụ')); const l = el('div', null, 'luoi'); [['Tiện ích Chrome', 'Điền sẵn tin lên Facebook, Chợ Tốt, Batdongsan, soạn tin Zalo và lưu nguồn hàng.', 'Tải và xem hướng dẫn', '/tien-ich-ban-hang/'], ['Bản đồ nhà', 'Nhập hàng, xem vị trí, quy hoạch và so sánh giá.', 'Mở bản đồ', G.quyen === 'admin' ? '/admin' : '/agent'], G.quyen === 'admin' && ['Trang tin công khai', 'Trang khách xem. Căn đã duyệt tự lên đây.', 'Mở trang chủ', '/trangchu/'], ['Tính vay ngân hàng', 'Tính tiền gốc và lãi mỗi tháng cho khách.', 'Mở công cụ', '/congcu/tinhvay/'], ['Bảng giá đất', 'Tra giá đất theo đường.', 'Tra giá', '/banggiadat/'], G.quyen === 'admin' && ['Người dùng', 'Hồ sơ, quyền, hạn sử dụng và mã đăng nhập của từng người.', 'Mở quản lý người dùng', '#nguoidung']].filter(Boolean).forEach(([a, b, c, h]) => l.append(them(el('section', null, 'o'), el('h2', a), el('p', b), them(el('div', null, 'chan'), noi(c, h, ''))))); m.append(l);
+    if (G.quyen === 'admin') { const o = el('section', null, 'o'); m.append(o); laiSuat(o); }
   }],
   nguoidung: ['Quản lý người dùng', null, m => {
     m.append(dau('Quản lý người dùng', 'Bấm vào một người để xem hồ sơ, đổi quyền, gia hạn và lấy mã đăng nhập. Chỉ admin thấy mục này.', nut('Thêm người dùng', () => formNguoi(), 'c')));

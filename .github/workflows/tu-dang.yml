@@ -29,6 +29,10 @@ jobs:
       - name: Lay hang, lam hinh, dung trang
         id: lam
         run: python .tu-dang/dang.py phut=25 toi_da=400
+      - name: Doc lai suat vay mua nha
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python .tu-dang/lai-suat.py
       - name: Dua len trang
         env:
           GH_TOKEN: ${{ github.token }}
