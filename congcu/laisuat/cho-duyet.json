@@ -1,0 +1,67 @@
+{
+ "thang": "12/2026",
+ "loi": "",
+ "khop": {
+  "bidv": 1,
+  "vietcombank": 1,
+  "agribank": 1,
+  "vietinbank": 1,
+  "bvbank": 1,
+  "wooribank": 1,
+  "hongleongbank": 1,
+  "shinhanbank": 1,
+  "vib": 1,
+  "gpbank": 1,
+  "uob": 1,
+  "sacombank": 1,
+  "msb": 1,
+  "hdbank": 1,
+  "tpbank": 1,
+  "pvcombank": 1,
+  "ocb": 1,
+  "acb": 1,
+  "techcombank": 1
+ },
+ "cho": [
+  {
+   "khoa": "vpbank|4.6-4.6",
+   "ten": "VPBank",
+   "cu": "",
+   "moi": "Từ 4,6% trong 12 tháng",
+   "vi": "ngân hàng mới, thấp hơn mức thấp nhất đang có (5,79%)",
+   "nguon": "https://www.vpbank.com.vn/bi-kip-va-chia-se/retail-story-and-tips/loans-category/lai-suat-vay-mua-nha"
+  },
+  {
+   "khoa": "shb|7-8.5",
+   "ten": "SHB",
+   "cu": "5,79 đến 7%",
+   "moi": "7 đến 8,5% trong 12 tháng",
+   "vi": "nguồn ghi khác bảng ngay từ đầu",
+   "nguon": "https://www.vpbank.com.vn/bi-kip-va-chia-se/retail-story-and-tips/loans-category/lai-suat-vay-mua-nha"
+  },
+  {
+   "khoa": "mb|11-12",
+   "ten": "MB",
+   "cu": "Từ 7,5%",
+   "moi": "11 đến 12% trong 12 tháng",
+   "vi": "nguồn ghi khác bảng ngay từ đầu",
+   "nguon": "https://www.vpbank.com.vn/bi-kip-va-chia-se/retail-story-and-tips/loans-category/lai-suat-vay-mua-nha"
+  }
+ ],
+ "doi": {
+  "ngay": "2027-01-02",
+  "ds": [
+   "GPBank",
+   "HDBank",
+   "Hong Leong Bank",
+   "MSB",
+   "OCB",
+   "Shinhan Bank",
+   "TPBank",
+   "UOB",
+   "VIB",
+   "Woori Bank"
+  ]
+ },
+ "doc": "2027-01-02"
+}
