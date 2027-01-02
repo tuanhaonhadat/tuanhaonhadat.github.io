@@ -176,6 +176,8 @@ const MAY = {
     const k = Math.round(sole(M.tra) * 12), phi = Math.min(10, Math.max(0, sole(M.phi)));
 
     capNhatLinkThuePhi();
+    const tiep = $('[data-tinhtiep]');
+    if (tiep) tiep.href = layLinkSoLieu('/congcu/tinhvay/').replace(location.origin, '');
 
     const tyle = $('#tyle');
     if (tyle) {
@@ -242,6 +244,8 @@ const MAY = {
     const tl = +M.tyle.value;
     const du = Math.max(0, thu - chi), tra = Math.min(du, thu * tl);
     if (!n || n > 540) {
+      window.GIA_HOP = 0;
+      document.dispatchEvent(new Event('gia-phu-hop'));
       capNhatLinkTinhVay({ gia: 0, vay: 0, tuoi: M.tuoi?.value.trim() || '', nam: 0, lai: '', goi: goiDangChon || uuDaiHienTai });
       return ra('Chưa đủ số', [], 'Nhập thời hạn từ 1 đến 45 năm.');
     }
@@ -259,6 +263,9 @@ const MAY = {
       lai: M.lai?.value.trim() !== '' ? laiSo : '',
       goi: tuDongLai ? (goiDangChon || uuDaiHienTai) : null
     });
+
+    window.GIA_HOP = giaTron;
+    document.dispatchEvent(new Event('gia-phu-hop'));
 
     ra(chu(giaTron) || '0 đ', [
       uuDaiHienTai && ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm${tuDongNam ? '' : ' • hạn tự chỉnh'})`],
@@ -411,8 +418,8 @@ datThamSoUrl();
 if (mode === 'thue') capNhatTrangThaiVneid();
 
 // Tao link chia se kem dung so lieu dang nhap
-const layLinkSoLieu = () => {
-  const u = new URL(location.pathname, location.origin);
+const layLinkSoLieu = trang => {
+  const u = new URL(trang || location.pathname, location.origin);
   const q = u.searchParams;
   if (mode === 'vay') {
     if (M.cach?.value) q.set('cach', M.cach.value);

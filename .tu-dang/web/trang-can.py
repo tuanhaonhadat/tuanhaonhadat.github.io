@@ -2,6 +2,14 @@
 DT={}
 for n in NHA: DT.setdefault(n['loai'],[]).append(n)
 def cau(t): return e(t.rstrip('. '))+'.'
+def vay(n): # tinh vay ngay trong trang nha, gia la so giua cua khoang gia cong khai
+    g=int(n['ty']*1e9);o=lambda ten,nhan,dv,gt,them='',nho='':f'<label><b>{nhan}</b><span class="dv"><input name="{ten}" inputmode="{"numeric" if them else "decimal"}" autocomplete="off"{them} value="{gt}"><i>{dv}</i></span>{nho}</label>'
+    chu='<small data-chu></small>'
+    return f'''<section class="phan k" id="vay"><h2>Vay mua căn này, mỗi tháng trả bao nhiêu?</h2><p class="nho">{n['gia']} là giá gần đúng, nên số dưới đây để ước lượng. Sửa số nào thì kết quả đổi theo.</p><div class="may"><form data-may="vay">{o('gia','Giá nhà tạm tính','đ',g,' data-tien',chu)}{o('co','Vốn có sẵn','đ',round(g*.3),' data-tien',chu+'<small data-von></small>')}
+<div>{o('vay','Số tiền vay','đ',round(g*.7),' data-tien',chu)}<input type="range" name="keo" min="0" max="100" step="5" value="70" aria-label="Tỷ lệ vay trên giá nhà"><small id="tyle"></small></div>
+<div class="hai">{o('nam','Thời hạn vay','năm',20)}<label><b>Tuổi người vay</b><span class="dv"><input name="tuoi" inputmode="numeric" autocomplete="off" placeholder="Ví dụ 35"><i>tuổi</i></span></label></div><label hidden><b>Ngân hàng</b><select name="nganhang"></select></label>
+<details class="chinh"><summary>Xem ưu đãi và chỉnh lãi suất</summary><div><div id="uudai-nh" class="ghi-uudai" hidden></div><div class="hai">{o('uudai','Thời gian ưu đãi','tháng',12)}{o('lai1','Lãi lúc ưu đãi','%/năm',7)}</div><div class="hai">{o('lai2','Lãi sau ưu đãi','%/năm',11)}<label><b>Cách trả nợ</b><select name="cach"><option value="deu">Trả đều hằng tháng</option><option value="giam">Trả giảm dần</option></select></label></div></div></details></form>
+<aside class="kq" aria-live="polite"><span>Trả tháng đầu tiên</span><div class="to">–</div><dl></dl><p class="ghi" hidden></p><a class="bt d" href="{ZL}">Nhắn Zalo tư vấn vay</a><a class="bt t" data-tinhtiep href="/congcu/tinhvay/">Xem lịch trả từng năm</a></aside></div></section>'''
 NHAC=lambda u,c,t:f'<a class="bt {c}" href="{u}">{t}</a>'
 for n in NHA:
     dg=f"/{n['loai']}/{n['quan']}/{n['slug']}/";ten=n['ten'];h=n['h'];thue=n['loai'].endswith('chothue');kv=', '.join(t for t in (n['phuong'],n['tenquan']) if t)
@@ -18,6 +26,7 @@ for n in NHA:
 {'<h2>Đặc điểm '+('mặt bằng' if 'mặt bằng' in ten else 'nhà')+'</h2><ul>'+''.join(f'<li>{cau(t)}</li>' for t in n['uu'])+'</ul>' if n['uu'] else ''}
 {'<h2>Đường và khu vực</h2>'+''.join(f'<p>{cau(t)}</p>' for t in n['loi']) if n['loi'] else ''}</article>
 <aside><div class="toi"><img src="/hinh/tuan-hao-nha-dat.jpg" width="480" height="480" alt="Tuấn Hào Nhà Đất, môi giới nhà phố TP.HCM"><div><b>Tuấn Hào<br>Nhà Đất</b><span>Tư vấn, dẫn xem nhà</span></div></div><p class="gia">{n['gia']}</p><p>Hỏi giá thực tế và hẹn giờ xem nhà.</p><button class="bt d" type="button" data-xemgia>Xem giá thực tế</button>{NHAC('tel:'+SDT,'t','Gọi '+SO)}{NHAC(ZL,'t','Nhắn Zalo')}{ma}</aside></div>
+{'' if thue else vay(n)}
 <section class="phan k" id="binhluan" hidden><h2>Bình luận của người xem</h2><div class="blo"><form><fieldset><legend>Bạn thấy căn này thế nào?</legend>{''.join(f'<label><input type="radio" name="y" value="{y}"><span>{y}</span></label>' for y in ('Giá tốt','Giá hơi cao','Vị trí tiện','Đường vào nhỏ','Cần thêm hình'))}</fieldset><label><b>Tên của bạn (không bắt buộc)</b><input name="ten" maxlength="30" autocomplete="nickname"></label><label><b>Bình luận</b><textarea name="nd" maxlength="400" placeholder="Ví dụ: khu này buổi chiều có kẹt xe không?"></textarea></label><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="bay"><p class="nho">Bình luận hiện công khai. Đừng ghi số điện thoại, muốn được gọi lại thì nhắn Zalo cho Tuấn Hào.</p><button class="bt d">Gửi bình luận</button><p role="status"></p></form><div data-ds></div></div></section>
 {'<section class="phan k"><div class="dd"><h2>Căn khác '+('cho thuê' if thue else 'đang bán')+'</h2><a class="xt" href="/'+n['loai']+'/'+n['quan']+'/">Xem thêm ở '+n['tenquan']+'</a></div><div class="luoi">'+''.join(map(the,gan))+'</div></section>' if gan else ''}'''
     xin=f"Chào Tuấn Hào, cho tôi xin giá thực tế căn {'mã tin '+n['matin'] if n['matin'] else ten}."
@@ -25,7 +34,7 @@ for n in NHA:
     day=f'<nav id="day" aria-label="Liên hệ nhanh"><button class="bt d" type="button" data-xemgia>Xem giá thực tế</button>{NHAC(ZL,"","Nhắn Zalo")}</nav>{hoi}'+('<dialog id="xem" aria-label="Xem hình lớn"><img alt=""><div><button type="button" data-d="-1">Trước</button><button type="button" data-d="0">Đóng</button><button type="button" data-d="1">Sau</button></div></dialog>' if h else '')
     ld=[{"@type":"RealEstateListing","name":ten,"inLanguage":"vi","datePosted":n['ngay'],"dateModified":n['sua'],"url":G+dg,**({"image":[G+dg+'hinh/'+x['f'] for x in h[:4]]} if h else {}),"about":{"@type":"House",**({"floorSize":{"@type":"QuantitativeValue","value":float(n['dt']),"unitCode":"MTK"}} if n['dt'] else {}),"address":{"@type":"PostalAddress","addressLocality":n['noi'].removesuffix(', TP.HCM'),"addressRegion":"TP.HCM","addressCountry":"VN"}},"provider":{k:v2 for k,v2 in AI.items() if k not in('@id','areaServed','sameAs')}}]
     mo=f"{ten}. {n['gia']}. "+(', '.join(n['uu'][:4])+'. ' if n['uu'] else '')+f"Gọi {SO} để hẹn xem nhà."
-    trang(dg,f"{ten}, {n['gia'][0].lower()+n['gia'][1:]} | Tuấn Hào Nhà Đất",mo[:290],than,js=('nha.js',),css=('nha.css',),ld=ld,anh=dg+'hinh/'+h[0]['f'] if h else '/hinh/bia-phong-khach.jpg',sua=n['sua'],day=day,cuoi=False)
+    trang(dg,f"{ten}, {n['gia'][0].lower()+n['gia'][1:]} | Tuấn Hào Nhà Đất",mo[:290],than,js=('nha.js',)+(() if thue else ('cong-cu.js',)),css=('nha.css',),ld=ld,anh=dg+'hinh/'+h[0]['f'] if h else '/hinh/bia-phong-khach.jpg',sua=n['sua'],day=day,cuoi=False)
 # can da ban, da go: duong dan cu mo ra trang nay
 trang('/404/','Trang này không còn | Tuấn Hào Nhà Đất','Căn nhà đã bán, đã cho thuê hoặc đường dẫn không đúng.',f'<section class="k tieu"><h1>Trang này không còn</h1><p>Căn nhà có thể đã bán, đã cho thuê, hoặc đường dẫn bị gõ sai.</p><div class="day"><a class="bt d" href="/nhapho/">Xem nhà đang bán</a><a class="bt v" href="/nhaphochothue/">Xem nhà cho thuê</a></div></section>',an=True)
 (K/'404/index.html').replace(K/'404.html');(K/'404').rmdir()

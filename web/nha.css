@@ -26,3 +26,28 @@
  .ncan{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:22px}.ncan aside{position:static}.ncan dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
  #day{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;z-index:40;inset:auto 0 0;background:#fff;padding:8px 16px max(8px,env(safe-area-inset-bottom));box-shadow:0 -2px 14px #17204d33}.chan{padding-bottom:104px}
 }
+/* tinh vay trong trang nha */
+.chinh summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}.chinh>div{display:grid;gap:18px;padding-top:8px}
+.ghi-uudai[hidden]{display:none !important}
+.ghi-uudai{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:-4px 0 16px;padding:12px 14px;border-radius:10px;border:1px solid #cce0dc;border-left:4px solid #0f766e;background:#f2f8f7;color:#1f2937;font-size:.92rem;line-height:1.5}
+.ghi-uudai .tieu-de-uudai{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ghi-uudai .tieu-de-uudai strong{color:#0b4f4a;font-weight:700}
+.ghi-uudai .tieu-de-uudai a{color:#0f766e;font-size:.84rem;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.ghi-uudai .tieu-de-uudai a:hover{color:#0b4f4a}
+.ghi-uudai .nut-uudai{display:flex;flex-wrap:wrap;gap:8px}
+.ghi-uudai .nut-goi{appearance:none;border:1px solid #b7d2cc;border-radius:999px;background:#fff;color:#0b4f4a;font:inherit;font-size:.84rem;font-weight:500;line-height:1.25;padding:7px 12px;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.ghi-uudai .nut-goi:hover{background:#e6f2ef;border-color:#0f766e}
+.ghi-uudai .nut-goi:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+.ghi-uudai .nut-goi.dang-chon{background:#0f766e;border-color:#0f766e;color:#fff}
+.ghi-uudai .nut-goi.an-toan{border-color:#d6b87c;background:#fffaf0;color:#7c5106}
+.ghi-uudai .nut-goi.an-toan:hover{background:#fef1d6;border-color:#b47b15}
+.ghi-uudai .nut-goi.an-toan:focus-visible{outline:2px solid #9a6700;outline-offset:2px}
+.ghi-uudai .nut-goi.an-toan.dang-chon{background:#9a6700;border-color:#9a6700;color:#fff}
+.ghi-uudai .ct-uudai{display:flex;flex-direction:column;gap:3px}
+.ghi-uudai .ct-uudai b{color:#0b4f4a;font-weight:700}
+.ghi-uudai .ct-uudai span{color:#374151;font-size:.88rem}
+.ghi-uudai .chip1{align-self:flex-start;appearance:none;padding:6px 12px;border:1px solid #0f766e;border-radius:999px;background:#fff;color:#0f766e;font:inherit;font-size:.82rem;font-weight:500;line-height:1.25;cursor:pointer;touch-action:manipulation;transition:background-color .15s ease,color .15s ease}
+.ghi-uudai .chip1:hover{background:#e6f2ef}
+.ghi-uudai .chip1:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+.ghi-uudai.loi{border-color:#f3c8c8;border-left-color:#b42318;background:#fef4f3;color:#7a271a}
+.ghi-uudai.loi b,.ghi-uudai.loi span{color:#7a271a}
