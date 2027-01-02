@@ -1374,7 +1374,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-19';
+const BAN = '20270102-20';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -2202,6 +2202,19 @@ function timChoKhach(k) { // [[khop het], [gan khop], [lech mot dieu]]
   r.forEach(d => d.sort((a, b) => a.diem - b.diem)); return r;
 }
 const NOI_NG = {chotot:'Chợ Tốt', bds:'Batdongsan', moso:'Moso', guland:'Guland', muaban:'Mua Bán'};
+// Kho Thien Khoi: trang do bat dang nhap nen o day khong doc thang duoc, chi mo dung bo loc theo yeu cau khach. So la ma quan ben ho
+const TK_QUAN = {1:[31], 2:[53], 3:[32], 4:[33], 5:[34], 6:[35], 7:[36], 8:[37], 9:[54], 10:[38], 11:[39], 12:[40], 'phu nhuan':[41], 'binh thanh':[42], 'go vap':[43], 'binh tan':[44], 'tan binh':[45], 'tan phu':[46], 'thu duc':[47, 53, 54], 'binh chanh':[48], 'nha be':[49], 'can gio':[50], 'hoc mon':[51], 'cu chi':[52]};
+function linkTK(k, du) { // du: loc ca phong ngu, tang, dien tich, ngang; khong thi chi khu vuc va gia
+  const thue = k.loai === 'Thuê', p = new URLSearchParams({provinceId:2}), dat = (t, v) => { if (v > 0) p.set(t, v); };
+  [...new Set(k.quan.flatMap(q => TK_QUAN[maQ(q)] || []))].forEach(i => p.append(thue ? 'legacyDistrictIds' : 'districtIds', i));
+  if (thue) { dat('minPrice', Math.round(k.gia_tu * 1e6)); dat('maxPrice', Math.round(k.gia_den * 1e6)); if (du) { dat('minArea', k.dt_tu); dat('maxArea', k.dt_den); } }
+  else { p.set('statuses', 'on_sale'); dat('priceFrom', k.gia_tu); dat('priceTo', k.gia_den); if (du) { dat('bedroomsFrom', k.pn); dat('floorsFrom', k.tang); dat('areaFrom', k.dt_tu); dat('areaTo', k.dt_den); dat('frontageFrom', k.ngang); } }
+  return `https://proptech.thienkhoi.com/${thue ? 'rental/listings' : 'warehouse/sources'}?${p}`;
+}
+function yeuCauTK(k) { // tieu chi viet thanh chu, de copy nho Claude nhap hang
+  const dv = k.loai === 'Thuê' ? ' triệu/tháng' : ' tỷ', kh = (a, b, d) => a > 0 && b > 0 ? `từ ${phay(a, 2)} đến ${phay(b, 2)}${d}` : a > 0 ? `từ ${phay(a, 2)}${d}` : b > 0 ? `tối đa ${phay(b, 2)}${d}` : '', g = kh(k.gia_tu, k.gia_den, dv), dt = kh(k.dt_tu, k.dt_den, ' m²');
+  return [k.quan.length && 'khu vực ' + k.quan.join(', '), g && 'giá ' + g, k.pn > 0 && `ít nhất ${k.pn} phòng ngủ`, k.tang > 0 && `ít nhất ${k.tang} tầng`, dt && 'diện tích ' + dt, k.ngang > 0 && `ngang ít nhất ${phay(k.ngang, 2)} m`, k.duong === 'Xe hơi' ? 'xe hơi tới nhà' : k.duong === 'Mặt tiền' && 'nhà mặt tiền', k.thong && 'hẻm thông', k.sec !== '' && (k.sec ? `tối đa ${k.sec} sẹc` : 'không sẹc')].filter(Boolean);
+}
 let khungKh = null;
 function bangKhach() { if (!khungKh) dungKhach(); return [khungKh]; }
 function dungKhach() {
@@ -2211,7 +2224,7 @@ function dungKhach() {
   const s = (ten, chu, ds) => { const l = el('label'), i = el('select'); i.name = ten; ds.forEach(([v, t]) => i.add(new Option(t, v))); l.append(el('span', chu), i); return l; };
   const q = el('fieldset', null, 'qkh'); q.append(el('legend', 'Khu vực')); QUAN_KH.forEach(x => { const l = el('label'), c = el('input'); c.type = 'checkbox'; c.value = x; c.name = 'quan'; l.append(c, el('span', x.replace('Quận ', 'Q.'))); q.append(l); });
   const luoi = el('div', null, 'lkh'); luoi.append(s('loai', 'Khách cần', [['Mua', 'Mua nhà'], ['Thuê', 'Thuê nhà']]), s('duong', 'Đường vào', [['', 'Loại nào cũng được'], ['Xe hơi', 'Xe hơi tới nhà'], ['Mặt tiền', 'Nhà mặt tiền']]), o('gia_tu', 'Giá từ (tỷ)'), o('gia_den', 'Giá tối đa (tỷ)'), o('pn', 'Phòng ngủ, ít nhất'), o('tang', 'Số tầng, ít nhất'), o('dt_tu', 'Diện tích từ (m²)'), o('dt_den', 'Diện tích đến (m²)'), o('ngang', 'Ngang, ít nhất (m)'), s('sec', 'Số sẹc tối đa', [['', 'Không xét'], ['0', 'Không sẹc'], ['1', '1 sẹc'], ['2', '2 sẹc'], ['3', '3 sẹc']]), s('thong', 'Hẻm thông', [['', 'Không bắt buộc'], ['1', 'Phải thông']]));
-  f.append(tin, hoi, luoi, q); const E = f.elements, nut = el('button', 'Tìm nhà phù hợp'), xoa = nutBam('Xóa, nhập khách khác', () => { f.reset(); tin.value = ''; daTim = false; chon.clear(); tinCu = knCu = ''; luotNg++; ngoai.replaceChildren(); hoi.hidden = true; kq.replaceChildren(); doiDv(); locKh = null; nhanNut(); ve(); tin.focus(); }, 'phukh');
+  f.append(tin, hoi, luoi, q); const E = f.elements, nut = el('button', 'Tìm nhà phù hợp'), xoa = nutBam('Xóa, nhập khách khác', () => { f.reset(); tin.value = ''; daTim = false; chon.clear(); tinCu = knCu = ''; luotNg++; ngoai.replaceChildren(); kho.replaceChildren(); hoi.hidden = true; kq.replaceChildren(); doiDv(); locKh = null; nhanNut(); ve(); tin.focus(); }, 'phukh');
   const doiDv = () => { const d = E.loai.value === 'Thuê' ? '(triệu/tháng)' : '(tỷ)'; E.gia_tu.previousSibling.textContent = 'Giá từ ' + d; E.gia_den.previousSibling.textContent = 'Giá tối đa ' + d; }; E.loai.onchange = doiDv;
   const layK = () => { const x = t => so(E[t].value) > 0 ? so(E[t].value) : ''; return {loai:E.loai.value, duong:E.duong.value, thong:!!E.thong.value, sec:E.sec.value === '' ? '' : +E.sec.value, quan:[...q.querySelectorAll(':checked')].map(c => c.value), gia_tu:x('gia_tu'), gia_den:x('gia_den'), pn:x('pn'), tang:x('tang'), dt_tu:x('dt_tu'), dt_den:x('dt_den'), ngang:x('ngang')}; };
   const dien = k => { E.loai.value = k.loai; doiDv(); E.duong.value = k.duong || ''; E.thong.value = k.thong ? '1' : ''; E.sec.value = k.sec === undefined ? '' : String(Math.min(3, k.sec)); ['gia_tu', 'gia_den', 'pn', 'tang', 'dt_tu', 'dt_den', 'ngang'].forEach(t => E[t].value = k[t] ? String(k[t]).replace('.', ',') : ''); q.querySelectorAll('input').forEach(c => c.checked = k.quan.includes(c.value)); if (k.sdt) E.sdt.value = k.sdt; hoi.replaceChildren(...k.hoi.map(t => el('span', t))); hoi.hidden = !k.hoi.length; };
@@ -2228,6 +2241,21 @@ function dungKhach() {
     x.y.filter(y => !y.hoi).forEach(y => { const l = el('li', null, y.muc === 1 ? 'h' : y.muc ? 'x' : 'v'); l.append(el('i', y.muc === 1 ? '!' : y.muc ? '✗' : '✓'), el('span', y.chu)); u.append(l); });
     d.append(el('small', [n.nhom.map(t => NOI_NG[t]).join(', '), n.luc > 0 && 'đăng ' + new Date(n.luc).toLocaleDateString('vi-VN')].filter(Boolean).join(', ')), h, el('p', [n.gia > 0 && phay(n.gia, 2) + (n.gia_thue ? ' triệu/tháng' : ' tỷ'), n.dien_tich_m2 && phay(n.dien_tich_m2, 1) + ' m²', n.khu].filter(Boolean).join(', ')), u); return d;
   };
+  const kho = el('section', null, 'ngkh');
+  function khoTK(k) { // chi admin, va chi khi hang nha minh chua co can khop het
+    if (TRANG !== 'admin' || quyen !== 'admin') return kho.replaceChildren();
+    const thue = k.loai === 'Thuê', yc = yeuCauTK(k), them = thue ? k.dt_tu || k.dt_den : k.pn || k.tang || k.dt_tu || k.dt_den || k.ngang, lk = el('div', null, 'mong');
+    const nut = (t, u) => { const a = el('a', t); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; lk.append(a); };
+    if (them) nut('Mở kho, lọc đủ tiêu chí', linkTK(k, true)); nut(them ? 'Mở kho, chỉ lọc khu vực và giá' : 'Mở kho đã lọc sẵn', linkTK(k, false));
+    const sot = [k.duong === 'Xe hơi' ? 'xe hơi tới nhà' : k.duong === 'Mặt tiền' && 'nhà mặt tiền', k.thong && 'hẻm thông', k.sec !== '' && 'số sẹc', thue && k.pn && 'số phòng ngủ', thue && k.tang && 'số tầng', thue && k.ngang && 'bề ngang'].filter(Boolean);
+    const o = [el('h2', 'Cào hàng trên Thiên Khôi'), el('p', `Tìm nhà ${thue ? 'thuê' : 'bán'}: ${yc.join(', ')}.`), lk];
+    if (sot.length) o.push(el('p', `Kho không lọc được ${sot.join(', ')}, bạn đọc mô tả từng căn.`));
+    if (them) o.push(el('p', 'Lọc đủ tiêu chí sẽ bỏ sót căn đầu chủ chưa ghi đủ thông tin. Ít căn quá thì bấm nút chỉ lọc khu vực và giá.'));
+    o.push(nutBam('Copy lệnh nhờ Claude cào và nhập', () => {
+      const t = `Dùng trình duyệt Chrome, vào kho Thiên Khôi đã lọc sẵn:\n${linkTK(k, false)}\n\nTìm nhà ${thue ? 'cho thuê' : 'bán'} đúng tiêu chí: ${yc.join(', ')}.\n\nĐọc mô tả và xem hình để loại căn không đúng, bỏ căn đã có trên trang, rồi nhập các căn đúng vào ${location.origin}/admin như các lần trước.`;
+      navigator.clipboard.writeText(t).then(() => bao('Đã copy lệnh, mở Claude rồi dán'), () => bao('Chưa copy được, thử lại'));
+    }, 'nutng')); kho.replaceChildren(...o);
+  }
   async function timNgoai(k) {
     const luot = ++luotNg; if (!k.quan.length) return ngoai.replaceChildren(el('h2', 'Tìm ở trang ngoài'), el('p', 'Bạn chọn khu vực khách cần để tìm thêm trên các trang rao tin.'));
     ngoai.replaceChildren(el('h2', 'Tìm ở trang ngoài'), el('p', 'Đang đọc Chợ Tốt, Moso, Mua Bán…'));
@@ -2258,12 +2286,12 @@ function dungKhach() {
   };
   const nhanNut = () => { $('timkh').textContent = locKh ? `Đang lọc ${locKh.size} căn cho khách` : 'Tìm cho khách'; $('timkh').classList.toggle('co', !!locKh); };
   function tim(imLang) {
-    const k = layK(); if (!k.quan.length && !k.gia_den && !k.gia_tu && !k.pn && !k.duong && !k.dt_tu && !k.dt_den && !k.ngang && !k.tang) { daTim = false; kq.replaceChildren(el('p', 'Bạn nhập ít nhất giá hoặc khu vực khách cần.')); return; }
+    const k = layK(); if (!k.quan.length && !k.gia_den && !k.gia_tu && !k.pn && !k.duong && !k.dt_tu && !k.dt_den && !k.ngang && !k.tang) { daTim = false; kho.replaceChildren(); kq.replaceChildren(el('p', 'Bạn nhập ít nhất giá hoặc khu vực khách cần.')); return; }
     daTim = true; chon.clear(); nhom = timChoKhach(k); const [a, b, c] = nhom, ve1 = a.concat(b), o = [], xem = el('div', null, 'tab');
     o.push(el('h2', a.length ? `${a.length} căn khớp` : b.length ? 'Chưa có căn khớp hết' : 'Chưa có căn phù hợp'), el('p', [a.length ? '' : b.length ? `Có ${b.length} căn gần đúng, chỗ nào chưa đúng đã ghi rõ.` : c.length ? 'Chỉ có các căn lệch một điều kiện ở dưới.' : 'Bạn thử nới giá, khu vực hoặc bỏ bớt điều kiện.', k.quan.length && !PH ? 'Chưa tải xong ranh phường nên chưa tính được căn lân cận.' : ''].filter(Boolean).join(' ')));
     if (ve1.length || c.length) { xem.append(nutBam('Chỉ hiện các căn này trên bản đồ', () => { locKh = new Set((ve1.length ? ve1 : c).map(x => x.n)); nhanNut(); moCho(false); ve(); xemHet(); }), nutBam('Hiện lại tất cả nhà', () => { locKh = null; nhanNut(); ve(); bao('Đã hiện lại tất cả nhà'); })); o.push(xem); }
     khoiMuc(o, a, 'Khớp hết', true, thuTheKh); khoiMuc(o, b, 'Gần đúng, cần hỏi thêm', true, thuTheKh); khoiMuc(o, c, 'Lệch một điều kiện', false, thuTheKh);
-    demGui(); kq.replaceChildren(...o); // khong co can khop het thi tu tim tiep o trang ngoai; co roi thi de nut
+    demGui(); kq.replaceChildren(...o); a.length ? kho.replaceChildren() : khoTK(k); // khong co can khop het thi tu tim tiep o trang ngoai; co roi thi de nut
     const kn = JSON.stringify(k); if (imLang !== true || kn !== knCu) { knCu = kn; luotNg++; ngoai.replaceChildren(); if (a.length) ngoai.append(nutBam('Tìm thêm ở trang ngoài', () => timNgoai(k), 'nutng')); else timNgoai(k); } if (imLang !== true && innerWidth < 700) kq.scrollIntoView({block:'start', behavior:'smooth'});
   }
   xepKh = () => { locKh = null; nhanNut(); if (daTim) tim(true); }; // tai lai du lieu hoac vua co ranh phuong
@@ -2273,7 +2301,7 @@ function dungKhach() {
     nl.disabled = true; try { await goi('qlGhi', 'khach', {ten, sdt:E.sdt.value.trim(), nhu_cau:k.loai, nguon:'Zalo', gia_tu:k.gia_tu, gia_den:k.gia_den, khu_vuc:k.quan.join(', '), yeu_cau:(tin.value.trim() || [k.pn && `từ ${k.pn} phòng ngủ`, k.duong, k.sec !== '' && `tối đa ${k.sec} sẹc`].filter(Boolean).join(', ')).slice(0, 1000)}); bao('Đã lưu khách, xem ở trang Quản lý, mục Khách'); luu.open = false; } catch (e) { bao('Chưa lưu được: ' + e.message, 7000); } nl.disabled = false;
   });
   lh.append(o('ten', 'Tên khách'), o('sdt', 'Số điện thoại')); luu.append(el('summary', 'Lưu khách này để theo dõi'), lh, nl);
-  f.append(nut, xoa, luu); khungKh.append(f, kq, gui, ngoai); demGui();
+  f.append(nut, xoa, luu); khungKh.append(f, kq, gui, kho, ngoai); demGui();
 }
 $('timkh').onclick = () => { mucCho = 'khach'; moCho(true); };
 } // het khoi chung
