@@ -1148,20 +1148,31 @@ async function hoiMay(ten, a) { // credentials omit: khong dinh toi tai khoan Go
   if (k.loi) throw new Error(k.loi);
   return k.ok;
 }
-// Ma chua gan so CCCD: hoi mot lan roi goi lai viec dang lam. Thoat thi bo ma
-let hoiCccd = null;
-function nhapCccd(gui) {
-  return hoiCccd ||= new Promise((duoc, hong) => {
-    const d = el('dialog'), f = el('form'), i = el('input'), l = el('p'), b = el('button', 'Lưu và vào'), t = el('button', 'Dùng mã khác'), h = el('h2', 'Nhập số CCCD để sử dụng'), n = el('label', 'Số CCCD, 12 số'), xong = () => { d.close(); d.remove(); hoiCccd = null; };
-    d.id = 'hoicccd'; i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = 15; i.required = true; t.type = 'button'; l.setAttribute('role', 'alert'); n.append(i);
-    d.style.cssText = 'border:0;border-radius:16px;padding:22px;width:min(420px,calc(100vw - 24px));color:#14183a;background:#fff;font:500 15px/1.5 Quicksand,system-ui,sans-serif'; h.style.cssText = 'margin:0 0 8px;font-size:19px'; i.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-height:46px;margin:6px 0 0;padding:8px 12px;border:1px solid #c9cede;border-radius:10px;font:inherit;font-size:18px'; l.style.cssText = 'color:#9c1420;font-weight:600;min-height:22px;margin:8px 0';
+// May chu doi so CCCD hoac phan hoi moi cho dung tiep: hoi xong thi goi lai viec dang lam. Thoat thi bo ma
+const DOI = {
+  CAN_CCCD: {ham: 'ndCccd', td: 'Nhập số CCCD để sử dụng', mo: 'Mã đăng nhập gắn với số CCCD của bạn. Chỉ admin xem và sửa được số này.', nhan: 'Số CCCD, 12 số', nut: 'Lưu và vào', sach: s => s.replace(/[\s.]/g, ''), sai: s => /^0\d{11}$/.test(s) ? '' : 'Số CCCD phải đủ 12 số, bắt đầu bằng số 0.'},
+  CAN_PHAN_HOI: {ham: 'ndPhanHoi', td: 'Góp ý để dùng tiếp 1 tháng', mo: 'Hạn sử dụng của bạn đã hết. Gửi góp ý về phần mềm, tài khoản sẽ tự gia hạn thêm 1 tháng cho mọi thiết bị của bạn.', nhan: 'Phần nào dùng tốt, phần nào khó dùng hoặc còn thiếu?', nut: 'Gửi và dùng tiếp', dai: 1, sach: s => s.trim(), sai: s => s.replace(/\s+/g, ' ').length >= 20 ? '' : 'Bạn viết rõ hơn một chút, ít nhất 20 chữ cái.'}
+}, doiGi = e => (/CAN_CCCD|CAN_PHAN_HOI/.exec(e.message) || [])[0];
+const docTep = async t => { // hinh thu nho ve JPG cho nhe; video giu nguyen, toi da 20 MB
+  let b = t; if (/^image\//.test(t.type) || /\.(heic|heif)$/i.test(t.name)) { let h; try { h = await createImageBitmap(t); } catch (e) { throw new Error('máy này không đọc được hình ' + t.name + ', bạn chụp màn hình lại rồi gửi'); } const c = document.createElement('canvas'), k = Math.min(1, 1800 / Math.max(h.width, h.height)); c.width = Math.round(h.width * k); c.height = Math.round(h.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(h, 0, 0, c.width, c.height); b = await new Promise(r => c.toBlob(r, 'image/jpeg', .85)); }
+  return new Promise((r, l) => { const d = new FileReader(); d.onload = () => r(d.result.split(',')[1]); d.onerror = () => l(new Error('không đọc được ' + t.name)); d.readAsDataURL(b); });
+};
+let dangHoi = null;
+function hoiThem(loai, gui) {
+  const D = DOI[loai]; return dangHoi ||= new Promise((duoc, hong) => {
+    const d = el('dialog'), f = el('form'), i = el(D.dai ? 'textarea' : 'input'), l = el('p'), b = el('button', D.nut), t = el('button', 'Dùng mã khác'), h = el('h2', D.td), n = el('label', D.nhan), xong = () => { d.close(); d.remove(); dangHoi = null; };
+    d.id = 'hoithem'; if (!D.dai) i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = D.dai ? 2000 : 15; i.required = true; t.type = 'button'; l.setAttribute('role', 'alert'); n.append(i);
+    d.style.cssText = 'max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:22px;width:min(420px,calc(100vw - 24px));color:#14183a;background:#fff;font:500 15px/1.5 Quicksand,system-ui,sans-serif'; h.style.cssText = 'margin:0 0 8px;font-size:19px'; i.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-height:46px;margin:6px 0 0;padding:8px 12px;border:1px solid #c9cede;border-radius:10px;font:inherit;font-size:18px'; if (D.dai) i.style.cssText += ';min-height:130px;font-size:16px;resize:vertical'; l.style.cssText = 'color:#9c1420;font-weight:600;min-height:22px;margin:8px 0';
     b.style.cssText = 'width:100%;min-height:46px;border:0;border-radius:10px;background:#cc1f2f;color:#fff;font:inherit;font-weight:700;cursor:pointer'; t.style.cssText = 'width:100%;min-height:44px;margin-top:8px;border:1px solid #dfe2ec;border-radius:10px;background:#fff;color:inherit;font:inherit;font-weight:600;cursor:pointer';
-    f.append(h, el('p', 'Mã đăng nhập gắn với số CCCD của bạn. Chỉ admin xem và sửa được số này.'), n, l, b, t); d.append(f); document.body.append(d); d.oncancel = e => e.preventDefault(); d.showModal();
+    const tep = el('input'), daGui = new Map(), nt = el('label', 'Hình hoặc video minh họa (không bắt buộc, tối đa 5 tệp, mỗi video 20 MB)'); tep.type = 'file'; tep.multiple = true; tep.accept = 'image/*,video/mp4,video/quicktime,video/webm'; tep.style.cssText = 'display:block;width:100%;margin-top:6px;font:inherit'; nt.style.cssText = 'display:block;margin-top:12px'; nt.append(tep);
+    const saiTep = () => { const x = [...tep.files], to = x.find(t => /^video\//.test(t.type) && t.size > 20 * 1048576), la = x.find(t => !/^(image|video)\//.test(t.type) && !/\.(heic|heif|mov|mp4)$/i.test(t.name)); return !D.dai ? '' : x.length > 5 ? 'Chỉ chọn tối đa 5 tệp.' : to ? `Video ${to.name} lớn hơn 20 MB, bạn quay ngắn lại.` : la ? `${la.name} không phải hình hay video.` : ''; }; tep.onchange = () => l.textContent = saiTep();
+    f.append(h, el('p', D.mo), n, ...(D.dai ? [nt] : []), l, b, t); d.append(f); document.body.append(d); d.oncancel = e => e.preventDefault(); d.showModal();
     t.onclick = () => { xong(); hong(new Error('MA_SAI')); };
-    f.onsubmit = async e => { e.preventDefault(); const s = i.value.replace(/[\s.]/g, ''); if (!/^0\d{11}$/.test(s)) { l.textContent = 'Số CCCD phải đủ 12 số, bắt đầu bằng số 0.'; return i.focus(); } b.disabled = true; b.textContent = 'Đang lưu…'; l.textContent = ''; try { await gui(s); xong(); duoc(); } catch (x) { if (/MA_SAI|hết hạn sử dụng/.test(x.message)) { xong(); return hong(x); } l.textContent = 'Chưa lưu được: ' + x.message + '.'; } b.disabled = false; b.textContent = 'Lưu và vào'; };
+    f.onsubmit = async e => { e.preventDefault(); const s = D.sach(i.value), sai = D.sai(s), st = saiTep(); if (sai) { l.textContent = sai; return i.focus(); } if (st) { l.textContent = st; return; } b.disabled = true; b.textContent = 'Đang lưu…'; l.textContent = ''; t.disabled = true; try { const ds = D.dai ? [...tep.files] : []; for (const [j, x] of ds.entries()) if (!daGui.has(x)) { b.textContent = `Đang gửi tệp ${j + 1}/${ds.length}…`; daGui.set(x, await gui('ndGuiTep', await docTep(x))); } b.textContent = 'Đang lưu…'; await gui(D.ham, s, ...(D.dai ? [ds.map(x => daGui.get(x))] : [])); xong(); duoc(); } catch (x) { if (/MA_SAI|hết hạn sử dụng/.test(x.message)) { xong(); return hong(x); } l.textContent = 'Chưa gửi được: ' + x.message + '.'; } b.disabled = t.disabled = false; b.textContent = D.nut; };
   });
 }
-const goi = (ten, ...a) => (KHACH && maKhach(), hoiMay(ten, a)).catch(e => !KHACH && /CAN_CCCD/.test(e.message) ? nhapCccd(s => hoiMay('ndCccd', [s])).then(() => hoiMay(ten, a)) : Promise.reject(e)).catch(e => {
+const goiHoi = (ten, a) => hoiMay(ten, a).catch(e => { const d = !KHACH && doiGi(e); if (!d) throw e; return hoiThem(d, (h, ...s) => hoiMay(h, s)).then(() => goiHoi(ten, a)); });
+const goi = (ten, ...a) => (KHACH && maKhach(), goiHoi(ten, a)).catch(e => {
   if (!KHACH && /hết hạn sử dụng/.test(e.message)) { const m = maVao; khoaTrang(e.message + '.'); try { localStorage.setItem(KHOA_MA, m); } catch (x) {} } // giu ma: gia han xong mo lai la vao duoc
   if (!/MA_SAI/.test(e.message)) throw e;
   if (!KHACH) khoaTrang(maVao ? 'Mã không đúng hoặc đã bị khóa.' : '');
