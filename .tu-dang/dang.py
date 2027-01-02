@@ -29,7 +29,7 @@ def lay_anh(ids):
     return {i:base64.b64decode(b) for i,b in goi('anhDang',ids).items() if b}
 def lam(x):
     import anh,cv2;cv2.setNumThreads(1)
-    try: return x[0],anh.xu_ly(x[1])
+    try: return x[0],anh.xu_ly(x[1],x[2])
     except Exception as l: return x[0],'loi '+type(l).__name__
 BAN=int(re.search(r'BAN=(\d+)',(T/'anh.py').read_text(encoding='utf8'))[1])
 def chay():
@@ -44,7 +44,7 @@ def chay():
     if len({n['k'] for n in ds})!=len(ds): raise Loi('trung ma can')
     TAY=cu.get('tay',{});viec=[]
     for n in ds:
-        ids=n.pop('_anh');n.pop('_che');c=co.get(n['k'],{});n['_cu']=c
+        ids=n.pop('_anh');n['_an']=n.pop('_che');c=co.get(n['k'],{});n['_cu']=c
         n.update(slug=c.get('slug') or TAY.get(n['matin'],{}).get('slug') or n['slug'],h=c.get('h',[]),bo=c.get('bo',[]),sua=c.get('sua',NAY))
         if n['matin'] in TAY and n['quan']==TAY[n['matin']]['quan'] and n['loai']==TAY[n['matin']]['loai']: n['h']=TAY[n['matin']]['h'];n['_ids']=[];continue
         n['ban']=c.get('ban',BAN)
@@ -69,7 +69,7 @@ def chay():
                         if hong>5: raise
                         continue
                     hong+=len(lo)-len(du) and .2
-                    for i,r in ex.map(lam,du.items()):
+                    for i,r in ex.map(lam,[(i,b,n['_an']) for i,b in du.items()]):
                         h=bam(i)
                         if isinstance(r,str): print('hinh',r);n['bo'].append(h);continue
                         if not r: n['bo'].append(h);continue
@@ -78,7 +78,7 @@ def chay():
                 if dem%20==19: print(dem+1,'can xong hinh',round(time.time()-BD),'giay',flush=True)
     ra=[];cho=0
     for n in ds:
-        c=n.pop('_cu');con=n.pop('_ids');n.pop('_tt',0);hc=n.pop('_hcu',0)
+        c=n.pop('_cu');con=n.pop('_ids');n.pop('_tt',0);n.pop('_an',0);hc=n.pop('_hcu',0)
         if con and hc: n['h'],n['bo'],n['ban']=hc # chua lam lai kip thi giu hinh cu
         if con and not n['h']: # hinh chua lam kip: doi lan sau, khong dang trang trong
             cho+=1

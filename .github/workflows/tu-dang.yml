@@ -12,6 +12,8 @@ permissions:
   pages: write
 concurrency:
   group: tu-dang
+  # doi cach lam thi bo luot dang do; lich 15 phut thi cho luot truoc xong
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   dang:
     runs-on: ubuntu-latest
