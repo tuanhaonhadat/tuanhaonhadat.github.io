@@ -1,0 +1,15 @@
+# Nhanh nay chi de may cua Tuan Hao nhac GitHub chay viec dua hang moi len trang, khi lich tu dong cua GitHub khong chay
+name: Nhac dang hang
+on:
+  push:
+    branches: [nhip]
+permissions:
+  actions: write
+jobs:
+  nhac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tu-dang.yml -R ${{ github.repository }} --ref main
