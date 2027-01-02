@@ -11,7 +11,7 @@ addEventListener('message', async e => {
   if (e.source !== window || e.data?.thbh !== 'xuong') return; const {viec, dl} = e.data;
   if (viec === 'coLink') return void hoi();
   if (viec !== 'link' || !dl.ds?.length || dl.khoa !== await khoa()) return; if (ban) { nua = true; return; } ban = true;
-  try { const g = dl.ds.slice(0, 20), r = JSON.parse(await (await fetch(MAY_CHU, {method: 'POST', credentials: 'omit', body: JSON.stringify({ten: 'qlLink', ma: ma(), a: [g.map(({id, noi, nhom, ma, td, luc, link, web}) => ({id, noi, nhom, ma_can: ma, tieu_de: td, luc, link, web}))]})})).text());
+  try { const g = dl.ds.slice(0, 20), r = JSON.parse(await (await fetch(MAY_CHU, {method: 'POST', credentials: 'omit', body: JSON.stringify({ten: 'qlLink', ma: ma(), may: localStorage.getItem('ma_may') || '', a: [g.map(({id, noi, nhom, ma, td, luc, link, web}) => ({id, noi, nhom, ma_can: ma, tieu_de: td, luc, link, web}))]})})).text());
     if (r.ok) { len('linkXong', {ds: g.map(x => [x.id, x.link])}); dispatchEvent(new Event('thlink')); if (dl.ds.length > 20) nua = true; } } catch (x) {} // mat mang: lan mo trang sau gui lai
   ban = false; if (nua) { nua = false; setTimeout(hoi, 1500); }
 });

@@ -1140,9 +1140,14 @@ function maKhach() { // khach khong nhap ma: may tu giu mot ma ngau nhien de xem
 }
 const thuMay = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); // chay thu tren may voi may chu gia lap
 const MAY_CHU = thuMay ? location.origin : 'https://script.google.com/macros/s/AKfycbx8nNGugU1TfGqV950tcdXf5IOvLRKz_SXYqwRYAQe4rEV7IIZFBK3o4tzA3ZUWFN4/exec';
+const MA_MAY = (() => { // dau rieng cua trinh duyet nay, de moi ma dang nhap chi dung tren mot may
+  let m = ''; try { m = localStorage.getItem('ma_may') || ''; if (!/^[0-9a-f]{32}$/.test(m)) { m = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('ma_may', m); navigator.storage?.persist?.(); } } catch (e) { return ''; }
+  const u = navigator.userAgent, t = ds => (ds.find(x => x[0].test(u)) || [, ''])[1];
+  return m + '|' + [t([[/Zalo/i, 'Zalo'], [/FBA[NV]/, 'Facebook'], [/Edg/, 'Edge'], [/coc_coc/i, 'Cốc Cốc'], [/OPR/, 'Opera'], [/Firefox|FxiOS/, 'Firefox'], [/Chrome|CriOS/, 'Chrome'], [/Safari/, 'Safari']]), t([[/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Android/, 'Android'], [/Windows/, 'Windows'], [/Mac/, 'Mac']]), matchMedia('(display-mode: standalone)').matches && 'ứng dụng'].filter(Boolean).join(', ');
+})();
 async function hoiMay(ten, a) { // credentials omit: khong dinh toi tai khoan Google dang dang nhap
   let t;
-  try { t = await (await fetch(MAY_CHU, {method:'POST', credentials:'omit', body:JSON.stringify({ten, ma:maVao, a})})).text(); }
+  try { t = await (await fetch(MAY_CHU, {method:'POST', credentials:'omit', body:JSON.stringify({ten, ma:maVao, a, ...(!KHACH && {may:MA_MAY})})})).text(); }
   catch (e) { throw new Error('không kết nối được, kiểm tra mạng rồi thử lại'); }
   let k; try { k = JSON.parse(t); } catch (e) { throw new Error('máy chủ Google đang bận, thử lại sau ít phút'); }
   if (k.loi) throw new Error(k.loi);
@@ -1168,12 +1173,12 @@ function hoiThem(loai, gui) {
     const saiTep = () => { const x = [...tep.files], to = x.find(t => /^video\//.test(t.type) && t.size > 20 * 1048576), la = x.find(t => !/^(image|video)\//.test(t.type) && !/\.(heic|heif|mov|mp4)$/i.test(t.name)); return !D.dai ? '' : x.length > 5 ? 'Chỉ chọn tối đa 5 tệp.' : to ? `Video ${to.name} lớn hơn 20 MB, bạn quay ngắn lại.` : la ? `${la.name} không phải hình hay video.` : ''; }; tep.onchange = () => l.textContent = saiTep();
     f.append(h, el('p', D.mo), n, ...(D.dai ? [nt] : []), l, b, t); d.append(f); document.body.append(d); d.oncancel = e => e.preventDefault(); d.showModal();
     t.onclick = () => { xong(); hong(new Error('MA_SAI')); };
-    f.onsubmit = async e => { e.preventDefault(); const s = D.sach(i.value), sai = D.sai(s), st = saiTep(); if (sai) { l.textContent = sai; return i.focus(); } if (st) { l.textContent = st; return; } b.disabled = true; b.textContent = 'Đang lưu…'; l.textContent = ''; t.disabled = true; try { const ds = D.dai ? [...tep.files] : []; for (const [j, x] of ds.entries()) if (!daGui.has(x)) { b.textContent = `Đang gửi tệp ${j + 1}/${ds.length}…`; daGui.set(x, await gui('ndGuiTep', await docTep(x))); } b.textContent = 'Đang lưu…'; await gui(D.ham, s, ...(D.dai ? [ds.map(x => daGui.get(x))] : [])); xong(); duoc(); } catch (x) { if (/MA_SAI|hết hạn sử dụng/.test(x.message)) { xong(); return hong(x); } l.textContent = 'Chưa gửi được: ' + x.message + '.'; } b.disabled = t.disabled = false; b.textContent = D.nut; };
+    f.onsubmit = async e => { e.preventDefault(); const s = D.sach(i.value), sai = D.sai(s), st = saiTep(); if (sai) { l.textContent = sai; return i.focus(); } if (st) { l.textContent = st; return; } b.disabled = true; b.textContent = 'Đang lưu…'; l.textContent = ''; t.disabled = true; try { const ds = D.dai ? [...tep.files] : []; for (const [j, x] of ds.entries()) if (!daGui.has(x)) { b.textContent = `Đang gửi tệp ${j + 1}/${ds.length}…`; daGui.set(x, await gui('ndGuiTep', await docTep(x))); } b.textContent = 'Đang lưu…'; await gui(D.ham, s, ...(D.dai ? [ds.map(x => daGui.get(x))] : [])); xong(); duoc(); } catch (x) { if (/MA_SAI|hết hạn sử dụng|máy khác/.test(x.message)) { xong(); return hong(x); } l.textContent = 'Chưa gửi được: ' + x.message + '.'; } b.disabled = t.disabled = false; b.textContent = D.nut; };
   });
 }
 const goiHoi = (ten, a) => hoiMay(ten, a).catch(e => { const d = !KHACH && doiGi(e); if (!d) throw e; return hoiThem(d, (h, ...s) => hoiMay(h, s)).then(() => goiHoi(ten, a)); });
 const goi = (ten, ...a) => (KHACH && maKhach(), goiHoi(ten, a)).catch(e => {
-  if (!KHACH && /hết hạn sử dụng/.test(e.message)) { const m = maVao; khoaTrang(e.message + '.'); try { localStorage.setItem(KHOA_MA, m); } catch (x) {} } // giu ma: gia han xong mo lai la vao duoc
+  if (!KHACH && /hết hạn sử dụng|gắn với một máy khác/.test(e.message)) { const m = maVao; khoaTrang(e.message + '.'); try { localStorage.setItem(KHOA_MA, m); } catch (x) {} } // giu ma: gia han xong mo lai la vao duoc
   if (!/MA_SAI/.test(e.message)) throw e;
   if (!KHACH) khoaTrang(maVao ? 'Mã không đúng hoặc đã bị khóa.' : '');
   throw new Error('mã không đúng hoặc đã bị khóa');
