@@ -33,6 +33,28 @@ M.addEventListener('submit', e => e.preventDefault());
 
 const gop = (v, r, n) => r ? v * r / (1 - (1 + r) ** -n) : v / n;
 
+// Tinh lich tra no. k > 0: tra het phan con lai o cuoi thang k
+const tinhNo = ({ vay, n, n1, r1, r2, deu, k }) => {
+  const het = k > 0 && k < n ? k : n, nam = [];
+  let du = vay, tong = 0, dau = 0, sau = 0, g = 0, l = 0, tra = 0, conNo = 0;
+  for (let i = 0; i < het; i++) {
+    const r = i < n1 ? r1 : r2;
+    if (i === 0 || i === n1) tra = gop(du, r, n - i);
+    const lai = du * r;
+    let goc = i === n - 1 ? du : deu ? tra - lai : vay / n;
+    if (!i) dau = goc + lai;
+    if (i === n1) sau = goc + lai;
+    du -= goc;
+    if (i === het - 1 && het < n) { conNo = Math.max(0, du); goc += conNo; du = 0; }
+    tong += lai; g += goc; l += lai;
+    if ((i + 1) % 12 === 0 || i === het - 1) {
+      nam.push([Math.ceil((i + 1) / 12), g, l, Math.max(0, du)]);
+      g = l = 0;
+    }
+  }
+  return { dau, sau, tong, nam, conNo, het };
+};
+
 // Chia se he thong + sao chep du phong (dung chung.js neu co, van chay doc lap neu chua cap nhat)
 const saoChep = async text => {
   if (typeof window.saoChepNoiDung === 'function') return window.saoChepNoiDung(text);
@@ -80,6 +102,8 @@ const chiaSe = async text => {
 let uuDaiHienTai = null, goiDangChon = null, khoaGoiTuUrl = '';
 let tuDongLai = true, tuDongNam = true, tuDongUuDai = true;
 let bangLai = null, thangBang = '';
+// nganHang: ngan hang nguoi dung da chon, giu nguyen khi doi so nam, doi tuoi. goiXaHoi: goi chi cho nha o xa hoi, khong ap cho nha pho
+let nganHang = '', goiXaHoi = [], vonGiu = false;
 
 // true = khi trang khong co o tuoi thi lay muc thap nhat toan bang (vd: Techcombank 3,99% <= 30 tuoi)
 // false = chi lay goi dai tra khong gioi han tuoi (vd: SHB 5,79%)
@@ -149,6 +173,7 @@ const MAY = {
     const r1 = Math.max(0, sole(M.lai1)) / 1200;
     const r2 = Math.max(0, sole(M.lai2)) / 1200;
     const deu = M.cach?.value === 'deu';
+    const k = Math.round(sole(M.tra) * 12), phi = Math.min(10, Math.max(0, sole(M.phi)));
 
     capNhatLinkThuePhi();
 
@@ -159,37 +184,40 @@ const MAY = {
         : chu(vay);
     }
 
+    const nhoVon = M.co?.closest('label').querySelector('small[data-von]');
+    if (nhoVon) nhoVon.textContent = gia ? `Nên chừa thêm khoảng ${chu(Math.round(gia * .0065 / 1e6) * 1e6)} cho lệ phí trước bạ, công chứng.` : '';
+
+    if (gia > 0 && !vay && tien(M.co) >= gia) {
+      ra('Không cần vay', [], 'Vốn có sẵn đã đủ mua căn này.');
+      $('#lich')?.replaceChildren();
+      return;
+    }
     if (!vay || !n || n > 540) {
       ra('Chưa đủ số', [], 'Nhập số tiền vay và thời hạn từ 1 đến 45 năm.');
       $('#lich')?.replaceChildren();
       return;
     }
 
-    let du = vay, tong = 0, dau = 0, sau = 0, nam = [], g = 0, l = 0, tra = 0;
-    for (let i = 0; i < n; i++) {
-      const r = i < n1 ? r1 : r2;
-      if (i === 0 || i === n1) tra = gop(du, r, n - i);
-      const lai = du * r;
-      const goc = i === n - 1 ? du : deu ? tra - lai : vay / n;
-      const t = goc + lai;
-      du -= goc; tong += lai; g += goc; l += lai;
-      if (!i) dau = t;
-      if (i === n1) sau = t;
-      if ((i + 1) % 12 === 0 || i === n - 1) {
-        nam.push([Math.ceil((i + 1) / 12), g, l, Math.max(0, du)]);
-        g = l = 0;
-      }
-    }
+    const { dau, sau, tong, nam, conNo, het } = tinhNo({ vay, n, n1, r1, r2, deu, k });
+    const som = het < n, tienPhi = conNo * phi / 100;
+    const luuY = [
+      n1 > 0 && n1 < het && sau > dau
+        ? `Hết ưu đãi, mỗi tháng trả thêm khoảng ${chu(sau - dau)}. Bạn nên tính theo mức này trước khi vay.`
+        : deu ? '' : 'Trả giảm dần: tháng đầu cao nhất, sau đó giảm mỗi tháng.',
+      k >= n ? 'Số năm trả hết sớm phải ngắn hơn thời hạn vay nên chưa tính vào.' : '',
+      som && !phi ? 'Chưa gồm phí trả nợ trước hạn, thường 1 đến 3% số tiền trả trước.' : '',
+      uuDaiHienTai && n < 60 ? `Vay dưới 5 năm có thể không được hưởng ưu đãi, bạn hỏi lại ${uuDaiHienTai.bank}.` : ''
+    ].filter(Boolean).join(' ');
 
     ra(vnd(dau), [
       uuDaiHienTai && ['Ngân hàng ưu đãi', `${uuDaiHienTai.bank} (${p1(uuDaiHienTai.rate, 2)}%/năm${tuDongNam ? '' : ' • hạn tự chỉnh'})`],
-      n1 < n && n1 > 0 && [`Từ tháng ${n1 + 1}, hết ưu đãi`, vnd(sau)],
-      gia > 0 && ['Vốn tự có', vnd(Math.max(0, gia - vay))],
-      ['Tổng lãi phải trả', vnd(tong)],
-      ['Tổng gốc và lãi', vnd(vay + tong)]
-    ], n1 > 0 && n1 < n && sau > dau
-      ? `Hết ưu đãi, mỗi tháng trả thêm khoảng ${chu(sau - dau)}. Bạn nên tính theo mức này trước khi vay.`
-      : deu ? '' : 'Trả giảm dần: tháng đầu cao nhất, sau đó giảm mỗi tháng.');
+      n1 < het && n1 > 0 && [`Từ tháng ${n1 + 1}, hết ưu đãi`, vnd(sau)],
+      gia > 0 && ['Vốn có sẵn', vnd(Math.max(0, gia - vay))],
+      som && [`Trả một lần cuối tháng ${het}`, vnd(conNo)],
+      som && phi > 0 && [`Phí trả trước hạn ${p1(phi, 2)}%`, vnd(tienPhi)],
+      [som ? `Tổng lãi trong ${p1(het / 12, 1)} năm` : 'Tổng lãi phải trả', vnd(tong)],
+      [tienPhi ? 'Tổng gốc, lãi và phí' : 'Tổng gốc và lãi', vnd(vay + tong + tienPhi)]
+    ], luuY);
 
     const lich = $('#lich');
     if (lich) {
@@ -286,28 +314,20 @@ const MAY = {
 
 const m = MAY[mode]; if (!m) return;
 
-// Dong bo thanh keo ti le vay & gia nha (tranh chay ham m() 2 lan)
-if (mode === 'vay') {
-  const v = M.vay, k = M.keo;
-  if (v && k && M.gia) {
-    k.addEventListener('input', () => {
-      const gia = tien(M.gia);
-      if (!gia) return;
-      v.value = String(Math.round(gia * (+k.value) / 100));
-      capNhatTien(v);
-    });
-    v.addEventListener('input', () => {
-      const gia = tien(M.gia);
-      if (gia > 0) k.value = String(Math.min(100, Math.max(0, Math.round(tien(v) / gia * 100))));
-    });
-    M.gia.addEventListener('input', () => {
-      const gia = tien(M.gia);
-      if (gia > 0) {
-        v.value = String(Math.round(gia * (+k.value) / 100));
-        capNhatTien(v);
-      }
-    });
-  }
+// Gia nha = von co san + so tien vay. Sua o nao thi hai o con lai tu tinh theo.
+// Doi gia nha: vua nhap von thi giu von, con lai giu ty le vay.
+const dongBoVon = nguon => {
+  const v = M.vay, k = M.keo, c = M.co, gia = tien(M.gia);
+  const dat = (o, n) => { if (o) { o.value = String(Math.max(0, Math.round(n))); capNhatTien(o); } };
+  if (nguon === 'co') vonGiu = true;
+  if (nguon === 'vay' || nguon === 'keo') vonGiu = false;
+  if (!gia) return;
+  if (nguon === 'keo' || (nguon === 'gia' && !vonGiu)) dat(v, gia * (+k.value) / 100);
+  if (vonGiu) dat(v, gia - tien(c)); else dat(c, gia - tien(v));
+  if (k && nguon !== 'keo') k.value = String(Math.min(100, Math.max(0, Math.round(tien(v) / gia * 100))));
+};
+if (mode === 'vay' && M.vay && M.keo && M.gia) {
+  ['gia', 'co', 'vay', 'keo'].forEach(t => M[t]?.addEventListener('input', () => dongBoVon(t)));
 }
 
 // Doc tham so URL de mo dung link chia se / nut "Tinh tiep khoan vay"
@@ -342,9 +362,10 @@ const datThamSoUrl = () => {
     }
     datTien(M.gia, q.get('gia'));
     datTien(M.vay, q.get('vay'));
-    if (M.keo && tien(M.gia) > 0) {
-      M.keo.value = String(Math.min(100, Math.max(0, Math.round(tien(M.vay) / tien(M.gia) * 100))));
-    }
+    datTien(M.co, q.get('co'));
+    dongBoVon(M.co && /^\d+$/.test(q.get('co') || '') ? 'co' : 'vay');
+    datSo(M.tra, q.get('tra'), 0, 45);
+    datSo(M.phi, q.get('phi'), 0, 10);
     datSo(M.tuoi, q.get('tuoi'), 18, 85);
     if (datSo(M.nam, q.get('nam'), 1, 45)) tuDongNam = false;
     if (datSo(M.uudai, q.get('uudai'), 0, 540)) tuDongUuDai = false;
@@ -397,6 +418,9 @@ const layLinkSoLieu = () => {
     if (M.cach?.value) q.set('cach', M.cach.value);
     if (tien(M.gia)) q.set('gia', String(tien(M.gia)));
     if (tien(M.vay)) q.set('vay', String(tien(M.vay)));
+    if (vonGiu && tien(M.co)) q.set('co', String(tien(M.co)));
+    if (sole(M.tra) > 0) q.set('tra', String(sole(M.tra)));
+    if (sole(M.tra) > 0 && sole(M.phi) > 0) q.set('phi', String(sole(M.phi)));
     if (M.tuoi?.value.trim()) q.set('tuoi', M.tuoi.value.trim());
     if (sole(M.nam) > 0) q.set('nam', String(sole(M.nam)));
     if (M.uudai?.value.trim() !== '') q.set('uudai', String(Math.max(0, sole(M.uudai))));
@@ -481,6 +505,30 @@ function layHopUuDai() {
   return hop;
 }
 
+// So tuoi dang nhap: so, null neu de trong, NaN neu chua hop le
+const layTuoi = () => {
+  const x = (M.tuoi?.value || '').trim();
+  return x === '' ? null : /^\d+$/.test(x) && +x >= 18 && +x <= 85 ? +x : NaN;
+};
+const hopTuoi = (g, t) => t === null ? !g.isAgePromo : t >= g.minAge && t <= g.maxAge;
+
+// Trong cac goi cua mot ngan hang hop do tuoi, lay goi tra it lai nhat voi so nam dang vay
+function goiHopHan(bank) {
+  const t = layTuoi(), ds = (bangLai || []).filter(g => g.bank === bank && hopTuoi(g, t));
+  if (mode !== 'vay') return ds.sort((a, b) => a.rate - b.rate)[0] || null;
+  const n = Math.round(sole(M.nam) * 12), k = Math.round(sole(M.tra) * 12);
+  if (!(n > 0 && n <= 540)) return ds.sort((a, b) => a.rate - b.rate)[0] || null;
+  const lai = g => tinhNo({ vay: 1, n, n1: Math.min(g.months || uudaiMacDinh, n), r1: g.rate / 1200, r2: Math.max(0, sole(M.lai2)) / 1200, deu: M.cach?.value === 'deu', k }).tong;
+  return ds.map(g => [lai(g), g]).sort((a, b) => a[0] - b[0] || a[1].rate - b[1].rate)[0]?.[1] || null;
+}
+
+function napNganHang() {
+  const o = M.nganhang;
+  if (!o || !bangLai) return;
+  o.replaceChildren(new Option('Tự chọn lãi thấp nhất', ''), ...[...new Set(bangLai.map(g => g.bank))].map(b => new Option(b, b)));
+  o.closest('label').hidden = false;
+}
+
 function taoNutGoi(dsGoi, dangChon, gioiHanAnToan) {
   const ds = [];
   const daCo = new Set();
@@ -493,6 +541,7 @@ function taoNutGoi(dsGoi, dangChon, gioiHanAnToan) {
   };
 
   them(dangChon, false);
+  if (nganHang && dangChon) dsGoi.filter(x => x.bank === dangChon.bank).forEach(x => them(x, false));
   const sapXep = (a, b) => a.rate - b.rate || (b.maxNam || 0) - (a.maxNam || 0) || (b.months || 0) - (a.months || 0);
   const daiTra = dsGoi.filter(x => !x.isAgePromo).sort(sapXep)[0];
   const coThang = dsGoi.filter(x => !x.isAgePromo && x.months).sort(sapXep)[0];
@@ -504,7 +553,7 @@ function taoNutGoi(dsGoi, dangChon, gioiHanAnToan) {
   them(coThang, false);
   if (uuDaiTuoiKhac) them(uuDaiTuoiKhac, false);
 
-  return ds.slice(0, 4);
+  return ds.slice(0, 5);
 }
 
 function veHopLoiBangLai() {
@@ -577,9 +626,12 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
       M.nam.value = String(namApDung);
     }
     if (tuDongUuDai && oUuDai) {
-      oUuDai.value = String(goiDeXuat.months || uudaiMacDinh);
+      const thangVay = Math.round(sole(M.nam) * 12), thang = goiDeXuat.months || uudaiMacDinh;
+      oUuDai.value = String(thangVay > 0 ? Math.min(thang, thangVay) : thang);
     }
   }
+
+  if (M.nganhang) M.nganhang.value = tuDongLai ? nganHang : '';
 
   const tenThang = thangBang ? ` (${thangBang})` : '';
   ganGhiChuNho(
@@ -602,7 +654,9 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
       !tuDongUuDai
         ? 'Bạn đang giữ/tự nhập thời gian ưu đãi.'
         : (goiDeXuat.months
-            ? `Tự lấy ${goiDeXuat.months} tháng ưu đãi của ${goiDeXuat.bank}.`
+            ? (sole(oUuDai) < goiDeXuat.months
+                ? `Gói ${goiDeXuat.bank} ưu đãi ${goiDeXuat.months} tháng, bạn vay ${p1(sole(M.nam), 1)} năm nên chỉ hưởng ${oUuDai.value} tháng.`
+                : `Tự lấy ${goiDeXuat.months} tháng ưu đãi của ${goiDeXuat.bank}.`)
             : `Bảng chưa ghi rõ số tháng ưu đãi của ${goiDeXuat.bank} ${p1(goiDeXuat.rate, 2)}%, đang giữ ${oUuDai.value || uudaiMacDinh} tháng.`)
     );
   }
@@ -632,8 +686,8 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
     b.textContent = `${g.bank} ${p1(g.rate, 2)}%${nhanPhu}`;
     b.onclick = () => {
       goiDangChon = g;
+      nganHang = g.bank;
       tuDongLai = true;
-      tuDongNam = true;
       tuDongUuDai = true;
       apDungTheoTuoi(true);
       m();
@@ -663,6 +717,18 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
   };
 
   if (tuDongLai) {
+    const namVay = sole(M.nam), cung = bangLai.filter(g => g.bank === goiDeXuat.bank && hopTuoi(g, tuoi));
+    if (mode === 'vay' && nganHang && cung.length > 1 && goiHopHan(nganHang) === goiDeXuat) {
+      themGhiChu(`Trong các gói của ${goiDeXuat.bank}, gói này trả ít lãi nhất khi ${sole(M.tra) > 0 && sole(M.tra) < namVay ? `trả hết sau ${p1(sole(M.tra), 1)} năm` : `vay ${p1(namVay, 1)} năm`}.`);
+    }
+    if (mode === 'vay' && namVay > 0 && namVay <= 5) {
+      themGhiChu(namVay < 5
+        ? `Vay ${p1(namVay, 1)} năm có thể không được hưởng ưu đãi: một số gói đòi vay tối thiểu 3 hoặc 5 năm. Bạn hỏi lại ${goiDeXuat.bank} trước khi chốt.`
+        : `Vay 5 năm thường vẫn đủ điều kiện hưởng ưu đãi: một số gói đòi vay tối thiểu 3 hoặc 5 năm. Bạn nên hỏi lại ${goiDeXuat.bank}.`);
+    }
+    if (goiDeXuat.maxNam && namVay > goiDeXuat.maxNam) themGhiChu(`Lưu ý: ${goiDeXuat.bank} chỉ cho vay tối đa ${goiDeXuat.maxNam} năm.`);
+    const xh = goiXaHoi.find(g => g.bank === goiDeXuat.bank && (tuoi === null || hopTuoi(g, tuoi)));
+    if (xh) themGhiChu(`Mức ${p1(xh.rate, 2)}% của ${xh.bank} chỉ dành cho nhà ở xã hội nên không tính cho nhà phố.`);
     if (goiDeXuat.maxNam) {
       themGhiChu(goiDeXuat.note && /năm/i.test(goiDeXuat.note)
         ? `Ghi chú ${goiDeXuat.bank}: ${goiDeXuat.note}.`
@@ -698,6 +764,7 @@ function apDungTheoTuoi(capNhatSo, baoLoiTuoiNgan) {
     nutAp.textContent = 'Áp lại ưu đãi tự động';
     nutAp.onclick = () => {
       goiDangChon = null;
+      nganHang = '';
       tuDongLai = true;
       tuDongNam = true;
       tuDongUuDai = true;
@@ -762,7 +829,7 @@ async function napBangLaiSuat() {
       const months = mThang ? +mThang[1] : mNam ? +mNam[1] * 12 : null;
       const tuoiDk = tachDoTuoi(line);
 
-      ds.push({ bank, rate, months, maxNam: rowMaxNam, note, ...tuoiDk });
+      ds.push({ bank, rate, months, maxNam: rowMaxNam, note: /nhà ở xã hội/i.test(note) ? '' : note, xaHoi: /nhà ở xã hội/i.test(line), ...tuoiDk });
     });
   });
 
@@ -770,13 +837,16 @@ async function napBangLaiSuat() {
     veHopLoiBangLai();
     return;
   }
-  bangLai = ds;
+  goiXaHoi = ds.filter(g => g.xaHoi);
+  bangLai = ds.filter(g => !g.xaHoi);
+  napNganHang();
   if (khoaGoiTuUrl) {
-    const khop = ds.find(g => khoaGoi(g) === khoaGoiTuUrl);
-    if (khop) {
-      goiDangChon = khop;
-      tuDongLai = true;
-    }
+    // Goi trong link khong con thi van giu ngan hang do, lay goi khac hop nhat
+    const khop = bangLai.find(g => khoaGoi(g) === khoaGoiTuUrl), bank = khoaGoiTuUrl.split('|')[0];
+    goiDangChon = khop || goiHopHan(bank);
+    nganHang = goiDangChon ? goiDangChon.bank : '';
+    if (goiDangChon) tuDongLai = true;
+    if (oUuDai && (!khop || sole(oUuDai) === Math.min(khop.months || uudaiMacDinh, Math.round(sole(M.nam) * 12)))) tuDongUuDai = true;
     khoaGoiTuUrl = '';
   }
   apDungTheoTuoi(tuDongLai || tuDongNam || (oUuDai && tuDongUuDai));
@@ -821,6 +891,7 @@ const taoTomTat = () => {
     dauVao.push(`- Cách trả: ${M.cach?.value === 'giam' ? 'Trả giảm dần' : 'Trả đều hằng tháng'}`);
     if (M.tuoi?.value.trim()) dauVao.push(`- Tuổi người vay: ${M.tuoi.value.trim()} tuổi`);
     if (sole(M.nam) > 0) dauVao.push(`- Thời hạn vay: ${sole(M.nam)} năm`);
+    if (sole(M.tra) > 0 && sole(M.tra) < sole(M.nam)) dauVao.push(`- Dự định trả hết sau: ${p1(sole(M.tra), 1)} năm`);
     if (M.uudai?.value.trim() !== '') dauVao.push(`- Thời gian ưu đãi: ${Math.max(0, sole(M.uudai))} tháng`);
     dauVao.push(`- Lãi suất: ưu đãi ${p1(Math.max(0, sole(M.lai1)), 2)}%/năm • sau ưu đãi ${p1(Math.max(0, sole(M.lai2)), 2)}%/năm`);
   } else if (mode === 'mua') {
@@ -933,19 +1004,32 @@ const onSua = e => {
   }
   if (laCongCuVay && e.isTrusted) {
     if (M.tuoi && e.target === M.tuoi) {
-      goiDangChon = null;
-      tuDongLai = true;
-      tuDongNam = true;
-      tuDongUuDai = true;
+      if (!Number.isNaN(layTuoi())) {
+        goiDangChon = nganHang ? goiHopHan(nganHang) : null;
+        tuDongLai = true;
+        tuDongUuDai = true;
+      }
       apDungTheoTuoi(true, e.type === 'change');
+    } else if (M.nganhang && e.target === M.nganhang) {
+      nganHang = M.nganhang.value;
+      goiDangChon = nganHang ? goiHopHan(nganHang) : null;
+      tuDongLai = true;
+      tuDongUuDai = true;
+      apDungTheoTuoi(true);
+    } else if (M.tra && e.target === M.tra) {
+      if (tuDongLai && nganHang) goiDangChon = goiHopHan(nganHang);
+      apDungTheoTuoi(true);
     } else if (oLai && e.target === oLai) {
       goiDangChon = null;
+      nganHang = '';
       tuDongLai = false;
       uuDaiHienTai = null;
       apDungTheoTuoi(false);
     } else if (M.nam && e.target === M.nam) {
       tuDongNam = false;
-      apDungTheoTuoi(false);
+      // Doi so nam: giu ngan hang da chon, do lai goi va so thang uu dai cho khop
+      if (tuDongLai && nganHang && sole(M.nam) > 0) goiDangChon = goiHopHan(nganHang);
+      apDungTheoTuoi(sole(M.nam) > 0);
     } else if (oUuDai && e.target === oUuDai) {
       tuDongUuDai = false;
       apDungTheoTuoi(false);
@@ -956,6 +1040,7 @@ const onSua = e => {
 
 M.addEventListener('input', onSua);
 M.addEventListener('change', onSua);
+if (mode === 'vay' && !vonGiu) dongBoVon('vay');
 m();
 napBangLaiSuat();
 })();
