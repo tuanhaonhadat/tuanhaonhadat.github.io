@@ -1148,7 +1148,21 @@ async function hoiMay(ten, a) { // credentials omit: khong dinh toi tai khoan Go
   if (k.loi) throw new Error(k.loi);
   return k.ok;
 }
-const goi = (ten, ...a) => (KHACH && maKhach(), hoiMay(ten, a)).catch(e => {
+// Ma chua gan so CCCD: hoi mot lan roi goi lai viec dang lam. Thoat thi bo ma
+let hoiCccd = null;
+function nhapCccd(gui) {
+  return hoiCccd ||= new Promise((duoc, hong) => {
+    const d = el('dialog'), f = el('form'), i = el('input'), l = el('p'), b = el('button', 'Lưu và vào'), t = el('button', 'Dùng mã khác'), h = el('h2', 'Nhập số CCCD để sử dụng'), n = el('label', 'Số CCCD, 12 số'), xong = () => { d.close(); d.remove(); hoiCccd = null; };
+    d.id = 'hoicccd'; i.inputMode = 'numeric'; i.autocomplete = 'off'; i.maxLength = 15; i.required = true; t.type = 'button'; l.setAttribute('role', 'alert'); n.append(i);
+    d.style.cssText = 'border:0;border-radius:16px;padding:22px;width:min(420px,calc(100vw - 24px));color:#14183a;background:#fff;font:500 15px/1.5 Quicksand,system-ui,sans-serif'; h.style.cssText = 'margin:0 0 8px;font-size:19px'; i.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-height:46px;margin:6px 0 0;padding:8px 12px;border:1px solid #c9cede;border-radius:10px;font:inherit;font-size:18px'; l.style.cssText = 'color:#9c1420;font-weight:600;min-height:22px;margin:8px 0';
+    b.style.cssText = 'width:100%;min-height:46px;border:0;border-radius:10px;background:#cc1f2f;color:#fff;font:inherit;font-weight:700;cursor:pointer'; t.style.cssText = 'width:100%;min-height:44px;margin-top:8px;border:1px solid #dfe2ec;border-radius:10px;background:#fff;color:inherit;font:inherit;font-weight:600;cursor:pointer';
+    f.append(h, el('p', 'Mã đăng nhập gắn với số CCCD của bạn. Chỉ admin xem và sửa được số này.'), n, l, b, t); d.append(f); document.body.append(d); d.oncancel = e => e.preventDefault(); d.showModal();
+    t.onclick = () => { xong(); hong(new Error('MA_SAI')); };
+    f.onsubmit = async e => { e.preventDefault(); const s = i.value.replace(/[\s.]/g, ''); if (!/^0\d{11}$/.test(s)) { l.textContent = 'Số CCCD phải đủ 12 số, bắt đầu bằng số 0.'; return i.focus(); } b.disabled = true; b.textContent = 'Đang lưu…'; l.textContent = ''; try { await gui(s); xong(); duoc(); } catch (x) { if (/MA_SAI|hết hạn sử dụng/.test(x.message)) { xong(); return hong(x); } l.textContent = 'Chưa lưu được: ' + x.message + '.'; } b.disabled = false; b.textContent = 'Lưu và vào'; };
+  });
+}
+const goi = (ten, ...a) => (KHACH && maKhach(), hoiMay(ten, a)).catch(e => !KHACH && /CAN_CCCD/.test(e.message) ? nhapCccd(s => hoiMay('ndCccd', [s])).then(() => hoiMay(ten, a)) : Promise.reject(e)).catch(e => {
+  if (!KHACH && /hết hạn sử dụng/.test(e.message)) { const m = maVao; khoaTrang(e.message + '.'); try { localStorage.setItem(KHOA_MA, m); } catch (x) {} } // giu ma: gia han xong mo lai la vao duoc
   if (!/MA_SAI/.test(e.message)) throw e;
   if (!KHACH) khoaTrang(maVao ? 'Mã không đúng hoặc đã bị khóa.' : '');
   throw new Error('mã không đúng hoặc đã bị khóa');
