@@ -6077,7 +6077,11 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 3 tầng",
 "Xây 5 đến 10 năm",
@@ -6153,7 +6157,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp 3 tầng",
 "Xây 5 đến 10 năm",
@@ -6224,7 +6230,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Sofa",
+"Giường",
+"Tủ quần áo",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 3 tầng bê tông cốt thép",
 "Có ban công",
@@ -6406,8 +6420,12 @@
 "so": "Có sổ",
 "nt": [
 "Máy lạnh",
+"Máy hút mùi",
+"Tủ bếp",
 "Giường",
-"Tủ quần áo"
+"Tủ quần áo",
+"Quạt treo tường",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà đẹp",
@@ -6499,7 +6517,10 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp",
 "Mới",
@@ -6593,7 +6614,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp",
 "Mới",
@@ -6676,7 +6699,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "1 phòng thờ",
@@ -6765,7 +6795,15 @@
 "thong": "Cụt",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm",
+"Quạt treo tường",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà đẹp",
@@ -6855,7 +6893,15 @@
 "thong": "Cụt",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm",
+"Quạt trần",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà đẹp",
@@ -6945,7 +6991,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy nước nóng năng lượng mặt trời",
+"Tủ bếp",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Kinh doanh được",
@@ -7033,7 +7083,15 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Tủ bếp",
+"Bàn ghế gỗ phòng khách",
+"Giường",
+"Tủ quần áo"
+],
 "uu": [
 "Nhà đẹp",
 "Hoàn công năm 2019",
@@ -7122,7 +7180,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường"
+],
 "uu": [
 "Nhà đẹp",
 "Xây mới 100%",
@@ -7213,7 +7278,10 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Bàn làm việc",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp",
 "Có ban công",
@@ -7383,7 +7451,14 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -7472,7 +7547,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Khung cột kiên cố",
@@ -7563,7 +7641,14 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Bàn ghế gỗ phòng khách",
+"Tủ quần áo",
+"Bàn làm việc",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn bê tông cốt thép kiên cố",
@@ -7655,7 +7740,10 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Bàn làm việc",
+"Quạt trần"
+],
 "uu": [
 "Đúc bê tông cốt thép kiên cố",
 "Thoáng trước sau",
@@ -7745,7 +7833,19 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Máy hút mùi",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -7836,7 +7936,10 @@
 "thong": "Thông",
 "so": "Có sổ",
 "nt": [
-"Tủ lạnh"
+"Tủ lạnh",
+"Sofa",
+"Bàn trà",
+"Quạt trần"
 ],
 "uu": [
 "Sàn và mái bê tông cốt thép kiên cố",
@@ -7921,7 +8024,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Tivi",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Mái bê tông cốt thép chắc chắn",
 "Trong nhà sáng",
@@ -8005,7 +8112,10 @@
 "thong": "Thông",
 "so": "Có sổ",
 "nt": [
-"Tủ bếp"
+"Máy hút mùi",
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà mới đẹp",
@@ -8096,7 +8206,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Máy giặt",
+"Máy sấy quần áo",
+"Tủ bếp",
+"Sofa",
+"Bàn trà"
+],
 "uu": [
 "Nhà đẹp",
 "Mới làm lại toàn bộ, đúc bê tông cốt thép",
@@ -8185,7 +8302,17 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Mới",
@@ -8275,7 +8402,14 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Tủ bếp",
+"Sofa",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -8368,7 +8502,11 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Bếp gas",
+"Tủ bếp",
+"Tủ quần áo"
+],
 "uu": [
 "Nhà đẹp",
 "Đúc bê tông cốt thép kiên cố",
@@ -8458,7 +8596,17 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Máy giặt",
+"Tủ bếp",
+"Giường",
+"Tủ quần áo",
+"Kệ sách",
+"Quạt trần",
+"Quạt treo tường",
+"Quạt hơi nước"
+],
 "uu": [
 "Nhà kiên cố",
 "Sàn bê tông cốt thép",
@@ -8548,7 +8696,16 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Tủ bếp",
+"Bàn ghế gỗ phòng khách",
+"Giường",
+"Bàn trang điểm",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Bê tông cốt thép kiên cố",
 "Trong nhà còn tốt",
@@ -8637,7 +8794,13 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Bàn ghế",
+"Giường",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng và sạch",
@@ -8720,7 +8883,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Tủ bếp",
+"Giường"
+],
 "uu": [
 "Nhà kiên cố",
 "Trong nhà còn tốt",
@@ -8813,7 +8982,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Giường",
+"Tủ quần áo"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -8901,7 +9075,14 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Máy giặt",
+"Bàn ghế",
+"Giường",
+"Tủ quần áo"
+],
 "uu": [
 "Trong nhà sáng",
 "Lô góc",
@@ -8989,7 +9170,10 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn bê tông cốt thép kiên cố",
@@ -9080,7 +9264,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy nước nóng năng lượng mặt trời",
+"Tủ bếp",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Còn mới dưới 5 năm",
@@ -9169,7 +9357,14 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Nhà kiên cố",
@@ -9258,7 +9453,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Sofa",
+"Kệ tivi",
+"Giường",
+"Quạt trần",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp",
 "Còn mới dưới 5 năm",
@@ -9346,7 +9549,11 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn gỗ",
@@ -9434,7 +9641,10 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp",
 "Mới xây xong",
@@ -9522,7 +9732,12 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Còn mới",
@@ -9611,7 +9826,12 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Bàn ăn"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -9703,7 +9923,14 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Kệ tivi",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Khung cột chắc chắn",
 "Phòng rộng và sáng",
@@ -9792,7 +10019,12 @@
 "xe": "Xe máy",
 "thong": "",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tivi",
+"Giường",
+"Bàn trang điểm",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Đúc bê tông cốt thép kiên cố",
@@ -9881,7 +10113,14 @@
 "thong": "Cụt",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Lò nướng",
+"Tủ bếp",
+"Sofa",
+"Bàn ăn",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà đẹp",
@@ -9971,7 +10210,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt trần",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà rất sáng",
@@ -10062,7 +10305,18 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Bếp gas",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -10152,7 +10406,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp",
 "Mới xây",
@@ -10242,7 +10499,12 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Bàn ghế gỗ phòng khách",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp",
 "Phòng rộng",
@@ -10394,7 +10656,10 @@
 "xe": "Xe máy",
 "thong": "",
 "so": "",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt đứng"
+],
 "uu": [
 "Kiốt kinh doanh tầng trệt, gạch và sơn còn mới",
 "Trong nhà sáng",
@@ -10463,7 +10728,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Bếp gas",
+"Máy hút mùi",
+"Tủ bếp",
+"Kệ trưng bày"
+],
 "uu": [
 "Nguyên căn",
 "Bê tông cốt thép",
@@ -10576,7 +10846,9 @@
 "thong": "Thông",
 "so": "",
 "nt": [
-"Máy lạnh"
+"Máy lạnh",
+"Tủ bếp",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà đẹp",
@@ -10650,7 +10922,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Quạt trần",
+"Tủ kệ liền tường"
+],
 "uu": [
 "Nguyên căn",
 "Trong nhà sáng",
@@ -10708,7 +10983,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Rèm cửa"
+],
 "uu": [
 "Nhà nguyên căn",
 "Trống",
@@ -10779,7 +11056,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Kệ tivi",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nguyên căn",
 "Bếp sẵn",
@@ -10894,7 +11176,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Bàn ghế",
+"Quạt trần",
+"Quầy thu ngân"
+],
 "uu": [
 "Mặt bằng kinh doanh trệt và lửng",
 "Nhà đẹp",
@@ -11089,7 +11375,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh"
+],
 "uu": [
 "Trống suốt",
 "Kết cấu: các tầng trống suốt",
@@ -11153,7 +11441,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Rèm cửa"
+],
 "uu": [
 "Nhà lô góc 2 mặt tiền đường",
 "Diện tích lớn",
@@ -11223,7 +11514,10 @@
 "thong": "Thông",
 "so": "",
 "nt": [
-"Máy lạnh"
+"Máy lạnh",
+"Tủ bếp",
+"Kệ sách",
+"Rèm cửa"
 ],
 "uu": [
 "Nguyên căn",
@@ -11293,7 +11587,9 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Rèm cửa"
+],
 "uu": [
 "Nhà nguyên căn",
 "Có phòng giặt"
@@ -11470,7 +11766,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Máy hút mùi",
+"Tủ bếp"
+],
 "uu": [
 "Nguyên căn",
 "Bê tông cốt thép",
@@ -11590,7 +11890,12 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Máy nước nóng năng lượng mặt trời",
+"Bàn ghế gỗ phòng khách",
+"Giường"
+],
 "uu": [
 "Nhà nguyên căn 4 tầng",
 "Trong nhà sáng",
@@ -11661,7 +11966,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Nhà mới sạch",
 "Trong nhà sáng",
@@ -12593,7 +12900,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Kệ tivi",
+"Giường",
+"Quạt hơi nước",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Sáng",
@@ -12790,7 +13104,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Máy giặt",
+"Tủ bếp",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng",
@@ -12858,7 +13180,13 @@
 "xe": "Xe máy",
 "thong": "",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tivi",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -12941,7 +13269,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp mới xây",
 "Trong nhà sáng",
@@ -13025,7 +13355,16 @@
 "xe": "",
 "thong": "Cụt",
 "so": "",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Máy nước nóng",
+"Bếp gas",
+"Sofa",
+"Bàn trà",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng",
@@ -13107,7 +13446,13 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Máy giặt",
+"Máy nước nóng",
+"Sofa",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Mái bê tông cốt thép kiên cố",
@@ -13191,7 +13536,11 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Giường",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp mới xây",
 "Bê tông cốt thép kiên cố",
@@ -13274,7 +13623,18 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tivi",
+"Bếp gas",
+"Tủ bếp",
+"Sofa",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -13364,7 +13724,13 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Giường",
+"Bàn làm việc",
+"Kệ sách",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng",
@@ -13439,7 +13805,20 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Máy giặt",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Quạt trần",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng",
@@ -13522,7 +13901,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Giường"
+],
 "uu": [
 "Nhà đẹp",
 "Đúc kiên cố",
@@ -13593,7 +13974,16 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Tủ quần áo",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Nhà thông minh",
@@ -13677,7 +14067,11 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà rộng và sáng",
@@ -13754,7 +14148,12 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Bàn ăn",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -13844,7 +14243,18 @@
 "xe": "Xe hơi",
 "thong": "",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng",
@@ -14015,7 +14425,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp mới hoàn thiện",
 "Bê tông cốt thép kiên cố",
@@ -14098,7 +14512,15 @@
 "thong": "Cụt",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Máy lạnh",
+"Tivi",
+"Tủ bếp",
+"Sofa",
+"Bàn ghế gỗ phòng khách",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà đẹp",
@@ -14183,7 +14605,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp mới",
 "Trong nhà sáng",
@@ -14266,7 +14690,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Máy nước nóng",
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa",
+"Bồn tắm"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -14343,7 +14774,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn bê tông cốt thép",
@@ -14422,7 +14860,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Bàn ghế gỗ phòng khách",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng thoáng",
@@ -14500,7 +14944,16 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Bếp gas",
+"Tủ bếp",
+"Giường",
+"Tủ quần áo",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 5 tầng",
 "Sàn và mái bê tông cốt thép kiên cố",
@@ -14571,7 +15024,13 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tivi",
+"Tủ bếp",
+"Kệ tivi",
+"Bàn ăn",
+"Rèm cửa"
+],
 "uu": [
 "Nhà mới đẹp hiện đại",
 "Sàn bê tông cốt thép",
@@ -14654,7 +15113,10 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy nước nóng năng lượng mặt trời",
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn và mái bê tông cốt thép kiên cố",
@@ -14737,7 +15199,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Sofa",
+"Bàn trà",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà mới đẹp",
 "Có 2 ban công",
@@ -14818,7 +15284,10 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt trần"
+],
 "uu": [
 "Nhà mới xây xong",
 "Sàn và mái bê tông cốt thép kiên cố",
@@ -14908,7 +15377,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Sofa",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Quạt trần",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng",
@@ -14992,7 +15469,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Sáng sạch",
@@ -15072,7 +15557,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Nhà trống sáng nhiều cửa sổ",
@@ -15154,7 +15642,14 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Phòng nào cũng có WC riêng",
@@ -15238,7 +15733,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Lò vi sóng",
+"Tủ bếp",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép kiên cố",
@@ -15323,7 +15824,9 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp",
 "Có 2 ban công",
@@ -15410,7 +15913,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn bê tông cốt thép kiên cố",
@@ -15501,7 +16006,11 @@
 "thong": "Cụt",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Tủ bếp",
+"Kệ tivi",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà mới đẹp hiện đại",
@@ -15590,7 +16099,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Trong nhà sáng",
@@ -15678,7 +16191,11 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Sofa",
+"Bàn trà",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà mới đẹp",
 "Sàn bê tông cốt thép",
@@ -15761,7 +16278,12 @@
 "thong": "Thông",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Máy lạnh",
+"Tủ lạnh",
+"Máy giặt",
+"Giường",
+"Quạt treo tường",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà mới đẹp",
@@ -15846,7 +16368,20 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm",
+"Quạt trần",
+"Máy tập thể hình"
+],
 "uu": [
 "Nhà đẹp",
 "Chủ tặng lại toàn bộ nội thất",
@@ -15933,7 +16468,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Giường",
+"Tủ quần áo",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Bê tông cốt thép kiên cố",
@@ -16009,7 +16549,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Có sân thượng",
@@ -16096,7 +16639,13 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Bếp gas",
+"Máy hút mùi",
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn bê tông cốt thép kiên cố",
@@ -16189,7 +16738,13 @@
 "so": "",
 "nt": [
 "Máy lạnh",
-"Giường"
+"Tivi",
+"Sofa",
+"Bàn ăn",
+"Giường",
+"Kệ sách",
+"Quạt treo tường",
+"Rèm cửa"
 ],
 "uu": [
 "192 Phạm Đức Sơn",
@@ -16267,7 +16822,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Giường",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Btct",
 "+ Kết cấu: gồm 4 tầng BTCT trệt,1 lửng, mái BTCT kiên cố",
@@ -16356,7 +16918,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Sổ hồng riêng"
 ],
@@ -16429,7 +16993,11 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Nhà đúc kiên cố",
@@ -16501,7 +17069,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ lạnh",
+"Tivi",
+"Máy hút mùi",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Bàn ăn"
+],
 "uu": [
 "Nhà mới đẹp 5 tầng",
 "Sàn và mái bê tông cốt thép",
@@ -16585,7 +17161,11 @@
 "xe": "Xe máy",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tivi",
+"Bàn ghế",
+"Kệ trưng bày"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép",
@@ -16667,7 +17247,16 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Lò nướng",
+"Tủ bếp",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà mới đẹp 5 tầng",
 "Sàn và mái bê tông cốt thép",
@@ -16751,7 +17340,13 @@
 "thong": "Thông",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Máy hút mùi",
+"Lò nướng",
+"Tủ bếp",
+"Bàn ăn",
+"Giường",
+"Bàn trang điểm",
+"Kệ trưng bày"
 ],
 "uu": [
 "Nhà đẹp",
@@ -16837,7 +17432,22 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm",
+"Bàn làm việc",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà mới đẹp 4 tầng",
 "Sàn và mái bê tông cốt thép",
@@ -16929,7 +17539,12 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Sàn bê tông cốt thép",
@@ -17011,7 +17626,16 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Lò vi sóng",
+"Tủ bếp",
+"Bàn ghế gỗ phòng khách",
+"Giường",
+"Quạt trần",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Bê tông cốt thép",
@@ -17095,7 +17719,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Quạt treo tường"
+],
 "uu": [
 "Nhà đẹp 3 tầng",
 "Bê tông cốt thép",
@@ -17180,7 +17811,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Sofa",
+"Bàn ghế",
+"Bàn ăn",
+"Giường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Các lầu",
@@ -17266,7 +17905,12 @@
 "thong": "Thông",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Máy lạnh",
+"Tivi",
+"Kệ tivi",
+"Giường",
+"Rèm cửa",
+"Dàn loa"
 ],
 "uu": [
 "Nhà đẹp 4 tầng",
@@ -17351,7 +17995,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 5 tầng",
 "Nhà trống sạch sẽ",
@@ -17435,7 +18082,14 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Bàn ghế gỗ phòng khách",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Quạt hơi nước",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 5 tầng",
 "Bê tông cốt thép",
@@ -17517,7 +18171,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Kệ trưng bày"
+],
 "uu": [
 "Nhà mới đẹp",
 "Sàn và mái bê tông cốt thép",
@@ -17601,7 +18258,14 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Bàn ghế gỗ phòng khách",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp 4 tầng",
 "Bê tông cốt thép",
@@ -17688,7 +18352,16 @@
 "thong": "Thông",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn làm việc",
+"Kệ sách",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà mới đẹp 5 tầng",
@@ -17779,7 +18452,9 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp"
+],
 "uu": [
 "Nhà mới đẹp 3 tầng",
 "Sàn và mái bê tông cốt thép",
@@ -17861,7 +18536,15 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Sofa",
+"Tủ quần áo",
+"Bàn làm việc",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp 3 tầng",
 "Bê tông cốt thép",
@@ -17944,7 +18627,13 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Bàn trà",
+"Giường",
+"Tủ quần áo"
+],
 "uu": [
 "Nhà đẹp còn mới",
 "Bê tông cốt thép",
@@ -18028,7 +18717,10 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Sân thượng trước lợp ngói",
@@ -18114,7 +18806,20 @@
 "thong": "Thông",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Lò nướng",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm",
+"Quạt trần",
+"Rèm cửa"
 ],
 "uu": [
 "Nhà mới đẹp 5 tầng",
@@ -18206,7 +18911,7 @@
 "thong": "Cụt",
 "so": "Có sổ",
 "nt": [
-"Đầy đủ nội thất"
+"Rèm cửa"
 ],
 "uu": [
 "Nhà đẹp 5 tầng",
@@ -18292,7 +18997,12 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Bếp gas",
+"Máy hút mùi",
+"Tủ bếp",
+"Quạt trần"
+],
 "uu": [
 "Nhà đẹp 3 tầng",
 "Mái bê tông cốt thép",
@@ -18375,7 +19085,17 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ bếp",
+"Sofa",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Quạt treo tường",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép",
@@ -18458,7 +19178,20 @@
 "xe": "Xe máy",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Máy giặt",
+"Tủ bếp",
+"Sofa",
+"Bàn trà",
+"Kệ tivi",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà mới đẹp 3 tầng",
 "Đúc bê tông cốt thép",
@@ -18542,7 +19275,12 @@
 "xe": "Xe hơi",
 "thong": "Cụt",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Tủ bếp",
+"Sofa",
+"Quạt trần",
+"Rèm cửa"
+],
 "uu": [
 "Nhà mới đẹp 3 tầng",
 "Đúc bê tông cốt thép",
@@ -18627,7 +19365,16 @@
 "xe": "Xe hơi",
 "thong": "Thông",
 "so": "Có sổ",
-"nt": [],
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tủ bếp",
+"Bàn ghế gỗ phòng khách",
+"Bàn ăn",
+"Giường",
+"Tủ quần áo",
+"Rèm cửa"
+],
 "uu": [
 "Nhà đẹp",
 "Bê tông cốt thép",
