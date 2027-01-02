@@ -19433,6 +19433,98 @@
 "bo": [],
 "sua": "2027-01-02",
 "ban": 5
+},
+{
+"k": "f90239e85400",
+"loai": "nhapho",
+"quan": "govap",
+"tenquan": "Gò Vấp",
+"ten": "Bán nhà hẻm xe hơi phường An Hội Đông, Gò Vấp, 45m², 4 tầng",
+"phuong": "phường An Hội Đông",
+"noi": "Phường An Hội Đông, quận Gò Vấp, TP.HCM",
+"slug": "ban-nha-phuong-an-hoi-dong-45m2-4-tang-f9023",
+"gia": "Nhỉnh 4 tỷ",
+"ty": 4.5,
+"dt": "45",
+"tang": 4,
+"pn": 3,
+"wc": 0,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tivi",
+"Máy giặt",
+"Máy nước nóng",
+"Bếp gas",
+"Máy hút mùi",
+"Tủ bếp",
+"Bàn ghế",
+"Tủ quần áo",
+"Quạt trần"
+],
+"uu": [
+"Nhà đẹp",
+"Sàn bê tông cốt thép",
+"Trong nhà sáng thoáng",
+"Lô góc 3 mặt thoáng",
+"Mặt hông hướng Tây Nam và Nam",
+"Có sân trước",
+"Có ban công các lầu",
+"Đất nở hậu",
+"Khúc cua bên hông chỉ rộng khoảng 2m",
+"Sổ hồng riêng"
+],
+"loi": [
+"Dân cư hiền hòa, đường phố sạch, an ninh tốt",
+"Đường trước nhà rộng 5m, xe hơi tới tận cửa"
+],
+"matin": "884.4",
+"hot": 0,
+"ngay": "2027-01-02",
+"h": [
+{
+"k": "dbe406373c",
+"f": "nha-dbe406373c.jpg",
+"w": 511,
+"h": 681
+},
+{
+"k": "7828317da4",
+"f": "nha-7828317da4.jpg",
+"w": 925,
+"h": 693
+},
+{
+"k": "34effcd5f9",
+"f": "nha-34effcd5f9.jpg",
+"w": 511,
+"h": 681
+},
+{
+"k": "36b45b84e1",
+"f": "nha-36b45b84e1.jpg",
+"w": 765,
+"h": 693
+},
+{
+"k": "917607fbb2",
+"f": "nha-917607fbb2.jpg",
+"w": 507,
+"h": 681
+},
+{
+"k": "9eb792ad23",
+"f": "nha-9eb792ad23.jpg",
+"w": 511,
+"h": 681
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
 }
 ],
 "quan": {
