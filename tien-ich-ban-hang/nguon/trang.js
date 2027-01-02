@@ -58,7 +58,7 @@ function khung(n) {
   const gt = el('div', null, 'thbhgio thbhthe'); gt.append(oThe('theNguoi'), oThe('theIG'), oCd()); k.append(h, gt, el('p', 'Để trống nếu không gắn thẻ ai. Không tìm thấy người đó thì bài vẫn đăng, chỉ thiếu thẻ.'), o, tt); gui('hoiDang');
   NOI.forEach(([ma, ten]) => { const b = nutBam(ten, async () => {
     const nut = [...o.children]; nut.forEach(x => x.disabled = true);
-    try { const g = await soanTin(n, t => tt.textContent = t, ma); gui('dang', {noi: ma, ...g}); tt.textContent = `Đang mở ${ten}` + (g.anh.length ? `, kèm ${g.anh.length} hình.` : '. Căn này chưa có hình.') + (g.tin.hinhGoc ? ' Hình gốc chưa xóa số nhà, biển số: xem kỹ trước khi đăng.' : ''); }
+    try { const g = await soanTin(n, t => tt.textContent = t, ma); gui('dang', {noi: ma, ai: await window.THLK?.khoa() || '', ...g}); tt.textContent = `Đang mở ${ten}` + (g.anh.length ? `, kèm ${g.anh.length} hình.` : '. Căn này chưa có hình.') + (g.tin.hinhGoc ? ' Hình gốc chưa xóa số nhà, biển số: xem kỹ trước khi đăng.' : ''); }
     catch (e) { tt.textContent = 'Chưa soạn được tin: ' + e.message; }
     nut.forEach(x => x.disabled = false);
   }); o.append(b); });
@@ -96,7 +96,7 @@ function khungNhieu(n) {
   const nut = nutBam('Đăng', async () => {
     if (!tayTay() && !(+tu.value >= 5 && +den.value >= +tu.value)) { tt.textContent = 'Số giây đầu phải từ 5 trở lên và không lớn hơn số giây sau.'; return; }
     nut.disabled = true; tt.textContent = 'Đang soạn tin…'; try { const v = lich(), moc = mocGio(), kq = new Map(), sc = soCan(); for (const x of v) if (!kq.has(x.n)) { const {c, tin: t0, hinh} = await soanChu(x.n), tin = giuKin(x.n, t0, noiO.value); kq.set(x.n, {k: c.k, ten: `${String(x.n.dia_chi).split(',')[0]}`, tin, hinh}); }
-      xongHang = r => { tt.textContent = r || 'Đã bắt đầu. Xem tiến độ hoặc dừng ở biểu tượng tiện ích trên thanh Chrome.'; }; gui('hang', {noi: noiO.value, a: +tu.value, b: +den.value, ds: v.map((x, i) => i && i % sc === 0 && moc[i / sc - 1] ? {...kq.get(x.n), tu: moc[i / sc - 1]} : kq.get(x.n))}); } catch (e) { tt.textContent = 'Chưa soạn được: ' + e.message; nut.disabled = false; }
+      xongHang = r => { tt.textContent = r || 'Đã bắt đầu. Xem tiến độ hoặc dừng ở biểu tượng tiện ích trên thanh Chrome.'; }; gui('hang', {ai: await window.THLK?.khoa() || '', noi: noiO.value, a: +tu.value, b: +den.value, ds: v.map((x, i) => i && i % sc === 0 && moc[i / sc - 1] ? {...kq.get(x.n), tu: moc[i / sc - 1]} : kq.get(x.n))}); } catch (e) { tt.textContent = 'Chưa soạn được: ' + e.message; nut.disabled = false; }
   }); nut.classList.add('thbhc1'); d.append(nut, tt); [noiO, soO, lap, tu, den].forEach(x => x.addEventListener('input', ve));
   d.addEventListener('toggle', async () => { if (!d.open) return; gui('hoiDang'); if (ds) return ve(); l.textContent = 'Đang tìm căn tương tự…'; ds = await canTuongTu(n); if (!ds.some(x => x.n === n)) tt.textContent = 'Căn đang mở chưa có hình đã xóa số nhà nên không nằm trong danh sách.'; ve(); }); veNhieu = ve; datNghi = ([a, b]) => { if (!d.contains(document.activeElement) || document.activeElement.type !== 'number') { tu.value = a; den.value = b; } };
   return d;

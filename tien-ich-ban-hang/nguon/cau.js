@@ -9,7 +9,9 @@ addEventListener('message', e => {
   else if (viec === 'hoiDang') chrome.storage.local.get(['daDang', 'nghi', 'theNguoi', 'theIG', 'cdThreads']).then(({daDang = {}, nghi, theNguoi = '', theIG = '', cdThreads = 'quan'}) => xuong('daDang', {daDang, nghi, the: {theNguoi, theIG, cdThreads}}));
   else if (viec === 'the') { if (['theNguoi', 'theIG', 'cdThreads'].includes(dl.k)) chrome.storage.local.set({[dl.k]: String(dl.v || '').trim().slice(0, 80)}); } // nguoi duoc gan the
   else if (viec === 'sanSang') { chrome.storage.local.set({trang: location.pathname.includes('admin') ? 'admin' : 'agent'}); layNguon(); }
+  else if (viec === 'hoiLink') chrome.storage.local.get('linkDang').then(({linkDang = []}) => { const ds = linkDang.filter(x => x.cho && x.ai === dl.khoa); if (ds.length) xuong('link', {khoa: dl.khoa, ds}); }); // moi nguoi chi nhan link do minh dang
+  else if (viec === 'linkXong') hoi({viec: 'linkXong', ds: dl.ds});
   else if (viec === 'daNhan') chrome.storage.local.remove('nguon');
 });
-chrome.storage.onChanged.addListener((d, v) => { if (v === 'local' && d.nguon?.newValue && !document.hidden) layNguon(); for (const k of ['theNguoi', 'theIG']) if (v === 'local' && d[k]) xuong('the', {[k]: d[k].newValue || ''}); });
+chrome.storage.onChanged.addListener((d, v) => { if (v === 'local' && d.nguon?.newValue && !document.hidden) layNguon(); if (v === 'local' && d.linkDang?.newValue?.some(x => x.cho)) xuong('coLink'); for (const k of ['theNguoi', 'theIG']) if (v === 'local' && d[k]) xuong('the', {[k]: d[k].newValue || ''}); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) try { layNguon(); } catch (e) {} });

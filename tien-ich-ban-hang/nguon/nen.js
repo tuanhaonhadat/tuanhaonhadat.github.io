@@ -8,7 +8,7 @@ async function moTab(url, khop) { // dung lai tab Zalo, tab ban do dang mo; con 
   if (!t) return chrome.tabs.create({url});
   await chrome.windows.update(t.windowId, {focused: true}); return chrome.tabs.update(t.id, {active: true});
 }
-async function mo1({noi, tin, anh}, trongHang) { // mo trang dang cho mot can; tuChay chi dung duoc mot lan, trong 10 phut
+async function mo1({noi, tin, anh, ai = ''}, trongHang) { // mo trang dang cho mot can; tuChay chi dung duoc mot lan, trong 10 phut
   let mo = MO[noi], them = noi === 'zalo' ? {} : {tuChay: 1};
   if (noi === 'moso' && tin.thue) mo = 'https://moso.vn/dang-tin-cho-thue-nha-dat';
   if (noi === 'fb') { if (tin.thue) them = {}; else mo = 'https://www.facebook.com/marketplace/create/item'; }
@@ -17,7 +17,7 @@ async function mo1({noi, tin, anh}, trongHang) { // mo trang dang cho mot can; t
     if (Date.now() - quetLuc > NH.CU && !(trongHang && quetLuc)) { mo = NH.QUET; them.choQuet = 1; }
     else { const ds = NH.chon(dsNhom, tin, nhatKy, toiNhom), d = ds.find(n => n.chon); if (!d) return {loi: 'Không có nhóm nào hợp với căn này hoặc đã đăng hết trong 7 ngày qua. Bấm biểu tượng tiện ích, chọn Xem và sửa danh sách nhóm.'}; mo = NH.url(d.id); them.ds = ds; }
   }
-  await kho.set({viec: {noi, tin, anh, luc: Date.now(), ...(trongHang ? {hang: trongHang} : {}), ...them}});
+  await kho.set({viec: {noi, tin, anh, ai, luc: Date.now(), ...(trongHang ? {hang: trongHang} : {}), ...them}});
   const tab = noi === 'zalo' ? await moTab(MO.zalo, 'https://chat.zalo.me/*') : await chrome.tabs.create({url: mo});
   return {ok: 1, tab: tab?.id};
 }
@@ -43,20 +43,21 @@ async function chayHang() {
       let loi = '', anh = [];
       if (!cs.some(c => c.k === m.k)) loi = 'Căn này đã gỡ khỏi trang';
       else { for (const u of m.hinh) try { anh.push(await tai64(u)); } catch (e) {} if (!anh.length) loi = 'Không tải được hình'; }
-      const cu = h.tab; let r = loi ? {loi} : await mo1({noi: h.noi, tin: m.tin, anh}, 1);
+      const cu = h.tab; let r = loi ? {loi} : await mo1({noi: h.noi, tin: m.tin, anh, ai: h.ai}, 1);
       if (r.loi) { const k = await keHang(h, false, r.loi, 1); return {...k, loi: r.loi}; }
-      h.tab = r.tab; await hen(h, TUTAY.includes(h.noi) ? 0 : Date.now() + (h.noi === 'nhom' ? 10 * PHUT + 20 * (Math.max(60, +h.b || 360) + 150) * 1000 : 12 * PHUT), 'xong'); if (cu && cu !== r.tab) chrome.tabs.remove(cu).catch(() => {});
+      h.tab = r.tab; await hen(h, TUTAY.includes(h.noi) ? 0 : Date.now() + (h.noi === 'nhom' ? 10 * PHUT + 20 * (Math.max(60, +h.b || 360) + 150) * 1000 : 12 * PHUT), 'xong'); if (cu && cu !== r.tab) setTimeout(() => chrome.tabs.remove(cu).catch(() => {}), 25000); // de trang cu kip lay link bai
       return {ok: 1};
     }
   } finally { dangChayHang = false; }
 }
+let hangCho = Promise.resolve(); const noiTiep = f => hangCho = hangCho.then(f, f); // ghi lan luot, hai trang cung ghi khong de mat nhau
 const viec = {
   dang: m => mo1(m),
-  async hang({noi, ds, a, b}) {
+  async hang({noi, ds, a, b, ai}) {
     const {hang, quetLuc} = await kho.get(['hang', 'quetLuc']); if (hang) return {loi: 'Đang có một loạt bài chưa đăng xong. Bấm biểu tượng tiện ích để xem hoặc dừng loạt đó trước.'};
     if (noi === 'nhom' && !quetLuc) return {loi: 'Bạn bấm biểu tượng tiện ích, chọn Quét nhóm đã tham gia trước, rồi đăng nhiều căn.'};
     if (!MO[noi] && noi !== 'nhom' || !ds?.length) return {loi: 'Chưa chọn căn nào.'};
-    await kho.set({hang: {noi, ds, a, b, i: 0, cho: 'gio', luc: Date.now()}}); const r = await chayHang(); return r?.loi && r.het ? {loi: r.loi} : {ok: 1};
+    await kho.set({hang: {noi, ds, a, b, ai, i: 0, cho: 'gio', luc: Date.now()}}); const r = await chayHang(); return r?.loi && r.het ? {loi: r.loi} : {ok: 1};
   },
   async xongCan({noi, ma, ok, chan, lyDo}) { // trang dang bao ket qua mot can
     const {hang: h, daDang = {}} = await kho.get(['hang', 'daDang']);
@@ -64,6 +65,13 @@ const viec = {
     if (!h || h.noi !== noi || h.cho !== 'xong' || h.ds[h.i]?.tin.ma !== ma) return {};
     if (chan) h.hong = 9; return keHang(h, ok, lyDo);
   },
+  ghiLink: ({e}) => noiTiep(async () => { // cho: con phai gui len muc Bao cao
+    const {linkDang: d = []} = await kho.get('linkDang'), i = d.findIndex(x => x.id === e.id); if (i >= 0) d[i] = {...e, cho: 1}; else d.push({...e, cho: 1}); await kho.set({linkDang: d.slice(-500)}); return {ok: 1};
+  }),
+  linkXong: ({ds}) => noiTiep(async () => { // may chu da nhan: co link thi xong, chua co thi giu 3 ngay de tim lai
+    const {linkDang: d = [], linkCu = []} = await kho.get(['linkDang', 'linkCu']), m = new Map(ds); for (const x of d) if (m.has(x.id) && m.get(x.id) === x.link) x.cho = 0;
+    await kho.set({linkDang: d.filter(x => x.cho || !x.link && Date.now() - x.luc < 3 * NGAY), linkCu: [...linkCu, ...d.filter(x => !x.cho && x.link).map(x => x.link)].slice(-500)}); return {ok: 1};
+  }),
   async dungHang() { await chrome.alarms.clear('hang'); await kho.remove('hang'); return {ok: 1}; },
   async quet() { await kho.set({quetTay: Date.now()}); await chrome.tabs.create({url: NH.QUET}); return {ok: 1}; },
   async nguon({tin}) {
@@ -80,8 +88,8 @@ Promise.all([kho.get('hang'), chrome.alarms.get('hang')]).then(([{hang: h}, a]) 
 chrome.alarms.onAlarm.addListener(async a => {
   if (a.name === 'hang') return void chayHang();
   try {
-    const moi = (await (await fetch(chrome.runtime.getURL('manifest.json'), {cache: 'no-store'})).json()).version, {viec} = await kho.get('viec');
+    const moi = (await (await fetch(chrome.runtime.getURL('manifest.json'), {cache: 'no-store'})).json()).version, {viec, hang: h} = await kho.get(['viec', 'hang']), nghiLau = h?.cho === 'gio' && h.luc - Date.now() > 9e4 && Date.now() - (viec?.luc || 0) > 9e4; // dang nghi giua hai bai cung nap duoc, loat bai luu san
     if (viec && Date.now() - viec.luc > NGAY) await kho.remove('viec');
-    if (moi !== chrome.runtime.getManifest().version && !(viec && Date.now() - Math.max(viec.luc, viec.hanTu || 0) < 15 * PHUT)) chrome.runtime.reload();
+    if (moi !== chrome.runtime.getManifest().version && (nghiLau || !(viec && Date.now() - Math.max(viec.luc, viec.hanTu || 0) < 15 * PHUT))) chrome.runtime.reload();
   } catch (e) {}
 });

@@ -56,7 +56,7 @@ function moKhung(v) {
     const gia = B.o('Giá đăng (đồng)', t.gia ? t.gia.toLocaleString('vi-VN') : ''); buoc(gia, '', 'gia'); B.p(NOI === 'fb' && t.gia > 999999999 ? 'Facebook chỉ nhận giá dưới 1 tỷ, nên tiện ích điền theo nghìn đồng: 5,2 tỷ thành 5.200.000.' : 'Giá này là giá trong hồ sơ. Sửa lại nếu bạn không muốn ghi đúng giá.');
   }
   const ds = B.t('ul'), tb = B.t('p'); const bao = (c, loi) => { tb.textContent = c; tb.className = loi ? 'l' : ''; };
-  const dong = (ten, xong, val) => { const l = B.t('li'); l.append(B.t('span', (xong ? '✓ ' : '• ') + ten)); if (!xong && val) { const b = B.t('button', 'Chép'); b.type = 'button'; b.onclick = () => chep(b, val); l.append(b); } ds.append(l); };
+  const dong = (ten, xong, val) => { const l = B.t('li'); l.append(B.t('span', (xong ? '✓ ' : '• ') + ten)); if (!xong && val) { const b = B.t('button', 'Chép'); b.type = 'button'; b.onclick = () => chep(b, val); l.append(b); } ds.append(l); }; B.dong = dong;
   const hinh = async goc0 => { if (!v.anh.length) return; const ok = ganHinh(v.anh, goc0); dong(`${v.anh.length} hình`, ok); return ok; };
   const toanVan = () => t.tieuDe + '\n' + t.moTa;
   if (NOI === 'nhom') {
@@ -109,7 +109,8 @@ function moKhung(v) {
   B.k.append(ds, tb);
   B.nut('Đóng khung này', async () => { await chrome.storage.local.remove('viec'); B.g.remove(); khung = null; });
 }
-function nutKe(B, v, t, bao) { if (v.hang) B.nut('Tôi đã đăng, sang căn kế', async () => bao('Đã ghi nhận.' + await baoCan(t, true))); } // trang nguoi dung tu bam buoc cuoi
+const luuLink = (v, t) => { if (v.ai) LK.ghi(NOI, t, v).then(l => khung?.dong?.(l ? 'Đã lấy link, xem ở mục Báo cáo' : 'Chưa lấy được link, mục Báo cáo ghi là chưa có', !!l)); }; // chay sau khi da bao ket qua, khong lam cham loat bai
+function nutKe(B, v, t, bao) { let roi = 0; B.nut(v.hang ? 'Tôi đã đăng, sang căn kế' : 'Tôi đã đăng xong', async () => { if (roi++) return; luuLink(v, t); bao('Đã ghi nhận.' + await baoCan(t, true)); }); } // trang nguoi dung tu bam buoc cuoi
 // ---- Guland, Moso, Cho Tot tu dang; Alonhadat dien het roi cho nguoi dung go ma ----
 function chayTrang(B, v, t, {ds, dong, bao, luu}) {
   const S = TD[NOI]; let dung = false, dangChay = false; const o = (c, k, vt) => { const i = B.o(c, t[k] ?? '', false); i.oninput = () => { t[k] = vt ? +i.value.replace(',', '.') || '' : i.value.trim(); luu(); }; };
@@ -129,7 +130,7 @@ function chayTrang(B, v, t, {ds, dong, bao, luu}) {
       for (let i = 5; i > 0; i--) { bao(`Tự bấm đăng sau ${i} giây.`); await cho(1000); song(); }
       const dg = await doi(() => S.nut(), 20000); song(); if (!dg) return await hong('Không thấy nút đăng miễn phí. Bạn xem trang đang hỏi gì, có thể trang đòi trả phí.');
       dg.click(); daBam = true; bao('Đã bấm đăng, chờ trang xác nhận…');
-      if (await doi(() => S.xong(), 45000)) { const c = await baoCan(t, true); if (!v.hang) await chrome.storage.local.remove('viec'); bao((XH ? `Đã đăng lên ${TEN[NOI]}.` : `Đã gửi tin lên ${TEN[NOI]}. Tin có thể chờ trang duyệt.`) + c); }
+      if (await doi(() => S.xong(), 45000)) { const c = await baoCan(t, true); if (!v.hang) await chrome.storage.local.remove('viec'); bao((XH ? `Đã đăng lên ${TEN[NOI]}.` : `Đã gửi tin lên ${TEN[NOI]}. Tin có thể chờ trang duyệt.`) + c); luuLink(v, t); }
       else await hong('Trang chưa xác nhận đã đăng. ' + (TD.loiTrang() ? 'Trang báo: ' + TD.loiTrang() : 'Bạn xem trang đang hỏi gì, đừng bấm đăng lại vội.'));
     } catch (e) { if (e === 'dung') { await nhan({viec: 'dungHang'}); bao('Đã dừng, chưa đăng.', 1); } else await hong((daBam ? 'Đã bấm đăng nhưng bị lỗi: ' : 'Bị lỗi: ') + (e.message || e)); } finally { dangChay = false; nDung.hidden = true; }
   };
@@ -239,7 +240,7 @@ function chayFb(B, v, t, {ds, dong, bao, luu}) {
       for (let i = 5; i > 0; i--) { bao(`Tự bấm Đăng sau ${i} giây.`); await cho(1000); song(); }
       const dg = nutTen(['dang', 'publish', 'post']); if (!dg || tat(dg)) { await loi('Nút Đăng chưa bấm được. Bạn xem Facebook đang báo gì.'); return; }
       dg.click(); bao('Đã bấm Đăng, chờ Facebook xác nhận…');
-      if (await doi(() => !/\/marketplace\/create/.test(location.pathname), 40000)) { await ghiNhom(nhom, t.ma); const c = await baoCan(t, true); if (!v.hang) await chrome.storage.local.remove('viec'); bao(`Đã đăng lên Marketplace và ${nhom.length} nhóm. Nhóm có kiểm duyệt thì chờ quản trị viên.` + c); }
+      if (await doi(() => !/\/marketplace\/create/.test(location.pathname), 40000)) { await ghiNhom(nhom, t.ma); const c = await baoCan(t, true); if (!v.hang) await chrome.storage.local.remove('viec'); bao(`Đã đăng lên Marketplace và ${nhom.length} nhóm. Nhóm có kiểm duyệt thì chờ quản trị viên.` + c); luuLink(v, t); }
       else await loi('Facebook chưa xác nhận đã đăng. Bạn xem trang đang báo gì, đừng bấm đăng lại vội.');
     } catch (e) { if (e === 'dung') { await nhan({viec: 'dungHang'}); bao('Đã dừng, chưa đăng.', 1); } else await loi('Bị lỗi: ' + (e.message || e)); } finally { dangChay = false; nDung.hidden = true; }
   };
@@ -273,7 +274,7 @@ function khungNhom(B, v) {
     tiep.disabled = !k; tiep.textContent = k ? 'Sang nhóm tiếp theo' : 'Hết nhóm đã chọn'; s.textContent = `Các nhóm cho ${v.tin.quan || 'căn này'} (chọn ${ch.length}/${ds.length})`;
   };
   ds.forEach(n => { const l = B.t('label'), i = B.t('input'), c = B.t('span', n.ten), p = B.t('small', n.xong ? 'vừa đăng' : n.can ? 'căn này đã đăng ' + new Date(n.can).toLocaleDateString('vi-VN') : NH.NHAN[n.muc]); l.className = 'cn'; i.type = 'checkbox'; i.checked = n.chon; i.onchange = () => { n.chon = i.checked; ghi(); ve(); }; c.append(p); l.append(i, c); o.append(l); n._p = () => p.textContent = 'vừa đăng'; Object.defineProperty(n, '_p', {enumerable: false}); });
-  ve(); B.daDang = async () => { const n = ds[nhomNay(ds)]; if (!n || n.xong) return; n.xong = 1; n._p(); await ghi(); const {nhatKy = {}} = await chrome.storage.local.get('nhatKy'), k = nhatKy[n.id] || {}, bay = Date.now(), can = Object.fromEntries(Object.entries(k.can || {}).filter(([, t]) => bay - t < 7 * 864e5)); if (v.tin.ma) can[v.tin.ma] = bay; nhatKy[n.id] = {luc: bay, can}; await chrome.storage.local.set({nhatKy}); ve(); };
+  ve(); B.daDang = async () => { const n = ds[nhomNay(ds)]; if (!n || n.xong) return; n.xong = 1; n._p(); await ghi(); const {nhatKy = {}} = await chrome.storage.local.get('nhatKy'), k = nhatKy[n.id] || {}, bay = Date.now(), can = Object.fromEntries(Object.entries(k.can || {}).filter(([, t]) => bay - t < 7 * 864e5)); if (v.tin.ma) can[v.tin.ma] = bay; nhatKy[n.id] = {luc: bay, can}; await chrome.storage.local.set({nhatKy}); ve(); await LK.ghi('nhom', v.tin, v, n.ten); };
 }
 // nguoi dung tu bam Dang trong khung soan bai thi ghi lai, de lan sau khong chon trung nhom
 if (NOI === 'nhom') document.addEventListener('click', e => { const b = e.target.closest?.('[role=button]'); if (b && khung?.daDang && !khung.tuBam && b.closest('[role=dialog]') && /^(dang|post)$/.test(goc(b.getAttribute('aria-label') || b.textContent)) && b.getAttribute('aria-disabled') !== 'true' && oTin()) khung.daDang(); }, true);
@@ -296,6 +297,6 @@ async function chayQuet(v) { // v: viec dang cho chon nhom, hoac null khi quet t
 const dungTrang = v => NOI !== 'fb' || /\/marketplace\/create/.test(location.pathname);
 const trangQuet = /^\/groups\/joins/.test(location.pathname);
 const xem = async () => { if (khung) return; const v = await layViec(); if (trangQuet) { const {quetTay = 0} = await chrome.storage.local.get('quetTay'); if (v?.choQuet) return chayQuet(v); if (Date.now() - quetTay < 12e4) return chayQuet(null); } if (v && !v.choQuet && dungTrang(v)) moKhung(v); };
-await xem();
+await xem(); if (NOI !== 'zalo') [5e3, 15e3].forEach(s => setTimeout(() => LK.timLai(NOI === 'fb' && /\/groups\//.test(location.pathname) ? 'nhom' : NOI).catch(() => {}), s)); // bai cho duyet, trang tai cham: gap lai thi bo sung link
 chrome.storage.onChanged.addListener((d, v) => { const m = d.viec?.newValue; if (v === 'local' && NOI === 'zalo' && m?.noi === NOI && m.luc !== d.viec.oldValue?.luc && !m.choQuet && !trangQuet) moKhung(m); });
 })();
