@@ -18,6 +18,10 @@ html,body{margin:0;height:100%;font:600 16px/1.45 Quicksand,system-ui,sans-serif
 .gia .tt{display:flex;justify-content:center;align-items:center;gap:9px;margin-top:2px;font-size:14px}
 .gia .tt span{display:flex;align-items:center;gap:3px}
 .gia .tt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hott,#hotform{font-size:14.5px;font-weight:500;line-height:1.4}.hott{margin:16px 0;padding:4px 14px 10px;border-radius:14px;background:#f5f7f8}.hott summary{cursor:pointer;min-height:40px;padding:9px 0;font-size:16px;font-weight:700}.hott p{margin:8px 0 0;font-size:13px;color:#5b6367}
+#hotform{grid-column:span 6;padding:12px 14px;border-radius:14px;background:#f5f7f8}#hotform h3{margin:0 0 4px;font-size:16px}#hotform h3.v{color:#12693a}#hotform h3.x{color:#b51a16}body.thue #hotform{display:none}
+:is(.hott,#hotform) ul{list-style:none;margin:0;padding:0}:is(.hott,#hotform) li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e3e7e9}:is(.hott,#hotform) li>i{flex:none;width:18px;font-style:normal;font-weight:700;text-align:center;color:#5b6367}:is(.hott,#hotform) li.v>i{color:#12693a}:is(.hott,#hotform) li.x>i{color:#b51a16}:is(.hott,#hotform) li>div:not(.kc){flex:1;min-width:0}:is(.hott,#hotform) li b{display:block}:is(.hott,#hotform) li span{display:block;font-size:13px;color:#5b6367;overflow-wrap:anywhere}
+#hotform .kc{display:flex;flex:none;gap:6px}#hotform .kc button{min-height:40px;padding:6px 11px;border:1px solid #c3cbd0;border-radius:20px;background:#fff;color:#111;font:inherit;font-size:14px;cursor:pointer}#hotform .kc button[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
 .gia.hot{background:#e5322d;color:#fff}
 .gia.ban{background:#4a5157;color:#fff}.chon .gia.ban{outline-offset:2px}
 .gia.thue{background:#1557b0;color:#fff}
@@ -336,6 +340,8 @@ body.sua .dy{display:none!important}
     <label class="r3 kh nh">Lộ giới<input name="lo_gioi" autocomplete="off" placeholder="Ví dụ: 12 m"></label>
     <label class="kh nh">Quy hoạch<input name="quy_hoach" autocomplete="off"></label>
     <label class="ct kdk"><span class="kh">Mô tả</span><span class="us">Ghi chú thêm</span><textarea name="mo_ta" rows="3"></textarea></label>
+    <input name="xn_hot" hidden>
+    <section id="hotform" class="kh nh" aria-label="Đánh giá căn Hot"></section>
   </div>
   <footer><p id="loi" role="alert" hidden></p>
     <label class="dy">Lời nhắn hoặc lý do từ chối (người gửi xem được)<input name="ly_do" autocomplete="off"></label>
@@ -622,7 +628,7 @@ function moThe(n) {
   const nutDau = el('div', null, 'nutdau'), dl = el('dl');
   if (quyen === 'admin') { nutDau.append(nutBam('Sửa', () => moSua(n), 'nutsua')); if (!laThue(n)) nutDau.append(nutDaBan(n)); }
   Object.keys(NHAN).filter(k => n[k] && k !== 'mo_ta_day_du' && !/_(?:dau_chu|chu_nha)$/.test(k)).forEach(k => {
-    const d = el('dd', n[k] + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
+    const d = el('dd', (k === 'quy_hoach' && KHACH ? TACH_XN(n[k])[0] : n[k]) + (k === 'dien_tich_m2' ? ' m²' : k === 'le_truoc' ? ' m' : ''));
     if (k === 'nguoi_nhap') {
       if (n.sdt_nguoi_nhap) { const a = el('a', n.sdt_nguoi_nhap); a.href = 'tel:' + n.sdt_nguoi_nhap; d.append(' - ', kemZalo(a, n.sdt_nguoi_nhap, n.nguoi_nhap)); }
       else if (TRANG === 'admin') d.append(' ', nutBam('Thêm số', () => { dong(); ve(); mucCho = 'nguoi'; moCho(true); }, 'themso'));
@@ -636,7 +642,7 @@ function moThe(n) {
   them('Google Maps', `https://www.google.com/maps/search/?api=1&query=${n.la},${n.ln}`);
   them('Street View', `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.la},${n.ln}`); // Google tu lay anh duong gan ghim nhat
   if (/^https?:\/\//i.test(n.link || '')) them('Ảnh / video', n.link);
-  $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, ...khungKhoBan(n), khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
+  $('the').replaceChildren(x, ...(nutDau.childNodes.length ? [nutDau] : []), el('h1', giaChu(n)), el('p', n.dia_chi, 'dc'), ...khungChu(n), dl, ...khungHot(n), ...khungKhoBan(n), khungMoTa(n), ...(nhacDuoc(n) ? [khungSoSanh(n)] : []), khungQH(n), ...LOAI.map(l => khungAnh(n, l)), nut);
   $('the').hidden = false; $('the').scrollTop = 0; $('nut').hidden = true; moQH(false); $('nhap').hidden = innerWidth < 700;
 }
 // ---- Quy hoach: metro, duong sat (metro.json tao bang cong-cu, lay tu OpenStreetMap; tuyen co s:1 la huong tuyen so do theo quy hoach 2050), lo gioi ----
@@ -877,7 +883,7 @@ function khungQH(n) {
   k.append(el('span', 'Khoảng cách tính theo đường chim bay, chỉ để tham khảo; chưa tính các tuyến chưa có hình như Tuyến 5 và đoạn Tham Lương – Tây Bắc.', 'phu'));
   return k;
 }
-// ---- Trang thai: don gia thap hon trung binh cac can khac (chua ban) trong 1,7 km thi la Hot ----
+// ---- Trang thai Hot: don gia thap hon trung binh cum can tuong dong dang ban (xem giaHot), va khong dinh diem loai nao ----
 const phay = (x, le) => x.toFixed(le).replace(/\.?0+$/, m => le ? '' : m).replace('.', ',');
 // So lieu da doi ra so cua tung can, va ket qua nhac goi chu. Moi lan du lieu nha doi deu goi danhGia, o do xoa het de tinh lai
 let nhoSo = new WeakMap(), nhoNhac = new WeakMap();
@@ -890,25 +896,101 @@ function locGan(n) { // loai nhanh can chac chan xa hon 1,7 km bang phep tru, co
   const dLa = BAN_KINH / 111000, dLn = dLa / Math.max(.01, Math.cos(n.la * Math.PI / 180)) * 1.01, goc = [n.la, n.ln];
   return x => Math.abs(x.la - n.la) > dLa || Math.abs(x.ln - n.ln) > dLn ? Infinity : map.distance(goc, [x.la, x.ln]);
 }
+// Tieu chi can Hot theo bang "De xuat can hot" cua Nhiem vu CHS: 1 dieu kien so va 7 diem loai, doc tu thong tin da nhap. De gon trong mot ham vi .tu-dang/soan.js chep rieng ham nay
+function tieuChiHot(n) { // [{ten, kq, chu: cau lam bang chung, xau, tot, tay}]; loai: dinh ro, chua: co nhac ma chua ro, dat: ghi ro la khong dinh, on: khong thay ghi. Nguoi nhap bam xac nhan trong form thi ghi vao cuoi o Quy hoach 'Da xac nhan: ...' va duoc uu tien
+  const tu = '(?:ranh )?(?:quy hoạch|lộ giới|giải tỏa|giải toả|thu hồi|tranh chấp|kê biên|ngăn chặn|ngập(?: nước| lụt)?|(?:đường |hẻm )?đâm|nghĩa trang|nghĩa địa|mồ mả|mộ(?!\\p{L})|(?:đường )?(?:dây )?(?:điện )?cao thế|trạm (?:biến áp|biến thế|biến điện|điện))';
+  const phuDinh = new RegExp(`(?<!chưa )(?:không|chưa|chẳng|hết|chống|khỏi)(?: (?:hề|bao giờ|từng|bị|có|dính|vướng|lo|sợ|nằm trong|thuộc|gần|sát))* ${tu}(?:\\s*(?:,|và|hay|hoặc|/|-)\\s*${tu})*`, 'gu');
+  const xn = (String(n.quy_hoach || '').normalize('NFC').match(/đã xác nhận:([^;\n]*)/i) || [, ''])[1].toLowerCase().split(',').map(t => t.trim());
+  const cau = [n.phap_ly, String(n.quy_hoach || '').normalize('NFC').replace(/;?\s*đã xác nhận:[^;\n]*/i, ''), n.lo_gioi && 'Lộ giới: ' + n.lo_gioi, n.mo_ta].flatMap(t => String(t || '').normalize('NFKC').split(/[\n;]+|\.(?=\s|$)/)).map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const ds = cau.map(goc => ({goc, t:goc.toLowerCase().replace(phuDinh, ' ')}));
+  const xet = (ten, xau, tot, co, ham) => {
+    const ra = (kq, chu, tay = '') => ({ten, kq, chu, xau, tot, tay}); if (xn.includes(xau)) return ra('loai', 'Đã xác nhận: ' + xau, 'xau'); if (xn.includes(tot)) return ra('dat', 'Đã xác nhận: ' + tot, 'tot');
+    let chua = null, khong = null; for (const c of ds) { const k = ham(c.t); if (k === 'loai') return ra(k, c.goc); if (k) chua ||= ra(k, c.goc); else if (co.test(c.goc.toLowerCase()) && !co.test(c.t)) khong ||= ra('dat', c.goc); } return chua || khong || ra('on', '');
+  };
+  const so = xet('Có sổ, công chứng được', 'chưa có sổ', 'có sổ', /(?!)/, t => /giấy tay|vi bằng|(?:chưa|không) (?:có |ra )?sổ(?! (?:chung|ghi|vẽ|cấp|công nhận))(?!\p{L})/u.test(t) ? 'loai' : /sổ chung|đồng sở hữu/.test(t) ? 'chua' : '');
+  if (so.kq === 'on') { const c = ds.find(c => /sổ|(?:^|[^\p{L}])(?:shr|gcn)(?!\p{L})|giấy chứng nhận|chủ quyền/u.test(c.t)); so.kq = c ? 'dat' : 'chua'; if (c) so.chu = c.goc; }
+  return [so,
+    xet('Đường, hẻm đâm thẳng mặt tiền', 'đường đâm', 'không đường đâm', /đâm/, t => /(?:đường|hẻm|ngõ|ngã ba)[^,]{0,15}đâm(?! (?:ra|hông|ngang|thông))(?!\p{L})|đâm (?:thẳng|trực diện|vào)|bị đâm/u.test(t) ? 'loai' : ''),
+    xet('Quy hoạch, thu hồi', 'dính quy hoạch', 'không quy hoạch', /quy hoạch|thu hồi|giải t(?:ỏa|oả)|lộ giới/, t => {
+      const tot = /(?:^|[^g]) ?phù hợp quy hoạch|đất ở|nhà ở|khu dân cư|khu (?:vực )?quy hoạch/.test(t) && !/không phù hợp/.test(t), mo = /chưa xác minh|chưa rõ|dự kiến|kiểm tra/.test(t), dinh = /dính|vướng|bị|cắt|nằm trong|thuộc|phạm|không phù hợp/.test(t);
+      if (/quyết định thu hồi|(?:bị|sắp|diện|lệnh) (?:thu hồi|giải t(?:ỏa|oả))/.test(t)) return mo ? 'chua' : 'loai';
+      if (!/quy hoạch|lộ giới/.test(t)) return '';
+      if (dinh && !tot && /100 ?%|toàn bộ|hết (?:nhà|đất|căn)|nhà chính/.test(t)) return mo ? 'chua' : 'loai';
+      return mo || (dinh && !tot) || /ranh quy hoạch|tháo dỡ/.test(t) ? 'chua' : '';
+    }),
+    xet('Cách nghĩa trang không quá 100 m', 'gần nghĩa trang', 'không gần nghĩa trang', /nghĩa (?:trang|địa)|khu mộ/, t => {
+      if (!/nghĩa (?:trang|địa)|khu mộ/.test(t)) return '';
+      const m = t.match(/(\d+(?:[.,]\d+)?) ?(km|m)(?!\p{L}|²|2)[^,]{0,25}(?:nghĩa|khu mộ)|(?:nghĩa (?:trang|địa)|khu mộ)[^,]{0,25}?(\d+(?:[.,]\d+)?) ?(km|m)(?!\p{L}|²|2)/u), xa = m ? parseFloat((m[1] || m[3]).replace(',', '.')) * ((m[2] || m[4]) === 'km' ? 1000 : 1) : 0;
+      return xa ? (xa <= 100 ? 'loai' : '') : /(?:sát|cạnh|kế|đối diện|giáp|view|nhìn ra)[^,]{0,15}(?:nghĩa|khu mộ)/.test(t) ? 'loai' : 'chua';
+    }),
+    xet('Có mộ trong đất', 'có mộ', 'không có mộ', /mồ mả|mộ(?!\p{L})/u, t => /(?:có|còn)(?: \d+)?(?: (?:ngôi|cái|phần))? (?:mộ|mồ mả)(?!\p{L})/u.test(t) && !/đã (?:di dời|dời|bốc)/.test(t) ? 'loai' : ''),
+    xet('Tranh chấp, kê biên, ngăn chặn', 'đang tranh chấp', 'không tranh chấp', /tranh chấp|kê biên|ngăn chặn/, t => /tranh chấp|kê biên|ngăn chặn/.test(t) ? (/đã (?:xong|giải quyết|gỡ|xóa|xoá)/.test(t) ? 'chua' : 'loai') : ''),
+    xet('Ngập từ 20 cm hoặc 2 lần mỗi năm', 'hay ngập', 'không ngập', /ngập/, t => { if (!/ngập(?! tràn)(?!\p{L})/u.test(t)) return ''; const m = t.match(/ngập[^,]{0,20}?(\d+) ?(?:cm|phân)/); return m ? (+m[1] >= 20 ? 'loai' : 'chua') : /(?:hay|thường|thường xuyên|mỗi khi|cứ mưa|mùa mưa)[^,]{0,20}ngập|ngập (?:nặng|sâu|thường|hoài)/.test(t) ? 'loai' : 'chua'; }),
+    xet('Điện cao thế, trạm biến áp trước nhà', 'vướng điện cao thế', 'không vướng điện cao thế', /cao thế|trạm (?:biến|điện)/, t => /cao thế (?:đi|chạy|băng|ngang|qua|sát|trên|trước)|(?:dưới|sát|có) (?:đường )?(?:dây )?(?:điện )?cao thế|trạm (?:biến áp|biến thế|biến điện|điện) (?:ngay |nằm |ở )*trước|trước (?:nhà |mặt tiền |cửa )?(?:có )?trạm (?:biến|điện)/.test(t) ? 'loai' : /cao thế|trạm (?:biến áp|biến thế|biến điện|điện)(?!\p{L})/u.test(t) ? 'chua' : ''),
+    (x => (x.kq === 'on' && (x.kq = 'chua'), x))(xet('Xem nhà được, chủ chốt giá', 'chưa xem nhà được', 'xem nhà được', /(?!)/, () => ''))];
+}
+function giaHot(n, ban) { // chi so voi cum tuong dong dang ban: trong 1,7 km, cung so tang, dien tich lech toi 3%, tam gia lech toi 10%, cung loai duong xe
+  const dg = x => soCua(x).dg, g = dg(n), xa = locGan(n), gan = ban.filter(x => x !== n && xa(x) < BAN_KINH), giong = gan.filter(x => cungCo(n, x) && cungDuong(n, x));
+  if (!giong.length) return {gan, dat:false, trong:true, chu:soCua(n).tang > 0 ? `Trong 1,7 km chưa có căn nào ${tieuChi(n)} để so` : 'Chưa ghi số tầng nên chưa so được'};
+  const tb = giong.reduce((t, x) => t + dg(x), 0) / giong.length, p = Math.abs(g / tb - 1) * 100, l = p < .05 ? '' : phay(p, 1);
+  return {gan, tb, dat:g <= tb * (1 - MUC_HOT) + 1e-9, chu:(l ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${l}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${giong.length} căn ${tieuChi(n)} trong 1,7 km`};
+}
+const DAU_HOT = {loai:['✗', 'x'], chua:['?', 'h'], dat:['✓', 'v'], on:['–', 'h']}, gonHot = t => t.length > 150 ? t.slice(0, 148).trim() + '…' : t;
+function dongHot(kq, ten, chu, nut) { const [d, c] = DAU_HOT[kq], li = el('li', null, c), b = el('div'); b.append(el('b', ten), el('span', gonHot(chu))); li.append(el('i', d), b); if (nut) li.append(nut); return li; }
+function tomHot(gia, tc) {
+  const loai = tc.filter(t => t.kq === 'loai'), hoi = tc.filter(t => t.kq === 'chua').length;
+  return loai.length ? 'không đạt, dính: ' + loai.map(t => t.ten.toLowerCase()).join('; ') : !gia ? 'chưa đủ số liệu để so giá' : gia.trong ? 'chưa có căn tương đồng để so giá' : !gia.dat ? 'không đạt, giá chưa thấp hơn mặt bằng từ 7%' : 'đạt' + (hoi ? `, còn ${hoi} điểm nên hỏi thêm` : '');
+}
+const CHU_HOT = {loai:'', chua:'Chưa rõ, nên hỏi thêm', dat:'', on:'Không thấy ghi trong tin'};
+function khungHot(n) { // chi agent va admin thay: vi sao can nay Hot hay khong, diem nao con phai hoi
+  if (KHACH || laThue(n) || daBan(n) || !n.hot) return [];
+  const {gia, tc} = n.hot, d = el('details', null, 'hott'), u = el('ul');
+  d.append(el('summary', 'Căn Hot: ' + tomHot(gia, tc))); d.open = gia.dat && n.tt !== 'Hot';
+  u.append(dongHot(gia.dat ? 'dat' : gia.trong ? 'chua' : 'loai', 'Giá thấp hơn mặt bằng từ 7%', gia.chu), ...tc.map(t => dongHot(t.kq, t.ten, t.chu || CHU_HOT[t.kq])));
+  d.append(u, el('p', 'Máy chấm theo thông tin đã nhập. Bấm Sửa để xác nhận các điểm dấu ? và dấu –.')); return [d];
+}
+// Trong form Nhap hang: may tu cham ngay khi go; bam Khong / Co de xac nhan, luu vao cuoi o Quy hoach
+const TACH_XN = t => { const m = String(t || '').normalize('NFC').match(/;?\s*đã xác nhận:([^;\n]*)/i); return m ? [t.normalize('NFC').replace(m[0], '').trim(), m[1].trim()] : [String(t || ''), '']; };
+const ghepXn = (q, x) => [q.trim(), x && 'Đã xác nhận: ' + x].filter(Boolean).join('; ');
+let chuKyHot = '';
+function veHotForm() {
+  const k = $('hotform'); if (KHACH || !k || $('phieu').hidden || O.loai_tin.value === 'Cho thuê') return;
+  const t = toaDo(O.toado.value), n = {la:t ? t[0] : NaN, ln:t ? t[1] : NaN, duong:chonDuong(O.duong.value, O.u_xe.value, O.u_thong.value), quy_hoach:ghepXn(O.quy_hoach.value, O.xn_hot.value)};
+  for (const c of ['gia_ty', 'dien_tich_m2', 'so_tang', 'phap_ly', 'lo_gioi', 'mo_ta']) n[c] = O[c].value.trim();
+  const ky = JSON.stringify(n) + nha.length; if (ky === chuKyHot) return; chuKyHot = ky;
+  const c = soCua(n), thieu = [!(c.gia > 0) && 'giá', !(c.dt > 0) && 'diện tích', !t && 'vị trí'].filter(Boolean), gia = thieu.length ? null : giaHot(n, nha.filter(x => x !== dangDuyet && !laThue(x) && !soCua(x).ban && soCua(x).coDg)), tc = tieuChiHot(n), u = el('ul');
+  u.append(dongHot(!gia || gia.trong ? 'chua' : gia.dat ? 'dat' : 'loai', 'Giá thấp hơn mặt bằng từ 7%', gia ? gia.chu : 'Cần nhập thêm: ' + thieu.join(', ')));
+  tc.forEach((x, i) => {
+    const o = el('div', null, 'kc'), tich = x.tot === 'có sổ' || x.tot === 'xem nhà được';
+    (tich ? [['Có', x.tot, 'tot'], ['Không', x.xau, 'xau']] : [['Không', x.tot, 'tot'], ['Có', x.xau, 'xau']]).forEach(([chu, cau, v]) => {
+      const b = el('button', chu); b.type = 'button'; b.setAttribute('aria-pressed', x.tay === v); b.setAttribute('aria-label', x.ten + ': ' + chu); b.dataset.o = i + v;
+      b.onclick = () => { const con = O.xn_hot.value.split(',').map(y => y.trim()).filter(y => y && y !== x.tot && y !== x.xau); if (x.tay !== v) con.push(cau); O.xn_hot.value = con.join(', '); veHotForm(); k.querySelector(`[data-o="${i + v}"]`)?.focus(); }; o.append(b);
+    });
+    u.append(dongHot(x.kq, x.ten, x.chu || CHU_HOT[x.kq], o));
+  });
+  const h = el('h3', 'Căn Hot: ' + tomHot(gia, tc), tc.some(x => x.kq === 'loai') || gia && !gia.dat && !gia.trong ? 'x' : gia?.dat ? 'v' : ''); h.setAttribute('role', 'status');
+  k.replaceChildren(h, el('p', 'Máy tự chấm theo thông tin bạn nhập. Biết chắc điểm nào thì bấm Không hoặc Có, bấm lần nữa để bỏ chọn.', 'phu'), u);
+}
+if (!KHACH) setInterval(veHotForm, 600); // o duoc may tu dien khong phat su kien nen xem lai deu dan, chi ve khi co thay doi
 function danhGia(ds) {
   nhoSo = new WeakMap(); nhoNhac = new WeakMap();
   const dg = n => soCua(n).dg, ban = ds.filter(x => !soCua(x).ban && soCua(x).coDg);
   ds.forEach(n => {
+    n.hot = null;
     if (laThue(n)) { n.tt = thuong(n.trang_thai).trim() === 'da cho thue' ? 'Đã cho thuê' : 'Còn trống'; return; } // khong so voi gia ban
     const g = dg(n); n.don_gia = g > 0 && g < Infinity ? phay(g, 1) + ' triệu/m²' : '';
     if (soCua(n).ban) { n.tt = 'Đã bán'; return; }
     n.tt = 'Bình thường';
     if (!n.don_gia) { n.so_sanh = 'Thiếu diện tích nên chưa so sánh được'; return; }
-    const xa = locGan(n), gan = ban.filter(x => x !== n && xa(x) < BAN_KINH);
+    const gia = giaHot(n, ban), {gan} = gia; n.hot = {gia, tc:tieuChiHot(n)};
     if (!gan.length) { n.so_sanh = 'Chưa có căn nào khác trong 1,7 km để so sánh'; return; }
-    const tb = gan.reduce((t, x) => t + dg(x), 0) / gan.length, lech = Math.round(Math.abs(g / tb - 1) * 100);
-    if (g < tb) n.tt = 'Hot';
+    if (gia.dat && !n.hot.tc.some(t => t.kq === 'loai')) n.tt = 'Hot';
     n.tot = gan.every(x => g <= dg(x)); // don gia thap nhat trong 1,7 km: khung gia mau do
-    n.so_sanh = (lech ? `${g < tb ? 'Thấp' : 'Cao'} hơn ${lech}% so với` : 'Xấp xỉ') + ` trung bình ${phay(tb, 1)} triệu/m² của ${gan.length} căn trong 1,7 km`;
+    n.so_sanh = gia.chu;
   });
 }
 // ---- Nhac lien he chu nha de tu van lai gia: 60 ngay chua ban / chua cap nhat gia / chua lien he, hoac co can re hon cung dien tich, cung so tang trong 1,7 km ----
-const HAN_NHAC = 60, LECH_DT = .1; // ngay; dien tich chenh toi da 10% thi coi la cung dien tich
+const HAN_NHAC = 60, LECH_DT = .03, LECH_GIA = .1, MUC_HOT = .07; // Hot: don gia thap hon trung binh cum tu 7%; ngay; cum so gia: dien tich lech toi 3%, tam gia lech toi 10% (nha 6,4 ty so voi 5,8-7 ty)
 const daBan = n => thuong(n.trang_thai).trim() === 'da ban', donGia = n => so(n.gia_ty) * 1000 / so(n.dien_tich_m2);
 const nhacDuoc = n => !laThue(n) && !daBan(n) && (quyen === 'admin' || !!n.cua_toi);
 function docNgay(t) { // dd/MM/yyyy hoac yyyy-MM-dd
@@ -917,15 +999,15 @@ function docNgay(t) { // dd/MM/yyyy hoac yyyy-MM-dd
 }
 const quaNgay = d => { const h = new Date(); return Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - d) / 864e5); };
 const tenGon = n => String(n.dia_chi || '').split(',')[0].replace(/(?:\s+\d+(?:[.,/]\d+)?){3,}$/, '').trim() || n.ma_can;
-// Can tuong tu: cung dien tich (lech toi 10%), cung so tang, cung xe hoi/xe may, cung duong thong/cut. Muc nao nha minh chua ghi thi bo qua, can kia chua ghi thi khong tinh la giong
-const cungDuong = (n, x) => { const a = xeThong(n), b = xeThong(x); return (!a.xe || a.xe === b.xe) && (!a.thong || a.thong === b.thong); };
+// Can tuong tu: trong 1,7 km, cung dien tich (lech toi 3%), cung so tang, cung tam gia (lech toi 10%), cung xe hoi/xe may. Muc nao nha minh chua ghi thi bo qua, can kia chua ghi thi khong tinh la giong
+const cungDuong = (n, x) => { const a = xeThong(n), b = xeThong(x); return !a.xe || a.xe === b.xe; };
 const chuDuong = n => { const {xe, thong} = xeThong(n); return xe || thong ? `${xe ? xe.toLowerCase() : 'chưa ghi xe hơi hay xe máy'}, ${thong ? 'đường ' + thong.toLowerCase() : 'chưa ghi thông hay cụt'}` : 'chưa ghi đường vào'; };
-const tieuChi = n => { const {xe, thong} = xeThong(n); return ['cùng diện tích', 'số tầng', xe.toLowerCase(), thong && 'đường ' + thong.toLowerCase()].filter(Boolean).join(', '); };
-const cungCo = (n, x) => { const a = soCua(n), b = soCua(x); return b.tang === a.tang && Math.abs(b.dt - a.dt) <= a.dt * LECH_DT + 1e-9; };
+const tieuChi = n => { const {xe} = xeThong(n), g = soCua(n).gia; return ['cùng diện tích', 'số tầng', `tầm giá ${phay(g * (1 - LECH_GIA), 1)}–${phay(g * (1 + LECH_GIA), 1)} tỷ`, xe && 'đường ' + xe.toLowerCase()].filter(Boolean).join(', '); };
+const cungCo = (n, x) => { const a = soCua(n), b = soCua(x); return b.tang === a.tang && Math.abs(b.dt - a.dt) <= a.dt * LECH_DT + 1e-9 && Math.abs(b.gia - a.gia) <= a.gia * LECH_GIA + 1e-9; };
 function xetNhac(n) {
   const gan = [], xa = locGan(n);
   nha.forEach(x => { const s = soCua(x); if (x === n || s.thue || !(s.gia > 0)) return; const cach = xa(x); if (cach < BAN_KINH) gan.push({x, cach, co:cungCo(n, x), ban:s.ban}); });
-  gan.forEach(g => { g.giong = g.co && cungDuong(n, g.x); });
+  gan.forEach(g => { g.giong = g.co && cungDuong(n, g.x); }); gan.splice(0, Infinity, ...gan.filter(g => g.giong)); // chi so voi cum tuong dong
   gan.sort((a, b) => b.giong - a.giong || b.co - a.co || a.ban - b.ban || (a.co ? soCua(a.x).gia - soCua(b.x).gia : a.cach - b.cach));
   const reHon = gan.filter(g => g.giong && !g.ban && so(g.x.gia_ty) < so(n.gia_ty));
   const cu = new Map(String(n.da_so_sanh || '').split(';').map(t => { const i = t.lastIndexOf(':'); return [t.slice(0, i), so(t.slice(i + 1))]; }));
@@ -939,9 +1021,9 @@ function xetNhac(n) {
     if (goiCuoi) ly.push(`Lần liên hệ chủ gần nhất cách đây ${quaNgay(goiCuoi)} ngày`);
   }
   if (moi.length) ly.push(`Có ${moi.length} căn ${tieuChi(n)} trong 1,7 km rẻ hơn, thấp nhất ${giaChu(moi[0].x)}`);
-  const du = gan.filter(g => !g.ban && donGia(g.x) > 0 && donGia(g.x) < Infinity), g1 = du.filter(g => g.giong), g2 = du.filter(g => g.co), tinh = g1.length ? g1 : g2.length ? g2 : du;
+  const du = gan.filter(g => !g.ban && donGia(g.x) > 0 && donGia(g.x) < Infinity), tinh = du;
   const tb = tinh.length ? tinh.reduce((t, g) => t + donGia(g.x), 0) / tinh.length : 0;
-  return {n, gan, reHon, moi, ly, dang, han, tb, soTinh:tinh.length, nhom:g1.length ? tieuChi(n) : g2.length ? 'cùng diện tích, số tầng (khác đường vào)' : 'bất kỳ'};
+  return {n, gan, reHon, moi, ly, dang, han, tb, soTinh:tinh.length, nhom:tieuChi(n)};
 }
 const cachChu = m => (m < 100 ? 'dưới 0,1' : phay(m / 1000, 1)) + ' km';
 const canNhac = n => nhacDuoc(n) && (TRANG === 'admin' || n.cua_toi);
@@ -965,7 +1047,7 @@ function lyDoKhoBan(n, k) {
   const ra = [], them = (ten, thay, nen) => ra.push({ten, thay:[].concat(thay).filter(Boolean), nen});
   const cau = (...o) => o.flatMap(t => String(t || '').split(/[\n;]+|\.(?=\s|$)/)).map(t => t.trim()).filter(Boolean);
   const tim = (ds, co, tru) => { const da = new Set(); return ds.filter(t => { let x = thuong(t); if (tru) x = x.replace(tru, ' '); if (!co.test(x) || da.has(x)) return false; da.add(x); return true; }).slice(0, 2).map(t => t.length > 170 ? t.slice(0, 168).trim() + '…' : t); };
-  const S = so(n.dien_tich_m2), g = donGia(n), tin = cau(n.mo_ta), qh = cau(n.quy_hoach, n.lo_gioi && 'Lộ giới: ' + n.lo_gioi), pl = cau(n.phap_ly);
+  const S = so(n.dien_tich_m2), g = donGia(n), tin = cau(n.mo_ta), qh = cau(TACH_XN(n.quy_hoach)[0], n.lo_gioi && 'Lộ giới: ' + n.lo_gioi), pl = cau(n.phap_ly);
   const cao = k.tb && g > 0 ? Math.round((g / k.tb - 1) * 100) : 0, nhom = `${k.soTinh} căn ${k.nhom} trong 1,7 km`, re = k.reHon[0];
   if (cao >= 5) them('Giá', `Đơn giá ${phay(g, 1)} triệu/m², cao hơn ${cao}% so với trung bình ${nhom}`, `Tư vấn chủ về khoảng ${phay(k.tb * S / 1000, 2)} tỷ là ngang trung bình${re ? `. Căn tương tự rẻ nhất đang rao ${giaChu(re.x)}` : ''}.`);
   else if (re) them('Giá', `Có ${k.reHon.length} căn ${tieuChi(n)} trong 1,7 km rẻ hơn, thấp nhất ${giaChu(re.x)}`, 'Đưa chủ xem bảng so sánh bên dưới, hoặc nêu rõ điểm nhà mình hơn các căn đó để giữ giá.');
@@ -1012,15 +1094,14 @@ function thanSoSanh(k) {
     const b = el('table'), hang = (o, cls, the = 'td') => { const r = el('tr', null, cls); o.forEach(c => { const t = el(the); if (the === 'th') t.scope = 'col'; t.append(...[].concat(c)); r.append(t); }); return r; };
     const cot = x => [phay(so(x.dien_tich_m2), 1), x.so_tang || '?', donGia(x) > 0 && donGia(x) < Infinity ? phay(donGia(x), 1) : '?'].map(t => /NaN/.test(t) ? '?' : t);
     b.append(hang(['Căn', 'Giá', 'm²', 'Tầng', 'Triệu/m²'], '', 'th'), hang([['Nhà mình', el('small', tenGon(n)), el('small', chuDuong(n))], giaChu(n), ...cot(n)], 'minh'));
-    k.gan.slice(0, 6).forEach(g => b.append(hang([[nutBam(tenGon(g.x), () => toiCan(g.x), 'lk'), el('small', `cách ${cachChu(g.cach)}${g.ban ? ', đã bán' : ''}`), el('small', chuDuong(g.x)), ...(g.giong ? [el('small', xeThong(n).xe && xeThong(n).thong ? 'Tương tự nhà mình' : 'Cùng diện tích, số tầng', 'tu')] : [])], el('span', giaChu(g.x), so(g.x.gia_ty) < so(n.gia_ty) ? 're' : ''), ...cot(g.x)])));
+    k.gan.slice(0, 6).forEach(g => b.append(hang([[nutBam(tenGon(g.x), () => toiCan(g.x), 'lk'), el('small', `cách ${cachChu(g.cach)}${g.ban ? ', đã bán' : ''}`), el('small', chuDuong(g.x)), ...(g.giong ? [el('small', xeThong(n).xe ? 'Tương tự nhà mình' : 'Cùng diện tích, số tầng, tầm giá', 'tu')] : [])], el('span', giaChu(g.x), so(g.x.gia_ty) < so(n.gia_ty) ? 're' : ''), ...cot(g.x)])));
     d.append(b);
-    if (!k.gan.some(g => g.giong)) d.append(el('p', `Trong 1,7 km chưa có căn nào ${tieuChi(n)}, bảng trên là các căn gần giống hoặc gần nhà nhất.`, 'phu'));
-    const {xe, thong} = xeThong(n); if (!xe || !thong) d.append(el('p', `Nhà mình chưa ghi ${[!xe && 'xe hơi hay xe máy', !thong && 'đường thông hay cụt'].filter(Boolean).join(', ')} nên chưa xét mục này. Bấm Sửa, ghi vào ô Đường để so đúng hơn.`, 'phu'));
+    if (!xeThong(n).xe) d.append(el('p', `Nhà mình chưa ghi xe hơi hay xe máy nên chưa xét mục này. Bấm Sửa, ghi vào ô Đường để so đúng hơn.`, 'phu'));
     if (k.tb && so(n.dien_tich_m2) > 0) {
       const g = k.tb * so(n.dien_tich_m2) / 1000, l = Math.round((so(n.gia_ty) / g - 1) * 100);
       d.append(el('p', `Đơn giá trung bình ${phay(k.tb, 1)} triệu/m² của ${k.soTinh} căn ${k.nhom} đang bán trong 1,7 km. Tính theo đó nhà mình khoảng ${phay(g, 2)} tỷ, ${l ? `giá đang rao ${l > 0 ? 'cao' : 'thấp'} hơn ${Math.abs(l)}%` : 'xấp xỉ giá đang rao'}.`), el('p', 'Số tính máy móc từ các căn trên bản đồ, chưa xét hẻm rộng hay hẹp, hướng, nhà mới hay cũ.', 'phu'));
     }
-  } else d.append(el('p', 'Trong 1,7 km chưa có căn nào khác trên bản đồ để so sánh. Nhập thêm hàng khu này thì bảng tự có.'));
+  } else d.append(el('p', `Trong 1,7 km chưa có căn nào ${tieuChi(n)} để so sánh. Nhập thêm hàng khu này thì bảng tự có.`));
   if (n.nhat_ky_lh) { const u = el('ul'); n.nhat_ky_lh.split('\n').slice(0, 5).forEach(t => u.append(el('li', t))); d.append(el('p', 'Đã trao đổi với chủ:'), u); }
   const h = el('div', null, 'hn');
   LIEN.filter(([o]) => n['sdt_' + o]).forEach(([o, nhan], i) => { const s = n['sdt_' + o], a = el('a', `Gọi ${nhan.toLowerCase()} ${s}${n['ten_' + o] ? ' - ' + n['ten_' + o] : ''}`, i ? '' : 'chinh'); a.href = 'tel:' + s.replace(/[^\d+]/g, ''); h.append(a, nutZalo(s, n['ten_' + o], 'Zalo ' + nhan.toLowerCase(), 'zl')); });
@@ -1432,7 +1513,7 @@ const hinhSoCua = c => Promise.all((c.anh || []).filter(a => a.loai === 'so').ma
 // Mo trang admin: can nao da co hinh so ma chua duoc doc (them tu ban cu, dong trang giua chung) thi tu doc bu
 let daQuet = false;
 // Dien thoai hay giu trang mo nhieu ngay: quay lai trang ma da co ban moi thi tu tai lai, tru khi dang nhap do
-const BAN = '20270102-7';
+const BAN = '20270102-8';
 map.attributionControl.setPrefix('Bản ' + BAN.slice(6, 8) + '/' + BAN.slice(4, 6) + BAN.slice(8));
 async function xemBan() {
   if (document.hidden || thuMay) return;
@@ -1726,6 +1807,7 @@ function moDuyet(n) {
   for (const k in TEN_O) O[k].value = n[k] || (k === 'trang_thai' ? O.trang_thai.options[0].value : '');
   for (const k of ['nam_sinh', 'so_cccd', 'chung_chi']) O[k].value = n[k] || '';
   if (O.trang_thai.selectedIndex < 0) O.trang_thai.selectedIndex = 0; veTang();
+  [O.quy_hoach.value, O.xn_hot.value] = TACH_XN(n.quy_hoach); chuKyHot = '';
   O.u_xe.value = O.u_thong.value = ''; goiYDuong();
   O.ly_do.value = ''; O.toado.value = n.la > 0 ? n.la.toFixed(7) + ', ' + n.ln.toFixed(7) : '';
   $('tieude').textContent = 'Duyệt ' + n.ma_can; $('luu').textContent = 'Duyệt, đưa lên bản đồ'; $('traloi').hidden = !n.yeu_cau || /^(?:Ký gửi|Đăng ký)/.test(n.yeu_cau); $('traloi').textContent = n.yeu_cau === 'Kiểm tra quy hoạch' ? 'Trả kết quả quy hoạch, không lên bản đồ' : 'Trả lời người gửi, không lên bản đồ';
@@ -2027,6 +2109,7 @@ function layForm(batGia, batToaDo) { // kiem form; thieu thi bao loi va tra ve u
   for (const k of ['dia_chi', 'trang_thai', 'ket_cau', 'phap_ly', 'so_to', 'so_thua', 'phuong', 'duong', 'lo_gioi', 'quy_hoach', 'mo_ta', 'ma_can', 'huong', 'ten_dau_chu', 'sdt_dau_chu', 'ten_chu_nha', 'sdt_chu_nha', 'loai_tin', 'dt_san', 'vi_tri_wc']) n[k] = O[k].value.trim();
   if (!KHACH) { const x = tachPhuong(n.phuong, n.dia_chi); if (x) n.phuong = x.cu ? (n.phuong.includes(',') ? n.phuong : tenCu(x.cu)) : x.moi; }
   if (!KHACH) n.duong = chonDuong(n.duong, O.u_xe.value, O.u_thong.value);
+  if (!KHACH && n.loai_tin !== 'Cho thuê') n.quy_hoach = ghepXn(n.quy_hoach, O.xn_hot.value);
   const thue = n.loai_tin === 'Cho thuê', hoi = HOI.includes(yeuCau());
   if (KHACH && hoi && !n.dia_chi && !/^Tìm/.test(yeuCau())) n.dia_chi = 'Chưa ghi khu vực';
   if (KHACH && yeuCau() === 'Đăng ký làm agent') { n.dia_chi = 'Đăng ký làm agent: ' + n.ten_dau_chu; n.mo_ta = ''; for (const k of ['nam_sinh', 'so_cccd', 'chung_chi']) n[k] = O[k].value.trim(); n.so_cccd = n.so_cccd.replace(/[\s.-]/g, ''); }
