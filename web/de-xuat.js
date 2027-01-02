@@ -86,8 +86,9 @@ if (muc && h?.showModal && h.querySelector('form')?.nc) {
   const doc = nc => { const k = docCau(nc); if (!k.gia && !k.thue && k.co) { k.theoVon = true; k.gia = giaMua(k); } return k; };
   const yNghia = k => [k.thue ? 'Thuê nhà' : 'Mua nhà', ...k.tenq, k.gia && (k.theoVon ? 'khoảng ' : 'tối đa ') + tien(k.gia, k.thue), k.pn && `từ ${k.pn} phòng ngủ`, k.xe && 'xe hơi vào tới nhà', k.dt && `khoảng ${k.dt} m²`].filter(Boolean);
   const coY = k => k.quan.length || k.gia || k.pn || k.xe || k.dt;
-  f.nc.addEventListener('input', () => { const k = doc(f.nc.value); loi.textContent = ''; hieu.replaceChildren(...(coY(k) || k.sdt ? [...yNghia(k), k.sdt && 'SĐT ' + k.sdt].filter(Boolean).map(x => el('span', '', x)) : [])); });
-  const mo = () => { f.hidden = false; xong.hidden = true; loi.textContent = ''; if (!f.nc.value) f.nc.value = nho('nhu_cau')?.nc || ''; f.nc.dispatchEvent(new Event('input')); tai().catch(() => {}); if (!h.open) h.showModal(); h.scrollTop = 0; };
+  f.nc.addEventListener('input', () => { const k = doc(f.nc.value); loi.textContent = ''; if (f.nc.value) lai.hidden = true; hieu.replaceChildren(...(coY(k) || k.sdt ? [...yNghia(k), k.sdt && 'SĐT ' + k.sdt].filter(Boolean).map(x => el('span', '', x)) : [])); });
+  const td = h.querySelector('h2'), tdGoc = td.textContent, lai = el('button', 'dunglai'); lai.type = 'button'; lai.hidden = true; hieu.before(lai);
+  const mo = them => { them = them === true; const truoc = f.nc.value.trim() || nho('nhu_cau')?.nc || ''; lai.hidden = !(them && truoc); lai.textContent = 'Dùng lại và sửa: ' + truoc; lai.onclick = () => { lai.hidden = true; f.nc.value = truoc; f.nc.dispatchEvent(new Event('input')); f.nc.focus(); }; td.textContent = them && truoc ? 'Bạn muốn tìm thêm nhà thế nào?' : tdGoc; if (them) f.nc.value = ''; f.hidden = false; xong.hidden = true; loi.textContent = ''; if (!them && !f.nc.value) f.nc.value = nho('nhu_cau')?.nc || ''; f.nc.dispatchEvent(new Event('input')); tai().catch(() => {}); if (!h.open) h.showModal(); h.scrollTop = 0; };
   const tra = (d, k) => { const kq = loc(d, k); if (kq.ds.length) return { kq, trung: !kq.hon }; const r = k.quan.length ? loc(d, { ...k, quan: [] }) : kq; return { kq: r.ds.length ? { ...r, khac: k.tenq.join(', ') } : kq, trung: false }; };
   const hien = (kq, k, cuon) => {
     muc.querySelector('h2').textContent = 'Nhà phù hợp với bạn'; muc.querySelector('[data-mo]').textContent = 'Sửa nhu cầu';
@@ -127,6 +128,27 @@ if (muc && h?.showModal && h.querySelector('form')?.nc) {
   h.addEventListener('close', () => { if (!nho('nhu_cau')) nho('nhu_cau_dong', Date.now()); });
   h.addEventListener('click', e => { if (e.target === h || e.target.closest('[data-dong]')) h.close(); });
   muc.querySelector('[data-mo]').onclick = mo;
+  // ---- chatbot truc san tren nut goi: nguoi may dong day, lau lau tu go loi moi, bam vao thi mo lai khung de tim them
+  const cho = $('.noi2');
+  if (cho) {
+    const b = el('div', 'bot'), nut = el('button', 'ro'), bong = el('div', 'loi'), mau = el('span', 'mau'), go = el('span', 'go'), dong = el('button', 'dg', '×');
+    nut.type = dong.type = 'button'; nut.setAttribute('aria-label', 'Tìm thêm nhà ở khu vực hoặc tiêu chí khác'); dong.setAttribute('aria-label', 'Ẩn lời mời'); mau.setAttribute('aria-hidden', 'true'); go.setAttribute('aria-hidden', 'true'); bong.hidden = true;
+    nut.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><g class="nguoi"><path d="M32 13V7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle class="den" cx="32" cy="6" r="3.6" fill="#ff5a66"/><rect x="13" y="13" width="38" height="27" rx="12" fill="#fff"/><rect x="18" y="18" width="28" height="17" rx="8" fill="#141a3c"/><g class="mat" fill="#7fe3ff"><circle cx="26" cy="25" r="3.2"/><circle cx="38" cy="25" r="3.2"/></g><path d="M28 30.5q4 3 8 0" stroke="#7fe3ff" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="21" y="43" width="22" height="14" rx="7" fill="#fff"/><path d="M32 53.5l-3.4-3.3a2 2 0 0 1 3.4-2 2 2 0 0 1 3.4 2z" fill="#c91f2b"/><path d="M19 46q-5 2-5 7" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path class="tay" d="M45 47q6-1 7-8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>';
+    bong.append(mau, go, dong); b.append(bong, nut); cho.prepend(b);
+    const it = matchMedia('(prefers-reduced-motion:reduce)').matches; let hen, im = false; try { im = !!sessionStorage.getItem('bot_im'); } catch (e) {}
+    const sau = (ms, viec) => { clearTimeout(hen); hen = setTimeout(viec, ms); };
+    const an = () => { bong.hidden = true; if (!im) sau(25000, noiMoi); };
+    const noiMoi = () => {
+      if (im) return; if (document.hidden || document.querySelector('dialog[open]')) return sau(3000, noiMoi);
+      const chu = nho('nhu_cau') ? 'Bạn muốn tìm thêm nhà ở khu vực khác hoặc với tiêu chí khác? Hãy ấn vào tôi nhé!' : 'Bạn đang tìm nhà? Hãy ấn vào tôi, gõ nhu cầu là tôi chọn căn cho bạn nhé!';
+      mau.textContent = chu; go.textContent = it ? chu : ''; bong.hidden = false; let i = it ? chu.length : 0;
+      const tiep = () => { if (i < chu.length) { go.textContent = chu.slice(0, ++i); sau(38, tiep); } else sau(10000, an); }; tiep();
+    };
+    nut.onclick = bong.onclick = () => { an(); mo(true); };
+    dong.onclick = e => { e.stopPropagation(); im = true; clearTimeout(hen); bong.hidden = true; try { sessionStorage.setItem('bot_im', '1'); } catch (x) {} };
+    h.addEventListener('close', () => { if (!im) sau(2500, noiMoi); });
+    sau(2500, noiMoi);
+  }
   const cu = nho('nhu_cau')?.nc, kc = cu && doc(cu);
   if (kc && coY(kc)) tai().then(d => hien(tra(d, kc).kq, kc), () => {});
   // da dong thi hom sau moi hoi lai; may tim kiem thi khong hien

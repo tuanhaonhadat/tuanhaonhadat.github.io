@@ -115,3 +115,22 @@ details.hoi{border-bottom:1px solid var(--vien);max-width:860px}.hoi summary{cur
 #nhucau form{display:grid;gap:12px;padding:24px 22px}#nhucau h2{font-size:24px;margin:0}#nhucau p{margin:0}#nhucau label>b{display:block;font-size:15px;margin-bottom:5px}#nhucau small{display:block;color:var(--mo);font-size:14px;margin-top:4px;padding-left:4px}#nhucau .tick{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;cursor:pointer}#nhucau .tick input{width:22px;height:22px;accent-color:var(--do)}#nhucau [role=alert]{color:#b42318;font-weight:500}#nhucau [role=alert]:empty{display:none}
 #nhucau [data-xong]{display:grid;gap:12px;padding:24px 22px}#nhucau [data-xong] textarea{min-height:190px;font-size:15px}
 #nhucau form textarea{min-height:132px}#nhucau .chip:empty,#nhucau [role=status]:empty{display:none}#nhucau .nho{font-size:14px}
+/* chatbot o trang chu, nam tren nut goi */
+.bot{position:relative;width:64px;height:64px;margin:0 -4px}
+.bot .ro{width:64px;height:64px;padding:0;border:0;border-radius:50%;background:var(--dam);cursor:pointer;box-shadow:0 6px 18px #10142b40;animation:bot-song 3s ease-out infinite}
+.noi2 .bot svg{display:block;width:64px;height:64px;overflow:visible}
+.bot .nguoi{animation:bot-nhun 2.4s ease-in-out infinite}
+.bot .mat{transform-origin:32px 25px;animation:bot-chop 4s infinite}
+.bot .tay{transform-origin:45px 47px;animation:bot-vay 2.4s ease-in-out infinite}
+.bot .den{animation:bot-den 1.2s ease-in-out infinite alternate}
+.bot .loi{position:absolute;right:74px;bottom:6px;width:min(250px,calc(100vw - 112px));display:grid;padding:12px 38px 12px 16px;border-radius:20px 20px 4px 20px;background:#fff;color:var(--muc);font-size:15px;font-weight:500;line-height:1.45;box-shadow:0 8px 28px #10142b38;cursor:pointer;animation:bot-hien .25s ease-out}
+.bot .loi>span{grid-area:1/1}.bot .mau{visibility:hidden}.bot .go::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;background:var(--do);vertical-align:-2px;animation:bot-den .5s steps(2) infinite}
+.bot .dg{position:absolute;top:0;right:0;width:40px;height:40px;border:0;background:none;color:var(--mo);font-size:22px;line-height:1;cursor:pointer}
+#nhucau .dunglai{border:0;background:none;padding:6px 4px;text-align:left;font:600 14px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:var(--do);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:36px}
+@keyframes bot-nhun{50%{transform:translateY(-3px)}}
+@keyframes bot-chop{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bot-vay{0%,50%,100%{transform:rotate(0)}60%,80%{transform:rotate(-22deg)}70%,90%{transform:rotate(14deg)}}
+@keyframes bot-den{from{opacity:1}to{opacity:.25}}
+@keyframes bot-song{0%{box-shadow:0 6px 18px #10142b40,0 0 0 0 #c91f2b80}60%,100%{box-shadow:0 6px 18px #10142b40,0 0 0 16px #c91f2b00}}
+@keyframes bot-hien{from{opacity:0;transform:translateX(10px)}}
+@media(prefers-reduced-motion:reduce){.bot,.bot *,.bot *::after{animation:none!important}}
