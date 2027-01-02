@@ -44,9 +44,9 @@ def xu_ly(du_lieu):
             for q,(t,s) in zip(r,doc):
                 q=np.array(q)/f;x0,y0=q.min(0);x1,y1=q.max(0)
                 t=re.sub(r'\W','',t);s=float(s);bw,bh=(x1-x0)/w,(y1-y0)/h
-                if bw*bh>.06: continue
+                if bw*bh>(.06 if len(t)>4 and s>.5 else .02 if len(t)>2 else .008): continue
                 if not (len(t)>1 and s>=.2 or t and s>=.33 and bh<.06 or bh<.02 and bw<.05 and x1-x0>(y1-y0)*1.2): continue
-                p=max(6,(y1-y0)*.3);che.append((x0-p,y0-p,x1+p,y1+p))
+                p=max(6,min(x1-x0,y1-y0)*.3);che.append((x0-p,y0-p,x1+p,y1+p))
     finally: pp.box_thresh,pp.thresh=cu
     if GIAY.search(chu) or giay>=22 or dt>w*h*.16: return None
     m.setInputSize((w,h));mat=m.detect(x)[1]
