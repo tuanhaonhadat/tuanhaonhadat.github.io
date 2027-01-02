@@ -1,6 +1,6 @@
 importScripts('nhom.js');
 const WEB = 'https://tuanhaonhadat.github.io/', CAN = 'https://raw.githubusercontent.com/tuanhaonhadat/tuanhaonhadat.github.io/main/.tu-dang/can.json';
-const MO = {fb: 'https://www.facebook.com/marketplace/create/rental', chotot: 'https://www.chotot.com/dang-tin?category_group=1', bds: 'https://batdongsan.com.vn/nguoi-ban/dang-tin', zalo: 'https://chat.zalo.me/', guland: 'https://guland.vn/ky-gui', moso: 'https://moso.vn/dang-tin-ban-nha-dat', alonhadat: 'https://alonhadat.com.vn/dang-tin-nha-dat.html'};
+const MO = {fb: 'https://www.facebook.com/marketplace/create/rental', chotot: 'https://www.chotot.com/dang-tin?category_group=1', bds: 'https://batdongsan.com.vn/nguoi-ban/dang-tin', zalo: 'https://chat.zalo.me/', guland: 'https://guland.vn/ky-gui', moso: 'https://moso.vn/dang-tin-ban-nha-dat', alonhadat: 'https://alonhadat.com.vn/dang-tin-nha-dat.html', ig: 'https://www.instagram.com/', threads: 'https://www.threads.com/'};
 const TUTAY = ['bds', 'alonhadat', 'moso', 'zalo']; // buoc cuoi nguoi dung tu lam: tra phi, tru diem, ma xac nhan, gui khach
 const kho = chrome.storage.local, NGAY = 864e5, PHUT = 6e4;
 async function moTab(url, khop) { // dung lai tab Zalo, tab ban do dang mo; con lai mo tab moi

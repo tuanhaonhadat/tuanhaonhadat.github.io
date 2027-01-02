@@ -6,7 +6,7 @@ const T = window.THBH; if (!T) return; // trang cu con trong bo nho: tai lai la 
 const {bao, chuCopy, maTin, soNhaGiau, laThue, so, thuong, taiAnh, el, nutBam, moPhieu, quanTin, daBan, giaChu, O} = T;
 const gui = (viec, dl) => postMessage({thbh: 'len', viec, dl}, location.origin);
 const noi = (t, l) => { try { bao(t, l); } catch (e) { alert(t); } };
-const NOI = [['fb', 'Facebook Marketplace'], ['nhom', 'Nhóm Facebook'], ['chotot', 'Chợ Tốt / Nhà Tốt'], ['guland', 'Guland'], ['moso', 'Moso'], ['alonhadat', 'Alonhadat'], ['bds', 'Batdongsan'], ['zalo', 'Gửi khách qua Zalo']];
+const NOI = [['fb', 'Facebook Marketplace'], ['nhom', 'Nhóm Facebook'], ['ig', 'Instagram'], ['threads', 'Threads'], ['chotot', 'Chợ Tốt / Nhà Tốt'], ['guland', 'Guland'], ['moso', 'Moso'], ['alonhadat', 'Alonhadat'], ['bds', 'Batdongsan'], ['zalo', 'Gửi khách qua Zalo']];
 const KHO = 'https://raw.githubusercontent.com/tuanhaonhadat/tuanhaonhadat.github.io/main/.tu-dang/can.json', WEB = 'https://tuanhaonhadat.github.io/';
 let khoCan = null;
 const layCan = () => khoCan || (khoCan = fetch(KHO).then(r => r.json()).then(d => d.can).catch(() => { khoCan = null; return []; }));
@@ -47,9 +47,13 @@ async function soanTin(n, viecHinh, noi) {
   for (let i = 0; i < ds.length; i++) { viecHinh(`Đang lấy hình ${i + 1}/${ds.length}`); try { anh.push(await ds[i]()); } catch (e) {} }
   return {tin: {...tin, hinhGoc: goc && anh.length > 0, thieuHinh: ds.length - anh.length}, anh};
 }
+// Nguoi duoc gan the: mot o cho nhom Facebook, mot o cho Instagram va Threads. Luu trong tien ich, moi o cung loai tren trang doi theo nhau
+const the0 = {theNguoi: '', theIG: ''}, THE = {theNguoi: ['Gắn thẻ trên nhóm Facebook', 'Tên trên Facebook'], theIG: ['Gắn thẻ trên Instagram, Threads', 'Tên người dùng']};
+const oThe = k => { const l = el('label', THE[k][0]), i = el('input'); i.type = 'text'; i.placeholder = THE[k][1]; i.value = the0[k]; i.dataset.the = k; i.autocomplete = 'off'; i.setAttribute('autocapitalize', 'off'); let h; i.oninput = () => { the0[k] = i.value; veThe(i); clearTimeout(h); h = setTimeout(() => gui('the', {k, v: i.value}), 300); }; i.onchange = () => gui('the', {k, v: i.value}); l.append(i); return l; };
+const veThe = tru => document.querySelectorAll('input[data-the]').forEach(i => { if (i !== tru && i !== document.activeElement) i.value = the0[i.dataset.the]; });
 function khung(n) {
   const k = el('section', null, 'thbh'), h = el('h2', 'Đăng tin'), o = el('div', null, 'thbhnut'), tt = el('p', 'Bấm là tiện ích tự điền và tự đăng. Riêng Moso bạn tick cam kết (trừ MP), Alonhadat bạn gõ mã xác nhận, Batdongsan bạn tự trả phí, Zalo bạn tự bấm Gửi.');
-  k.append(h, o, tt);
+  const gt = el('div', null, 'thbhgio thbhthe'); gt.append(oThe('theNguoi'), oThe('theIG')); k.append(h, gt, el('p', 'Để trống nếu không gắn thẻ ai. Không tìm thấy người đó thì bài vẫn đăng, chỉ thiếu thẻ.'), o, tt); gui('hoiDang');
   NOI.forEach(([ma, ten]) => { const b = nutBam(ten, async () => {
     const nut = [...o.children]; nut.forEach(x => x.disabled = true);
     try { const g = await soanTin(n, t => tt.textContent = t, ma); gui('dang', {noi: ma, ...g}); tt.textContent = `Đang mở ${ten}` + (g.anh.length ? `, kèm ${g.anh.length} hình.` : '. Căn này chưa có hình.') + (g.tin.hinhGoc ? ' Hình gốc chưa xóa số nhà, biển số: xem kỹ trước khi đăng.' : ''); }
@@ -70,13 +74,13 @@ function khungNhieu(n) {
   const o = (chu, e) => { const l = el('label', chu); l.append(e); return l; }, nhap = (type, v, min, max) => { const i = el('input'); i.type = type; i.value = v; if (min != null) { i.min = min; i.max = max; } return i; };
   const noiO = el('select'); NOI.filter(([m]) => m !== 'zalo').forEach(([m, t]) => { const x = el('option', t); x.value = m; noiO.append(x); });
   const soO = nhap('number', 3, 1, 10), lap = nhap('number', 0, 0, 30), tu = nhap('number', 180, 5, 7200), den = nhap('number', 360, 5, 7200), l = el('div', null, 'thbhds'), g = el('p'), tt = el('p'), gio = el('div', null, 'thbhgio'); tt.setAttribute('role', 'status');
-  gio.append(o('Nghỉ giữa hai bài, từ (giây)', tu), o('Đến (giây)', den)); gui('hoiDang'); const h = el('div', null, 'thbhgio'); h.append(o('Đăng ở', noiO), o('Số căn mỗi lần', soO), o('Lặp lại thêm mấy lần', lap)); d.append(h, gio, l, g);
+  gio.append(o('Nghỉ giữa hai bài, từ (giây)', tu), o('Đến (giây)', den)); gui('hoiDang'); const h = el('div', null, 'thbhgio'); h.append(o('Đăng ở', noiO), o('Số căn mỗi lần', soO), o('Lặp lại thêm mấy lần', lap)); const gt = el('div', null, 'thbhgio thbhthe'), gF = oThe('theNguoi'), gI = oThe('theIG'); gt.append(gF, gI); d.append(h, gt, gio, l, g);
   const tayTay = () => /^(bds|alonhadat|moso)$/.test(noiO.value), soCan = () => Math.min(10, Math.max(1, Math.round(+soO.value) || 1)), soLap = () => tayTay() ? 0 : Math.min(30, Math.max(0, Math.round(+lap.value) || 0));
   const conLai = () => ds.filter(x => !bo.has(x.n) && !(noiO.value !== 'nhom' && Date.now() - (daDang[noiO.value]?.[x.n.ma_can] || 0) < 7 * 864e5));
   const lich = () => { // can cho tung lan; nhom Facebook het can thi quay vong vi moi lan vao nhom khac
     const c = conLai(), can = soCan() * (soLap() + 1); if (noiO.value !== 'nhom' || !c.length || c.length < soCan()) return c.slice(0, can); return Array.from({length: can}, (_, i) => c[i % c.length]); };
   const ve = () => {
-    if (!ds) return; const v = lich(), dau = v.slice(0, soCan()), sau = v.slice(soCan()), lan = Math.ceil(sau.length / soCan()); l.replaceChildren(); lap.disabled = tayTay(); gio.hidden = tayTay();
+    if (!ds) return; const v = lich(), dau = v.slice(0, soCan()), sau = v.slice(soCan()), lan = Math.ceil(sau.length / soCan()); l.replaceChildren(); lap.disabled = tayTay(); gio.hidden = tayTay(); gF.hidden = noiO.value !== 'nhom'; gI.hidden = !/^(ig|threads)$/.test(noiO.value); gt.hidden = gF.hidden && gI.hidden;
     dau.forEach(x => { const r = el('div', null, 'thbhc'), c = el('span', `${String(x.n.dia_chi).split(',')[0]}, ${x.quan}, ${giaChu(x.n)}`), b = el('button', 'Đổi căn khác'); b.type = 'button'; b.onclick = () => { bo.add(x.n); ve(); }; r.append(c, b); l.append(r); });
     const ten = [...noiO.options].find(x => x.value === noiO.value).text; nut.disabled = !dau.length; nut.textContent = `Đăng ${v.length} căn lên ${ten}`;
     g.textContent = !dau.length ? 'Không còn căn Hot nào để đăng ở đây. Mỗi căn chỉ đăng lại sau 7 ngày.' : (dau.length < soCan() ? `Chỉ còn ${dau.length} căn phù hợp. ` : '') + (tayTay() ? 'Trang này bạn tự làm bước cuối của từng căn.' : `Mỗi bài cách nhau ngẫu nhiên ${tu.value} đến ${den.value} giây${noiO.value === 'nhom' ? ', tính cả khi chuyển nhóm' : ''}. ` + (soLap() ? (lan ? `Lặp thêm ${lan} lần, mỗi lần lấy ${soCan()} căn Hot kế tiếp${noiO.value === 'nhom' ? ' và các nhóm chưa đăng' : ''}.` + (lan < soLap() ? ` Chỉ đủ căn cho ${lan} lần.` : '') : 'Không đủ căn để lặp lại.') : '') + (+tu.value < 30 ? ' Nghỉ dưới 30 giây dễ bị trang hạn chế tài khoản.' : ''));
@@ -91,7 +95,7 @@ function khungNhieu(n) {
 }
 let veNhieu = null, datNghi = null;
 const kieu = document.createElement('style');
-kieu.textContent = '.thbhn{margin-top:12px;border-top:1px solid #c9cede}.thbhn summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;box-sizing:border-box}.thbhn label{display:block;font-size:14px;color:#5a5f78;flex:1 1 130px;min-width:0}.thbhn input,.thbhn select{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #c9cede;border-radius:10px;background:#fff;color:#14183a;font:inherit}.thbhgio{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;align-items:flex-end}.thbhgio[hidden]{display:none}.thbhc{display:flex;align-items:center;gap:8px;border-top:1px solid #eef0f5;padding:4px 0;font-size:15px}.thbhc span{flex:1;min-width:0;overflow-wrap:anywhere}.thbhc button{min-height:44px;border:0;background:none;color:#cc1f2f;font:inherit;font-weight:600;cursor:pointer}.thbhn .thbhc1{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:10px;background:#cc1f2f;color:#fff;font:inherit;font-weight:600;cursor:pointer}.thbhn .thbhc1:disabled{opacity:.5}.thbh p{font-size:14px}.thbh{margin:16px 0}.thbh p{margin:8px 0 0;font-size:14px;color:#5a5f78}.thbhnut{display:flex;flex-wrap:wrap;gap:8px}.thbhnut button{min-height:44px;padding:8px 14px;border:1px solid #c9cede;border-radius:10px;background:#fff;color:#14183a;font:inherit;font-weight:600;cursor:pointer}.thbhnut button:hover{border-color:#14183a}.thbhnut button:disabled{opacity:.5;cursor:default}';
+kieu.textContent = '.thbhn{margin-top:12px;border-top:1px solid #c9cede}.thbhn summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;box-sizing:border-box}.thbhn label,.thbhthe label{display:block;font-size:14px;color:#5a5f78;flex:1 1 130px;min-width:0}.thbhn input,.thbhn select,.thbhthe input{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid #c9cede;border-radius:10px;background:#fff;color:#14183a;font:inherit}.thbhgio{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;align-items:flex-end}.thbhgio[hidden],.thbhthe label[hidden]{display:none}.thbhc{display:flex;align-items:center;gap:8px;border-top:1px solid #eef0f5;padding:4px 0;font-size:15px}.thbhc span{flex:1;min-width:0;overflow-wrap:anywhere}.thbhc button{min-height:44px;border:0;background:none;color:#cc1f2f;font:inherit;font-weight:600;cursor:pointer}.thbhn .thbhc1{width:100%;min-height:48px;margin-top:10px;border:0;border-radius:10px;background:#cc1f2f;color:#fff;font:inherit;font-weight:600;cursor:pointer}.thbhn .thbhc1:disabled{opacity:.5}.thbh p{font-size:14px}.thbh{margin:16px 0}.thbh p{margin:8px 0 0;font-size:14px;color:#5a5f78}.thbhnut{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.thbhnut button{min-height:44px;padding:8px 14px;border:1px solid #c9cede;border-radius:10px;background:#fff;color:#14183a;font:inherit;font-weight:600;cursor:pointer}.thbhnut button:hover{border-color:#14183a}.thbhnut button:disabled{opacity:.5;cursor:default}';
 document.head.append(kieu);
 const the = document.getElementById('the');
 const gan = () => { try { if (the.hidden || !T.dangChon || the.querySelector('.thbh') || daBan(T.dangChon)) return; const mt = the.querySelector('.mota'); if (mt) mt.after(khung(T.dangChon)); } catch (e) {} };
@@ -124,7 +128,8 @@ addEventListener('message', e => {
   if (e.source !== window || e.data?.thbh !== 'xuong') return; const {viec, dl} = e.data;
   if (viec === 'loi') { if (xongHang) { xongHang(dl); xongHang = null; veNhieu?.(); } return noi(dl, 9000); }
   if (viec === 'hangOk') { xongHang?.(''); xongHang = null; return; }
-  if (viec === 'daDang') { daDang = dl.daDang || {}; if (dl.nghi) datNghi?.(dl.nghi); veNhieu?.(); return; }
+  if (viec === 'the') { Object.assign(the0, dl); veThe(); return; }
+  if (viec === 'daDang') { daDang = dl.daDang || {}; if (dl.nghi) datNghi?.(dl.nghi); if (dl.the) { Object.assign(the0, dl.the); veThe(); } veNhieu?.(); return; }
   if (viec === 'nguon') { let lan = 0; const thu = () => { // doi nguoi dung vao ma, trang tai xong du lieu
     try { if (T.nha.length) { if (nhanNguon(dl)) gui('daNhan'); return; } } catch (x) { return noi('Chưa đưa được tin vào form: ' + x.message, 9000); }
     if (++lan < 600) setTimeout(thu, 500); }; thu(); }

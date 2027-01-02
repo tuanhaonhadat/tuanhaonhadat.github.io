@@ -128,5 +128,41 @@ const bds = { // dia chi roi cac o; buoc cau hinh va tra phi nguoi dung tu lam
     b.click(); return !!await doi(() => document.querySelector('#lcp-acreage-input'), 7000);
   }
 };
-return {guland, moso, alonhadat, chotot, bds, loiTrang, nutChu};
+// ---- Instagram, Threads: khong co form nha dat, chi hinh va chu; gan the bang @ten nguoi dung trong bai ----
+const nutD = re => { const d = hop(); return d && [...d.querySelectorAll('[role=button],button')].filter(x => thay(x) && [x.innerText, x.querySelector('svg')?.getAttribute('aria-label')].some(c => c && re.test(goc(c)))).pop(); };
+const oSoan = () => [...(hop()?.querySelectorAll('[contenteditable=true]') || [])].find(thay);
+const tenIG = s => { const x = String(s || '').trim().replace(/^.*(?:instagram|threads)\.(?:com|net)\/@?/i, '').replace(/^@/, '').replace(/[/?].*$/, ''); return /^[a-z0-9._]{2,30}$/i.test(x) ? x : ''; };
+let lanMo = 0; const moNut = re => { if (Date.now() - lanMo < 2500) return; const b = [...document.querySelectorAll('a,[role=button]')].find(x => re.test(goc(x.querySelector('svg')?.getAttribute('aria-label') || x.innerText)) && !x.closest('[id^=thbh],[role=dialog]')); if (b) { lanMo = Date.now(); b.click(); } };
+function rutGon(t, toiDa, tag) { // giu tieu de, dong Ma tin va the; phan giua cat theo cau cho vua so chu
+  const dai = s => [...s].length, dong = t.moTa.split('\n').filter(x => x.trim()), ma = /^ma tin/.test(goc(dong[dong.length - 1])) ? dong.pop() : '', cuoi = [ma, tag && '@' + tag].filter(Boolean).join('\n'); let r = t.tieuDe.trim();
+  const con = () => toiDa - dai(r) - (cuoi ? dai(cuoi) + 1 : 0) - 1;
+  for (const d of dong) { if (dai(d) <= con()) { r += '\n' + d; continue; } let c = ''; for (const x of d.match(/[^.!?]+[.!?]*\s*/g) || []) { if (dai((c + x).trimEnd()) > con()) break; c += x; } if (dai(c) > 25) r += '\n' + c.trimEnd(); break; }
+  return [r, cuoi].filter(Boolean).join('\n');
+}
+const ganTen = (t, ghi) => { const k = tenIG(t.tag); if (t.tag) ghi(k ? 'Gắn thẻ @' + k : `Gắn thẻ ${t.tag}: không phải tên người dùng, đã bỏ qua`, !!k, false); return k; };
+const ig = {
+  form: () => { const d = hop(); if (d && (d.querySelector('input[type=file]') || oSoan())) return d; if (!d) moNut(/^(bai viet|post|tao|create|bai viet moi|new post)$/); return null; },
+  async dien(v, t, {ghi, song}) {
+    if (!oSoan()) {
+      const co = v.anh.length > 0 && ganHinh(v.anh.slice(0, 10), hop()) && await doi(() => nutD(/^(tiep|next)$/), 30000); ghi(`${Math.min(v.anh.length, 10)} hình`, co); if (!co) return; await cho(600); song();
+      const c = nutD(/^(chon kich thuoc cat|select crop)$/); if (c) { c.click(); const g = await doi(() => nutD(/^(goc|original)$/), 2500); if (g) { g.click(); await cho(500); } } // giu nguyen khung hinh, khong cat vuong
+      for (let i = 0; i < 4 && !oSoan(); i++) { nutD(/^(tiep|next)$/)?.click(); await doi(oSoan, 3000); song(); }
+    }
+    const e = oSoan(); if (!e) return ghi('Chú thích', false); const tag = ganTen(t, ghi), chu = rutGon(t, 2150, tag); ghi('Chú thích', await dien(e, chu), true, chu);
+  },
+  nut: () => nutD(/^(chia se|share)$/),
+  xong: () => /da (duoc )?chia se bai viet|bai viet cua ban da duoc chia se|post has been shared|post shared/.test(goc(hop()?.innerText))
+};
+let hetHop = 0;
+const threads = {
+  form: () => { if (oSoan() && hop().querySelector('input[type=file]')) { hetHop = 0; return hop(); } if (!hop()) moNut(/^(thread moi|new thread)$/); return null; },
+  async dien(v, t, {ghi, song}) {
+    const d = hop(), tag = ganTen(t, ghi), chu = rutGon(t, 490, tag); ghi('Nội dung (Threads tối đa 500 chữ)', await dien(oSoan(), chu), true, chu); song();
+    if (v.anh.length) { const n = Math.min(v.anh.length, 10), co = d.dataset.thHinh || ganHinh(v.anh.slice(0, 10), d) && await doi(() => d.querySelectorAll('img[src^=blob],img[src^=data]').length || d.querySelectorAll('img').length > 2, 15000); if (co) d.dataset.thHinh = 1; ghi(`${n} hình`, co); await cho(2500); }
+    if ([...d.querySelectorAll('span,div')].some(x => !x.childElementCount && /^-\d+$/.test(x.textContent.trim()))) ghi('Nội dung dài quá 500 chữ', false);
+  },
+  nut: () => { const b = nutD(/^(dang|post)$/); return b && b.getAttribute('aria-disabled') !== 'true' ? b : null; },
+  xong: () => { if (hop()) { hetHop = 0; return false; } hetHop = hetHop || Date.now(); return [...document.querySelectorAll('span,div')].some(x => !x.childElementCount && /^(da dang|posted)\W*$/.test(goc(x.textContent))) || Date.now() - hetHop > 20000 && !loiTrang(); } // khung dong la da gui; cho them cho hinh tai xong
+};
+return {ig, threads, tenIG, rutGon, guland, moso, alonhadat, chotot, bds, loiTrang, nutChu};
 })();

@@ -7,10 +7,12 @@ chrome.storage.local.get(['dsNhom', 'quetLuc', 'trang']).then(({dsNhom = {}, que
 $('ban').textContent = 'Bản ' + chrome.runtime.getManifest().version;
 $('quet').onclick = async () => { await chrome.runtime.sendMessage({viec: 'quet'}); close(); };
 // Nguoi duoc gan the, luu khi go xong
-chrome.storage.local.get('theNguoi').then(({theNguoi = ''}) => { $('the').value = theNguoi; });
-let hen; $('the').oninput = () => { clearTimeout(hen); hen = setTimeout(() => chrome.storage.local.set({theNguoi: $('the').value.trim()}).then(() => { $('thetb').textContent = $('the').value.trim() ? 'Đã lưu. Trùng tên hoặc không tìm thấy thì tiện ích dừng và báo bạn.' : 'Không gắn thẻ ai.'; }), 400); };
+for (const [i, k] of [['the', 'theNguoi'], ['theig', 'theIG']]) {
+  let hen; chrome.storage.local.get(k).then(r => { $(i).value = r[k] || ''; });
+  $(i).oninput = () => { clearTimeout(hen); hen = setTimeout(() => chrome.storage.local.set({[k]: $(i).value.trim()}).then(() => { $('thetb').textContent = $(i).value.trim() ? 'Đã lưu. Không tìm thấy hoặc trùng tên thì bài vẫn đăng, chỉ thiếu thẻ.' : 'Đã lưu. Không gắn thẻ ai.'; }), 400); };
+}
 // Loat bai dang dang, hoac ket qua loat vua xong
-const TEN = {fb: 'Facebook Marketplace', nhom: 'nhóm Facebook', chotot: 'Chợ Tốt', bds: 'Batdongsan', guland: 'Guland', moso: 'Moso', alonhadat: 'Alonhadat'};
+const TEN = {fb: 'Facebook Marketplace', nhom: 'nhóm Facebook', chotot: 'Chợ Tốt', bds: 'Batdongsan', guland: 'Guland', moso: 'Moso', alonhadat: 'Alonhadat', ig: 'Instagram', threads: 'Threads'};
 const ve = async () => {
   const {hang: h, hangCu: c} = await chrome.storage.local.get(['hang', 'hangCu']), kq = (h || c)?.kq || [], hong = kq.filter(x => !x.ok), cu = !h && c && Date.now() - c.luc < 3 * 864e5; $('hang').hidden = !h && !cu; $('dung').hidden = !h; if (!h && !cu) return;
   document.querySelector('#hang h2').textContent = h ? 'Loạt bài đang đăng' : 'Loạt bài gần nhất'; const loi = hong.length ? '\nChưa đăng được: ' + hong.slice(-3).map(x => `${x.ten} (${x.lyDo || 'không rõ'})`).join('; ') : '';
