@@ -15,8 +15,7 @@ const thanhCong = () => /(dang tin|ky gui|tao tin|gui tin|tin dang)[^.]{0,40} th
 async function sel(e, khop, cho1 = 0) { if (!e) return false; if (cho1) await doi(() => e.options.length > 1, cho1); const o = [...e.options].find(x => khop(x.text.trim())); if (!o) return false; if (e.value !== o.value) { e.value = o.value; e.dispatchEvent(new Event('change', {bubbles: true})); await cho(300); } return true; }
 const dat = async (e, v) => { if (!e || v === '' || v == null) return false; const r = await dien(e, v); for (const k of ['keyup', 'blur']) e.dispatchEvent(new Event(k, {bubbles: true})); return r; };
 
-const guland = {
-  duong: 1, form: () => $('form-create-post') && $('province_id_create_post'),
+const guland = { form: () => $('form-create-post') && $('province_id_create_post'),
   async dien(v, t, {ghi, song}) {
     const f = $('form-create-post'), o = n => f.querySelector(`[name="${n}"]`), rd = (n, re) => { const r = [...f.querySelectorAll(`[name="${n}"]`)].find(x => re.test(goc(x.closest('label,div')?.textContent))); if (r && !r.checked) r.click(); return !!r; };
     rd('method', t.thue ? /^cho thue/ : /^(can )?ban/); await cho(300);
@@ -48,8 +47,8 @@ const guland = {
   nut: () => $('InputRadio-PostType-Free')?.checked && $('btn-save'), xong: () => !/^\/ky-gui\/?$/.test(location.pathname) || thanhCong()
 };
 
-const moso = {
-  duong: 1, form: () => { const m = nutChu(/^tao tin moi$/, hop() || document.createElement('div')); if (m) { m.click(); return null; } return nutChu(/^dia chi/) && nutChu(/^nha$/); }, // trang hoi tin soan do lan truoc: tao tin moi
+const moso = { // dang mot tin tru MP va phai tick cam ket phap ly: nguoi dung tu lam
+  tuTay: 'Moso trừ MP cho mỗi tin và bắt tick cam kết. Bạn xem lại, tick cam kết rồi bấm Đăng ngay.', form: () => { const m = nutChu(/^tao tin moi$/, hop() || document.createElement('div')); if (m) { m.click(); return null; } return nutChu(/^dia chi/) && nutChu(/^nha$/); }, // trang hoi tin soan do lan truoc: tao tin moi
   async dien(v, t, {ghi, song}) {
     nutChu(/^nha$/).click(); await cho(500); nutChu(/^moi gioi$/)?.click(); await cho(300);
     ghi('Địa chỉ', await moso.diaChi(t)); song();
@@ -74,8 +73,7 @@ const moso = {
     if (g && g !== true) { const ds = [...g.querySelectorAll('button,[role=button],label,[class*=Paper-root],[class*=card i]')].filter(x => thay(x) && /ho chi minh/.test(goc(x.textContent))); (ds.find(x => goc(x.textContent).includes(goc(t.phuong))) || ds[0] || [...g.querySelectorAll('*')].filter(x => /ho chi minh/.test(goc(x.textContent))).pop())?.click(); }
     return !!await doi(() => !/nhan de nhap/.test(goc(nutChu(/^dia chi/)?.textContent || 'nhan de nhap')) && ![...document.querySelectorAll('[role=dialog]')].some(thay), 7000);
   },
-  async truocDang({ghi}) { const b = nutChu(/^xem truoc khi dang/); if (!b) return false; b.click(); const r = await doi(() => moso.nut(), 15000); ghi('Trang xem trước', !!r); return !!r; },
-  nut: () => { const b = nutChu(/^(dang tin|dang ngay|xac nhan dang|dang bai|dang tin ngay|xac nhan va dang)/); return b && !/\d|thanh toan|nap|vip|phi/.test(goc(b.textContent)) ? b : null; }, xong: () => thanhCong() || !/^\/dang-tin/.test(location.pathname)
+  async truocDang({ghi}) { const b = nutChu(/^xem truoc khi dang/); if (!b) return false; b.click(); const r = await doi(() => nutChu(/^dang ngay$/), 15000); ghi('Trang xem trước', !!r); return !!r; },
 };
 
 const alonhadat = {
@@ -92,8 +90,7 @@ const alonhadat = {
   }
 };
 
-const chotot = {
-  duong: 1, form: () => nutChu(/^nha o$/) && nutChu(/^cho thue$/),
+const chotot = { form: () => nutChu(/^nha o$/) && nutChu(/^cho thue$/),
   async dien(v, t, {ghi, song}) {
     if (!timO(['dien tich dat'])) { nutChu(/^nha o$/).click(); await cho(900); nutChu(t.thue ? /^cho thue$/ : /^ban$/).click(); await doi(() => timO(['dien tich dat', 'dien tich']), 8000); } song();
     ghi('Địa chỉ', await chotot.diaChi(t)); song();
@@ -127,7 +124,8 @@ const bds = { // dia chi roi cac o; buoc cau hinh va tra phi nguoi dung tu lam
     await dien(e, (t.duong ? t.duong + ', ' : '') + t.quan); const q = goc(t.quan), d = tenDuong(t.duong);
     const m = await doi(() => [...document.querySelectorAll('span,li,div')].filter(x => !x.childElementCount && thay(x) && goc(x.textContent).includes(q) && /ho chi minh/.test(goc(x.textContent)) && (!d || tenDuong(x.textContent.split(',')[0]) === d))[0], 6000); dong(); if (!m) return false; m.click();
     const p = await doi(() => document.querySelector('#lcp-ward-input'), 5000); if (!p) return false; await cho(600); dong(); if (!p.value && !(t.phuong && await chon(p, [t.phuong, t.phuong.replace(/^(Phường|Xã) /, '')]))) return false;
-    const b = nutChu(/^xac nhan$/); if (!b) return false; b.click(); await doi(() => document.querySelector('#lcp-acreage-input'), 6000); return true;
+    const b = nutChu(/^xac nhan$/); if (!b) return false; const moi = await doi(() => [...document.querySelectorAll('input[type=radio]')].find(x => /dia chi do he thong goi y|ho chi minh/.test(goc(x.parentElement?.parentElement?.textContent))), 3000); if (moi && !moi.checked) { moi.click(); await cho(500); } // trang hoi them dia chi moi sau sap nhap
+    b.click(); return !!await doi(() => document.querySelector('#lcp-acreage-input'), 7000);
   }
 };
 return {guland, moso, alonhadat, chotot, bds, loiTrang, nutChu};
