@@ -5789,11 +5789,11 @@
 "ty": 6.5,
 "dt": "36",
 "tang": 2,
-"pn": 0,
-"wc": 0,
+"pn": 2,
+"wc": 2,
 "nhan": "Hẻm xe hơi",
 "xe": "Xe hơi",
-"thong": "",
+"thong": "Thông",
 "so": "Có sổ",
 "vt": [
 10.80651,
@@ -5808,8 +5808,8 @@
 "Sổ hồng riêng"
 ],
 "loi": [
-"Xe hơi tới tận nhà",
-"An ninh tốt, dân trí cao, môi trường sạch sẽ",
+"Xe hơi tới tận nhà, thông ra nhiều ngả, đi đâu cũng tiện",
+"Khu ở yên ổn, sạch đẹp, dân trí cao",
 "Dọn vào ở ngay, gần đường Phan Xích Long"
 ],
 "matin": "53.47.25",
