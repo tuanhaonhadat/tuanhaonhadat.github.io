@@ -19473,8 +19473,7 @@
 "Mặt hông hướng Tây Nam và Nam",
 "Có sân trước",
 "Có ban công các lầu",
-"Đất nở hậu",
-"Khúc cua bên hông chỉ rộng khoảng 2m",
+"Nở hậu",
 "Sổ hồng riêng"
 ],
 "loi": [
@@ -19482,8 +19481,8 @@
 "Đường trước nhà rộng 5m, xe hơi tới tận cửa"
 ],
 "matin": "884.4",
-"hot": 0,
-"ngay": "2027-01-02",
+"hot": 0.18,
+"ngay": "2026-12-18",
 "h": [
 {
 "k": "dbe406373c",
@@ -19520,6 +19519,115 @@
 "f": "nha-9eb792ad23.jpg",
 "w": 511,
 "h": 681
+},
+{
+"k": "7d6cee4707",
+"f": "nha-7d6cee4707.jpg",
+"w": 510,
+"h": 681
+}
+],
+"bo": [],
+"sua": "2027-01-02",
+"ban": 5
+},
+{
+"k": "ac6dc26d7934",
+"loai": "nhapho",
+"quan": "govap",
+"tenquan": "Gò Vấp",
+"ten": "Bán nhà hẻm xe hơi phường An Hội Tây, Gò Vấp, 39m², 2 tầng",
+"phuong": "phường An Hội Tây",
+"noi": "Phường An Hội Tây, quận Gò Vấp, TP.HCM",
+"slug": "ban-nha-phuong-an-hoi-tay-39m2-2-tang-ac6dc",
+"gia": "Nhỉnh 5 tỷ",
+"ty": 5.5,
+"dt": "39",
+"tang": 2,
+"pn": 3,
+"wc": 2,
+"nhan": "Hẻm xe hơi",
+"xe": "Xe hơi",
+"thong": "Cụt",
+"so": "Có sổ",
+"nt": [
+"Máy lạnh",
+"Tủ lạnh",
+"Tivi",
+"Bếp từ",
+"Máy hút mùi",
+"Tủ bếp",
+"Sofa",
+"Bàn ghế",
+"Giường",
+"Tủ quần áo",
+"Bàn trang điểm",
+"Bàn làm việc",
+"Quạt trần"
+],
+"uu": [
+"Nhà mới đẹp hiện đại",
+"Trong nhà sáng",
+"Có 1 phòng ngủ dưới trệt",
+"Có ban công",
+"Sổ hồng riêng"
+],
+"loi": [
+"Trước nhà là đường 4m, xe hơi vào tận nơi",
+"Khu ở yên ổn, sạch đẹp, dân trí cao",
+"Dọn vào ở ngay"
+],
+"matin": "518.31.26",
+"hot": 0,
+"ngay": "2026-11-21",
+"h": [
+{
+"k": "d598e056f6",
+"f": "nha-d598e056f6.jpg",
+"w": 510,
+"h": 679
+},
+{
+"k": "4d4da5c51c",
+"f": "nha-4d4da5c51c.jpg",
+"w": 511,
+"h": 680
+},
+{
+"k": "cbc427ff22",
+"f": "nha-cbc427ff22.jpg",
+"w": 510,
+"h": 680
+},
+{
+"k": "53eeda25f9",
+"f": "nha-53eeda25f9.jpg",
+"w": 511,
+"h": 680
+},
+{
+"k": "b9b9a50851",
+"f": "nha-b9b9a50851.jpg",
+"w": 510,
+"h": 680
+},
+{
+"k": "ded7b2dacb",
+"f": "nha-ded7b2dacb.jpg",
+"w": 511,
+"h": 680
+},
+{
+"k": "51a8b2864f",
+"f": "nha-51a8b2864f.jpg",
+"w": 510,
+"h": 680
+},
+{
+"k": "7c541173fd",
+"f": "nha-7c541173fd.jpg",
+"w": 511,
+"h": 680
 }
 ],
 "bo": [],
