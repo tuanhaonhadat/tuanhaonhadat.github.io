@@ -3,13 +3,13 @@
 import io,re,unicodedata,pathlib,difflib
 import numpy as np,cv2
 from PIL import Image,ImageOps,ImageFilter,ImageDraw,ImageFont
-D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=5 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
+D=pathlib.Path(__file__).parent/'mau';CHU='Tuấn Hào Nhà Đất';BAN=6 # tang BAN khi doi cach xu ly de lam lai tat ca hinh
 _o=_m=None
 def may():
     global _o,_m
     if not _o:
         from rapidocr_onnxruntime import RapidOCR
-        _o=RapidOCR();_m=cv2.FaceDetectorYN.create(str(D/'yunet.onnx'),'',(320,320),.75,.3)
+        _o=RapidOCR();_m=cv2.FaceDetectorYN.create(str(D/'yunet.onnx'),'',(320,320),.7,.3)
     return _o,_m
 def thuong(s): return re.sub(r'[^a-z0-9/]+',' ',unicodedata.normalize('NFD',s.lower().replace('đ','d')).encode('ascii','ignore').decode()).strip()
 def dong_dau(a):
@@ -57,6 +57,40 @@ def xoa(x,q):
     t=cv2.inpaint(t,mm,4,cv2.INPAINT_TELEA);t=np.where(mm[...,None]>0,cv2.GaussianBlur(t,(0,0),2.2),t);t=cv2.resize(t,(v.shape[1],v.shape[0]),interpolation=cv2.INTER_CUBIC).astype(np.float32)
     t+=np.random.default_rng(1).normal(0,2.2,v.shape[:2])[...,None] # chut hat cho khoi bet
     k=cv2.GaussianBlur(m,(0,0),max(1,cao*.05)).astype(np.float32)[...,None]/255;k=np.maximum(k,(m[...,None]>0)*.97);x[y0:y1,x0:x1]=np.clip(t*k+v*(1-k),0,255).astype(np.uint8)
+def la_bien(x,q):
+    """Khung chu nho co nam tren mot tam bien (so nha, bien ten) khong, ke ca khi may doc chu khong ra: hinh chu nhat dac, toi hon tuong quanh no o ca bon phia, co net chu sang ben trong. Tra ve khung cua ca tam bien hoac None."""
+    q=np.array(q,np.float32);H,W=x.shape[:2];x0,y0=q.min(0);x1,y1=q.max(0);w,h=x1-x0,y1-y0
+    if not(.006<h/H<.06 and w/W<.13 and max(w,h)<4*min(w,h) and min(w,h)>=7): return None
+    p=max(w,h)*.9+6;a=np.maximum(0,[x0-p,y0-p]).astype(int);b=np.minimum([W,H],[x1+p,y1+p]).astype(int);V=x[a[1]:b[1],a[0]:b[0]]
+    f=min(8,max(1,140/max(V.shape[:2])));V=cv2.resize(V,None,fx=f,fy=f,interpolation=cv2.INTER_CUBIC).astype(np.float32);g=V.mean(2);br=V[...,0]-V[...,2]
+    i=np.array([x0-a[0],y0-a[1],x1-a[0],y1-a[1]])*f;i=i.astype(int);I=g[i[1]:i[3],i[0]:i[2]]
+    if I.size<50: return None
+    t0=float(np.percentile(I,25));vanh=np.ones(g.shape,bool);e=int(4*f**.5);vanh[max(0,i[1]-e):i[3]+e,max(0,i[0]-e):i[2]+e]=False
+    if vanh.sum()<50: return None
+    n0=float(np.median(g[vanh]));
+    if n0-t0<28: return None
+    for c in (.5,.62,.4,.3,.22): # nen bien toi, tuong sang
+        m=(g<t0+(n0-t0)*c).astype(np.uint8);k=max(3,int(min(w,h)*f*.3))|1;m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((k,k),np.uint8));m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+        n,L,st,_=cv2.connectedComponentsWithStats(m);l=L[i[1]:i[3],i[0]:i[2]];l=l[l>0]
+        if not l.size: continue
+        z=np.bincount(l).argmax();sx,sy,sw,sh,dt=st[z]
+        if sx<=1 or sy<=1 or sx+sw>=g.shape[1]-1 or sy+sh>=g.shape[0]-1: continue # khong nam gon mot minh tren tuong
+        ct=max(cv2.findContours((L==z).astype(np.uint8),0,2)[0],key=cv2.contourArea);goc=cv2.contourArea(ct);ct=cv2.convexHull(ct);(cx,cy),(ra,rb),_=cv2.minAreaRect(ct)
+        if min(ra,rb)<1 or max(ra,rb)>3*min(ra,rb) or cv2.contourArea(ct)/(ra*rb)<.74 or cv2.contourArea(ct)>.8*np.pi*cv2.minEnclosingCircle(ct)[1]**2 or goc<.55*cv2.contourArea(ct): continue
+        kin=goc/cv2.contourArea(ct);goc_xoay=abs((cv2.minAreaRect(ct)[2]+45)%90-45)
+        if kin<.8 or goc_xoay>14 or max(ra,rb)>2.3*min(ra,rb): continue # hoa, quat, tay nam: khong vuong vuc
+        B=np.zeros(g.shape,np.uint8);cv2.fillPoly(B,[ct],1)
+        mk=cv2.erode(B,np.ones((max(3,int(f*1.5)),)*2,np.uint8))>0
+        if mk.sum()<60: continue
+        v=g[mk];nen=np.percentile(v,25);sg=(g>nen+max(14,(n0-nen)*.28))&mk;tr=sg.sum()/mk.sum()
+        if not .1<tr<.75: continue
+        d=np.abs(np.diff(sg.astype(int),axis=1)).sum(1)[mk.any(1)]
+        if np.percentile(d,80)<4: continue # it net doc: khong phai hang chu so
+        R=cv2.dilate(B,np.ones((9,9),np.uint8))-B>0
+        xanh=float(np.median(br[mk&~sg])-np.median(br[R])) if (mk&~sg).any() else 0
+        if xanh<3: continue
+        return cv2.boxPoints(cv2.minAreaRect(ct))/f+a
+    return None
 def xu_ly(du_lieu,che=()):
     """che: chu can giau rieng cua can nay (ten duong). Tra ve (jpg, w, h, so cho da xoa) hoac None neu la hinh giay to, hinh hong."""
     che=[c for c in (thuong(c).replace(' ','') for c in che) if len(c)>=5]
@@ -81,7 +115,12 @@ def xu_ly(du_lieu,che=()):
             if r is None or not len(r): continue
             doc=o.text_recognizer(o.get_crop_img_list(X,np.array(r,np.float32)))[0];o_chu+=[(np.array(q)/f,thuong(t),float(s)) for q,(t,s) in zip(r,doc)]
     finally: pp.box_thresh,pp.thresh=cu
-    m.setInputSize((w,h));mat=m.detect(x)[1];mat=[f[:4] for f in mat] if mat is not None else [];n=0
+    mat=[];n=0
+    for pg in (1,2) if max(w,h)<1100 else (1,): # hinh nho: phong to gap doi de thay ca nguoi o xa
+        m.setInputSize((w*pg,h*pg));f=m.detect(cv2.resize(x,None,fx=pg,fy=pg,interpolation=cv2.INTER_CUBIC) if pg>1 else x)[1]
+        for a in (f if f is not None else []):
+            a=a[:4]/pg
+            if not any(abs(a[0]+a[2]/2-b[0]-b[2]/2)<b[2]*.5 and abs(a[1]+a[3]/2-b[1]-b[3]/2)<b[3]*.5 for b in mat): mat.append(a)
     lon=[f for f in mat if f[3]>h*.085] # mat lon la Tuan Hao tu chup trong nha: giu nguyen
     xo=[]
     for q,t,s in o_chu:
@@ -89,6 +128,13 @@ def xu_ly(du_lieu,che=()):
         if dtq>(.06 if len(t)>4 and s>.5 else .012) or not can_xoa(t,s,che,cao,max(np.linalg.norm(q[1]-q[0]),np.linalg.norm(q[3]-q[0]))/h,q[:,0].min()<w*.006 or q[:,0].max()>w*.994): continue
         if any(fx-fw*.35<cx<fx+fw*1.35 and fy-fh*.5<cy<fy+fh*1.25 for fx,fy,fw,fh in lon): continue
         xo.append(q)
+    # bien so nha nho, mo: may doc ra ky tu la, nhung nguoi van doc duoc. Nhan theo hinh tam bien roi xoa ca tam
+    bien=[]
+    for q,t,s in o_chu:
+        if s>=.75 and len(t)>=4 and not re.search(r'\d',t): continue # nhan hieu do dung doc ro chu
+        b=la_bien(x,q)
+        if b is not None and not any(np.linalg.norm(b.mean(0)-c.mean(0))<h*.02 for c in bien): bien.append(b)
+    if len(bien)<=3: xo+=bien # nhieu o giong nhau la hoa van gach, khong phai bien
     for q in xo: xoa(x,q)
     x=lam_dep(x)
     for fx,fy,fw,fh in mat:
