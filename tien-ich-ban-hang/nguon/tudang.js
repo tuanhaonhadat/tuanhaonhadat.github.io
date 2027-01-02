@@ -9,7 +9,7 @@ const hop = () => [...document.querySelectorAll('[role=dialog],[class*=Modal-con
 const loaiQuan = q => /^(quan|tp|thanh pho|huyen)/.test(goc(q)) ? q : /binh chanh|hoc mon|nha be|cu chi|can gio/.test(goc(q)) ? 'Huyện ' + q : goc(q) === 'thu duc' ? 'Thành phố Thủ Đức' : 'Quận ' + q;
 const khopNoi = (a, b) => { const g = x => goc(x).replace(/^(phuong|xa|quan|huyen|thi tran|thanh pho|tp) /, '').replace(/^0+(?=\d)/, ''); return g(a) === g(b); };
 const tenDuong = d => goc(d).replace(/^(duong|pho) (?!so\b|\d)/, '').replace(/ so /g, ' ');
-const loiTrang = () => { const r = [...document.querySelectorAll('[role=alert],.toast-message,.swal-text,.invalid-feedback,label.error,.mantine-InputWrapper-error,[class*=error i],[class*=Notification-description]')].filter(x => thay(x) && x.textContent.trim() && x.textContent.length < 160 && !x.closest('[id^=thbh]')).map(x => x.textContent.trim().replace(/\s+/g, ' ')); return [...new Set(r)].slice(0, 4).join('; '); };
+const loiTrang = () => { const r = [...document.querySelectorAll('[role=alert],.toast-message,.swal-text,.invalid-feedback,label.error,.mantine-InputWrapper-error,[class*=error i],[class*=Notification-description]')].filter(x => thay(x) && x.textContent.trim().length > 7 && x.textContent.length < 160 && !x.closest('[id^=thbh]')).map(x => x.textContent.trim().replace(/\s+/g, ' ')); return [...new Set(r)].slice(0, 4).join('; '); };
 const thanhCong = () => /(dang tin|ky gui|tao tin|gui tin|tin dang)[^.]{0,40} thanh cong|thanh cong[^.]{0,30}(dang tin|tin dang)|tin (cua ban )?(dang|da) (duoc |cho )(duyet|kiem duyet|gui)/.test(goc(document.body.innerText));
 // ---- select thuong ----
 async function sel(e, khop, cho1 = 0) { if (!e) return false; if (cho1) await doi(() => e.options.length > 1, cho1); const o = [...e.options].find(x => khop(x.text.trim())); if (!o) return false; if (e.value !== o.value) { e.value = o.value; e.dispatchEvent(new Event('change', {bubbles: true})); await cho(300); } return true; }
@@ -49,7 +49,7 @@ const guland = {
 };
 
 const moso = {
-  duong: 1, form: () => nutChu(/^dia chi/) && nutChu(/^nha$/),
+  duong: 1, form: () => { const m = nutChu(/^tao tin moi$/, hop() || document.createElement('div')); if (m) { m.click(); return null; } return nutChu(/^dia chi/) && nutChu(/^nha$/); }, // trang hoi tin soan do lan truoc: tao tin moi
   async dien(v, t, {ghi, song}) {
     nutChu(/^nha$/).click(); await cho(500); nutChu(/^moi gioi$/)?.click(); await cho(300);
     ghi('Địa chỉ', await moso.diaChi(t)); song();
@@ -106,7 +106,7 @@ const chotot = {
     if (g.value) return true; g.click(); const co = await doi(() => [...document.querySelectorAll('[role=combobox]')].some(x => goc(x.textContent).startsWith('tinh, thanh pho')), 5000); if (!co) return false;
     const mo = async (ten, khop, go) => {
       const e = await doi(() => [...document.querySelectorAll('[role=combobox]')].filter(x => thay(x) && goc(x.textContent).startsWith(ten)).pop(), 4000); if (!e) return false; const cu = new Set(document.querySelectorAll('body *')), i = e.querySelector('input'); (i || e).focus(); bam(e); await cho(500); if (go && i) await dien(i, go);
-      const m = await doi(() => [...document.querySelectorAll(go ? '[role=menuitem],li' : 'body *')].filter(x => !cu.has(x) && thay(x) && (go || !x.childElementCount) && khop(x.innerText.trim())).pop(), 6000); if (!m) return false; bam(m); await cho(900); return true;
+      const m = await doi(() => [...document.querySelectorAll(go ? '[role=menuitem],li' : 'body *')].filter(x => !cu.has(x) && thay(x) && (go || !x.childElementCount) && khop((x.innerText || '').trim())).pop(), 6000); if (!m) return false; bam(m); await cho(900); return true;
     };
     const ok = await mo('tinh, thanh pho', x => /^(tp|thanh pho) ho chi minh$/.test(goc(x))) && await mo('quan, huyen', x => khopNoi(x, t.quan)) && await mo('phuong, xa', x => khopNoi(x, t.phuong)) && await mo('ten duong', x => tenDuong(x.split('\n')[0]) === tenDuong(t.duong), t.duong);
     const b = ok && await doi(() => { const x = nutChu(/^xong$/); return x && !x.disabled && x; }, 4000); if (!b) { return false; } b.click(); await cho(900); return true;
