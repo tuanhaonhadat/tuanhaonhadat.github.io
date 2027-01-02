@@ -25,6 +25,7 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
   const xemHet = () => { const p = ds.filter(hop).map(n => n.v); if (p.length) map.fitBounds(p, {paddingTopLeft:[40, 200], paddingBottomRight:[60, 150], maxZoom:GAN - 2, animate:false}); bat(true); };
   const bl = taoLoc({el, thuong, map, ds, khoang, khoangThue, xem:xemHet, doi:() => { loc = null; if (!hien) bat(true); else ve(); }});
   const mau = el('details', null, 'maukg'), ul = el('ul'); mau.open = nho('kh_mau') !== '0'; mau.ontoggle = () => nho('kh_mau', mau.open ? '1' : '0'); [['#e5322d', 'Căn Hot'], ['', 'Bình thường'], ['#1557b0', 'Cho thuê']].forEach(([m, t]) => { const l = el('li'), i = el('i'); if (m) i.style.background = m; l.append(i, t); ul.append(l); }); mau.append(el('summary', 'Màu khung giá'), ul);
+  const LOI_GAN = 'Bạn muốn kiểm tra nhà xem có bị quy hoạch tuyến metro nào? Hãy ấn vào tôi, gõ địa chỉ và tên đường bạn muốn kiểm tra để tôi tra cứu cho bạn nhé!'; // chu cua chu trang
   const ve = () => {
     document.body.classList.toggle('xa', map.getZoom() < 14); document.body.classList.toggle('ganqh', map.getZoom() >= GAN); // phong gan la chi xem quy hoach: css an o tim, bang mau, nut ky gui, nut agent
     const gan = map.getZoom() >= GAN, kq = ds.filter(hop), chu = loc ? loc.chu : bl.chu(), co = new Set(hien && !gan ? kq.map(n => n.k) : []);
@@ -34,7 +35,7 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
     if (hien && gan) o.push(b('Nhà ẩn khi phóng to gần. Thu nhỏ để xem lại', () => map.setZoom(GAN - 1)));
     else if (hien && chu) o.push(b(`${kq.length ? kq.length + ' căn' : 'Chưa có căn nào'}: ${chu}`, () => loc ? window.moNhuCau?.(false) : xemHet()), b('×', () => boLoc(), 'x'));
     if (o[1]) o[1].setAttribute('aria-label', 'Bỏ lọc, xem tất cả nhà');
-    dong.replaceChildren(...o); dong.hidden = !o.length;
+    dong.replaceChildren(...o); dong.hidden = !o.length; window.doiLoiBot?.(gan ? LOI_GAN : '');
   };
   const boLoc = () => { loc = null; bl.xoa(); ve(); };
   const bat = x => { hien = x; nho('kh_an_nha', x ? '0' : '1'); ve(); };
@@ -45,7 +46,7 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
   // ---- robot: khach go nhu nhan tin, loc ngay tren ban do. Chi khi khach ghi so dien thoai roi bam nut thi so va nhu cau moi gui ve (Cho duyet, Telegram)
   await nap('/web/de-xuat.js?v=' + ban); const T = window.TimNha, theoK = new Set(ds.map(n => n.k));
   const h = el('dialog'), tren = el('header'), td = el('h2', 'Robot Tuấn Hào'), x = el('button', '×'), o = el('textarea'), goiY = el('div', null, 'chip'), hieu = el('p'), kqD = el('div', null, 'kq'), xem = el('button', '', 'xem'), duoi = el('footer'), gs = el('button', '', 'nt gs'), gb = el('p', null, 'gb'), hoiD = el('div', null, 'hoi'), goD = el('div', null, 'go'), nutGui = el('button', 'Gửi');
-  h.id = 'robot'; h.tabIndex = -1; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = gs.type = 'button'; gs.hidden = true; gb.setAttribute('role', 'status'); x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; nutGui.type = 'button'; hoiD.hidden = true; hoiD.setAttribute('role', 'log'); const VD = 'Tìm nhà hoặc hỏi tôi, ví dụ: Tân Phú dưới 5 tỷ'; o.placeholder = VD; o.setAttribute('aria-label', 'Nhu cầu tìm nhà hoặc câu hỏi về metro'); hieu.setAttribute('role', 'status');
+  h.id = 'robot'; h.tabIndex = -1; td.id = 'robottd'; h.setAttribute('aria-labelledby', 'robottd'); x.type = xem.type = gs.type = 'button'; gs.hidden = true; gb.setAttribute('role', 'status'); x.setAttribute('aria-label', 'Đóng'); o.rows = 2; o.maxLength = 500; nutGui.type = 'button'; hoiD.hidden = true; hoiD.setAttribute('role', 'log'); const VD_DC = 'Ví dụ: 272 Tôn Thất Hiệp, phường 12, quận 11', VD = 'Tìm nhà hoặc hỏi tôi, ví dụ: Tân Phú dưới 5 tỷ'; o.placeholder = VD; o.setAttribute('aria-label', 'Nhu cầu tìm nhà hoặc câu hỏi về metro'); hieu.setAttribute('role', 'status');
   { const b = el('button', 'Nhà tôi có dính metro không?'); b.type = 'button'; b.onclick = () => { o.value = b.textContent; guiCau(); }; goiY.append(b); }
   ['Nhà dưới 3 tỷ', 'Tân Bình dưới 6 tỷ', 'Hẻm xe hơi dưới 8 tỷ', 'Thuê nhà dưới 15 triệu'].forEach(t => { const b = el('button', t); b.type = 'button'; b.onclick = () => { o.value = t; tim(); }; goiY.append(b); });
   tren.append(td, x); duoi.append(xem); goD.append(o, nutGui); h.append(tren, hoiD, goD, el('p', 'Muốn được gọi lại thì ghi kèm số điện thoại rồi bấm nút gửi số. Câu hỏi khác do Gemini của Google trả lời giúp, trang bỏ số điện thoại ra trước khi chuyển đi.', 'rieng'), gs, gb, goiY, hieu, kqD, duoi); document.body.append(h);
@@ -105,7 +106,7 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
     return r;
   };
   const noi = async (cau, f, goc) => {
-    const l = ++luot, k = el('div', cau, 'kb'), cho = el('div', 'Đang kiểm tra…', 'bb'); hoiD.hidden = false; hoiD.append(k, cho); dang = true; o.value = ''; o.placeholder = 'Ví dụ: 272 Tôn Thất Hiệp, phường 12, quận 11'; tim(); cuon(k);
+    const l = ++luot, k = el('div', cau, 'kb'), cho = el('div', 'Đang kiểm tra…', 'bb'); hoiD.hidden = false; hoiD.append(k, cho); dang = true; o.value = ''; o.placeholder = VD_DC; tim(); cuon(k);
     let b; try { const r = await (f ? f() : traLoi(cau)), chu = r.chu.map(c => c.b || c.nho || c).join(' '); truoc.push([goc || cau, chu]); if (r.xong) soLieu = chu; b = dap(r, goc || cau); } catch (e) { console.error(e); b = dap({chu:['Chưa tải được dữ liệu metro. Bạn kiểm tra mạng rồi gửi lại, hoặc nhắn Tuấn Hào giúp nhé.'], nut:[{zalo:1}]}, goc || cau); }
     cho.replaceWith(b); if (l === luot) cuon(k); if (matchMedia('(hover:hover)').matches && h.open) o.focus({preventScroll:true});
   };
@@ -132,8 +133,12 @@ export async function mo({map, L, el, bao, moQH, moPhieu, ban, hinh, thuong, kho
   xem.onclick = () => {
     clearTimeout(cho); dang = false; tim(); if (o.value.trim() && !tam) return; gui().then(t => t && bao(t, 7000)); bl.xoa(); loc = tam; if (tam) nho('nhu_cau', JSON.stringify({nc:tam.nc})); h.close(); moQH(false); xemHet();
   };
-  window.moNhuCau = moi => { if (moi && !loc) { o.value = ''; try { o.value = JSON.parse(nho('nhu_cau'))?.nc || ''; } catch (e) {} } tim(); h.showModal(); h.scrollTop = 0; if (matchMedia('(hover:hover)').matches) { o.focus(); o.select(); } else h.focus(); };
-  document.body.append(el('div', null, 'noi2')); await nap('/web/bot.js?v=' + ban);
+  window.moNhuCau = moi => {
+    const gan = moi && map.getZoom() >= GAN; // dang xem gan: mo san phan kiem tra metro theo dia chi
+    if (gan) { dang = true; o.value = ''; o.placeholder = VD_DC; } else if (moi && !hoiD.childNodes.length) { dang = false; o.placeholder = VD; if (loc) o.value = loc.nc; }
+    if (!gan && moi && !loc) { o.value = ''; try { o.value = JSON.parse(nho('nhu_cau'))?.nc || ''; } catch (e) {} } tim(); if (gan && !hoiD.childNodes.length) { hieu.hidden = false; hieu.textContent = 'Bạn gõ số nhà, tên đường, phường, quận rồi bấm Gửi. Tôi sẽ cho biết nhà có gần tuyến metro nào không.'; }
+    h.showModal(); h.scrollTop = 0; if (matchMedia('(hover:hover)').matches) { o.focus(); o.select(); } else h.focus(); };
+  document.body.append(el('div', null, 'noi2')); await nap('/web/bot.js?v=' + ban); ve();
   // khach vua vao la mo robot luon; dang mo form (?dangky) thi khong chen vao
   if (document.querySelector('#phieu').hidden && !document.querySelector('dialog[open]') && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) { h.addEventListener('close', chao, {once:true}); window.moNhuCau(true); } else chao();
 }
